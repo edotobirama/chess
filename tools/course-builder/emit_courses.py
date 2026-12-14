@@ -1,0 +1,12 @@
+import json
+c=json.load(open('courses.checked.json'))
+order=['italian','alapin','french_adv','caro_adv_w','scandi_w','pirc_w','alekhine_w','qg_w','london_w','e5_b','caro','kid','qgd','english_b']
+c.sort(key=lambda x: order.index(x['id']))
+for co in c:
+    for l in co['lines']:
+        l['auto']={k:v for k,v in l.get('auto',{}).items() if int(k)>=2}
+        for k in list(l.keys()):
+            if k not in ('id','name','moves','why','alts','whynot','auto','evals','plans','trap'): del l[k]
+        if not l.get('plans'): l.pop('plans',None)
+s='/* Opening courses: every move explained, the opponent\'s alternatives with the right answer, and plans. Checked with Stockfish 16 (depth 16). */\nwindow.COURSES='+json.dumps(c,separators=(',',':'),ensure_ascii=False)+';\n'
+open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '..', 'data', 'courses.js'),'w').write(s); print(len(s))

@@ -1,0 +1,506 @@
+/* Lessons: a structured curriculum of narrated, animated lessons (text-to-speech), with "your move" quizzes.
+   Units: opening principles, tactical motifs, strategy, pawn structures, endgames, opening courses, calculation.
+   While a lesson is paused you can play any move on the board and the app explains what it does. */
+'use strict';
+const PIECE_WORDS = { K: 'King', Q: 'Queen', R: 'Rook', B: 'Bishop', N: 'Knight' };
+function sanWords(san) {
+  if (!san) return '';
+  if (I18N.pack && I18N.pack.pieces) return sanWordsLocal(san, I18N.pack);
+  if (san.startsWith('O-O-O')) return 'castles queenside';
+  if (san.startsWith('O-O')) return 'castles kingside';
+  const check = san.endsWith('#') ? ', checkmate' : san.endsWith('+') ? ', check' : '';
+  let s = san.replace(/[+#!?]/g, '');
+  let promo = ''; const pm = s.match(/=([QRBN])/); if (pm) { promo = ', promotes to ' + PIECE_WORDS[pm[1]]; s = s.replace(/=[QRBN]/, ''); }
+  const piece = PIECE_WORDS[s[0]] || '';
+  if (piece) s = s.slice(1);
+  const cap = s.includes('x'); s = s.replace('x', '');
+  const to = s.slice(-2), from = s.slice(0, -2);
+  return (piece ? piece + ' ' : (cap ? from + ' ' : '')) + (piece && from ? from + ' ' : '') + (cap ? 'takes ' : '') + to + promo + check;
+}
+function sanWordsLocal(san, P) {
+  const W = P.words || {};
+  if (san.startsWith('O-O-O')) return W['castles queenside'] || 'O-O-O';
+  if (san.startsWith('O-O')) return W['castles kingside'] || 'O-O';
+  const check = san.endsWith('#') ? ', ' + W.checkmate : san.endsWith('+') ? ', ' + W.check : '';
+  let s = san.replace(/[+#!?]/g, ''); let promo = '';
+  const pm = s.match(/=([QRBN])/); if (pm) { promo = ', ' + P.pieces[pm[1]] + ' ' + W['promotes to']; s = s.replace(/=[QRBN]/, ''); }
+  const piece = P.pieces[s[0]] || ''; if (piece) s = s.slice(1);
+  const cap = s.includes('x'); s = s.replace('x', ''); const to = s.slice(-2);
+  return (piece || '') + ' ' + to + (cap ? ' ' + W.takes : '') + promo + check;
+}
+/* Text-to-speech that also works on phones: speaks in short sentence chunks (Chrome stops long utterances,
+   Android often gives no word-boundary events), does not wait for the voice list (iOS/Android fill it late),
+   and leaves a short gap after cancel() (Android drops a speak() that follows it at once). */
+const Voice = {
+  get on() { return Store.data.settings.voice !== false; },
+  supported: 'speechSynthesis' in window,
+  gen: 0,
+  pick() {
+    if (!this.supported) return null;
+    const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+    const want = Store.data.settings.voiceName;
+    const L = I18N.lang !== 'en' ? I18N.voiceLang() : null;
+    if (L) { const lv = vs.find(v => v.name === want && v.lang.startsWith(L.slice(0, 2))) || vs.find(v => v.lang.replace('_', '-').startsWith(L)) || vs.find(v => v.lang.startsWith(L.slice(0, 2))); if (lv) return lv; }
+    return vs.find(v => v.name === want) || vs.find(v => /en[-_]IN/i.test(v.lang) && /natural|online|google/i.test(v.name)) || vs.find(v => /en[-_](GB|US)/i.test(v.lang) && /natural|online|google|samantha|daniel/i.test(v.name)) || vs.find(v => /en[-_]IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang) && v.localService) || vs.find(v => /^en/i.test(v.lang)) || null;
+  },
+  chunks(text) {
+    const out = []; const parts = text.replace(/\s+/g, ' ').match(/[^.!?;:]+[.!?;:]*\s*/g) || [text];
+    let cur = '', start = 0, pos = 0;
+    for (const p of parts) {
+      if ((cur + p).length > 170 && cur) { out.push({ t: cur.trim(), at: start }); start = pos; cur = ''; }
+      cur += p; pos += p.length;
+    }
+    if (cur.trim()) out.push({ t: cur.trim(), at: start });
+    return out.flatMap(c => c.t.length <= 220 ? [c] : c.t.match(/.{1,200}(\s|$)/g).map((x, i, a) => ({ t: x.trim(), at: c.at + a.slice(0, i).join('').length })));
+  },
+  /* speak(text, rate, onend, onboundary(charIndex), onchunk(charIndex)) */
+  speak(text, rate = 1, onend, onboundary, onchunk) {
+    this.cancel();
+    const g = ++this.gen;
+    if (text && !onboundary && !onchunk) text = T(text);
+    if (!text) { this._t = setTimeout(() => g === this.gen && onend && onend(), 350); return; }
+    const est = t => Math.max(700, t.split(/\s+/).length / (2.6 * rate) * 1000);
+    if (!this.on || !this.supported) { if (onchunk) onchunk(0); this._t = setTimeout(() => g === this.gen && onend && onend(), est(text)); return; }
+    const parts = this.chunks(text);
+    let i = 0;
+    const next = () => {
+      if (g !== this.gen) return;
+      if (i >= parts.length) { onend && onend(); return; }
+      const p = parts[i++];
+      if (onchunk) onchunk(p.at, p.at + p.t.length);
+      const u = new SpeechSynthesisUtterance(p.t);
+      const v = this.pick(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = (I18N.lang !== 'en' && I18N.voiceLang && I18N.voiceLang()) || 'en-GB';
+      u.rate = rate;
+      let done = false; const fin = () => { if (done) return; done = true; clearTimeout(this._t); if (g === this.gen) setTimeout(next, 40); };
+      this._t = setTimeout(fin, est(p.t) * 2 + 3000); // watchdog: some voices never fire onend
+      u.onend = fin;
+      // a voice that fails (no audio device, voice not installed) should not race through the text: fall back to a timer
+      u.onerror = ev => { if (!ev || ev.error === 'interrupted' || ev.error === 'canceled') return fin(); if (!this._warned) { this._warned = true; try { toast(T('The voice could not play here. Text will advance on a timer; you can pick another voice in Settings.'), 5000); } catch (e) { } } clearTimeout(this._t); this._t = setTimeout(fin, est(p.t)); };
+      if (onboundary) u.onboundary = ev => g === this.gen && onboundary(p.at + (ev.charIndex || 0));
+      this.u = u;
+      try { speechSynthesis.resume(); } catch (e) { }
+      speechSynthesis.speak(u);
+    };
+    // Android Chrome drops a speak() that comes right after cancel()
+    this._t0 = setTimeout(next, this._justCancelled ? 120 : 0);
+  },
+  cancel() {
+    this.gen++; clearTimeout(this._t); clearTimeout(this._t0);
+    if (this.supported) { const u = this.u; if (u) { u.onend = null; u.onerror = null; u.onboundary = null; } if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); this._justCancelled = true; setTimeout(() => this._justCancelled = false, 150); } }
+  },
+  // call once from a tap so iOS unlocks audio for later, automatic speech
+  unlock() { if (this._unlocked || !this.supported) return; this._unlocked = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }
+};
+if (Voice.supported) { speechSynthesis.onvoiceschanged = () => { }; document.addEventListener('pointerdown', () => Voice.unlock(), { once: true, capture: true }); }
+
+/* ---------- lesson builders ---------- */
+const LessonLib = {
+  egLesson(id) { for (const ch of (window.EGCOURSE || [])) { const l = ch.lessons.find(x => x.id === id); if (l) return { ...l, chapter: ch.title }; } return null; },
+  endgame(e) {
+    const L = this.egLesson(e.id) || { ...e, line: ((window.EGLESSONS || {})[e.id] || []), rules: [] };
+    const hero = L.fen.split(' ')[1];
+    const steps = [{ fen: L.fen, say: `${T(L.title)}. ${T(L.concept)}` }];
+    if (L.rules && L.rules.length) steps.push({ say: T('Remember') + ': ' + L.rules.map(T).join(' '), rules: L.rules });
+    steps.push({ say: L.goal === 'win' ? T('Now watch the technique. Every move here was checked against the tablebase.') : T('Now watch how the defence holds.') });
+    let turn = hero;
+    (L.line || []).forEach(([san, c]) => { steps.push(c ? { san, say: T(c) } : { san, words: true, auto: turn === hero }); turn = turn === 'w' ? 'b' : 'w'; });
+    steps.push({ say: `${T('Your turn. Press Practice and play this position against perfect defence. Remember:')} ${T(L.hint || '')}`, practice: { page: 'endgames', args: { id: e.id } } });
+    return { id: 'eg-' + e.id, title: L.title, course: L.chapter || 'Endgame course', steps, orientation: hero };
+  },
+  courseLine(c, l) {
+    const side = c.side, me = side === 'w' ? 'White' : 'Black', them = side === 'w' ? 'Black' : 'White';
+    const steps = [];
+    const isFirst = c.lines[0] === l;
+    const intro = [`${c.name}: ${l.name}. ${T('You play')} ${T(me)}.`];
+    if (isFirst && c.intro[0]) intro.push(c.intro[0]);
+    steps.push({ fen: new Chess().fen(), say: intro.join(' ') });
+    const fenAt = i => { const ch = new Chess(); l.moves.slice(0, i).forEach(m => ch.move(m)); return ch.fen(); };
+    l.moves.forEach((san, i) => {
+      const mine = (i % 2 === 0) === (side === 'w');
+      const w = (l.why || [])[i];
+      steps.push(w ? { san, say: w, arrowFirst: mine } : { san, words: true, auto: true, arrowFirst: mine });
+      // why not another move for us?
+      for (const wn of ((l.whynot || {})[i] || [])) {
+        const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(wn[0]); } catch (e) { continue; }
+        steps.push({ fen: before, say: `${T('Why not')} ${sanWords(wn[0])}? ${wn[1]}`, arrows: [{ from: m.from, to: m.to, color: 'rgba(230,140,30,.9)' }], detour: true });
+        steps.push({ san: wn[0], words: true, detour: true });
+        (wn[2] || []).slice(0, 3).forEach(s => steps.push({ san: s, words: true, detour: true }));
+        steps.push({ fen: fenAt(i + 1), say: T('Back to the main line.'), detour: true });
+      }
+      // the opponent's other options here
+      if (!mine && i >= 1) {
+        const alts = ((l.alts || {})[i] || []).map(a => ({ alt: a[0], reply: a[1], why: a[2], ev: a[3] }));
+        if (!alts.length && i >= 2) { const a = ((l.auto || {})[i] || [])[0]; if (a) alts.push({ alt: a[0], reply: a[1], why: '', ev: a[2] }); }
+        alts.slice(0, 3).forEach((a, k) => {
+          const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(a.alt); } catch (e) { return; }
+          steps.push({ fen: before, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${T('plays')} ${sanWords(a.alt)} ${T('instead')}?`, arrows: [{ from: m.from, to: m.to, color: 'rgba(230,140,30,.9)' }], detour: true });
+          steps.push({ san: a.alt, words: true, detour: true });
+          steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
+          steps.push({ fen: fenAt(i + 1), say: T('Back to the main line.'), detour: true });
+        });
+      }
+    });
+    const pl = l.plans && (l.plans.w || l.plans.b) ? l.plans : c.plans;
+    if (pl) steps.push({ say: `${T('The plans from here.')} ${T('White')}: ${pl.w || ''} ${T('Black')}: ${pl.b || ''}` });
+    if (l.trap) steps.push({ say: l.trap });
+    steps.push({ fen: new Chess().fen(), say: `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}` });
+    l.moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true } : { san }));
+    steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! Add this line to your repertoire if you want to drill it.'), srs: Openings.inRep(l.id) ? l.id : null });
+    return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side };
+  },
+  ideasText(name) {
+    const ids = Explorer.ideasFor(name) || []; const out = [];
+    for (const [k, v] of ids.slice(0, 1)) { out.push(v[0]); if (v[1]) out.push('White\'s plan: ' + v[1]); if (v[2]) out.push('Black\'s plan: ' + v[2]); if (v[3]) out.push('Watch out: ' + v[3]); }
+    return out;
+  },
+  nameForMoves(moves) { const c = new Chess(); moves.forEach(m => c.move(m)); return openingName(c); },
+  explorerPath(path) {
+    const sans = []; for (let k = 1; k < path.length; k++) { const p = Explorer.node(path[k - 1]); sans.push(p.kids.find(x => x[1] === path[k])[0]); }
+    const c = new Chess(); sans.forEach(s => c.move(s)); const nm = openingName(c);
+    const steps = [{ fen: new Chess().fen(), say: nm ? `The ${nm[1]}.` : 'Opening lesson.' }];
+    sans.forEach((san, k) => {
+      steps.push({ san, words: true, auto: true });
+      // the other good moves in this position, from the opening tree (Stockfish depth 15)
+      const n = Explorer.node(path[k]); const ks = Explorer.kids(n).filter(x => x.san !== san).slice(0, 2);
+      const played = Explorer.node(path[k + 1]);
+      const good = ks.filter(x => Math.abs((x.ev || 0) - (played.ev || 0)) <= 40);
+      if (k >= 2 && good.length) steps.push({ say: `${T('Also possible here')}: ${good.map(x => sanWords(x.san) + ' (' + Explorer.fmt(x.ev) + ')').join(', ')}.`, arrows: good.map(x => { const cc = new Chess(n.fen); const m = cc.move(x.san); return { from: m.from, to: m.to, color: 'rgba(230,140,30,.85)' }; }) });
+    });
+    const it = this.ideasText(nm); it.forEach(t => steps.push({ say: t }));
+    const n = Explorer.node(path[path.length - 1]); const ks = Explorer.kids(n).slice(0, 3);
+    if (ks.length) steps.push({ say: T('The main continuations from here are') + ' ' + ks.map(k => sanWords(k.san) + ' (' + Explorer.fmt(k.ev) + ')').join(', ') + '. ' + T('Pause the lesson and try any move on the board: the app explains what happens.'), arrows: ks.map(k => { const cc = new Chess(n.fen); const m = cc.move(k.san); return { from: m.from, to: m.to }; }) });
+    return { id: 'x-' + path.join('.'), title: nm ? nm[1] : 'Opening', course: 'Opening Encyclopedia', steps, orientation: 'w' };
+  },
+  structure(st) {
+    const steps = [{ fen: new Chess().fen(), say: st.title + '.' }];
+    st.moves.forEach(san => steps.push({ san }));
+    st.paras.forEach((p, i) => steps.push(i === 1 ? { say: p, arrows: st.arrows } : { say: p }));
+    steps.push({ say: T('Pause here and try the typical plans on the board yourself: the app explains every move you play. Or press Play from here.') });
+    return { id: 'st-' + st.id, title: st.title, course: 'Pawn structures', steps, orientation: st.orientation };
+  },
+  concept(L) { return { id: 'c-' + L.id, title: L.title, course: (CURRICULUM_UNITS.find(u => u.id === L.unit) || {}).title || '', steps: L.steps, orientation: L.orientation }; },
+  motif(m) {
+    const steps = [{ fen: (m.puzzles[0] || [0, new Chess().fen()])[1], say: `${T(m.title)}. ${T(m.desc)}` }];
+    m.puzzles.forEach((p, k) => {
+      const [id, fen, moves] = p; const mv = moves.split(' ');
+      const c = new Chess(fen); const first = c.move(uciToMove(mv[0]));
+      steps.push({ fen, say: `${T('Example')} ${k + 1}. ${T('The opponent has just played')} ${sanWords(first.san)}.` });
+      steps.push({ san: first.san, words: false });
+      mv.slice(1).forEach((u, j) => {
+        const m2 = c.move(uciToMove(u));
+        if (j % 2 === 0) steps.push({ san: m2.san, ask: true, then: '', auto: true, solution: true, theme: m.theme });
+        else steps.push({ san: m2.san, words: true });
+      });
+      steps.push({ say: k < m.puzzles.length - 1 ? T('Next example.') : '' });
+    });
+    steps.push({ say: T('Practise this motif with rated puzzles.'), practice: { page: 'tactics', args: { theme: m.theme } } });
+    return { id: 'm-' + m.theme, title: m.title, course: 'Tactical motifs', steps, orientation: (new Chess(m.puzzles[0][1]).turn() === 'w') ? 'b' : 'w' };
+  },
+  familyLessons() {
+    const best = {};
+    OTREE.nodes.forEach((n, i) => { if (n[1] < 0) return; const nm = OTREE.names[n[1]].split('|')[1]; const fam = nm.split(':')[0]; if (!OIDEAS[fam] && !OIDEAS[nm]) return; const key = OIDEAS[nm] ? nm : fam; if (!(key in best) || OTREE.nodes[best[key]][0].length > n[0].length) best[key] = i; });
+    return Object.entries(best).sort((a, b) => a[0].localeCompare(b[0]));
+  }
+};
+
+/* ---------- moves inside narration: find them, tie them to a position, speak them as words ---------- */
+const LessonMoves = {
+  RE: /(\d{1,3})(\.\s*\.\s*\.|\.{1,3}|…)\s*|(\.\.\.|…)(?=[KQRBNOa-h])|(?<![\w-])([KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)(?![\w-])[!?]*/g,
+  parse(text, bases) {
+    const marks = []; let out = '', last = 0, chain = null, lastEnd = -99, black = null, numbered = false; let m;
+    const re = new RegExp(this.RE.source, 'g');
+    while ((m = re.exec(text))) {
+      if (m[1]) { black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
+      if (m[3]) { black = true; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
+      const tok = m[4]; const bare = /^[a-h][1-8]/.test(tok) && !tok.includes('x');
+      const near = m.index - lastEnd <= 4;
+      if (bare && !numbered && !near) { black = null; continue; } // "controls d5" in prose is not a move
+      const tries = [];
+      if (chain && near) tries.push(chain);
+      for (const b of bases) if (b && !tries.includes(b)) tries.push(b);
+      let hit = null;
+      for (const f of tries) {
+        if (black != null && (f.split(' ')[1] === 'b') !== black) continue;
+        const r = BookImport.match(f, tok, false); if (r && !r.guess && tok.includes('x') === !!r.mv.captured) { hit = { f, mv: r.mv }; break; }
+      }
+      numbered = false; black = null;
+      if (!hit) continue;
+      const c = new Chess(hit.f); const mm = c.move(hit.mv.san);
+      out += text.slice(last, m.index); const at = out.length;
+      out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
+      marks.push({ at, fen: hit.f, san: mm.san, from: mm.from, to: mm.to, label: (hit.f.split(' ')[1] === 'b' ? '…' : '') + mm.san });
+      chain = c.fen();
+    }
+    out += text.slice(last);
+    return { spoken: out, marks };
+  }
+};
+
+/* ---------- the curriculum ---------- */
+const CURRICULUM_UNITS = [
+  { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them.' },
+  { id: 'tactics', n: 2, title: 'Tactical motifs', desc: 'Forks, pins, skewers, discoveries, deflection and more: each explained, then shown in real puzzles you solve.' },
+  { id: 'strategy', n: 3, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, good and bad bishops, prophylaxis, trades.' },
+  { id: 'structures', n: 4, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
+  { id: 'endgames', n: 5, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
+  { id: 'openings', n: 6, title: 'Opening courses', desc: 'Every move explained, the opponent\'s alternatives with the right answer, and the plans.' },
+  { id: 'calc', n: 7, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; then train it with the calculation tools.' }
+];
+const Curriculum = {
+  lessonsOf(unit) {
+    const CU = window.CURRICULUM || { concept: [], motifs: [] };
+    if (unit === 'principles' || unit === 'strategy' || unit === 'calc') return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
+    if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: () => LessonLib.motif(m) }));
+    if (unit === 'structures') return (window.STRUCTURES || []).map(s => ({ key: 'st-' + s.id, title: s.title, fen: (() => { const c = new Chess(); s.moves.forEach(m => c.move(m)); return c.fen(); })(), build: () => LessonLib.structure(s) }));
+    if (unit === 'endgames') return (window.EGCOURSE || []).flatMap(ch => ch.lessons.map(l => ({ key: 'eg-' + l.id, title: l.title, chapter: ch.title, fen: l.fen, build: () => LessonLib.endgame(ENDGAMES.find(e => e.id === l.id) || l) })));
+    if (unit === 'openings') {
+      const mine = new Set(Openings.all().map(l => l.course));
+      const cs = Openings.courses().slice().sort((a, b) => (mine.has(b.id) ? 1 : 0) - (mine.has(a.id) ? 1 : 0));
+      return cs.flatMap(c => c.lines.map(l => ({ key: 'rep-' + l.id, title: l.name, chapter: (c.side === 'w' ? '♔ ' : '♚ ') + c.name + (mine.has(c.id) ? ' · ' + T('in your repertoire') : ''), fen: Openings.fenAfter(l.moves.slice(0, 8)), build: () => LessonLib.courseLine(c, Openings.shape(c, l)) })));
+    }
+    return [];
+  },
+  all() { return CURRICULUM_UNITS.flatMap(u => this.lessonsOf(u.id).map((l, idx) => ({ ...l, unit: u.id, idx }))); },
+  isLocked(l) { return Premium.locked('lessons') && !this.FREE_UNITS.includes(l.unit) && l.idx > 0; },
+  nextFor(key) { const a = this.all(); const i = a.findIndex(l => l.key === key); return i >= 0 ? a.slice(i + 1).find(l => l.unit === a[i].unit) : null; },
+  FREE_UNITS: ['principles', 'tactics'],
+  lockedEntry(key) {
+    if (!Premium.locked('lessons')) return false;
+    const l = this.all().find(x => x.key === key); return !!l && this.isLocked(l);
+  },
+  firstUndone() { const done = Store.data.lessons || {}; return this.all().find(l => !done[l.key] && !this.isLocked(l)); }
+};
+
+/* ---------- player ---------- */
+const Lessons = {
+  lesson: null, i: 0, playing: false, board: null, rate: 1, waiting: false, openUnit: null,
+  render(root, args = {}) {
+    Explorer.init();
+    if (args.course === 'openings' && args.name) { this.open(LessonLib.explorerPath(Explorer.path.slice())); this.playing = true; args = {}; }
+    if (args.lesson) this.open(args.lesson);
+    if (args.unit) this.openUnit = args.unit;
+    if (this.lesson && args.view !== 'list') return this.renderPlayer(root);
+    this.renderCatalog(root);
+  },
+  open(lesson) { Voice.cancel(); this.lesson = lesson; this.i = 0; this.playing = false; this.exploring = null; this.misses = 0; },
+  play(entry) { if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; App.go('lessons', { view: 'player' }); },
+  renderCatalog(root) {
+    const done = Store.data.lessons || (Store.data.lessons = {});
+    const next = Curriculum.firstUndone();
+    const total = Curriculum.all().length, nDone = Curriculum.all().filter(l => done[l.key]).length;
+    root.append(h('div', { class: 'card hero' },
+      h('h2', {}, '🎬 ' + T('Lessons')),
+      h('p', {}, T('A complete course in seven units, from opening principles to endgames. Each lesson is narrated while the board moves, and many end with "your move" questions. Pause any lesson and play your own move: the app explains what it does.')),
+      h('div', { class: 'row gap wrap', style: 'align-items:center' },
+        next ? h('button', { class: 'btn primary', onclick: () => this.play(next) }, '▶ ' + T('Continue') + ': ' + next.title) : h('span', { class: 'pill ok' }, '✓ ' + T('All lessons watched')),
+        h('span', { class: 'small muted' }, `${nDone} / ${total} ${T('lessons watched')}`)),
+      bar0(100 * nDone / Math.max(1, total))));
+    for (const u of CURRICULUM_UNITS) {
+      const list = Curriculum.lessonsOf(u.id); if (!list.length) continue;
+      const k = list.filter(l => done[l.key]).length;
+      const open = this.openUnit === u.id;
+      const body = h('div', { class: 'unitbody' });
+      if (open) {
+        let chap = null;
+        list.forEach((l, i) => {
+          if (l.chapter && l.chapter !== chap) { chap = l.chapter; body.append(h('div', { class: 'small muted chap' }, l.chapter)); }
+          body.append(h('button', { class: 'lrow' + (done[l.key] ? ' done' : ''), onclick: () => this.play(l) },
+            h('span', { class: 'num' }, done[l.key] ? '✓' : String(i + 1)), h('div', { class: 'mini', html: miniBoard(l.fen) }),
+            h('span', { class: 'lt' }, h('b', {}, T(l.title) + (!Curriculum.FREE_UNITS.includes(u.id) && i > 0 ? Premium.lock('lessons') : '')), l.sub ? h('small', { class: 'muted' }, T(l.sub)) : '')));
+        });
+        if (u.id === 'tactics') body.append(h('button', { class: 'btn', onclick: () => App.go('tactics') }, T('Go to the tactics trainer')));
+        if (u.id === 'endgames') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => App.go('endgames') }, T('Practise all endgames against the tablebase'))));
+        if (u.id === 'openings') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => { Openings.view = 'library'; App.go('openings'); } }, T('Choose your openings')), h('button', { class: 'btn', onclick: () => { this.openUnit = 'encyclopedia'; App.go('lessons', { view: 'list' }); } }, T('Opening Encyclopedia (every named opening)'))));
+        if (u.id === 'calc') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => App.go('calc') }, T('Calculation trainer')), h('button', { class: 'btn', onclick: () => App.go('guess') }, T('Guess the move'))));
+      }
+      root.append(h('div', { class: 'card unit' + (open ? ' open' : '') },
+        h('button', { class: 'unithead', 'aria-expanded': String(open), onclick: () => { this.openUnit = open ? null : u.id; App.go('lessons', { view: 'list' }); } },
+          h('span', { class: 'un' }, String(u.n)), h('span', { class: 'ut' }, h('b', {}, T(u.title)), h('small', { class: 'muted' }, T(u.desc))),
+          h('span', { class: 'uprog' }, `${k}/${list.length}`, bar0(100 * k / list.length)), h('span', { class: 'chev' }, open ? '▾' : '▸')),
+        body));
+    }
+    // extras
+    root.append(h('div', { class: 'card' }, h('h3', {}, '📘 ' + T('Interactive books')), h('p', { class: 'small' }, T('Classic books by Capablanca, Nimzowitsch, Steinitz, the two Laskers, Morphy, Mason and Staunton, and any book you add yourself. Every diagram is a live board, every move is clickable and explained.')),
+      h('button', { class: 'btn primary', onclick: () => App.go('books', { shelf: true }) }, T('Open the bookshelf'))));
+    if (this.openUnit === 'encyclopedia') {
+      const fams = LessonLib.familyLessons();
+      root.append(h('div', { class: 'card' }, h('h3', {}, `📚 ${T('Opening Encyclopedia')} (${fams.length})`), h('p', { class: 'small muted' }, T('The ideas behind every major opening, narrated over the main line, with the other good moves at each step. For full courses with plans, use Opening courses.')),
+        h('div', { class: 'grid3' }, ...fams.map(([k, i]) => h('button', { class: 'lrow', onclick: () => { this.open(LessonLib.explorerPath(Explorer.pathTo(i))); this.playing = true; App.go('lessons', { view: 'player' }); } }, h('span', { class: 'lt' }, h('b', {}, k)))))));
+    } else root.append(h('button', { class: 'btn', onclick: () => { this.openUnit = 'encyclopedia'; App.go('lessons', { view: 'list' }); } }, '📚 ' + T('Opening Encyclopedia')));
+  },
+  renderPlayer(root) {
+    const L = this.lesson;
+    root.append(h('div', { class: 'train lessonp' },
+      h('div', { class: 'boardcol' }, h('div', { id: 'lBoard' }),
+        h('div', { class: 'progress' }, h('div', { id: 'lProg' }))),
+      h('div', { class: 'side' },
+        h('div', { class: 'card' },
+          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title))), h('button', { class: 'link', onclick: () => { Voice.cancel(); this.playing = false; App.go('lessons', { view: 'list' }); } }, '← ' + T('all lessons'))),
+          h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
+          h('div', { class: 'row gap wrap ctrl' },
+            h('button', { class: 'btn', title: T('Restart'), 'aria-label': T('Restart'), onclick: () => this.seek(0) }, '⏮'),
+            h('button', { class: 'btn', title: T('Previous'), 'aria-label': T('Previous'), onclick: () => this.seek(Math.max(0, this.i - 2)) }, '◀'),
+            h('button', { class: 'btn primary', id: 'lPlay', onclick: () => this.toggle() }, this.playing ? '⏸ ' + T('Pause') : '▶ ' + T('Play')),
+            h('button', { class: 'btn', title: T('Next'), 'aria-label': T('Next'), onclick: () => { Voice.cancel(); this.step(false); } }, '▶'),
+            h('select', { 'aria-label': T('Speed'), onchange: e => { this.rate = +e.target.value; } }, ...[0.8, 1, 1.15, 1.3, 1.5].map(r => h('option', { value: r, selected: r === this.rate }, r + '×'))),
+            h('label', { class: 'chk', style: 'margin:0' }, h('input', { type: 'checkbox', checked: Voice.on, onchange: e => { Store.data.settings.voice = e.target.checked; Store.save(); if (!e.target.checked) Voice.cancel(); } }), ' ' + T('Voice')),
+            h('button', { class: 'btn', title: T('Export this lesson for the video maker (tools/make_video.py)'), onclick: () => this.exportScript() }, '🎞')),
+          h('p', { class: 'small muted', style: 'margin:6px 0 0' }, T('Tip: pause, then play any move on the board to see what it does.'))),
+        h('div', { class: 'card' }, h('h3', {}, T('Transcript')), h('div', { class: 'transcript', id: 'lTr' })))));
+    this.board = new Board($('#lBoard'), { orientation: L.orientation || 'w', movable: 'none', onUserMove: mv => this.userMove(mv) });
+    const tr = $('#lTr');
+    L.steps.forEach((s, k) => { const t = s.ask ? '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, t + ' ')); });
+    this.seek(this.i);
+  },
+  stateAt(k) { // board state before step k
+    const L = this.lesson; let c = null, last = null;
+    for (let j = 0; j < k; j++) { const s = L.steps[j]; if (s.fen) { c = new Chess(s.fen); last = null; } if (s.san && c) { try { const m = c.move(s.san); last = { from: m.from, to: m.to }; } catch (e) { } } }
+    return { fen: c ? c.fen() : (L.steps[0].fen || new Chess().fen()), last };
+  },
+  seek(k) {
+    Voice.cancel(); this.waiting = false; this.exploring = null;
+    const st = this.stateAt(k); this.board.setFen(st.fen, st.last); this.allowExplore();
+    this.i = k; this.updUI();
+    if (this.playing) this.step(true);
+  },
+  allowExplore() { if (!this.board) return; this.board.movable = this.playing || this.waiting ? (this.waiting ? this.board.chess.turn() : 'none') : 'turn'; },
+  toggle() {
+    Voice.unlock();
+    this.playing = !this.playing; $('#lPlay').textContent = this.playing ? '⏸ ' + T('Pause') : '▶ ' + T('Play');
+    if (this.playing) {
+      if (this.exploring) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); this.exploring = null; }
+      if (this.i >= this.lesson.steps.length) this.seek(0); else this.step(true);
+    } else { Voice.cancel(); this.allowExplore(); }
+  },
+  updUI() {
+    const n = this.lesson.steps.length;
+    const p = $('#lProg'); if (p) p.style.width = (100 * this.i / n) + '%';
+    $$('#lTr .ts').forEach(e => e.classList.toggle('cur', +e.dataset.k === this.i - 1));
+    const cur = $('#lTr .ts.cur'); if (cur && cur.parentElement) { const tr = cur.parentElement; const top = cur.offsetTop - tr.offsetTop; if (top < tr.scrollTop || top > tr.scrollTop + tr.clientHeight - 30) tr.scrollTop = top - 20; }
+  },
+  step(auto) {
+    const L = this.lesson; if (App.page !== 'lessons' || !this.board) return;
+    if (this.i >= L.steps.length) return this.finish();
+    const s = L.steps[this.i++]; this.updUI();
+    if (s.fen) this.board.setFen(s.fen);
+    if (s.arrows) this.board.setArrows(s.arrows);
+    if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
+    const cap = $('#lCap'); if (!cap) return;
+    if (s.ask) {
+      this.waiting = s; this.misses = 0; this.board.movable = this.board.chess.turn();
+      const c = new Chess(this.board.fen()); const m = c.move(s.san);
+      cap.innerHTML = `<p class="ask">🎯 ${T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.')}</p>`;
+      Voice.speak(T('Your move.'), this.rate, () => { });
+      this.askMove = m; return;
+    }
+    const go = () => { if (this.playing && auto !== null) setTimeout(() => { if (this.playing && this.lesson === L) this.step(true); }, 250); };
+    const before = this.board.fen();
+    let text = s.say ? (s.san ? sanWords(s.san) + '. ' : '') + T(s.say) : '';
+    if (s.san && !s.say && s.auto) { const f = Explain.facts(before, s.san); text = sanWords(s.san) + '. ' + (f ? f.text : ''); }
+    else if (s.san && s.words && !s.say) text = sanWords(s.san);
+    const capText = s.say ? T(s.say) : (s.auto && s.san ? text.slice(sanWords(s.san).length + 2) : '');
+    if (s.say || s.san) cap.innerHTML = `<p>${s.san ? '<b class="mvbig">' + esc(s.san) + '</b> ' : ''}${esc(capText)}</p>`;
+    if (s.rules) cap.innerHTML = `<p><b>${T('Remember')}</b></p><ul>${s.rules.map(r => `<li>${esc(T(r))}</li>`).join('')}</ul>`;
+    if (s.practice) this.showPractice(s.practice);
+    const playMove = () => { if (s.san) { try { this.board.play(s.san); } catch (e) { } } };
+    // moves mentioned in the explanation ("after ...exd4 Nxd4", "4.Nxe5? Qg5!") are played on the board as the voice reaches them
+    const speakNow = () => {
+      const after = this.board.fen();
+      const N = s.say ? LessonMoves.parse(T(s.say), [after, before]) : null;
+      if (!N || !N.marks.length) { if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
+      const spoken = (s.san && !s.say ? '' : (s.san ? '' : '')) + N.spoken;
+      const lead = text.slice(0, Math.max(0, text.length - T(s.say).length)); // e.g. the move's own words before the explanation
+      const full = lead + spoken, off = lead.length;
+      let fired = 0; const timers = [];
+      const show = mk => { if (this.lesson !== L) return; if (this.board.fen() !== mk.fen) this.board.setFen(mk.fen); try { this.board.play(mk.san); } catch (e) { } this.board.setArrows([{ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)' }]); const c2 = $('#lCap .mvlist'); if (c2) { c2.querySelectorAll('b').forEach((b, i) => b.classList.toggle('on', i === fired - 1)); } };
+      const fire = ci => { while (fired < N.marks.length && N.marks[fired].at + off <= ci + 2) { fired++; show(N.marks[fired - 1]); } };
+      const restore = () => { if (this.lesson !== L) return; const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); if (s.arrows) this.board.setArrows(s.arrows); };
+      if (cap) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T('On the board')}: ${N.marks.map(m => '<b>' + esc(m.label) + '</b>').join(' ')}</p>`);
+      const perChar = 1000 / (2.6 * this.rate * 5.6);
+      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); if (this.playing) go(); }, 700); };
+      Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); N.marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
+      this.allowExplore();
+    };
+    if (s.san && s.arrowFirst) {
+      const c = new Chess(this.board.fen()); let m; try { m = c.move(s.san); } catch (e) { }
+      if (m) this.board.setArrows([...(s.arrows || []), { from: m.from, to: m.to }]);
+      setTimeout(() => { if (this.lesson !== L) return; playMove(); speakNow(); }, 550);
+    } else { playMove(); speakNow(); }
+  },
+  userMove(mv) {
+    if (this.waiting) return this.answer(mv);
+    if (this.playing) return false;
+    this.explore(mv); return false;
+  },
+  // paused: the user tries their own move; explain it with Stockfish
+  async explore(mv) {
+    const fen = this.board.fen(); const c = new Chess(fen); let m; try { m = c.move(mv); } catch (e) { return; }
+    if (!m) return;
+    if (!this.exploring) this.exploring = { fen, last: this.board.lastMove };
+    this.board.play(mv);
+    const cap = $('#lCap');
+    cap.innerHTML = `<p><b class="mvbig">${esc(m.san)}</b> ${T('Thinking…')}</p>`;
+    const r = await Explain.deep(fen, m.san, { depth: 13 });
+    if (!$('#lCap') || this.playing) return;
+    const R = Explain.render(r);
+    cap.innerHTML = R.html;
+    cap.append(h('div', { class: 'row gap wrap' },
+      r && r.reply ? h('button', { class: 'btn tiny', onclick: () => { try { this.board.play(r.reply.san); } catch (e) { } } }, T('Play the answer') + ' ' + r.reply.san) : '',
+      h('button', { class: 'btn tiny', onclick: () => { const e = this.exploring; this.exploring = null; if (e) this.board.setFen(e.fen, e.last); cap.innerHTML = `<p class="muted">${T('Back to the lesson position. Press Play to continue.')}</p>`; this.allowExplore(); } }, '↶ ' + T('Back to the lesson'))));
+    Voice.speak(R.say, this.rate, () => { });
+    this.allowExplore();
+  },
+  answer(mv) {
+    const s = this.waiting; if (!s) return false;
+    const c = new Chess(this.board.fen()); let m; try { m = c.move(mv); } catch (e) { return false; }
+    const ok = (s.accept || [s.san]).includes(m.san) || (m.from === this.askMove.from && m.to === this.askMove.to) || (s.solution && c.isCheckmate());
+    if (ok) {
+      const before = this.board.fen();
+      this.board.play(mv); this.waiting = false; this.board.movable = 'none'; Sound.good();
+      let txt = s.then ? T(s.then) : '';
+      if (!txt && s.auto) { const f = Explain.facts(before, m.san); txt = f ? f.text : ''; }
+      if ($('#lCap')) $('#lCap').innerHTML = `<p class="good">✓ ${T('Correct!')}</p>${txt ? '<p>' + esc(txt) + '</p>' : ''}`;
+      // if the user found an accepted alternative, keep the lesson on its main move from here
+      if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }
+      const cont = () => { if (this.playing) setTimeout(() => this.step(true), 450); else this.allowExplore(); };
+      if (txt) Voice.speak(txt, this.rate, cont); else cont();
+      return true;
+    }
+    Sound.bad(); this.misses = (this.misses || 0) + 1;
+    const am = this.askMove;
+    $('#lCap').innerHTML = `<p class="bad">${T('Not quite.')} ${this.misses >= 2 ? T('Hint: move the piece on') + ' ' + am.from + '.' : T('Try again.')}</p>`;
+    if (this.misses === 1) Explain.deep(this.board.fen(), m.san, { depth: 11 }).then(r => { if (r && this.waiting === s && $('#lCap')) $('#lCap').insertAdjacentHTML('beforeend', `<p class="small muted">${esc(m.san)}: ${esc(r.text)}${r.reply ? ' ' + T('But then') + ' ' + esc(r.reply.san) + '.' : ''}</p>`); });
+    if (this.misses >= 3) { this.board.setArrows([{ from: am.from, to: am.to }]); this.misses = 0; }
+    return false;
+  },
+  exportScript() {
+    const L = this.lesson; let c = new Chess(L.steps[0].fen || undefined); const out = [];
+    for (const s of L.steps) {
+      if (s.fen) c = new Chess(s.fen);
+      let last = null, san = '';
+      if (s.san) { const before = c.fen(); const m = c.move(s.san); last = { from: m.from, to: m.to }; san = m.san; if (s.auto && !s.say) { const f = Explain.facts(before, san); s._auto = f ? f.text : ''; } }
+      let say = s.say || (s.san && (s.words || s.ask || s.auto) ? sanWords(s.san) + (s._auto ? '. ' + s._auto : '') : '');
+      if (s.ask) say = T('Your move. Pause and find it!') + ' ... ' + sanWords(s.san);
+      if (!say && !san) continue;
+      out.push({ fen: c.fen(), last, arrows: s.arrows || [], san, say: T(say), text: T(s.say || s._auto || '') });
+    }
+    Coach.download((L.title || 'lesson').replace(/[^\w]+/g, '_') + '.json', { title: L.title, course: L.course, orientation: L.orientation, steps: out });
+    toast(T('Saved. Now run: python tools/make_video.py <file>.json'), 5000);
+  },
+  showPractice(p) {
+    const cap = $('#lCap');
+    setTimeout(() => cap && cap.append(h('button', { class: 'btn primary', onclick: () => { Voice.cancel(); if (p.page === 'tactics' && p.args && p.args.theme) { Tactics.mode = 'theme'; Tactics.theme = p.args.theme; } App.go(p.page, p.args); } }, '♟ ' + T('Practice now'))), 50);
+  },
+  finish() {
+    this.playing = false; const b = $('#lPlay'); if (b) b.textContent = '▶ ' + T('Play');
+    const done = (Store.data.lessons ||= {}); done[this.lesson.id] = Date.now(); if (this.lesson.key) done[this.lesson.key] = Date.now();
+    Store.logActivity('lessons'); Store.save();
+    this.allowExplore();
+    const nx = this.lesson.key ? Curriculum.nextFor(this.lesson.key) : null;
+    const cap = $('#lCap');
+    if (cap) cap.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
+      h('span', { class: 'pill ok' }, '✓ ' + T('Lesson complete')),
+      Queue.session ? Queue.continueButton() : '',
+      nx ? h('button', { class: 'btn' + (Queue.session ? '' : ' primary'), onclick: () => this.play(nx) }, T('Next lesson') + ': ' + T(nx.title) + ' →') : h('button', { class: 'btn', onclick: () => App.go('lessons', { view: 'list' }) }, T('All lessons'))));
+  }
+};

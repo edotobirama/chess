@@ -1,0 +1,435 @@
+/* core utilities (storage, spaced repetition, board, engine, tablebase) */
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const today = () => new Date().toISOString().slice(0, 10);
+const DAY = 864e5;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------------- Storage (IndexedDB, with localStorage fallback) ---------------- */
+const IDB = {
+  db: null,
+  open() {
+    return new Promise(res => {
+      if (!('indexedDB' in window)) return res(null);
+      try {
+        const r = indexedDB.open('chessAscent', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => { this.db = r.result; res(this.db); };
+        r.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  },
+  get(k) { return new Promise(res => { if (!this.db) return res(null); const t = this.db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); },
+  set(k, v) { return new Promise(res => { if (!this.db) return res(false); const tx = this.db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }); }
+};
+const Store = {
+  KEY: 'chessAscent.v1',
+  data: null, listeners: [],
+  defaults() {
+    return {
+      profile: { name: '', chesscom: '', lichess: '', startRating: 1800, currentRating: 1800, goal: 2200, minutes: 60, started: today(), lang: 'en' },
+      tactics: { rating: 1500, games: 0, seen: {}, themes: {}, srs: {}, history: [] },
+      openings: { srs: {}, custom: [] },
+      endgames: {},
+      games: { analyzed: {}, myPuzzles: [] },
+      log: {}, achievements: {}, records: {}, lessons: {}, books: {}, guess: {}, calc: { level: 1, best: 0 },
+      settings: { depth: 13, calcMode: false, sound: true },
+      meta: { updated: 0 }
+    };
+  },
+  normalise() {
+    const d = this.defaults();
+    if (!this.data) this.data = d;
+    for (const k of Object.keys(d)) if (this.data[k] == null) this.data[k] = d[k];
+    for (const k of Object.keys(d)) if (typeof d[k] === 'object' && !Array.isArray(d[k]))
+      for (const kk of Object.keys(d[k])) if (this.data[k][kk] == null) this.data[k][kk] = d[k][kk];
+    SRS.migrateAll(this.data);
+    return this.data;
+  },
+  load() { // synchronous fallback (used before IndexedDB is ready)
+    try { this.data = JSON.parse(localStorage.getItem(this.KEY)) || null; } catch (e) { this.data = null; }
+    return this.normalise();
+  },
+  async init() {
+    await IDB.open();
+    let d = await IDB.get('state');
+    if (!d) { try { d = JSON.parse(localStorage.getItem(this.KEY)) || null; } catch (e) { d = null; } } // migrate old data
+    this.data = d; this.normalise(); this.save(true);
+    return this.data;
+  },
+  save(now) {
+    this.data.meta.updated = Date.now();
+    clearTimeout(this._t);
+    const write = async () => {
+      const ok = await IDB.set('state', this.data);
+      if (!ok) { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) { toast('Storage is full. Export a backup.'); } }
+      this.listeners.forEach(f => { try { f(); } catch (e) { } });
+    };
+    if (now) write(); else this._t = setTimeout(write, 400);
+  },
+  logActivity(kind, n = 1) {
+    const d = today();
+    const L = this.data.log[d] || (this.data.log[d] = {});
+    L[kind] = (L[kind] || 0) + n;
+    this.save();
+    if (window.Achievements) Achievements.check();
+  }
+};
+window.addEventListener('beforeunload', () => { if (Store.data) { clearTimeout(Store._t); IDB.set('state', Store.data); } });
+
+/* ---------------- Spaced repetition: FSRS-4.5 ---------------- */
+const SRS = {
+  w: [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755],
+  DECAY: -0.5, FACTOR: 19 / 81, RETENTION: 0.9,
+  intervals: [0, 1, 3, 7, 16, 35, 80, 180], // legacy, used for migration
+  clampD(d) { return Math.min(10, Math.max(1, d)); },
+  initD(g) { return this.clampD(this.w[4] - Math.exp(this.w[5] * (g - 1)) + 1); },
+  retr(t, s) { return Math.pow(1 + this.FACTOR * t / s, this.DECAY); },
+  /* grade: 1 again, 2 hard, 3 good, 4 easy. `correct` boolean kept for old callers. */
+  review(card, correct, grade) {
+    const g = grade || (correct ? 3 : 1);
+    const now = Date.now();
+    card = card ? this.migrate(card) : { reps: 0, lapses: 0 };
+    const w = this.w;
+    if (!card.s) { card.s = w[g - 1]; card.d = this.initD(g); }
+    else {
+      const t = Math.max(0, (now - (card.last || now)) / DAY);
+      const r = this.retr(t, card.s);
+      const d = card.d;
+      let nd = d - w[6] * (g - 3); nd = w[7] * this.initD(4) + (1 - w[7]) * nd; card.d = this.clampD(nd);
+      if (g === 1) { card.s = Math.min(card.s, w[11] * Math.pow(d, -w[12]) * (Math.pow(card.s + 1, w[13]) - 1) * Math.exp(w[14] * (1 - r))); card.lapses = (card.lapses || 0) + 1; }
+      else {
+        const hard = g === 2 ? w[15] : 1, easy = g === 4 ? w[16] : 1;
+        card.s = card.s * (Math.exp(w[8]) * (11 - d) * Math.pow(card.s, -w[9]) * (Math.exp(w[10] * (1 - r)) - 1) * hard * easy + 1);
+      }
+    }
+    card.reps = (card.reps || 0) + 1;
+    const days = g === 1 ? Math.min(card.s, 0.5) : Math.max(1, card.s);
+    card.due = now + days * DAY - 1800e3; card.last = now;
+    card.box = this.level(card);
+    return card;
+  },
+  level(c) { const s = c.s || 0; return s < 1 ? 1 : s < 3 ? 2 : s < 7 ? 3 : s < 16 ? 4 : s < 35 ? 5 : s < 80 ? 6 : 7; },
+  days(c) { return c && c.s ? Math.max(1, Math.round(c.s)) : 1; },
+  migrate(c) { if (c && c.s == null && c.box != null) { c.s = Math.max(0.5, this.intervals[c.box] || 1); c.d = 5; } return c; },
+  migrateAll(D) {
+    for (const c of Object.values(D.tactics.srs || {})) this.migrate(c);
+    for (const c of Object.values(D.openings.srs || {})) this.migrate(c);
+    for (const p of D.games.myPuzzles || []) if (p.card) this.migrate(p.card);
+  },
+  isDue(card) { return !card || card.due <= Date.now(); }
+};
+
+/* ---------------- Lazy loading of big data files ---------------- */
+const Lazy = {
+  files: { puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_lasker: 'data/book_lasker.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_el: 'data/book_el.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
+  done: {}, pending: {},
+  need(names) {
+    return Promise.all(names.map(n => {
+      if (this.done[n]) return true;
+      if (this.pending[n]) return this.pending[n];
+      return this.pending[n] = new Promise(res => {
+        const s = document.createElement('script'); s.src = this.files[n];
+        s.onload = () => { this.done[n] = true; res(true); }; s.onerror = () => { this.done[n] = true; res(false); };
+        document.head.append(s);
+      });
+    }));
+  }
+};
+
+/* ---------------- Sounds ---------------- */
+const Sound = {
+  ctx: null,
+  beep(freq = 440, dur = 0.06, vol = 0.08) {
+    if (!Store.data.settings.sound) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.frequency.value = freq; g.gain.value = vol; o.connect(g); g.connect(this.ctx.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur); o.stop(this.ctx.currentTime + dur);
+    } catch (e) { }
+  },
+  move() { this.beep(330, 0.05); },
+  good() { this.beep(660, 0.09); setTimeout(() => this.beep(880, 0.12), 90); },
+  bad() { this.beep(200, 0.2, 0.1); }
+};
+
+function toast(msg, ms = 2600) {
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, ms);
+}
+
+/* ---------------- Board ---------------- */
+class Board {
+  constructor(el, opts = {}) {
+    this.el = el; this.opts = opts;
+    this.orientation = opts.orientation || 'w';
+    this.chess = new Chess(opts.fen);
+    this.selected = null; this.lastMove = null; this.marks = {}; this.arrows = [];
+    this.interactive = opts.interactive !== false;
+    this.movable = opts.movable || 'turn'; // 'turn' | 'w' | 'b' | 'none'
+    el.classList.add('board-wrap');
+    el.innerHTML = '';
+    this.grid = h('div', { class: 'board' });
+    this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    this.svg.setAttribute('class', 'arrows'); this.svg.setAttribute('viewBox', '0 0 800 800');
+    el.append(this.grid, this.svg);
+    this.grid.addEventListener('pointerdown', e => this._down(e));
+    window.addEventListener('pointermove', e => this._moveDrag(e));
+    window.addEventListener('pointerup', e => this._up(e));
+    this.grid.addEventListener('contextmenu', e => e.preventDefault());
+    this.render();
+  }
+  setFen(fen, lastMove = null) { this.displayChess = null; this.chess.load(fen); this.lastMove = lastMove; this.selected = null; this.marks = {}; this.arrows = []; this.render(); this.drawArrows(); }
+  fen() { return this.chess.fen(); }
+  flip(o) { this.orientation = o || (this.orientation === 'w' ? 'b' : 'w'); this.render(); }
+  squares() {
+    const files = 'abcdefgh', out = [];
+    for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+      const file = this.orientation === 'w' ? f : 7 - f, rank = this.orientation === 'w' ? 7 - r : r;
+      out.push(files[file] + (rank + 1));
+    }
+    return out;
+  }
+  render() {
+    const g = this.grid; g.innerHTML = '';
+    const sqs = this.squares();
+    const disp = this.displayChess || this.chess;
+    const inCheck = disp.inCheck();
+    const turn = disp.turn();
+    const dests = this.selected && !this.hidePieces && !this.noDots ? this.chess.moves({ square: this.selected, verbose: true }).map(m => m.to) : [];
+    sqs.forEach((sq, i) => {
+      const f = sq.charCodeAt(0) - 97, r = +sq[1] - 1;
+      const light = (f + r) % 2 === 1;
+      const d = h('div', { class: 'sq ' + (light ? 'l' : 'd'), 'data-sq': sq });
+      if (this.lastMove && (this.lastMove.from === sq || this.lastMove.to === sq)) d.classList.add('last');
+      if (this.selected === sq) d.classList.add('sel');
+      if (this.marks[sq]) d.classList.add(this.marks[sq]);
+      const p = this.hidePieces ? null : disp.get(sq);
+      if (p) {
+        if (inCheck && p.type === 'k' && p.color === turn) d.classList.add('check');
+        d.append(h('img', { class: 'pc', src: `img/pieces/${p.color}${p.type.toUpperCase()}.svg`, draggable: 'false', alt: p.color + p.type }));
+      }
+      if (dests.includes(sq)) d.append(h('span', { class: p ? 'cap' : 'dot' }));
+      if (i % 8 === 0) d.append(h('span', { class: 'coord rank' }, sq[1]));
+      if (i >= 56) d.append(h('span', { class: 'coord file' }, sq[0]));
+      g.append(d);
+    });
+    this.drawArrows();
+  }
+  sqCenter(sq) {
+    const f = sq.charCodeAt(0) - 97, r = +sq[1] - 1;
+    const x = this.orientation === 'w' ? f : 7 - f, y = this.orientation === 'w' ? 7 - r : r;
+    return [x * 100 + 50, y * 100 + 50];
+  }
+  setArrows(list) { this.arrows = list || []; this.drawArrows(); }
+  drawArrows() {
+    const s = this.svg; s.innerHTML = '';
+    const NS = s.namespaceURI;
+    const labels = [];
+    for (const a of this.arrows) {
+      const [x1, y1] = this.sqCenter(a.from), [x2, y2] = this.sqCenter(a.to);
+      const col = a.color || 'rgba(21,120,27,.8)';
+      const w = a.width || 18;
+      const ang = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1) - 30;
+      const ex = x1 + Math.cos(ang) * len, ey = y1 + Math.sin(ang) * len;
+      const g = document.createElementNS(NS, 'g');
+      const line = document.createElementNS(NS, 'line');
+      Object.entries({ x1, y1, x2: ex, y2: ey, stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' }).forEach(([k, v]) => line.setAttribute(k, v));
+      if (a.dash) line.setAttribute('stroke-dasharray', '22 14');
+      const head = document.createElementNS(NS, 'polygon');
+      const tip = [x2 - Math.cos(ang) * 5, y2 - Math.sin(ang) * 5];
+      const hw = w * 1.45;
+      const l = [ex + Math.cos(ang + Math.PI / 2) * hw, ey + Math.sin(ang + Math.PI / 2) * hw], r = [ex - Math.cos(ang + Math.PI / 2) * hw, ey - Math.sin(ang + Math.PI / 2) * hw];
+      head.setAttribute('points', [tip, l, r].map(q => q.join(',')).join(' ')); head.setAttribute('fill', col);
+      g.append(line, head);
+      if (a.onclick) { g.style.pointerEvents = 'visiblePainted'; g.style.cursor = 'pointer'; g.addEventListener('pointerdown', ev => { ev.stopPropagation(); ev.preventDefault(); a.onclick(); }); }
+      if (a.title) { const t = document.createElementNS(NS, 'title'); t.textContent = a.title; g.append(t); }
+      s.append(g);
+      if (a.label != null) labels.push({ a, x: x1 + (ex - x1) * 0.62, y: y1 + (ey - y1) * 0.62, col });
+    }
+    for (const L of labels) { // labels on top
+      const g = document.createElementNS(NS, 'g');
+      const txt = String(L.a.label), wd = Math.max(46, txt.length * 15 + 14);
+      const rect = document.createElementNS(NS, 'rect');
+      Object.entries({ x: L.x - wd / 2, y: L.y - 17, width: wd, height: 34, rx: 17, fill: '#111d', stroke: L.col, 'stroke-width': 3 }).forEach(([k, v]) => rect.setAttribute(k, v));
+      const t = document.createElementNS(NS, 'text');
+      Object.entries({ x: L.x, y: L.y + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 700, fill: '#fff', 'font-family': 'system-ui,sans-serif' }).forEach(([k, v]) => t.setAttribute(k, v));
+      t.textContent = txt;
+      g.append(rect, t);
+      if (L.a.onclick) { g.style.pointerEvents = 'visiblePainted'; g.style.cursor = 'pointer'; g.addEventListener('pointerdown', ev => { ev.stopPropagation(); ev.preventDefault(); L.a.onclick(); }); }
+      s.append(g);
+    }
+  }
+  canMove(color) {
+    if (!this.interactive || this.movable === 'none') return false;
+    if (this.movable === 'turn') return color === this.chess.turn();
+    return color === this.movable && color === this.chess.turn();
+  }
+  _sqFromEvent(e) {
+    const r = this.grid.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left) / (r.width / 8)), y = Math.floor((e.clientY - r.top) / (r.height / 8));
+    if (x < 0 || y < 0 || x > 7 || y > 7) return null;
+    return this.squares()[y * 8 + x];
+  }
+  _down(e) {
+    if (e.button === 2) { this.marks = {}; this.render(); return; }
+    const sq = this._sqFromEvent(e); if (!sq) return;
+    const p = this.chess.get(sq);
+    if (this.selected && this.selected !== sq) {
+      const ok = this.chess.moves({ square: this.selected, verbose: true }).some(m => m.to === sq);
+      if (ok) { const from = this.selected; this.selected = null; this._attempt(from, sq); return; }
+    }
+    if (p && this.canMove(p.color)) {
+      this.selected = sq; this.render();
+      const img = $(`[data-sq="${sq}"] .pc`, this.grid);
+      if (img) {
+        const r = img.getBoundingClientRect();
+        this.drag = { from: sq, img, ghost: null, sx: e.clientX, sy: e.clientY, w: r.width };
+      }
+    } else { this.selected = null; this.render(); }
+  }
+  _moveDrag(e) {
+    const d = this.drag; if (!d) return;
+    if (!d.ghost && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 4) {
+      d.ghost = d.img.cloneNode(); d.ghost.className = 'ghost'; d.ghost.style.width = d.w + 'px';
+      document.body.append(d.ghost); d.img.style.opacity = .3;
+    }
+    if (d.ghost) { d.ghost.style.left = (e.clientX - d.w / 2) + 'px'; d.ghost.style.top = (e.clientY - d.w / 2) + 'px'; }
+  }
+  _up(e) {
+    const d = this.drag; this.drag = null; if (!d) return;
+    if (d.ghost) {
+      d.ghost.remove();
+      const to = this._sqFromEvent(e);
+      if (to && to !== d.from) { this.selected = null; this._attempt(d.from, to); }
+      else this.render();
+    }
+  }
+  async _attempt(from, to) {
+    const legal = this.chess.moves({ square: from, verbose: true }).filter(m => m.to === to);
+    if (!legal.length) { this.render(); return; }
+    let promotion;
+    if (legal[0].promotion) { promotion = await this.askPromotion(this.chess.get(from).color); if (!promotion) { this.render(); return; } }
+    const mv = { from, to, promotion };
+    if (this.opts.onUserMove) {
+      const res = this.opts.onUserMove(mv, this);
+      if (res === false) { this.render(); return; }
+    } else this.play(mv);
+  }
+  askPromotion(color) {
+    return new Promise(res => {
+      const ov = h('div', { class: 'promo' }, ...['q', 'r', 'b', 'n'].map(p =>
+        h('img', { src: `img/pieces/${color}${p.toUpperCase()}.svg`, onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
+      ov.addEventListener('click', () => { ov.remove(); res(null); });
+      this.el.append(ov);
+    });
+  }
+  play(mv) {
+    let m;
+    try { m = this.chess.move(mv); } catch (e) { return null; }
+    if (!m) return null;
+    this.lastMove = { from: m.from, to: m.to }; this.selected = null; this.arrows = []; this.displayChess = null;
+    Sound.move(); this.render();
+    return m;
+  }
+  undo() { const m = this.chess.undo(); const hist = this.chess.history({ verbose: true }); const l = hist[hist.length - 1]; this.lastMove = l ? { from: l.from, to: l.to } : null; this.render(); return m; }
+}
+const uciToMove = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+const moveToUci = m => m.from + m.to + (m.promotion || '');
+
+/* ---------------- Engine (Stockfish WASM in a worker) ---------------- */
+const Engine = {
+  w: null, ready: false, queue: Promise.resolve(), listeners: [], failed: false,
+  init() {
+    if (this.w || this.failed) return;
+    try {
+      this.w = new Worker('engine/stockfish-19-lite-single.js');
+      this.w.onmessage = e => { const l = typeof e.data === 'string' ? e.data : ''; this.listeners.slice().forEach(f => f(l)); };
+      this.w.onerror = () => { this.failed = true; showEngineWarning(); };
+      this.post('uci'); this.post('setoption name Hash value 32'); this.post('isready');
+    } catch (e) { this.failed = true; showEngineWarning(); }
+  },
+  post(s) { this.w && this.w.postMessage(s); },
+  /* analyse: returns {score (cp, from side to move), mate, best, pv, lines[]} */
+  analyse(fen, { depth = 12, movetime = null, multipv = 1, elo = null } = {}) {
+    this.init();
+    const job = () => new Promise(resolve => {
+      if (this.failed) return resolve(null);
+      const lines = {};
+      const f = l => {
+        if (l.startsWith('info') && l.includes(' pv ')) {
+          const mp = +(l.match(/multipv (\d+)/) || [0, 1])[1];
+          const sc = l.match(/score (cp|mate) (-?\d+)/);
+          if (sc && !l.includes('lowerbound') && !l.includes('upperbound')) {
+            const pv = l.split(' pv ')[1].trim().split(' ');
+            lines[mp] = { cp: sc[1] === 'cp' ? +sc[2] : (+sc[2] > 0 ? 10000 - +sc[2] : -10000 - +sc[2]), mate: sc[1] === 'mate' ? +sc[2] : null, pv, depth: +(l.match(/ depth (\d+)/) || [0, 0])[1] };
+          }
+        } else if (l.startsWith('bestmove')) {
+          this.listeners = this.listeners.filter(x => x !== f);
+          const best = l.split(' ')[1];
+          const L = Object.keys(lines).sort((a, b) => a - b).map(k => lines[k]);
+          resolve({ best: best === '(none)' ? null : best, score: L[0] ? L[0].cp : 0, mate: L[0] ? L[0].mate : null, pv: L[0] ? L[0].pv : [], lines: L });
+        }
+      };
+      this.listeners.push(f);
+      this.post('ucinewgame');
+      if (elo) { this.post('setoption name UCI_LimitStrength value true'); this.post('setoption name UCI_Elo value ' + Math.max(1320, Math.min(3190, elo))); }
+      else this.post('setoption name UCI_LimitStrength value false');
+      this.post('setoption name MultiPV value ' + multipv);
+      this.post('position fen ' + fen);
+      this.post(movetime ? 'go movetime ' + movetime : 'go depth ' + depth);
+    });
+    const p = this.queue.then(job);
+    this.queue = p.catch(() => { });
+    return p;
+  }
+};
+function showEngineWarning() {
+  if ($('#engineWarn')) return;
+  document.body.append(h('div', { id: 'engineWarn', class: 'banner' },
+    'The Stockfish engine could not start. Open the app with start.bat (it runs a small local server) instead of double-clicking index.html. Tactics and openings still work without it.'));
+}
+const winPct = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * Math.max(-1500, Math.min(1500, cp)))) - 1);
+const fmtScore = (cp, mate) => mate != null ? (mate > 0 ? '#' : '#-') + Math.abs(mate) : (cp > 0 ? '+' : '') + (cp / 100).toFixed(1);
+
+/* ---------------- Tablebase (Lichess, free, up to 7 pieces) ---------------- */
+const TB = {
+  cache: {},
+  pieces(fen) { return fen.split(' ')[0].replace(/[^a-zA-Z]/g, '').length; },
+  async probe(fen) {
+    if (this.pieces(fen) > 7) return null;
+    if (this.cache[fen]) return this.cache[fen];
+    try {
+      const r = await fetch('https://tablebase.lichess.ovh/standard?fen=' + encodeURIComponent(fen));
+      if (!r.ok) return null;
+      const j = await r.json(); this.cache[fen] = j; return j;
+    } catch (e) { return null; }
+  }
+};
+
+/* ---------------- Openings name lookup ---------------- */
+function openingName(chess) {
+  const hist = chess.history();
+  const c = new Chess(); let name = null;
+  for (const m of hist) {
+    c.move(m);
+    const epd = c.fen().split(' ').slice(0, 4).join(' ');
+    if (window.OPENINGS && OPENINGS[epd]) name = OPENINGS[epd];
+  }
+  return name; // [eco, name]
+}
