@@ -21,7 +21,7 @@ const Cloud = {
       this.user = { id: u.id, email: u.email };
       await this.pull();
       if (window.Premium) Premium.refresh();
-      Store.listeners.push(() => { clearTimeout(this._push); this._push = setTimeout(() => this.push(), 15000); });
+      if (!this._listening) { this._listening = true; Store.listeners.push(() => { clearTimeout(this._push); this._push = setTimeout(() => this.push(), 15000); }); }
       setInterval(() => this.ensureFresh(), 10 * 60e3);
     } catch (e) { console.warn('cloud', e); }
   },
@@ -42,6 +42,11 @@ const Cloud = {
     const redirect = location.origin + location.pathname;
     await this.api('/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', body: { email, create_user: true }, noAuth: true });
     toast(T('Check your email for the sign-in link.'), 5000);
+  },
+  async signInPassword(email, password) {
+    const j = await this.api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, noAuth: true });
+    this.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + j.expires_in * 1000 }; this.saveSession();
+    toast(T('Signed in')); await this.init(); App.go('settings');
   },
   signOut() { this.session = null; this.user = null; this.saveSession(); toast(T('Signed out')); App.go('settings'); },
   async pull() {
@@ -79,7 +84,7 @@ const Cloud = {
   settingsCard() {
     const s = Store.data.settings, c = this.cfg();
     return h('div', { class: 'card' }, h('h3', {}, '☁ ' + T('Cloud sync & accounts')),
-      h('p', { class: 'small muted' }, T('Optional. Sign in to sync your progress between phone and computer, appear on global leaderboards, and share reports with a coach. Needs a free Supabase project: see CLOUD.md.')),
+      h('p', { class: 'small muted' }, window.CLOUD_CONFIG && window.CLOUD_CONFIG.url ? T('Free account: sync your progress between phone and computer, appear on global leaderboards, share reports with a coach, and get Premium.') : T('Optional. Sign in to sync your progress between phone and computer, appear on global leaderboards, and share reports with a coach. Needs a free Supabase project: see CLOUD.md.')),
       this.user ? h('div', {}, h('p', {}, '✓ ' + T('Signed in as') + ' ', h('b', {}, this.user.email)),
         h('div', { class: 'row gap' }, h('button', { class: 'btn', onclick: async () => { await this.push(); toast(T('Synced ✓')); } }, T('Sync now')), h('button', { class: 'btn', onclick: () => this.signOut() }, T('Sign out'))))
         : h('div', {},
@@ -87,7 +92,10 @@ const Cloud = {
             h('label', {}, 'Supabase URL ', h('input', { value: s.cloudUrl || '', placeholder: 'https://xxxx.supabase.co', onchange: e => { s.cloudUrl = e.target.value.trim(); Store.save(); } })),
             h('label', {}, 'Supabase anon key ', h('input', { value: s.cloudKey || '', placeholder: 'eyJhbGciOi…', onchange: e => { s.cloudKey = e.target.value.trim(); Store.save(); } }))),
           h('div', { class: 'row gap' }, h('input', { id: 'clEmail', type: 'email', placeholder: T('your email') }),
-            h('button', { class: 'btn primary', onclick: () => { if (!this.configured()) return toast(T('Enter the Supabase URL and key first')); this.sendLink($('#clEmail').value.trim()).catch(e => toast(e.message)); } }, T('Email me a sign-in link')))));
+            h('button', { class: 'btn primary', onclick: () => { if (!this.configured()) return toast(T('Enter the Supabase URL and key first')); this.sendLink($('#clEmail').value.trim()).catch(e => toast(e.message)); } }, T('Email me a sign-in link'))),
+          h('details', { class: 'small', style: 'margin-top:8px' }, h('summary', {}, T('Have a password? Sign in with it')),
+            h('div', { class: 'row gap', style: 'margin-top:6px' }, h('input', { id: 'clEmail2', type: 'email', placeholder: T('your email'), autocomplete: 'username' }), h('input', { id: 'clPass', type: 'password', placeholder: T('password'), autocomplete: 'current-password' }),
+              h('button', { class: 'btn', onclick: () => this.signInPassword($('#clEmail2').value.trim(), $('#clPass').value).catch(e => toast(/400/.test(e.message) ? T('Wrong email or password') : e.message)) }, T('Sign in'))))));
   }
 };
 window.Cloud = Cloud;
