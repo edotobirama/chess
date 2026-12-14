@@ -5,7 +5,11 @@
 const Premium = {
   cfg() { return window.PREMIUM_CONFIG || { enabled: false, features: {} }; },
   // payments are only switched on when configured and cloud accounts exist
-  on() { return !!(this.cfg().enabled && Cloud.configured()); },
+  // owner preview: open the site with ?premium-preview=1 to test payments before Premium is switched on for everyone (?premium-preview=0 turns it off)
+  preview() {
+    try { const q = new URLSearchParams(location.search).get('premium-preview'); if (q !== null) localStorage.setItem('premiumPreview', q === '1' ? '1' : ''); return localStorage.getItem('premiumPreview') === '1'; } catch (e) { return false; }
+  },
+  on() { return !!((this.cfg().enabled || this.preview()) && Cloud.configured()); },
   state() { return Store.data.premium || {}; },
   active() {
     if (!this.on()) return true;
