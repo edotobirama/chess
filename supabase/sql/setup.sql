@@ -65,3 +65,7 @@ grant usage, select on sequence scores_id_seq to authenticated;
 grant select on subscriptions to authenticated;
 grant all on progress, scores, reports, assignments, subscriptions to service_role;
 grant usage, select on sequence scores_id_seq to service_role;
+
+-- Google Play Billing (Android app): which store the subscription came from, and its purchase token
+alter table subscriptions add column if not exists provider text not null default 'razorpay';
+alter table subscriptions add column if not exists play_purchase_token text unique;

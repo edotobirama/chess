@@ -4,6 +4,43 @@
 'use strict';
 const Premium = {
   cfg() { return window.PREMIUM_CONFIG || { enabled: false, features: {} }; },
+  // Google Play build (Trusted Web Activity): Premium is sold through Google Play Billing there, Razorpay everywhere else
+  PLAY: { method: 'https://play.google.com/billing', sku: 'premium_monthly', pkg: 'io.github.edotobirama.chess' },
+  isPlay() {
+    try { if (document.referrer.startsWith('android-app://' + this.PLAY.pkg)) localStorage.setItem('storeBuild', 'play'); } catch (e) { }
+    let flag = false; try { flag = localStorage.getItem('storeBuild') === 'play'; } catch (e) { }
+    return flag && 'getDigitalGoodsService' in window;
+  },
+  async playService() { return this._dg ||= window.getDigitalGoodsService(this.PLAY.method); },
+  async playPrice() {
+    try { const [d] = await (await this.playService()).getDetails([this.PLAY.sku]); if (d && d.price) { this._playPrice = new Intl.NumberFormat(undefined, { style: 'currency', currency: d.price.currency }).format(+d.price.value); const b = $('#pwBuy'); if (b && !b.disabled) b.textContent = this.buyLabel(); } }
+    catch (e) { console.warn('play price', e); }
+  },
+  // re-send purchases Google Play knows about, so renewals and restores reach the server (at most every 6 hours)
+  async playSync(force) {
+    if (!this.isPlay() || !Cloud.user) return;
+    const last = +(localStorage.getItem('playSync') || 0); if (!force && Date.now() - last < 6 * 36e5) return;
+    try {
+      const list = await (await this.playService()).listPurchases();
+      for (const p of list || []) if (p.itemId === this.PLAY.sku) { const v = await this.fn('play-verify', { purchaseToken: p.purchaseToken, sku: p.itemId }); this.applyState(v); }
+      localStorage.setItem('playSync', String(Date.now()));
+    } catch (e) { console.warn('play sync', e); }
+  },
+  applyState(v) { Store.data.premium = { status: v.status, until: v.current_end, provider: v.provider || this.state().provider, checked: Date.now() }; Store.save(); if (window.Shell) Shell.update(); },
+  async subscribePlay(btn) {
+    const req = new PaymentRequest([{ supportedMethods: this.PLAY.method, data: { sku: this.PLAY.sku } }], { total: { label: 'Total', amount: { currency: 'INR', value: '0' } } });
+    let resp;
+    try { resp = await req.show(); } catch (e) { if (btn) { btn.disabled = false; btn.textContent = this.buyLabel(); } if (e && e.name !== 'AbortError') toast(e.message, 6000); return; }
+    try {
+      const v = await this.fn('play-verify', { purchaseToken: resp.details.purchaseToken, sku: this.PLAY.sku });
+      await resp.complete('success');
+      this.applyState(v); this.close(); toast('⭐ ' + T('Welcome to Premium! Everything is unlocked.'), 5000); App.go(App.page);
+    } catch (e) {
+      await resp.complete('fail').catch(() => { });
+      toast(T('Payment received, but it could not be confirmed yet: ') + e.message + ' ' + T('It will update within a few minutes.'), 8000); setTimeout(() => this.playSync(true), 30000);
+    }
+  },
+  playManageUrl() { return `https://play.google.com/store/account/subscriptions?sku=${this.PLAY.sku}&package=${this.PLAY.pkg}`; },
   // payments are only switched on when configured and cloud accounts exist
   // owner preview: open the site with ?premium-preview=1 to test payments before Premium is switched on for everyone (?premium-preview=0 turns it off)
   preview() {
@@ -23,10 +60,13 @@ const Premium = {
   async refresh() {
     if (!this.on() || !Cloud.user) return;
     try {
-      const rows = await Cloud.api(`/rest/v1/subscriptions?select=status,current_end&user_id=eq.${Cloud.user.id}`);
-      const r = rows && rows[0];
-      Store.data.premium = r ? { status: r.status, until: r.current_end, checked: Date.now() } : { status: 'none', checked: Date.now() };
+      const rows = await Cloud.api(`/rest/v1/subscriptions?select=status,current_end,provider&user_id=eq.${Cloud.user.id}`);
+      let r = rows && rows[0];
+      // a Play subscription renews on Google's side: when its period has passed, ask the server to re-check it with Google
+      if (r && r.provider === 'play' && r.current_end && new Date(r.current_end) < new Date()) { try { r = { ...r, ...(await this.fn('play-verify', { recheck: true })) }; } catch (e) { } }
+      Store.data.premium = r ? { status: r.status, until: r.current_end, provider: r.provider, checked: Date.now() } : { status: 'none', checked: Date.now() };
       Store.save(); if (window.Shell) Shell.update();
+      this.playSync();
     } catch (e) { console.warn('premium', e); }
   },
   async fn(name, body) {
@@ -39,7 +79,9 @@ const Premium = {
   checkoutJs() { return this._co ||= new Promise((res, rej) => { if (window.Razorpay) return res(); const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = res; s.onerror = () => { this._co = null; rej(new Error(T('Could not reach Razorpay. Check your internet connection.'))); }; document.head.append(s); }); },
   async subscribe() {
     if (!Cloud.user) { this.close(); toast(T('Sign in first (Settings → Cloud sync), then subscribe.'), 5000); App.go('settings'); return; }
-    const btn = $('#pwBuy'); if (btn) { btn.disabled = true; btn.textContent = T('Opening Razorpay…'); }
+    const btn = $('#pwBuy');
+    if (this.isPlay()) { if (btn) { btn.disabled = true; btn.textContent = T('Opening Google Play…'); } return this.subscribePlay(btn); }
+    if (btn) { btn.disabled = true; btn.textContent = T('Opening Razorpay…'); }
     try {
       const s = await this.fn('razorpay-subscribe');
       if (s.already) { await this.refresh(); this.close(); toast(T('Your Premium is already active ✓')); return; }
@@ -60,11 +102,12 @@ const Premium = {
     } catch (e) { toast(e.message, 6000); if (btn) { btn.disabled = false; btn.textContent = this.buyLabel(); } }
   },
   async cancel() {
+    if (this.state().provider === 'play') { window.open(this.playManageUrl(), '_blank'); return; }
     if (!confirm(T('Cancel Premium? It stays active until the end of the month you paid for, and you will not be charged again.'))) return;
     try { const r = await this.fn('razorpay-cancel'); Store.data.premium = { ...this.state(), status: 'cancel_scheduled', until: r.current_end || this.state().until }; Store.save(); toast(T('Cancelled. Premium stays on until') + ' ' + new Date(Store.data.premium.until).toLocaleDateString()); App.go('settings'); }
     catch (e) { toast(e.message, 6000); }
   },
-  buyLabel() { const c = this.cfg(); return `⭐ ${T('Subscribe')} · ${c.price} / ${T(c.period)}`; },
+  buyLabel() { const c = this.cfg(); return `⭐ ${T('Subscribe')} · ${(this.isPlay() && this._playPrice) || c.price} / ${T(c.period)}`; },
   paywall(feature) {
     this.close();
     const c = this.cfg();
@@ -76,9 +119,10 @@ const Premium = {
       h('ul', { class: 'pwlist' }, ...Object.entries(c.features).map(([k, v]) => h('li', { class: k === feature ? 'on' : '' }, '✓ ' + T(v)))),
       h('p', { class: 'small muted' }, T('Everything else stays free: tactics, endgame practice, the daily plan and streak, the classic books, game review and the engine.')),
       h('button', { class: 'btn primary pwbuy', id: 'pwBuy', onclick: () => this.subscribe() }, this.buyLabel()),
-      h('p', { class: 'small muted', style: 'text-align:center;margin:8px 0 0' }, Cloud.user ? T('Pay with UPI, cards or netbanking through Razorpay. Renews monthly; cancel any time in Settings.') : T('You need a free account first (Settings → Cloud sync), so Premium follows you to every device.')),
+      h('p', { class: 'small muted', style: 'text-align:center;margin:8px 0 0' }, Cloud.user ? (this.isPlay() ? T('Billed through Google Play. Renews monthly; cancel any time in Google Play → Subscriptions.') : T('Pay with UPI, cards or netbanking through Razorpay. Renews monthly; cancel any time in Settings.')) : T('You need a free account first (Settings → Cloud sync), so Premium follows you to every device.')),
       h('p', { class: 'small muted', style: 'text-align:center;margin:6px 0 0', html: `<a href="legal/terms.html" target="_blank">${T('Terms')}</a> · <a href="legal/refund.html" target="_blank">${T('Refunds and cancellation')}</a> · <a href="legal/privacy.html" target="_blank">${T('Privacy')}</a>` })));
     document.body.append(bg);
+    if (this.isPlay()) this.playPrice();
   },
   close() { $$('.pwbg').forEach(e => e.remove()); },
   settingsCard() {
@@ -88,7 +132,7 @@ const Premium = {
       act ? h('p', {}, P.status === 'cancel_scheduled' ? `${T('Active until')} ${new Date(P.until).toLocaleDateString()} (${T('cancelled, no more charges')})` : `${T('Active. Renews on')} ${new Date(P.until).toLocaleDateString()}.`)
         : h('p', {}, `${T('Unlock everything for')} ${this.cfg().price} / ${T(this.cfg().period)}.`),
       h('div', { class: 'row gap wrap' },
-        act ? (P.status !== 'cancel_scheduled' ? h('button', { class: 'btn', onclick: () => this.cancel() }, T('Cancel subscription')) : '') : h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()),
+        act ? (P.provider === 'play' ? h('a', { class: 'btn', href: this.playManageUrl(), target: '_blank', rel: 'noopener' }, T('Manage in Google Play')) : P.status !== 'cancel_scheduled' ? h('button', { class: 'btn', onclick: () => this.cancel() }, T('Cancel subscription')) : '') : h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()),
         Cloud.user ? h('button', { class: 'btn', onclick: async () => { await this.refresh(); App.go('settings'); } }, T('Refresh status')) : ''));
   }
 };
