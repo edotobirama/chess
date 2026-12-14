@@ -27,8 +27,8 @@ N, BN, P, PER, EM, PH = APP, B['legal_name'], B['price'], B['period'], B['email'
 page('index.html', 'Pricing', f"""
 <p>{N} is a chess training app that runs in your web browser. Most of it is free. Premium is an optional monthly subscription.</p>
 <div class="card"><table><tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
-<tr><td><b>Free</b></td><td>₹0</td><td>Tactics puzzles with spaced repetition, daily plan and streaks, the first line of every opening course, the Principles and Tactics lesson units, the endgame trainer, built-in books, play and review against Stockfish.</td></tr>
-<tr><td><b>Premium</b></td><td>{P} per {PER} (inclusive of applicable taxes)</td><td>Every line of every opening course, repertoire tree recall, all lesson units (pawn structures, strategy, endgame lessons), and importing your own books, including scanned books read with OCR.</td></tr></table></div>
+<tr><td><b>Free</b></td><td>₹0</td><td>Tactics puzzles with spaced repetition, daily plan and streaks, the first line of every opening course, the Principles and Tactics lesson units plus the first lesson of every other unit, endgame practice against the tablebase, built-in books, play and review against Stockfish.</td></tr>
+<tr><td><b>Premium</b></td><td>{P} per {PER} (inclusive of applicable taxes)</td><td>Every line of every opening course, repertoire tree recall, the full lesson curriculum (strategy, pawn structures, the endgame course, calculation), and importing your own books, including scanned books read with OCR.</td></tr></table></div>
 <p>Premium is billed automatically every {PER} through Razorpay until you cancel. You can cancel at any time in the app under <b>Settings → Premium</b>; you keep Premium until the end of the period you have paid for. See <a href="refund.html">Refunds &amp; cancellation</a>.</p>
 <p>Premium is a digital service. Nothing is shipped; access starts as soon as the payment is confirmed (see <a href="shipping.html">Delivery</a>).</p>""")
 page('terms.html', 'Terms of Service', f"""

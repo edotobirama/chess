@@ -1,2 +1,2 @@
-/* Fill this in to turn on accounts for everyone who uses your hosted app. See CLOUD.md. */
-window.CLOUD_CONFIG = { url: '', key: '' };
+/* Supabase project for accounts, sync and Premium. The publishable key is meant to be public; row-level security protects the data. */
+window.CLOUD_CONFIG = { url: 'https://sixfkcbpcgtkbofntvwc.supabase.co', key: 'sb_publishable_pO4I6M7hGTYBX79jWsKTtA_BYmfqO9E' };
