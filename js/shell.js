@@ -56,10 +56,10 @@ const PAGE = {}; for (const [g, gi, items] of NAV) for (const [k, l, i, d] of it
 const Shell = {
   build() {
     this.applyTheme();
-    const brand = () => h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), BRAND.a, h('span', {}, BRAND.b));
+    const brand = () => h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), h('b', { class: 'bw' }, BRAND.a, h('span', {}, BRAND.b)));
     const shell = h('div', { class: 'shell' });
     const side = h('aside', { id: 'side', 'aria-label': 'Main navigation' },
-      h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), BRAND.a, h('span', {}, BRAND.b)),
+      h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), h('b', { class: 'bw' }, BRAND.a, h('span', {}, BRAND.b))),
       h('button', { class: 'searchbtn', onclick: () => Palette.open() }, svgIcon('search'), T('Search'), h('kbd', {}, 'Ctrl K')),
       ...NAV.map(([g, gi, items]) => h('nav', { class: 'navgroup', 'data-g': g }, h('div', { class: 'gl', onclick: e => this.toggleGroup(g, e) }, svgIcon(gi), T(g)), ...items.map(([k, l, i]) => this.navItem(k, l, i)))),
       h('div', { class: 'sidefoot' },
@@ -67,7 +67,7 @@ const Shell = {
         h('button', { class: 'streakBtn', title: T('Daily streak'), 'aria-label': T('Daily streak'), onclick: e => Streak.open(e.currentTarget) }),
         h('button', { class: 'iconbtn themeBtn', id: 'themeBtn', title: T('Appearance: light/dark, style, board'), 'aria-label': T('Appearance'), onclick: e => Appearance.open(e.currentTarget) })));
     const content = h('div', { class: 'content' },
-      h('div', { class: 'mtop' }, h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), BRAND.a, h('span', {}, BRAND.b)),
+      h('div', { class: 'mtop' }, h('a', { class: 'brand', href: '#dashboard', onclick: e => { e.preventDefault(); App.go('dashboard'); } }, h('img', { src: 'img/icons/icon-192.png', alt: '' }), h('b', { class: 'bw' }, BRAND.a, h('span', {}, BRAND.b))),
         h('button', { class: 'searchbtn', onclick: () => Palette.open(), 'aria-label': T('Search') }, svgIcon('search')),
         h('button', { class: 'streakBtn', title: T('Daily streak'), 'aria-label': T('Daily streak'), onclick: e => Streak.open(e.currentTarget) }),
         h('button', { class: 'iconbtn themeBtn', title: T('Appearance'), 'aria-label': T('Appearance'), onclick: e => Appearance.open(e.currentTarget) })),

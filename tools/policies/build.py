@@ -4,7 +4,7 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(os.pat
 B = json.load(open(os.path.join(here, 'business.json'), encoding='utf-8'))
 brand = open(os.path.join(root, 'data/brand.js'), encoding='utf-8').read()
 import re
-a, b = re.search(r"a: '([^']*)', b: '([^']*)'", brand).groups(); APP = f'{a} {b}'
+a, b = re.search(r"a: '([^']*)', b: '([^']*)'", brand).groups(); APP = f'{a}{b}'
 E = lambda s: html.escape(s)
 CSS = """body{font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f4ef;color:#1d2433}
 main{max-width:760px;margin:0 auto;padding:28px 20px 60px}a{color:#b5651d}h1{font-size:1.9rem;margin:.2em 0 .1em}
