@@ -218,8 +218,15 @@ const Player = {
     return h('div', { class: 'row gap wrap pl-sptabs', role: 'tablist' },
       ...[null, ...keys].map(t => h('button', { class: 'btn tiny' + ((sel || null) === t ? ' primary' : ''), role: 'tab', 'aria-selected': String((sel || null) === t), onclick: () => pick(t) }, t ? this.tcName(t) : T('All games'))));
   },
-  axesOf(r, sel) { return (sel && r.axesBy && r.axesBy[sel]) || r.axes; },
+  axesOf(r, sel) { this.fix(r); return (sel && r.axesBy && r.axesBy[sel]) || r.axes; },
+  // reports saved before the Clock fix: recompute the spider from what the report kept (time wins are in ends.win.time)
+  fix(r) {
+    if (!r || r.axesBy || r.fixed2) return r;
+    try { r.timeWins = (r.ends && r.ends.win && r.ends.win.time) || 0; if (r.topOpen && r.phases && r.vsStronger) r.axes = this.axes(r); r.fixed2 = true; } catch (e) { }
+    return r;
+  },
   renderReport(root, r) {
+    this.fix(r);
     const tc = this.tc && r.series[this.tc] ? this.tc : r.tcs[0];
     const mainR = (r.ratings.find(x => x.tc === tc) || r.ratings[0] || {});
     const av = r.avatar ? h('img', { class: 'pl-av', src: r.avatar, alt: '', referrerpolicy: 'no-referrer', onerror: e => { e.target.replaceWith(h('div', { class: 'pl-av pl-avl' }, r.user[0].toUpperCase())); } }) : h('div', { class: 'pl-av pl-avl' }, r.user[0].toUpperCase());

@@ -13,7 +13,7 @@ const Insights = {
     tactics: ['Play 3 Puzzle Rush rounds', 'rush', 3, 'rush']
   },
   me() { const P = Store.data.profile; return P.chesscom ? ['cc', P.chesscom] : P.lichess ? ['li', P.lichess] : null; },
-  report() { const m = this.me(); return m && (Store.data.players || {})[m[0] + ':' + m[1].toLowerCase()]; },
+  report() { const m = this.me(); return m && Player.fix((Store.data.players || {})[m[0] + ':' + m[1].toLowerCase()]); },
   async ensure() {
     const m = this.me(), r = this.report();
     if (!m || this.busy || this.failed || !navigator.onLine || (r && r.axesBy && Date.now() - r.at < 3 * DAY)) return;
