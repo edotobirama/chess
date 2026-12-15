@@ -186,8 +186,13 @@ const Player = {
     report.topOpen = P.topOpen; report.timeWins = P.timeWins;
     report.axes = this.axes(P);
     // one spider per time control with enough games
-    report.axesBy = {};
-    for (const tc of tcs) if (byTC[tc].length >= 15) { const a = this.axes(part(byTC[tc])); if (a.length >= 3) report.axesBy[tc] = a; }
+    report.v = 3; report.axesBy = {};
+    // every area stays on every chart: one this time control has too few games for keeps the all-games value, marked est
+    for (const tc of tcs) if (byTC[tc].length >= 15) {
+      const own = this.axes(part(byTC[tc]), 0.6);
+      if (own.length < 3) continue;
+      report.axesBy[tc] = report.axes.map(a => own.find(x => x.k === a.k) || { ...a, est: true });
+    }
     report.trees = { w: this.tree(G.filter(g => g.color === 'w')), b: this.tree(G.filter(g => g.color === 'b')) };
     return report;
   },
@@ -199,9 +204,9 @@ const Player = {
     return prune(root);
   },
   // the spider: each axis 0-100, 50 = even results. An axis without enough games is left out.
-  axes(r) {
+  axes(r, scale = 1) {
     const A = [];
-    const push = (k, label, v, n, help, min = 8) => { if (v != null && n >= min) A.push({ k, label, v: Math.max(0, Math.min(100, Math.round(v))), n, help }); };
+    const push = (k, label, v, n, help, min = 8) => { if (v != null && n >= Math.ceil(min * scale)) A.push({ k, label, v: Math.max(0, Math.min(100, Math.round(v))), n, help }); };
     push('open', 'Openings', r.topOpen.s, r.topOpen.n, 'Score in the five openings played most');
     push('middle', 'Middlegame', r.phases.middle.s, r.phases.middle.n, 'Score in games that ended between moves 26 and 50');
     push('end', 'Endgame', r.phases.long.s, r.phases.long.n, 'Score in games that went past move 50');
@@ -254,7 +259,7 @@ const Player = {
     // spider + its table
     // the rating tiles and the chart buttons choose the same time control
     const sel = this.tc && r.axesBy && r.axesBy[this.tc] ? this.tc : null, AX = this.axesOf(r, sel);
-    if (!r.axesBy) this.refresh(r);
+    if (r.v !== 3) this.refresh(r);
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, T('Strengths and weaknesses')),
         r.axesBy ? this.spiderTabs(r, sel, t => { this.tc = t; App.go('player'); }) : h('p', { class: 'small muted', style: 'text-align:center' }, this._upd === r.key ? T('Updating the report for a chart per time control…') : ''),
@@ -262,8 +267,8 @@ const Player = {
         h('p', { class: 'small muted' }, T('50 on every axis means even results. Estimated from game results, without an engine.'))),
       h('section', { class: 'card' }, h('h3', {}, T('What the chart is made of')),
         h('table', { class: 'tbl pl-axtbl' }, h('tr', {}, h('th', {}, T('Area')), h('th', {}, T('Score')), h('th', {}, T('Games'))),
-          ...AX.map(a => h('tr', { title: T(a.help) }, h('td', {}, h('b', {}, T(a.label)), h('div', { class: 'small muted' }, T(a.help))), h('td', {}, h('b', {}, a.v)), h('td', { class: 'muted' }, a.k === 'tactics' ? '–' : a.n)))),
-        this.advice({ axes: AX }))));
+          ...AX.map(a => h('tr', { title: T(a.help) }, h('td', {}, h('b', {}, T(a.label)), h('div', { class: 'small muted' }, a.est ? T('Too few games in this time control: value from all games') : T(a.help))), h('td', {}, h('b', {}, a.v + (a.est ? '*' : ''))), h('td', { class: 'muted' }, a.k === 'tactics' ? '–' : a.est ? T('all') : a.n)))),
+        this.advice({ axes: AX.filter(a => !a.est) }))));
     // rating history + results
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, `${this.tcName(tc)} ${T('rating history')}`), this.lineChart(r.series[tc] || [])),
@@ -421,10 +426,11 @@ const Player = {
     axes.forEach((_, i) => { const [x, y] = pt(i, 100); svg.append(el('line', { x1: c, y1: c, x2: x, y2: y, class: 'g' })); });
     svg.append(el('polygon', { points: axes.map((a, i) => pt(i, a.v).join(',')).join(' '), class: 'area' }));
     axes.forEach((a, i) => {
-      const [x, y] = pt(i, a.v); const d = el('circle', { cx: x, cy: y, r: 5, class: 'dot', tabindex: 0 }); const tt = el('title', {}); tt.textContent = `${T(a.label)}: ${a.v} (${T(a.help)})`; d.append(tt); svg.append(d);
+      const [x, y] = pt(i, a.v); const d = el('circle', { cx: x, cy: y, r: 5, class: 'dot' + (a.est ? ' est' : ''), tabindex: 0 }); const tt = el('title', {}); tt.textContent = `${T(a.label)}: ${a.v}${a.est ? ' *' : ''} (${a.est ? T('too few games in this time control, so this is the value from all games') : T(a.help)})`; d.append(tt); svg.append(d);
       const [lx, ly] = pt(i, 122); const t = el('text', { x: lx, y: ly, class: 'lab', 'text-anchor': Math.abs(lx - c) < 8 ? 'middle' : lx > c ? 'start' : 'end', 'dominant-baseline': 'middle' });
-      t.textContent = `${T(a.label)} ${a.v}`; svg.append(t);
+      t.textContent = `${T(a.label)} ${a.v}${a.est ? '*' : ''}`; svg.append(t);
     });
+    if (axes.some(a => a.est)) return h('div', { class: 'pl-spwrap' }, svg, h('p', { class: 'small muted', style: 'text-align:center;margin:2px 0 0' }, '* ' + T('Too few games in this time control for that area, so it shows the value from all games.')));
     const t50 = el('text', { x: c + 3, y: c - R / 2 - 3, class: 'tick' }); t50.textContent = '50'; svg.append(t50);
     return h('div', { class: 'pl-spwrap' }, svg);
   },

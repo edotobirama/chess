@@ -16,7 +16,7 @@ const Insights = {
   report() { const m = this.me(); return m && Player.fix((Store.data.players || {})[m[0] + ':' + m[1].toLowerCase()]); },
   async ensure() {
     const m = this.me(), r = this.report();
-    if (!m || this.busy || this.failed || !navigator.onLine || (r && r.axesBy && Date.now() - r.at < 3 * DAY)) return;
+    if (!m || this.busy || this.failed || !navigator.onLine || (r && r.v === 3 && Date.now() - r.at < 3 * DAY)) return;
     this.busy = true;
     try { await Player.build(m[0], m[1]); if (App.page === 'dashboard') App.go('dashboard'); }
     catch (e) { console.warn('insights', e); this.failed = true; }
@@ -48,7 +48,7 @@ const Insights = {
     this.ensure();
     const plan = r.axes && r.axes.length >= 3 ? this.plan(r) : [];
     const sel = this.tc && r.axesBy && r.axesBy[this.tc] ? this.tc : null, AX = Player.axesOf(r, sel);
-    const s = AX.slice().sort((a, b) => b.v - a.v);
+    const s = AX.filter(a => !a.est).sort((a, b) => b.v - a.v);
     return h('section', { class: 'card ins' },
       h('div', { class: 'row between wrap' }, h('h3', { style: 'margin:0' }, '🕸 ' + T('Your strengths and weaknesses')),
         h('button', { class: 'link small', onclick: () => { Player.rep = r; Player.tc = null; App.go('player'); } }, T('Full report') + ' →'),
