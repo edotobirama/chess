@@ -130,10 +130,10 @@ const Cloud = {
           window.CLOUD_CONFIG && window.CLOUD_CONFIG.url ? '' : h('div', { class: 'form' },
             h('label', {}, 'Supabase URL ', h('input', { value: s.cloudUrl || '', placeholder: 'https://xxxx.supabase.co', onchange: e => { s.cloudUrl = e.target.value.trim(); Store.save(); } })),
             h('label', {}, 'Supabase anon key ', h('input', { value: s.cloudKey || '', placeholder: 'eyJhbGciOi…', onchange: e => { s.cloudKey = e.target.value.trim(); Store.save(); } }))),
-          h('div', { class: 'row gap' }, h('input', { id: 'clEmail', type: 'email', placeholder: T('your email') }),
+          h('div', { class: 'row gap wrap' }, h('input', { id: 'clEmail', type: 'email', placeholder: T('your email') }),
             h('button', { class: 'btn primary', onclick: () => { if (!this.configured()) return toast(T('Enter the Supabase URL and key first')); this.sendLink($('#clEmail').value.trim()).catch(e => toast(e.message)); } }, T('Email me a sign-in link'))),
           h('details', { class: 'small', style: 'margin-top:8px' }, h('summary', {}, T('Have a password? Sign in with it')),
-            h('div', { class: 'row gap', style: 'margin-top:6px' }, h('input', { id: 'clEmail2', type: 'email', placeholder: T('your email'), autocomplete: 'username' }), h('input', { id: 'clPass', type: 'password', placeholder: T('password'), autocomplete: 'current-password' }),
+            h('div', { class: 'row gap wrap', style: 'margin-top:6px' }, h('input', { id: 'clEmail2', type: 'email', placeholder: T('your email'), autocomplete: 'username' }), h('input', { id: 'clPass', type: 'password', placeholder: T('password'), autocomplete: 'current-password' }),
               h('button', { class: 'btn', onclick: () => this.signInPassword($('#clEmail2').value.trim(), $('#clPass').value).catch(e => toast(/400/.test(e.message) ? T('Wrong email or password') : e.message)) }, T('Sign in'))))));
   }
 };
