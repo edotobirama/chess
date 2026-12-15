@@ -2,7 +2,7 @@
    your chess.com or Lichess games) and a weekly plan aimed at your two weakest areas. */
 'use strict';
 const Insights = {
-  busy: false, failed: false,
+  busy: false, failed: false, tc: null,
   FOCUS: {
     open: ['Drill 15 opening lines', 'openingLines', 15, 'openings'],
     middle: ['Solve 100 tactics puzzles', 'puzzles', 100, 'tactics'],
@@ -16,7 +16,7 @@ const Insights = {
   report() { const m = this.me(); return m && (Store.data.players || {})[m[0] + ':' + m[1].toLowerCase()]; },
   async ensure() {
     const m = this.me(), r = this.report();
-    if (!m || this.busy || this.failed || !navigator.onLine || (r && Date.now() - r.at < 3 * DAY)) return;
+    if (!m || this.busy || this.failed || !navigator.onLine || (r && r.axesBy && Date.now() - r.at < 3 * DAY)) return;
     this.busy = true;
     try { await Player.build(m[0], m[1]); if (App.page === 'dashboard') App.go('dashboard'); }
     catch (e) { console.warn('insights', e); this.failed = true; }
@@ -28,9 +28,10 @@ const Insights = {
   // this week's two focus areas stay fixed for the week, even if the report is rebuilt
   plan(r) {
     const W = this.weekId(); let p = Store.data.weekPlan;
-    if (!p || p.week !== W || !p.axes || !p.axes.length) {
+    // v2: plans made before the Clock fix (when Clock could wrongly read 0) are made again
+    if (!p || p.week !== W || !p.axes || !p.axes.length || p.v !== 2 || !r.axesBy) {
       const weak = (r.axes || []).filter(a => this.FOCUS[a.k]).slice().sort((a, b) => a.v - b.v).slice(0, 2).map(a => a.k);
-      p = Store.data.weekPlan = { week: W, axes: weak }; Store.save();
+      p = Store.data.weekPlan = { week: W, axes: weak, v: r.axesBy ? 2 : 1 }; Store.save();
     }
     const days = this.weekDays();
     return p.axes.map(k => { const [label, key, target, page] = this.FOCUS[k]; const done = days.reduce((s, d) => s + ((Store.data.log[d] || {})[key] || 0), 0); return { k, label, target, done: Math.min(done, target), page }; });
@@ -46,13 +47,15 @@ const Insights = {
     if (!r) { this.ensure(); return h('section', { class: 'card ins' }, h('h3', {}, '🕸 ' + T('Your strengths and weaknesses')), h('p', { class: 'small muted' }, this.failed ? T('Could not read your games. Check the username in Settings.') : T('Reading your recent games… this takes a few seconds.'))); }
     this.ensure();
     const plan = r.axes && r.axes.length >= 3 ? this.plan(r) : [];
-    const s = r.axes.slice().sort((a, b) => b.v - a.v);
+    const sel = this.tc && r.axesBy && r.axesBy[this.tc] ? this.tc : null, AX = Player.axesOf(r, sel);
+    const s = AX.slice().sort((a, b) => b.v - a.v);
     return h('section', { class: 'card ins' },
       h('div', { class: 'row between wrap' }, h('h3', { style: 'margin:0' }, '🕸 ' + T('Your strengths and weaknesses')),
         h('button', { class: 'link small', onclick: () => { Player.rep = r; Player.tc = null; App.go('player'); } }, T('Full report') + ' →'),
         window.Invite && Cloud.user ? h('button', { class: 'link small', onclick: e => Invite.share(e.currentTarget) }, '👋 ' + T('Invite a friend')) : ''),
       h('div', { class: 'ins-grid' },
-        r.axes.length >= 3 ? Player.spider(r.axes) : h('p', { class: 'muted small' }, T('Play a few more rated games for the chart.')),
+        h('div', {}, Player.spiderTabs(r, sel, t => { this.tc = t; App.go('dashboard'); }),
+          AX.length >= 3 ? Player.spider(AX) : h('p', { class: 'muted small' }, T('Play a few more rated games for the chart.'))),
         h('div', {},
           s.length >= 2 ? h('p', { class: 'small' }, h('b', { class: 'good' }, '▲ ' + T('Strongest') + ': '), T(s[0].label), ' · ', h('b', { class: 'bad' }, '▼ ' + T('Weakest') + ': '), T(s[s.length - 1].label)) : '',
           plan.length ? h('div', {}, h('h4', { style: 'margin:10px 0 6px' }, T('This week\'s focus')),

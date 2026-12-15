@@ -159,11 +159,27 @@ const Player = {
       form: G.slice(-20).map(g => g.res === 1 ? 'W' : g.res === 0 ? 'L' : 'D'),
       timeLosses: G.filter(g => g.res === 0 && g.how === 'time').length
     };
-    // the five openings they play most, both colours together
-    const top = [...report.openings.w.map(o => ({ ...o, c: 'w' })), ...report.openings.b.map(o => ({ ...o, c: 'b' }))].sort((a, b) => b.n - a.n).slice(0, 5);
-    const topSet = new Set(top.map(o => o.c + o.name));
-    report.topOpen = wdl(G.filter(g => topSet.has(g.color + fam(g.opening))));
-    report.axes = this.axes(report);
+    // what the spider needs, for any set of games (all of them, or one time control)
+    const part = S => {
+      const o = {};
+      for (const g of S) { const f = fam(g.opening); if (!f) continue; const x = o[g.color + f] ||= { k: g.color + f, n: 0 }; x.n++; }
+      const topSet = new Set(Object.values(o).sort((a, b) => b.n - a.n).slice(0, 5).map(x => x.k));
+      const aG = S.filter(g => g.acc != null);
+      return {
+        n: S.length, puzzle: raw.puzzle,
+        topOpen: wdl(S.filter(g => topSet.has(g.color + fam(g.opening)))),
+        phases: { middle: wdl(S.filter(g => fm(g) > 25 && fm(g) <= 50)), long: wdl(S.filter(g => fm(g) > 50)) },
+        vsStronger: wdl(S.filter(g => g.my && g.opp && g.opp >= g.my + 50)),
+        acc: aG.length ? Math.round(aG.reduce((s, g) => s + g.acc, 0) / aG.length) : null, accN: aG.length,
+        timeWins: S.filter(g => g.res === 1 && g.how === 'time').length, timeLosses: S.filter(g => g.res === 0 && g.how === 'time').length
+      };
+    };
+    const P = part(G);
+    report.topOpen = P.topOpen; report.timeWins = P.timeWins;
+    report.axes = this.axes(P);
+    // one spider per time control with enough games
+    report.axesBy = {};
+    for (const tc of tcs) if (byTC[tc].length >= 15) { const a = this.axes(part(byTC[tc])); if (a.length >= 3) report.axesBy[tc] = a; }
     report.trees = { w: this.tree(G.filter(g => g.color === 'w')), b: this.tree(G.filter(g => g.color === 'b')) };
     return report;
   },
@@ -181,7 +197,9 @@ const Player = {
     push('open', 'Openings', r.topOpen.s, r.topOpen.n, 'Score in the five openings played most');
     push('middle', 'Middlegame', r.phases.middle.s, r.phases.middle.n, 'Score in games that ended between moves 26 and 50');
     push('end', 'Endgame', r.phases.long.s, r.phases.long.n, 'Score in games that went past move 50');
-    push('time', 'Clock', r.n ? 100 - 400 * r.timeLosses / r.n : null, r.n, '100 minus 4 points for every 1% of games lost on time');
+    // games decided by the clock: 50 = you flag opponents as often as you get flagged (2 even games added, so a few games cannot give 0 or 100)
+    const tw = r.timeWins || 0, tl = r.timeLosses || 0;
+    push('time', 'Clock', 100 * (tw + 2) / (tw + tl + 4), tw + tl, 'Games won on time against games lost on time: 50 = even', 5);
     push('strong', 'Vs stronger', r.vsStronger.s != null ? r.vsStronger.s * 1.6 : null, r.vsStronger.n, 'Score against opponents rated 50+ higher (×1.6, so 31% = 50)');
     push('acc', 'Accuracy', r.acc != null ? (r.acc - 50) * 2 : null, r.accN, 'Average accuracy in reviewed games, 50% = 0 and 100% = 100', 5);
     push('tactics', 'Tactics', r.puzzle != null ? (r.puzzle - 800) / 20 : null, r.puzzle != null ? 99 : 0, 'Puzzle rating: 800 = 0, 1800 = 50, 2800 = 100');
@@ -193,6 +211,14 @@ const Player = {
   flag(cc) { try { return cc ? String.fromCodePoint(...cc.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0))) : ''; } catch (e) { return ''; } },
   date(t) { return t ? new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '–'; },
   ago(t) { if (!t) return ''; const d = Math.round((Date.now() - t) / DAY); return d <= 0 ? T('today') : d === 1 ? T('yesterday') : d < 60 ? d + ' ' + T('days ago') : this.date(t); },
+  // "All" plus one button per time control that has its own spider
+  spiderTabs(r, sel, pick) {
+    const by = r.axesBy || {}, keys = (r.tcs || []).filter(t => by[t]);
+    if (!keys.length) return '';
+    return h('div', { class: 'row gap wrap pl-sptabs', role: 'tablist' },
+      ...[null, ...keys].map(t => h('button', { class: 'btn tiny' + ((sel || null) === t ? ' primary' : ''), role: 'tab', 'aria-selected': String((sel || null) === t), onclick: () => pick(t) }, t ? this.tcName(t) : T('All games'))));
+  },
+  axesOf(r, sel) { return (sel && r.axesBy && r.axesBy[sel]) || r.axes; },
   renderReport(root, r) {
     const tc = this.tc && r.series[this.tc] ? this.tc : r.tcs[0];
     const mainR = (r.ratings.find(x => x.tc === tc) || r.ratings[0] || {});
@@ -211,14 +237,16 @@ const Player = {
     if (!r.n) return root.append(h('div', { class: 'card muted' }, T('No rated games in this period, so there is nothing to analyse yet. Choose a longer period.')));
     root.append(this.prepCard(r));
     // spider + its table
+    const sel = this.stc && r.axesBy && r.axesBy[this.stc] ? this.stc : null, AX = this.axesOf(r, sel);
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, T('Strengths and weaknesses')),
-        r.axes.length >= 3 ? this.spider(r.axes) : h('p', { class: 'muted small' }, T('Not enough games for the chart yet.')),
+        this.spiderTabs(r, sel, t => { this.stc = t; App.go('player'); }),
+        AX.length >= 3 ? this.spider(AX) : h('p', { class: 'muted small' }, T('Not enough games for the chart yet.')),
         h('p', { class: 'small muted' }, T('50 on every axis means even results. Estimated from game results, without an engine.'))),
       h('section', { class: 'card' }, h('h3', {}, T('What the chart is made of')),
         h('table', { class: 'tbl pl-axtbl' }, h('tr', {}, h('th', {}, T('Area')), h('th', {}, T('Score')), h('th', {}, T('Games'))),
-          ...r.axes.map(a => h('tr', { title: T(a.help) }, h('td', {}, h('b', {}, T(a.label)), h('div', { class: 'small muted' }, T(a.help))), h('td', {}, h('b', {}, a.v)), h('td', { class: 'muted' }, a.k === 'tactics' ? '–' : a.n)))),
-        this.advice(r))));
+          ...AX.map(a => h('tr', { title: T(a.help) }, h('td', {}, h('b', {}, T(a.label)), h('div', { class: 'small muted' }, T(a.help))), h('td', {}, h('b', {}, a.v)), h('td', { class: 'muted' }, a.k === 'tactics' ? '–' : a.n)))),
+        this.advice({ axes: AX }))));
     // rating history + results
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, `${this.tcName(tc)} ${T('rating history')}`), this.lineChart(r.series[tc] || [])),
