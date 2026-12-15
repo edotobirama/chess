@@ -603,3 +603,14 @@ div.pl-tile { cursor: default; }
 .vis-q.long { font-size: 24px; line-height: 1.25; }
 .oblevel { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; } .oblevel button { white-space: normal; line-height: 1.2; padding: 8px 4px; }
 @media (max-width: 560px) { .oblevel { grid-template-columns: 1fr 1fr; } }
+
+/* Home: your strengths and weekly plan */
+.ins-grid { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 18px; align-items: center; }
+.ins .pl-spwrap { max-width: 320px; }
+@media (max-width: 700px) { .ins-grid { grid-template-columns: 1fr; } .ins .pl-spwrap { max-width: 300px; } }
+/* Premium: monthly or yearly */
+.pwplans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.pwplan { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--raised); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.pwplan.on { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.pwplan b { font-size: 14px; } .pwplan .pp { font: 700 26px/1.1 var(--display); } .pwplan small { color: var(--muted); }
+.pwsave { position: absolute; top: -9px; right: 8px; background: var(--brass); color: var(--brass-ink); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }

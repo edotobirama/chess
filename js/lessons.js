@@ -240,15 +240,17 @@ const LessonMoves = {
 const CURRICULUM_UNITS = [
   { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them.' },
   { id: 'tactics', n: 2, title: 'Tactical motifs', desc: 'Forks, pins, skewers, discoveries, deflection and more: each explained, then shown in real puzzles you solve.' },
-  { id: 'strategy', n: 3, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, good and bad bishops, prophylaxis, trades.' },
-  { id: 'structures', n: 4, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
-  { id: 'endgames', n: 5, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
-  { id: 'openings', n: 6, title: 'Opening courses', desc: 'Every move explained, the opponent\'s alternatives with the right answer, and the plans.' },
-  { id: 'calc', n: 7, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; then train it with the calculation tools.' }
+  { id: 'traps', n: 3, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
+  { id: 'strategy', n: 4, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, good and bad bishops, prophylaxis, trades.' },
+  { id: 'structures', n: 5, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
+  { id: 'endgames', n: 6, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
+  { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained, the opponent\'s alternatives with the right answer, and the plans.' },
+  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; then train it with the calculation tools.' }
 ];
 const Curriculum = {
   lessonsOf(unit) {
     const CU = window.CURRICULUM || { concept: [], motifs: [] };
+    if (unit === 'traps') return (window.TRAP_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'basics') return (window.BEGINNER_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'principles' || unit === 'strategy' || unit === 'calc') return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: () => LessonLib.motif(m) }));
@@ -291,7 +293,7 @@ const Lessons = {
     const total = Curriculum.all().length, nDone = Curriculum.all().filter(l => done[l.key]).length;
     root.append(h('div', { class: 'card hero' },
       h('h2', {}, '🎬 ' + T('Lessons')),
-      h('p', {}, T('A complete course in seven units, from opening principles to endgames. Each lesson is narrated while the board moves, and many end with "your move" questions. Pause any lesson and play your own move: the app explains what it does.')),
+      h('p', {}, T('A complete course in eight units, from opening principles to endgames. Each lesson is narrated while the board moves, and many end with "your move" questions. Pause any lesson and play your own move: the app explains what it does.')),
       h('div', { class: 'row gap wrap', style: 'align-items:center' },
         next ? h('button', { class: 'btn primary', onclick: () => this.play(next) }, '▶ ' + T('Continue') + ': ' + next.title) : h('span', { class: 'pill ok' }, '✓ ' + T('All lessons watched')),
         h('span', { class: 'small muted' }, `${nDone} / ${total} ${T('lessons watched')}`)),

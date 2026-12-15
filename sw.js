@@ -1,5 +1,5 @@
 // Offline cache: the app works without internet after the first load (except game import and the tablebase)
-const V = 'chess-app-v18';
+const V = 'chess-app-v19';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

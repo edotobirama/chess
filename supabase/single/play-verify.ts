@@ -2,7 +2,7 @@
 // acknowledges it (Google refunds purchases that are not acknowledged within 3 days) and turns Premium on.
 // Body: { purchaseToken, sku } after a purchase or restore, or { recheck: true } to re-check the stored token.
 // Secrets: GOOGLE_SERVICE_ACCOUNT_JSON (service account with access to the app in Play Console),
-//          PLAY_PACKAGE_NAME (default io.github.edotobirama.chess), PLAY_SKU (default premium_monthly).
+//          PLAY_PACKAGE_NAME (default io.github.edotobirama.chess), PLAY_SKUS (default premium_monthly,premium_yearly).
 // Single-file version for the Supabase dashboard editor (helpers inlined).
 // Shared helpers for the Razorpay functions. Secrets live only in Supabase (never in the app).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
@@ -35,7 +35,7 @@ const iso = (unix?: number | null) => unix ? new Date(unix * 1000).toISOString()
 
 
 const PKG = () => Deno.env.get('PLAY_PACKAGE_NAME') || 'io.github.edotobirama.chess';
-const SKU = () => Deno.env.get('PLAY_SKU') || 'premium_monthly';
+const SKUS = () => (Deno.env.get('PLAY_SKUS') || Deno.env.get('PLAY_SKU') || 'premium_monthly,premium_yearly').split(',').map(s => s.trim()).filter(Boolean);
 const b64url = (b: ArrayBuffer | Uint8Array | string) => {
   const bytes = typeof b === 'string' ? new TextEncoder().encode(b) : new Uint8Array(b as ArrayBuffer);
   let s = ''; for (const x of bytes) s += String.fromCharCode(x);
@@ -84,15 +84,15 @@ Deno.serve(async (req) => {
     if (owner && owner.user_id !== user.id) return json({ error: 'This Google Play purchase belongs to another account.' }, 403);
 
     const sub = await play(`/purchases/subscriptionsv2/tokens/${encodeURIComponent(token)}`);
-    const item = (sub.lineItems || []).find((l: { productId: string }) => l.productId === SKU()) || (sub.lineItems || [])[0];
-    if (!item || item.productId !== SKU()) return json({ error: 'This purchase is not ChessLearner Premium.' }, 400);
+    const item = (sub.lineItems || []).find((l: { productId: string }) => SKUS().includes(l.productId));
+    if (!item) return json({ error: 'This purchase is not ChessLearner Premium.' }, 400);
     if (sub.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING' && sub.subscriptionState !== 'SUBSCRIPTION_STATE_PENDING')
-      await play(`/purchases/subscriptions/${SKU()}/tokens/${encodeURIComponent(token)}:acknowledge`, { method: 'POST', body: '{}' });
+      await play(`/purchases/subscriptions/${item.productId}/tokens/${encodeURIComponent(token)}:acknowledge`, { method: 'POST', body: '{}' });
 
     const status = STATE[sub.subscriptionState] || 'expired';
     const current_end = item.expiryTime || null;
     // keep a Razorpay subscription that runs longer than this one
-    const keepRazorpay = mine && mine.provider !== 'play' && ['active', 'authenticated', 'cancel_scheduled'].includes(mine.status) && mine.current_end && current_end && new Date(mine.current_end) > new Date(current_end);
+    const keepRazorpay = mine && mine.provider !== 'play' && mine.provider !== 'referral' && ['active', 'authenticated', 'cancel_scheduled'].includes(mine.status) && mine.current_end && current_end && new Date(mine.current_end) > new Date(current_end);
     if (!keepRazorpay) await db.from('subscriptions').upsert({ user_id: user.id, provider: 'play', play_purchase_token: token, status, current_end, updated_at: new Date().toISOString() });
     return keepRazorpay ? json({ status: mine.status, current_end: mine.current_end, provider: mine.provider }) : json({ status, current_end, provider: 'play' });
   } catch (e) { return json({ error: String((e as Error).message || e) }, 500); }

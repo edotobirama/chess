@@ -14,6 +14,17 @@ OPENING COURSES THAT EXPLAIN EVERYTHING
 • Every move comes with the idea behind it, what to do if your opponent plays something else, and the plan that follows.
 • Study mode, Drill mode and a repertoire tree: recall every branch from memory with spaced repetition.
 
+KNOW YOUR GAME
+• Connect your chess.com or Lichess username: the app reads your recent games and draws your strengths and weaknesses (openings, middlegame, endgame, clock, accuracy, tactics).
+• A weekly plan aimed at your two weakest areas, right on the home screen.
+• New games are imported and analysed by Stockfish automatically.
+• Opponent prep sheet: see what any player plays, the lines they follow and how to meet them.
+
+NEW TO CHESS? START HERE
+• A beginner track from your first moves: checks, piece values, hanging pieces, castling, special moves and basic mates.
+• 7,000+ easy puzzles and a gentle engine to play against.
+• Board vision trainer: learn the squares until you can see the board with your eyes closed.
+
 TACTICS AND DAILY TRAINING
 • Rated puzzles from real games, by theme: forks, pins, skewers, mating patterns and more.
 • A daily plan built around your rating and the time you have, with streaks to keep you going.
@@ -24,6 +35,10 @@ ENDGAMES DONE RIGHT
 
 STRUCTURED LESSONS
 • Narrated lessons on principles, tactics, pawn structures and strategy. Moves mentioned in a lesson are played on the board as you hear them.
+• Opening traps: ten famous traps (Légal's mate, the Elephant trap, the Lasker trap and more). Spring them yourself, then learn how to avoid them.
+
+HEALTHY HABITS
+• Set a daily time limit: a gentle alarm tells you when you have played as long as you meant to.
 
 READ CHESS BOOKS ON A LIVE BOARD
 • Classic books with live diagrams, and you can import your own PDF, EPUB, PGN or scanned pages: every move in the text is played on the board and explained.
@@ -31,7 +46,7 @@ READ CHESS BOOKS ON A LIVE BOARD
 PLAY AND REVIEW
 • Play the Stockfish engine at any level and review your games.
 
-Free to use. ChessLearner Premium (monthly subscription) unlocks every opening line, full repertoire recall, the complete lesson curriculum and book import.
+Free to use. ChessLearner Premium (₹99 a month or ₹799 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
 **Contact email:** support@contacts.angains.com
@@ -43,12 +58,16 @@ Free to use. ChessLearner Premium (monthly subscription) unlocks every opening l
 - Feature graphic 1024×500: `feature-graphic.png`
 - Phone screenshots 1082×1922: `screen-1-home.png` … `screen-6-books.png`
 
-## Subscription product (Monetize → Products → Subscriptions)
-Create it after the first app bundle is uploaded (Play only shows this page then).
-- Product ID: **premium_monthly** (must be exactly this; the app and the server use it)
-- Name: ChessLearner Premium
-- Base plan: auto-renewing, billing period 1 month, price ₹99 (Play converts other countries, or set them yourself)
-- Benefits: All opening courses · Repertoire recall · Full lesson curriculum · Book import
+## Subscription products (Monetize with Play → Products → Subscriptions)
+Create them after the first app bundle is uploaded (Play only shows this page then). The product IDs must be exactly these; the app and the server use them.
+
+| Product ID | Name | Base plan |
+|---|---|---|
+| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹99 |
+| **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹799 |
+
+Benefits (both): All opening courses · Repertoire recall · Full lesson curriculum · Book import · Puzzles from your mistakes.
+Play converts the price for other countries; you can set them yourself.
 
 ## App content answers (Policy → App content)
 - **Ads:** No ads.
@@ -56,7 +75,8 @@ Create it after the first app bundle is uploaded (Play only shows this page then
 - **Content rating questionnaire:** category "Reference, News or Educational"; no violence, no user-to-user chat, no gambling. Expected rating: Everyone / 3+.
 - **Data safety:**
   - Collected: Email address (account management), App activity: in-app actions (training progress, for app functionality), Purchase history (Premium status).
-  - Not shared with third parties for advertising; data is encrypted in transit; users can request deletion at support@contacts.angains.com.
+  - Not shared with third parties for advertising; data is encrypted in transit.
+  - Account deletion: in the app (Settings → Delete your account), and the web page **https://edotobirama.github.io/chess/legal/delete-account.html** (Play asks for this URL).
   - Payments are processed by Google Play (in the app) or Razorpay (on the website).
 - **Government app / financial features / health:** No.
 

@@ -62,11 +62,13 @@ const Dashboard = {
       root.append(this.onboarding()); return;
     }
     const st = Shell.styleId();
-    if (st === 'board') return HomeBoard.render(root);
-    if (st === 'sheet') return HomeSheet.render(root);
-    if (st === 'journey') return HomeJourney.render(root);
-    if (st === 'analyst') return HomeAnalyst.render(root);
-    this.renderHall(root);
+    if (st === 'board') HomeBoard.render(root);
+    else if (st === 'sheet') HomeSheet.render(root);
+    else if (st === 'journey') HomeJourney.render(root);
+    else if (st === 'analyst') HomeAnalyst.render(root);
+    else this.renderHall(root);
+    // your strengths and weekly plan, second on Home in every style
+    try { const c = Insights.card(); root.insertBefore(c, root.children[1] || null); } catch (e) { console.warn(e); }
   },
   renderHall(root) {
     const D = Store.data, P = D.profile, m = progressMetrics();
@@ -441,6 +443,7 @@ const Settings = {
           field('Game review depth', sel(S.depth, [[10, '10 (fast)'], [12, '12 (fast)'], [13, '13'], [15, '15 (precise)'], [18, '18 (slow, precise)']], v => { S.depth = +v; Store.save(); }))))),
       h('div', {},
         Premium.settingsCard(),
+        window.Invite ? Invite.card() : '',
         Cloud.settingsCard(),
         sec('Backup', 'Your progress lives in this browser. Export a backup now and then, or to move to another device.', h('div', { class: 'row gap wrap' },
           h('button', { class: 'btn', onclick: () => { const bl = new Blob([JSON.stringify(D)], { type: 'application/json' }); const a = h('a', { href: URL.createObjectURL(bl), download: `chess-backup-${today()}.json` }); document.body.append(a); a.click(); a.remove(); } }, T('Export backup')),

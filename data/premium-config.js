@@ -4,6 +4,11 @@ window.PREMIUM_CONFIG = {
   enabled: false,
   price: '₹99',
   period: 'month',
+  // the plans people can choose; the amounts charged come from the Razorpay plans and the Google Play products (keep them the same)
+  plans: {
+    yearly: { price: '₹799', period: 'year', perMonth: '₹67', save: 'Save 33%', sku: 'premium_yearly' },
+    monthly: { price: '₹99', period: 'month', sku: 'premium_monthly' }
+  },
   // what Premium unlocks. Remove a key to make that feature free.
   features: {
     courses: 'All opening courses: every line, with Study, Drill and the narrated lessons (the first line of each course stays free)',

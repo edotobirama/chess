@@ -26,6 +26,7 @@ const Cloud = {
       this.user = { id: u.id, email: u.email };
       await this.pull();
       if (window.Premium) Premium.refresh();
+      if (window.Invite) Invite.claim();
       if (!this._listening) { this._listening = true; Store.listeners.push(() => { clearTimeout(this._push); this._push = setTimeout(() => this.push(), 15000); }); }
       setInterval(() => this.ensureFresh(), 10 * 60e3);
     } catch (e) {

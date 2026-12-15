@@ -48,6 +48,16 @@ const Player = {
       prog(/404|not found/i.test(e.message) ? T('That username does not exist on this site.') : T('Could not download the data. Check the username and your internet connection.'));
     } finally { this.loading = false; }
   },
+  // build and save a report without touching the page (used for your own report on Home)
+  async build(src, user, months = 3) {
+    await Lazy.need(['openings']);
+    const raw = src === 'cc' ? await this.fetchCC(user, months, () => { }) : await this.fetchLI(user, months, () => { });
+    const rep = this.analyse(raw);
+    Store.data.players = Store.data.players || {}; Store.data.players[rep.key] = rep;
+    const keys = Object.values(Store.data.players).sort((a, b) => b.at - a.at).map(r => r.key);
+    for (const k of keys.slice(6)) if (k !== rep.key) delete Store.data.players[k];
+    Store.save(); return rep;
+  },
   async getJSON(url, opts) { const r = await fetch(url, opts); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); },
   async fetchCC(user, months, prog) {
     const u = encodeURIComponent(user.toLowerCase());
