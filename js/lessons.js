@@ -249,6 +249,7 @@ const CURRICULUM_UNITS = [
 const Curriculum = {
   lessonsOf(unit) {
     const CU = window.CURRICULUM || { concept: [], motifs: [] };
+    if (unit === 'basics') return (window.BEGINNER_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'principles' || unit === 'strategy' || unit === 'calc') return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: () => LessonLib.motif(m) }));
     if (unit === 'structures') return (window.STRUCTURES || []).map(s => ({ key: 'st-' + s.id, title: s.title, fen: (() => { const c = new Chess(); s.moves.forEach(m => c.move(m)); return c.fen(); })(), build: () => LessonLib.structure(s) }));
@@ -263,7 +264,7 @@ const Curriculum = {
   all() { return CURRICULUM_UNITS.flatMap(u => this.lessonsOf(u.id).map((l, idx) => ({ ...l, unit: u.id, idx }))); },
   isLocked(l) { return Premium.locked('lessons') && !this.FREE_UNITS.includes(l.unit) && l.idx > 0; },
   nextFor(key) { const a = this.all(); const i = a.findIndex(l => l.key === key); return i >= 0 ? a.slice(i + 1).find(l => l.unit === a[i].unit) : null; },
-  FREE_UNITS: ['principles', 'tactics'],
+  FREE_UNITS: ['basics', 'principles', 'tactics'],
   lockedEntry(key) {
     if (!Premium.locked('lessons')) return false;
     const l = this.all().find(x => x.key === key); return !!l && this.isLocked(l);

@@ -38,7 +38,7 @@ const Rush = {
   stop() { clearInterval(this.timer); this.running = false; },
   pickNext() {
     if (this.mode === 'weekly') return this.set[this.idx];
-    const target = 1300 + this.score * (this.mode === 'rush' ? 45 : 35);
+    const target = (Track.on() ? 500 : 1300) + this.score * (this.mode === 'rush' ? 45 : 35);
     const cand = []; for (const p of PUZZLES) { if (Math.abs(p[3] - target) < 60 && p[2].split(' ').length <= 6) cand.push(p); if (cand.length > 200) break; }
     return cand[Math.floor(Math.random() * cand.length)] || PUZZLES[0];
   },

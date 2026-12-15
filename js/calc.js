@@ -28,7 +28,7 @@ const Calc = {
   pick() {
     const L = this.S.level;
     const userMoves = 1 + Math.floor((L - 1) / 3); // L1-3: 1 move, L4-6: 2, L7-9: 3, L10+: 4
-    const target = 1300 + L * 70;
+    const target = (Track.on() ? 700 : 1300) + L * 70;
     const cand = [];
     for (const p of PUZZLES) { const n = p[2].split(' ').length; if (Math.floor(n / 2) === userMoves && Math.abs(p[3] - target) < 150) cand.push(p); if (cand.length > 300) break; }
     if (!cand.length) for (const p of PUZZLES) if (Math.floor(p[2].split(' ').length / 2) >= userMoves) { cand.push(p); if (cand.length > 50) break; }

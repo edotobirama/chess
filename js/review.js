@@ -21,6 +21,7 @@ const Review = {
           h('div', { class: 'row gap' }, h('label', {}, 'I was ', h('select', { id: 'rPgnSide' }, h('option', { value: 'w' }, 'White'), h('option', { value: 'b' }, 'Black'))),
             h('button', { class: 'btn', onclick: () => this.analysePasted() }, 'Analyse PGN'))),
         h('div', { id: 'rFetched' })),
+      window.AutoImport ? AutoImport.card() : '',
       this.profileCard(A),
       h('div', { class: 'card' }, h('h3', {}, `Analysed games (${A.length})`),
         A.length ? h('table', { class: 'tbl' }, h('tr', {}, ...['Date', 'Opponent', 'Result', 'Opening', 'Accuracy', '??', '?', ''].map(x => h('th', {}, x))),
@@ -54,22 +55,35 @@ const Review = {
       h('details', {}, h('summary', {}, 'Results by opening'), h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Opening'), h('th', {}, 'W'), h('th', {}, 'D'), h('th', {}, 'L')),
         ...Object.entries(ops).sort((a, b) => (b[1].w + b[1].d + b[1].l) - (a[1].w + a[1].d + a[1].l)).map(([k, o]) => h('tr', {}, h('td', {}, k), h('td', {}, o.w), h('td', {}, o.d), h('td', {}, o.l))))));
   },
+  // recent games of a chess.com user, newest first
+  async gamesCC(u) {
+    const r = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`); if (!r.ok) throw new Error(r.status);
+    const a = await r.json();
+    let games = [];
+    for (const m of (a.archives || []).slice(-2).reverse()) { const j = await (await fetch(m)).json(); games = games.concat(j.games || []); }
+    games = games.filter(g => g.rules === 'chess' && g.pgn).sort((a, b) => b.end_time - a.end_time).slice(0, 40);
+    return games.map(g => {
+      const color = g.white.username.toLowerCase() === u.toLowerCase() ? 'w' : 'b';
+      const me = color === 'w' ? g.white : g.black, op = color === 'w' ? g.black : g.white;
+      const res = me.result === 'win' ? 'win' : ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(me.result) ? 'draw' : 'loss';
+      return { id: 'cc:' + g.url.split('/').pop(), pgn: g.pgn, color, opp: op.username, oppRating: op.rating, myRating: me.rating, result: res, date: g.end_time * 1000, tc: g.time_class, rated: g.rated !== false, url: g.url };
+    });
+  },
+  async gamesLI(u) {
+    const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=40&pgnInJson=true&clocks=true`, { headers: { Accept: 'application/x-ndjson' } }); if (!r.ok) throw new Error(r.status);
+    return (await r.text()).trim().split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(g => g.variant === 'standard' && g.pgn && !['aborted', 'noStart'].includes(g.status)).map(g => {
+      const color = g.players.white.user && g.players.white.user.name.toLowerCase() === u.toLowerCase() ? 'w' : 'b';
+      const me = color === 'w' ? g.players.white : g.players.black, op = color === 'w' ? g.players.black : g.players.white;
+      const res = !g.winner ? 'draw' : (g.winner === (color === 'w' ? 'white' : 'black') ? 'win' : 'loss');
+      return { id: 'li:' + g.id, pgn: g.pgn, color, opp: op.user ? op.user.name : 'AI', oppRating: op.rating, myRating: me.rating, result: res, date: g.lastMoveAt || g.createdAt, tc: g.speed, rated: g.rated, url: 'https://lichess.org/' + g.id };
+    });
+  },
   async fetchChesscom() {
     const u = $('#rCC').value.trim().toLowerCase(); if (!u) return;
     Store.data.profile.chesscom = u; Store.save();
     $('#rFetched').innerHTML = '<p class="muted">Fetching…</p>';
     try {
-      const a = await (await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`)).json();
-      const months = (a.archives || []).slice(-2).reverse();
-      let games = [];
-      for (const m of months) { const j = await (await fetch(m)).json(); games = games.concat(j.games || []); }
-      games = games.filter(g => g.rules === 'chess' && g.pgn).sort((a, b) => b.end_time - a.end_time).slice(0, 40);
-      this.fetched = games.map(g => {
-        const color = g.white.username.toLowerCase() === u ? 'w' : 'b';
-        const me = color === 'w' ? g.white : g.black, op = color === 'w' ? g.black : g.white;
-        const res = me.result === 'win' ? 'win' : ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(me.result) ? 'draw' : 'loss';
-        return { id: 'cc:' + g.url.split('/').pop(), pgn: g.pgn, color, opp: op.username, oppRating: op.rating, myRating: me.rating, result: res, date: g.end_time * 1000, tc: g.time_class, url: g.url };
-      });
+      this.fetched = await this.gamesCC(u);
       const latest = this.fetched.find(g => g.tc === 'rapid') || this.fetched[0];
       if (latest) { Store.data.profile.currentRating = latest.myRating; Store.save(); }
       this.showFetched();
@@ -79,17 +93,8 @@ const Review = {
     const u = $('#rLI').value.trim(); if (!u) return;
     Store.data.profile.lichess = u; Store.save();
     $('#rFetched').innerHTML = '<p class="muted">Fetching…</p>';
-    try {
-      const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=40&pgnInJson=true&clocks=true`, { headers: { Accept: 'application/x-ndjson' } });
-      const txt = await r.text();
-      this.fetched = txt.trim().split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(g => g.variant === 'standard').map(g => {
-        const color = g.players.white.user && g.players.white.user.name.toLowerCase() === u.toLowerCase() ? 'w' : 'b';
-        const op = color === 'w' ? g.players.black : g.players.white;
-        const res = !g.winner ? 'draw' : (g.winner === (color === 'w' ? 'white' : 'black') ? 'win' : 'loss');
-        return { id: 'li:' + g.id, pgn: g.pgn, color, opp: op.user ? op.user.name : 'AI', oppRating: op.rating, result: res, date: g.createdAt, tc: g.speed, url: 'https://lichess.org/' + g.id };
-      });
-      this.showFetched();
-    } catch (e) { $('#rFetched').innerHTML = '<p class="bad">Could not fetch games.</p>'; }
+    try { this.fetched = await this.gamesLI(u); this.showFetched(); }
+    catch (e) { $('#rFetched').innerHTML = '<p class="bad">Could not fetch games.</p>'; }
   },
   showFetched() {
     const el = $('#rFetched'); if (!el) return; el.innerHTML = '';
@@ -145,7 +150,8 @@ const Review = {
       const t = new Chess(fens[i]);
       if (t.isCheckmate()) { evals.push(t.turn() === 'w' ? -10000 : 10000); bests.push(null); continue; }
       if (t.isDraw()) { evals.push(0); bests.push(null); continue; }
-      const r = await Engine.analyse(fens[i], { depth });
+      if (g.background && window.AutoImport) await AutoImport.waitTurn();
+      const r = await Engine.analyse(fens[i], { depth: g.background ? Math.min(depth, 12) : depth });
       if (!r) throw new Error('engine');
       evals.push(t.turn() === 'w' ? r.score : -r.score); bests.push(r.best);
     }

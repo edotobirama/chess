@@ -561,3 +561,45 @@ div.pl-tile { cursor: default; }
 .tm-col { position: relative; width: 18px; height: 60px; background: var(--raised); border-radius: 4px; display: flex; align-items: flex-end; overflow: visible; }
 .tm-col i { display: block; width: 100%; background: var(--brass); border-radius: 4px; } .tm-col i.over { background: var(--bad); }
 .tm-col em { position: absolute; left: -3px; right: -3px; height: 0; border-top: 1px dashed var(--faint); }
+/* opponent prep sheet */
+.pl-prep { border-color: var(--brass); }
+.pl-line-prep { border: 1px solid var(--line-soft); border-radius: var(--radius-s); padding: 10px 12px; margin: 8px 0; }
+.pl-line-prep .mono { margin: 4px 0; overflow-wrap: anywhere; }
+.pl-line-prep p { margin: 4px 0; }
+.pl-prep h4 { margin: 12px 0 4px; }
+@media print {
+  body.printing-prep #side, body.printing-prep .mtop, body.printing-prep .tabbar, body.printing-prep .pagehead, body.printing-prep .noprint { display: none !important; }
+  body.printing-prep main > *:not(.printme) { display: none !important; }
+  body.printing-prep .pl-prep { border: 0; box-shadow: none; background: #fff; color: #000; }
+  body.printing-prep .shell { display: block; }
+}
+
+/* ===================== board vision ===================== */
+.vis-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.vis-card { display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer; color: var(--text); font: inherit; margin: 0; }
+.vis-card b { font: 700 20px var(--display); } .vis-card:hover { border-color: var(--brass); }
+.vis { max-width: 560px; margin: 0 auto; }
+.vis-top { margin-bottom: 8px; } .vis-stats { display: flex; gap: 12px; font-weight: 600; } .vis-time { color: var(--brass); min-width: 36px; text-align: right; }
+.vis-q { font: 700 44px/1.1 var(--display); text-align: center; min-height: 52px; margin: 4px 0 10px; }
+.vis-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, calc(100dvh - 250px)); min-width: 260px; aspect-ratio: 1; margin: 0 auto; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); touch-action: manipulation; }
+.vsq { border: 0; padding: 0; margin: 0; cursor: pointer; position: relative; display: grid; place-items: center; }
+.vsq.l { background: var(--light); } .vsq.d { background: var(--dark); }
+.vsq.lit { box-shadow: inset 0 0 0 5px var(--brass); background: var(--hl-l); }
+.vsq.ok { background: var(--good) !important; } .vsq.no { background: var(--bad) !important; }
+.vsq.hit::after { content: ''; width: 34%; height: 34%; border-radius: 50%; background: var(--good); opacity: .85; }
+.vsq.home img { width: 88%; height: 88%; pointer-events: none; }
+.vis-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px auto 0; max-width: 480px; } .vis-opts .btn { justify-content: center; font-size: 20px; padding: 12px 0; }
+.vis-opts.two { grid-template-columns: 1fr 1fr; } .vis-opts.two .btn { font-size: 22px; padding: 28px 0; }
+.vis-light { background: var(--light) !important; color: #222 !important; } .vis-dark { background: var(--dark) !important; color: #fff !important; }
+.vis-opts .btn.ok { outline: 3px solid var(--good); } .vis-opts .btn.no { outline: 3px solid var(--bad); }
+.vis-end { text-align: center; margin-top: 12px; }
+@media (max-width: 980px) and (orientation: landscape) and (max-height: 520px) {
+  .vis { max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "stage top" "stage q" "stage end"; column-gap: 16px; align-items: start; }
+  .vis-top { grid-area: top; } .vis-q { grid-area: q; font-size: 26px; min-height: 0; text-align: left; } .vis-q.long { font-size: 18px; }
+  #vStage { grid-area: stage; display: flex; gap: 10px; align-items: flex-start; } #vEnd { grid-area: end; }
+  .vis-board { width: calc(100dvh - 150px); min-width: 180px; margin: 0; }
+  #vStage .vis-opts { grid-template-columns: 1fr 1fr; margin: 0; width: 170px; } #vStage .vis-opts.two { width: 220px; }
+}
+.vis-q.long { font-size: 24px; line-height: 1.25; }
+.oblevel { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; } .oblevel button { white-space: normal; line-height: 1.2; padding: 8px 4px; }
+@media (max-width: 560px) { .oblevel { grid-template-columns: 1fr 1fr; } }

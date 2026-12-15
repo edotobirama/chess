@@ -13,7 +13,7 @@ const Play = {
           h('p', { class: 'small muted' }, 'Use this to: play out positions from your games and puzzles, practise converting won endgames, or test opening ideas. For real improvement, play LONG games (15+10 or slower) on chess.com or Lichess, then review them in My games.'),
           h('div', { class: 'row gap wrap' },
             h('label', {}, 'Engine strength ', h('select', { id: 'pElo', onchange: e => this.elo = +e.target.value },
-              ...[1400, 1600, 1800, 1900, 2000, 2200, 2400, 2700, 3190].map(v => h('option', { value: v, selected: v === this.elo }, v === 3190 ? 'Max' : v)))),
+              ...[600, 800, 1000, 1200, 1400, 1600, 1800, 1900, 2000, 2200, 2400, 2700, 3190].map(v => h('option', { value: v, selected: v === this.elo }, v === 3190 ? 'Max' : v < 1320 ? '~' + v : v)))),
             h('label', {}, 'I play ', h('select', { onchange: e => { this.color = e.target.value; this.board.flip(this.color); this.board.movable = this.color; this.maybeEngine(); } },
               h('option', { value: 'w', selected: this.color === 'w' }, 'White'), h('option', { value: 'b', selected: this.color === 'b' }, 'Black')))),
           h('div', { id: 'pStatus' }),
@@ -36,7 +36,9 @@ const Play = {
     const c = this.board.chess;
     if (c.isGameOver() || c.turn() === this.color || this.thinking) return;
     this.thinking = true; $('#pStatus').innerHTML = '<p class="muted">Stockfish is thinking…</p>';
-    const r = await Engine.analyse(c.fen(), { movetime: 700, elo: this.elo >= 3190 ? null : this.elo });
+    // below 1320 Stockfish's Elo limit stops, so the weakest levels use its Skill Level instead
+    const weak = { 600: 0, 800: 2, 1000: 4, 1200: 7 }[this.elo];
+    const r = await Engine.analyse(c.fen(), weak != null ? { movetime: 250, skill: weak } : { movetime: 700, elo: this.elo >= 3190 ? null : this.elo });
     this.thinking = false;
     if (r && r.best && App.page === 'play') { this.board.play(uciToMove(r.best)); this.upd(); }
   },

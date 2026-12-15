@@ -64,7 +64,7 @@ const Player = {
         const how = res === 1 ? op.result : res === 0 ? me.result : me.result;
         const sans = Scout.sans(g.pgn || ''), plies = sans.length;
         const eco = (g.eco || '').split('/openings/')[1] || '';
-        games.push({ t: (g.end_time || 0) * 1000, tc: g.time_class, rated: g.rated !== false, color, res, how: this.howCC(how, res), plies,
+        games.push({ t: (g.end_time || 0) * 1000, tc: g.time_class, rated: g.rated !== false, color, res, how: this.howCC(how, res), plies, sans: sans.slice(0, 12),
           my: me.rating, opp: op.rating, acc: g.accuracies ? g.accuracies[color === 'w' ? 'white' : 'black'] : null,
           opening: this.nameFromMoves(sans) || (eco ? decodeURIComponent(eco).replace(/-/g, ' ').replace(/\s+\d+\..*$/, '').trim() : null) });
       }
@@ -94,7 +94,7 @@ const Player = {
       const me = g.players[color === 'w' ? 'white' : 'black'], op = g.players[color === 'w' ? 'black' : 'white'];
       const res = !g.winner ? 0.5 : g.winner === (color === 'w' ? 'white' : 'black') ? 1 : 0;
       const sans = (g.moves || '').split(' ').filter(Boolean);
-      games.push({ t: g.lastMoveAt || g.createdAt, tc: g.speed === 'correspondence' ? 'daily' : g.speed, rated: g.rated, color, res, how: this.howLI(g.status, res), plies: sans.length,
+      games.push({ t: g.lastMoveAt || g.createdAt, tc: g.speed === 'correspondence' ? 'daily' : g.speed, rated: g.rated, color, res, how: this.howLI(g.status, res), plies: sans.length, sans: sans.slice(0, 12),
         my: me.rating, opp: op.rating, acc: me.analysis && me.analysis.accuracy != null ? me.analysis.accuracy : null, opening: this.nameFromMoves(sans) || (g.opening ? g.opening.name : null) });
     }
     const ratings = [];
@@ -154,7 +154,15 @@ const Player = {
     const topSet = new Set(top.map(o => o.c + o.name));
     report.topOpen = wdl(G.filter(g => topSet.has(g.color + fam(g.opening))));
     report.axes = this.axes(report);
+    report.trees = { w: this.tree(G.filter(g => g.color === 'w')), b: this.tree(G.filter(g => g.color === 'b')) };
     return report;
+  },
+  // their opening tree: {n games, p points (theirs), k: {san: node}}, only moves seen 2+ times, 12 plies deep
+  tree(games) {
+    const root = { n: 0, p: 0, k: {} };
+    for (const g of games) { let nd = root; nd.n++; nd.p += g.res; for (const m of (g.sans || []).slice(0, 12)) { nd = nd.k[m] ||= { n: 0, p: 0, k: {} }; nd.n++; nd.p += g.res; } }
+    const prune = nd => { for (const [m, c] of Object.entries(nd.k)) { if (c.n < 2) delete nd.k[m]; else prune(c); } return nd; };
+    return prune(root);
   },
   // the spider: each axis 0-100, 50 = even results. An axis without enough games is left out.
   axes(r) {
@@ -191,6 +199,7 @@ const Player = {
       h('small', {}, this.tcName(x.tc)), h('b', {}, x.now + (x.prov ? '?' : '')), h('small', {}, x.best ? T('best') + ' ' + x.best : x.games + ' ' + T('games')))),
       r.puzzle ? h('div', { class: 'pl-tile' }, h('small', {}, r.puzzleLabel), h('b', {}, r.puzzle), h('small', {}, T('tactics'))) : ''));
     if (!r.n) return root.append(h('div', { class: 'card muted' }, T('No rated games in this period, so there is nothing to analyse yet. Choose a longer period.')));
+    root.append(this.prepCard(r));
     // spider + its table
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, T('Strengths and weaknesses')),
@@ -222,6 +231,103 @@ const Player = {
       h('button', { class: 'btn', onclick: () => { Scout.data = null; App.go('scout'); setTimeout(() => { const s = $('#scSrc'), u = $('#scUser'); if (s && u) { s.value = r.src; u.value = r.user; Scout.load(); } }, 50); } }, '🔭 ' + T('Opening tree of this player')),
       mine ? h('button', { class: 'btn', onclick: () => App.go('review') }, '🔍 ' + T('Analyse my games with Stockfish')) : '',
       !mine ? h('button', { class: 'btn', onclick: () => { const P = Store.data.profile; if (r.src === 'li') P.lichess = r.user; else P.chesscom = r.user; Store.save(); toast(T('Saved as your username')); App.go('player'); } }, T('This is me')) : ''));
+  },
+  /* ---------------- opponent prep sheet ---------------- */
+  prepSide: 'w',
+  prepCard(r) {
+    const card = h('section', { class: 'card pl-prep printme', id: 'plPrep' });
+    const side = this.prepSide;
+    card.append(h('div', { class: 'row between wrap' },
+      h('h3', { style: 'margin:0' }, '🎯 ' + T('Prepare for a game against') + ' ' + r.user),
+      h('div', { class: 'row gap wrap noprint' },
+        h('div', { class: 'seg', style: 'margin:0' }, ...[['w', '♔ ' + T('I play White')], ['b', '♚ ' + T('I play Black')]].map(([k, l]) => h('button', { class: side === k ? 'on' : '', onclick: () => { this.prepSide = k; const old = $('#plPrep'); old.replaceWith(this.prepCard(r)); } }, l))),
+        h('button', { class: 'btn tiny', onclick: () => { document.body.classList.add('printing-prep'); window.print(); setTimeout(() => document.body.classList.remove('printing-prep'), 500); } }, '🖨 ' + T('Print')))));
+    if (!r.trees) { card.append(h('p', { class: 'muted small' }, T('Analyse this player again to get the prep sheet.'))); return card; }
+    const them = side === 'w' ? 'b' : 'w', root = r.trees[them];
+    if (!root || root.n < 3) { card.append(h('p', { class: 'muted small' }, `${r.user} ${T('has played too few games as')} ${T(them === 'w' ? 'White' : 'Black')} ${T('in this period. Try a longer period.')}`)); return card; }
+    const lines = this.prepLines(root, side);
+    card.append(h('p', { class: 'small muted' }, `${T('From')} ${root.n} ${T('of their games as')} ${T(them === 'w' ? 'White' : 'Black')}. ${T('Most likely lines first: at their moves the line follows what they play most; at your moves it follows your repertoire.')}`));
+    lines.forEach((L, i) => card.append(this.prepLine(L, i, side)));
+    if (!lines.length) card.append(h('p', { class: 'muted small' }, T('No line repeats often enough to predict yet.')));
+    // where to steer, what to avoid
+    const ops = (r.openings[them] || []).filter(o => o.n >= 4);
+    const weak = ops.filter(o => o.s < 50).sort((a, b) => a.s - b.s).slice(0, 3), strong = ops.filter(o => o.s >= 65).sort((a, b) => b.s - a.s).slice(0, 3);
+    card.append(h('div', { class: 'grid2' },
+      h('div', {}, h('h4', {}, '▼ ' + T('Their weakest openings (steer here)')), weak.length ? h('ul', { class: 'small' }, ...weak.map(o => h('li', {}, `${o.name}: ${o.s}% ${T('in')} ${o.n} ${T('games')}`))) : h('p', { class: 'small muted' }, T('No clear weak spot.'))),
+      h('div', {}, h('h4', {}, '▲ ' + T('Their best openings (careful)')), strong.length ? h('ul', { class: 'small' }, ...strong.map(o => h('li', {}, `${o.name}: ${o.s}% ${T('in')} ${o.n} ${T('games')}`))) : h('p', { class: 'small muted' }, T('Nothing stands out.')))));
+    card.append(h('h4', {}, T('How to play against them')), h('ul', { class: 'small' }, ...this.styleTips(r).map(t => h('li', {}, t))));
+    return card;
+  },
+  // likely lines: their most played move at their turns, your repertoire (or the most common move) at yours
+  prepLines(root, side) {
+    const mine = Openings.all().filter(l => l.side === side);
+    const myMove = (path) => { const c = mine.filter(l => l.moves.length > path.length && path.every((m, i) => l.moves[i] === m)); return c.length ? c[0].moves[path.length] : null; };
+    const theirTurn = d => (d % 2 === 0) === (side === 'b');
+    // at their moves: their most played move, if they choose it 30%+ of the time from there; at yours: your repertoire move,
+    // or the most common reply. A line ends when fewer than 4% of their games are still in it.
+    const keep = n => n >= 3 && n >= root.n * 0.04;
+    const walk = (node, path, pct = []) => {
+      pct = pct.slice();
+      while (path.length < 12) {
+        const kids = Object.entries(node.k).sort((a, b) => b[1].n - a[1].n); if (!kids.length) break;
+        let pick = null; const theirs = theirTurn(path.length);
+        if (theirs) pick = kids[0][1].n >= node.n * 0.3 ? kids[0] : null;
+        else { const mm = myMove(path); pick = mm ? (node.k[mm] ? [mm, node.k[mm]] : null) : kids[0]; }
+        if (!pick || !keep(pick[1].n)) break;
+        pct[path.length] = theirs ? Math.round(100 * pick[1].n / node.n) : null;
+        path.push(pick[0]); node = pick[1];
+      }
+      return { moves: path.slice(), node, pct };
+    };
+    const out = [];
+    const main = walk(root, []); if (main.moves.length) out.push(main);
+    // branches: their other common choices (20%+ from that position) in the first moves
+    let node = root; const path = [];
+    for (let d = 0; d < Math.min(8, main.moves.length) && out.length < 5; d++) {
+      if (theirTurn(d)) {
+        const kids = Object.entries(node.k).sort((a, b) => b[1].n - a[1].n);
+        for (const [m, c] of kids) if (m !== main.moves[d] && c.n >= node.n * 0.12 && keep(c.n) && out.length < 5) { const pc = main.pct.slice(0, d); pc[d] = Math.round(100 * c.n / node.n); out.push(walk(c, path.concat([m]), pc)); }
+      }
+      node = node.k[main.moves[d]]; path.push(main.moves[d]); if (!node) break;
+    }
+    return out.map(L => ({ ...L, share: Math.round(100 * L.node.n / root.n), score: Math.round(100 * L.node.p / L.node.n), cover: this.coverage(L.moves, side, mine) }));
+  },
+  coverage(moves, side, mine) {
+    const common = l => { let i = 0; while (i < moves.length && i < l.moves.length && l.moves[i] === moves[i]) i++; return i; };
+    let best = null, k = 0; for (const l of mine) { const c = common(l); if (c > k) { k = c; best = l; } }
+    if (best && (k >= moves.length || k >= best.moves.length)) return { kind: 'full', line: best, k };
+    let sug = null, ks = 0;
+    for (const c of Openings.courses().filter(c => c.side === side)) for (const l of c.lines) { const n = common(l); if (n > ks) { ks = n; sug = Openings.shape(c, l); } }
+    return { kind: best && k >= 2 ? 'part' : 'none', line: best, k, sug: ks >= Math.min(4, moves.length) && (!best || ks > k) ? sug : null, ks };
+  },
+  prepLine(L, i, side) {
+    const c = new Chess(); let nm = null; for (const m of L.moves) { try { c.move(m); } catch (e) { break; } const x = window.OPENINGS && OPENINGS[c.fen().split(' ').slice(0, 4).join(' ')]; if (x) nm = x[1]; }
+    const cv = L.cover, theirScore = L.score;
+    // their moves carry how often they choose them from that position: 1.e4 (46%)
+    const pgn = L.moves.map((m, k) => (k % 2 === 0 ? (k / 2 + 1) + '.' : (k === 0 ? '1...' : '')) + m + (L.pct && L.pct[k] != null ? ` (${L.pct[k]}%)` : '')).join(' ');
+    const covTxt = cv.kind === 'full' ? h('p', { class: 'small good' }, '✓ ' + T('Your repertoire covers this') + ': ', h('b', {}, cv.line.name))
+      : cv.kind === 'part' ? h('p', { class: 'small warn' }, `⚠ ${T('Your repertoire covers it until move')} ${Math.floor(cv.k / 2) + 1} (${cv.line.name}), ${T('then they leave it.')}`)
+      : h('p', { class: 'small bad' }, '✗ ' + T('Not in your repertoire.'));
+    return h('div', { class: 'pl-line-prep' },
+      h('div', { class: 'row between wrap' }, h('b', {}, `${i + 1}. ${nm || T('Line')} `), h('span', { class: 'small muted' }, `${L.share}% ${T('of their games reach the end of this line')} · ${T('they score')} ${theirScore}%`)),
+      h('div', { class: 'mono small' }, pgn), covTxt,
+      h('div', { class: 'row gap wrap noprint' },
+        cv.line && cv.kind !== 'none' ? h('button', { class: 'btn tiny primary', onclick: () => Openings.startQueue([cv.line], 'drill') }, '🎯 ' + T('Drill my line')) : '',
+        cv.sug ? h('button', { class: 'btn tiny', onclick: () => Openings.startQueue([cv.sug], 'study') }, '📖 ' + T('Study') + ': ' + cv.sug.name) : '',
+        h('button', { class: 'btn tiny', onclick: () => App.go('explorer', { fen: c.fen() }) }, T('Open in Explorer'))));
+  },
+  styleTips(r) {
+    const t = [], pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+    const tl = pct(r.timeLosses, r.n); if (tl >= 8) t.push(`${T('They lose')} ${tl}% ${T('of their games on time: keep the position complicated and the clock running.')}`);
+    if (r.phases.long.n >= 5 && r.phases.long.s < 45) t.push(`${T('They score only')} ${r.phases.long.s}% ${T('in long games: trade pieces and head for an endgame.')}`);
+    if (r.phases.long.n >= 5 && r.phases.long.s >= 60) t.push(`${T('They are strong in long games')} (${r.phases.long.s}%): ${T('look for chances in the middlegame instead of simplifying.')}`);
+    if (r.phases.short.n >= 5 && r.phases.short.s >= 65) t.push(`${T('Many quick wins')} (${r.phases.short.s}% ${T('in games of 25 moves or less')}): ${T('watch for early tactics and king safety.')}`);
+    if (r.vsStronger.n >= 5 && r.vsStronger.s < 30) t.push(T('They struggle against stronger players: play actively and set problems.'));
+    const L = r.ends.loss || {}; const nl = r.all.l || 0;
+    if (nl >= 5 && pct(L.resign || 0, nl) >= 70) t.push(T('They resign quickly once worse: a clear advantage is usually enough.'));
+    if (r.acc != null && r.accN >= 5) t.push(`${T('Their average accuracy is')} ${r.acc}%.`);
+    if (!t.length) t.push(T('No clear pattern: play your normal game and stay solid.'));
+    return t;
   },
   bar(pct) { return h('span', { class: 'pl-bar' }, h('i', { style: `width:${Math.max(2, Math.min(100, pct))}%` })); },
   wdlRow(label, o) {

@@ -1,7 +1,16 @@
 /* Dashboard, training plan, roadmap, library, settings, router */
 'use strict';
 const STAGES = [
-  { from: 0, to: 2000, name: 'Stage 1 · 1800 → 2000: stop giving things away', goals: [
+  { from: 0, to: 1000, name: 'Beginner stage A · up to 1000: learn what wins games', goals: [
+    ['basics', 8, 'All 8 Chess basics lessons watched'], ['tactics', 800, 'Puzzle rating 800+'], ['vision', 15, 'Score 15+ in Find the square'], ['gamesAnalysed', 3, '3 of your own games analysed']],
+    focus: 'Learn the basic checkmates, never leave a piece hanging, and solve easy puzzles every day. Play slow games (15+10 or longer) so you have time to check every move.' },
+  { from: 1000, to: 1400, name: 'Beginner stage B · 1000 → 1400: stop giving pieces away', goals: [
+    ['tactics', 1200, 'Puzzle rating 1200+'], ['blunderRate', 2.5, 'Under 2.5 blunders per game (last 10)'], ['gamesAnalysed', 10, '10 of your games analysed'], ['linesLearned', 3, '3 opening lines learned']],
+    focus: 'The three-question routine before every move (what is threatened, checks-captures-threats, is anything undefended). Forks and pins in Tactics. One simple opening for White and one for Black.' },
+  { from: 1400, to: 1800, name: 'Stage C · 1400 → 1800: tactics, plans and endgames', goals: [
+    ['tactics', 1600, 'Puzzle rating 1600+'], ['endLevel', 1, 'All Level 1 endgames mastered'], ['linesLearned', 10, '10 repertoire lines learned'], ['gamesAnalysed', 25, '25 games analysed'], ['blunderRate', 1.5, 'Under 1.5 blunders per game']],
+    focus: 'Daily tactics, the basic endgames, and a small repertoire you understand. Start reviewing every game: your own mistakes are the best lessons.' },
+  { from: 1800, to: 2000, name: 'Stage 1 · 1800 → 2000: stop giving things away', goals: [
     ['tactics', 1900, 'Puzzle rating 1900+'], ['endLevel', 1, 'All Level 1 endgames mastered'], ['linesLearned', 20, '20 repertoire lines learned'], ['gamesAnalysed', 20, '20 of your own games analysed'], ['blunderRate', 1.0, 'Under 1 blunder per game (last 10)']],
     focus: 'Blunder-checking (CCT before every move), tactics volume, basic endgames, and a stable repertoire. Most 1800s lose because of tactics, not strategy.' },
   { from: 2000, to: 2200, name: 'Stage 2 · 2000 → 2200: calculation and technique', goals: [
@@ -23,7 +32,9 @@ function progressMetrics() {
   const A = Object.values(D.games.analyzed).sort((a, b) => b.date - a.date);
   const last = A.slice(0, 10);
   const blunderRate = last.length ? last.reduce((s, g) => s + g.counts.blunder, 0) / last.length : null;
-  return { tactics: D.tactics.rating, linesLearned, endLevel, gamesAnalysed: A.length, blunderRate };
+  const basics = (window.BEGINNER_LESSONS || []).filter(l => (D.lessons || {})['c-' + l.id]).length;
+  const vision = Math.max(0, ...Object.entries((D.vision || {}).best || {}).filter(([k]) => k.startsWith('find')).map(([, v]) => v));
+  return { tactics: D.tactics.rating, linesLearned, endLevel, gamesAnalysed: A.length, blunderRate, basics, vision };
 }
 function goalMet(m, [k, v]) { return k === 'blunderRate' ? (m[k] != null && m[k] < v && m.gamesAnalysed >= 10) : m[k] >= v; }
 function dailyPlan() {
@@ -39,6 +50,7 @@ function dailyPlan() {
     { key: 'lessons', target: 1, label: 'Watch 1 lesson or read 1 book section (Lessons / Books)', go: () => App.go('lessons'), mins: Math.round(10 * scale) },
     { key: 'gamesAnalysed', target: 1, label: 'Play 1 long game (15+10 or slower), then analyse it in My games', go: () => App.go('review'), mins: Math.round(15 * scale), daily: mins >= 45 }
   ].filter(t => t.daily !== false);
+  if (Track.on()) tasks.splice(1, 1, { key: 'vision', target: 2, label: 'Play 2 board-vision games (squares, colours, piece reach)', go: () => { Vision.mode = null; App.go('vision'); }, mins: 5 });
   return tasks.map(t => ({ ...t, done: Math.min(L[t.key] || 0, t.target) }));
 }
 function streak() { return Streak.current(); }
@@ -116,7 +128,7 @@ const Dashboard = {
       h('button', { type: 'button', class: D.m === v ? 'on' : '', role: 'radio', 'aria-checked': String(D.m === v), onclick: e => { D.m = v; $$('.obmins button').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); e.currentTarget.classList.add('on'); e.currentTarget.setAttribute('aria-checked', 'true'); } }, String(v))));
     const go = () => {
       P.name = (D.name || '').trim() || 'Player'; P.chesscom = (D.cc || '').trim(); P.currentRating = P.startRating = +D.r || 1800; P.goal = +D.g || 2200; P.minutes = +D.m || 60;
-      Store.data.tactics.rating = Math.max(1200, P.currentRating - 200); this._draft = null; Store.save(true); Shell.build(); App.go('dashboard');
+      Store.data.tactics.rating = Math.max(400, P.currentRating - 200); Track.apply(); this._draft = null; Store.save(true); Shell.build(); App.go('dashboard');
     };
     return h('div', { class: 'onboard' },
       h('section', { class: 'card obform' },
@@ -124,6 +136,8 @@ const Dashboard = {
         h('p', { class: 'muted' }, T('Four quick answers and you get a daily plan built around your level and time.')),
         field('Your name', keep('name', h('input', { id: 'oName', placeholder: T('e.g. Rahul'), value: D.name, autocomplete: 'given-name' }))),
         field('chess.com username', keep('cc', h('input', { id: 'oCC', placeholder: 'username', value: D.cc, autocomplete: 'off' })), '(optional)'),
+        h('div', { class: 'obf' }, h('span', { class: 'obl' }, T('Your level'), h('small', {}, ' ' + T('(sets your rating; change it below if you know it)'))),
+          h('div', { class: 'seg oblevel' }, ...[[600, 'New to chess'], [1100, 'Beginner'], [1500, 'Club player'], [1900, 'Strong']].map(([v, l]) => h('button', { type: 'button', class: +D.r === v ? 'on' : '', onclick: ev => { D.r = v; D.g = v < 1000 ? 1200 : v < 1400 ? 1500 : v < 1800 ? 1900 : 2200; const r = $('#oR'), g = $('#oG'); if (r) r.value = D.r; if (g) g.value = D.g; $$('.oblevel button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); } }, T(l))))),
         h('div', { class: 'obrow' },
           field('Current rating', keep('r', h('input', { id: 'oR', type: 'number', inputmode: 'numeric', value: D.r }))),
           field('Goal rating', keep('g', h('input', { id: 'oG', type: 'number', inputmode: 'numeric', value: D.g })))),
@@ -354,7 +368,7 @@ const HomeAnalyst = {
 
 const Roadmap = {
   render(root) {
-    root.append(h('div', { class: 'card' }, h('h2', {}, 'Roadmap: from 1800 to master'),
+    root.append(h('div', { class: 'card' }, h('h2', {}, 'Roadmap: from beginner to master'),
       h('p', {}, 'Be honest with yourself: becoming a master as an adult takes years of steady, deliberate work. It\'s possible, and the path is clear. Every stage has measurable goals; the dashboard tracks them for you.'),
       ...STAGES.map(s => h('div', { class: 'stage' }, h('h3', {}, s.name), h('p', {}, s.focus), h('ul', {}, ...s.goals.map(g => h('li', {}, g[2])))))),
       h('div', { class: 'card' }, h('h3', {}, 'Weekly rhythm (60 min/day example)'),
@@ -410,7 +424,7 @@ const Settings = {
       h('div', {},
         sec('Profile', 'Your plan and goals are built from these.', h('div', { class: 'form' },
           field('Name', h('input', { value: P.name, onchange: e => { P.name = e.target.value; Store.save(); } })),
-          field('Current rating', h('input', { type: 'number', value: P.currentRating, style: 'width:110px', onchange: e => { P.currentRating = +e.target.value; Store.save(); } })),
+          field('Current rating', h('input', { type: 'number', value: P.currentRating, style: 'width:110px', onchange: e => { P.currentRating = +e.target.value; Track.apply(); Store.save(); } })),
           field('Goal rating', h('input', { type: 'number', value: P.goal, style: 'width:110px', onchange: e => { P.goal = +e.target.value; Store.save(); } })),
           field('Minutes per day', sel(P.minutes, [30, 45, 60, 90, 120, 180].map(v => [v, String(v)]), v => { P.minutes = +v; Store.save(); })),
           field('chess.com username', h('input', { value: P.chesscom || '', onchange: e => { P.chesscom = e.target.value.trim(); Store.save(); } })),
@@ -441,7 +455,7 @@ const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue
 const App = {
   page: 'dashboard',
   get pages() {
-    return { dashboard: Dashboard, queue: Queue, achievements: Achievements, roadmap: Roadmap, tactics: Tactics, calc: Calc, rush: Rush, guess: Guess, endgames: Endgames,
+    return { dashboard: Dashboard, queue: Queue, achievements: Achievements, roadmap: Roadmap, tactics: Tactics, calc: Calc, vision: Vision, rush: Rush, guess: Guess, endgames: Endgames,
       lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, review: Review, player: Player, scout: Scout, play: Play, coach: Coach, library: Library, settings: Settings };
   },
   resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings') Openings.view = 'list'; if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
@@ -468,7 +482,7 @@ const App = {
     // the page header already shows the title: drop a duplicate first heading
     const label = (PAGE[page] ? T(PAGE[page].label) : '').toLowerCase();
     const first = root.querySelector('h2');
-    const DUP = ['endgame academy', 'opening repertoire', 'calculation trainer', 'play  analyse', 'play & analyse', 'roadmap from 1800 to master', 'free library', 'my games the most important training there is', 'scout & my repertoire', 'due today', 'coach', 'achievements', 'lessons', 'guess the move', 'puzzle rush'];
+    const DUP = ['endgame academy', 'opening repertoire', 'calculation trainer', 'play  analyse', 'play & analyse', 'roadmap from 1800 to master', 'roadmap from beginner to master', 'free library', 'my games the most important training there is', 'scout & my repertoire', 'due today', 'coach', 'achievements', 'lessons', 'guess the move', 'puzzle rush'];
     if (first && DUP.includes(first.textContent.replace(/[^\p{L}\p{N}& ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase())) { const card = first.parentElement; first.remove(); if (card && card.classList.contains('card') && !card.textContent.trim()) card.remove(); }
     else if (first && label) { const t = first.textContent.replace(/[^\p{L}\p{N}& ]/gu, '').trim().toLowerCase(); if (t === label || label.includes(t) && t.length > 3) { const card = first.parentElement; first.remove(); if (card && card.classList.contains('card') && !card.textContent.trim()) card.remove(); } }
     window.scrollTo(0, 0);
@@ -482,7 +496,7 @@ const App = {
     Shell.build();
     Store.listeners.push(() => Shell.update());
     setTimeout(() => Streak.remind(), 4000); setInterval(() => { Streak.settle(); Streak.remind(); }, 600000);
-    DayTimer.init();
+    DayTimer.init(); AutoImport.init(); Track.apply();
     Cloud.init(); // reads a saved or just-returned session before its first network call, so the gate below sees it
     const p = location.hash.slice(1).split('&')[0];
     this.go(this.pages[p] ? p : 'dashboard');

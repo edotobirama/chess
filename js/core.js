@@ -134,9 +134,15 @@ const SRS = {
 
 /* ---------------- Lazy loading of big data files ---------------- */
 const Lazy = {
-  files: { puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_lasker: 'data/book_lasker.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_el: 'data/book_el.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
+  files: { puzzles_easy: 'data/puzzles_easy.js', puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_lasker: 'data/book_lasker.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_el: 'data/book_el.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
   done: {}, pending: {},
   need(names) {
+    if (names.includes('puzzles') && !this.done.puzzles) return Promise.all([this.need(['puzzles_easy']), this.load(names)]).then(r => { this.mergePuzzles(); return r[1]; });
+    return this.load(names);
+  },
+  // beginner puzzles (400-1299) go in front of the main set, so the list stays sorted by rating
+  mergePuzzles() { if (window.PUZZLES && window.PUZZLES_EASY && !window.PUZZLES._easy) { window.PUZZLES = PUZZLES_EASY.concat(PUZZLES); PUZZLES._easy = true; if (window.Tactics) Tactics.byId = null; } },
+  load(names) {
     return Promise.all(names.map(n => {
       if (this.done[n]) return true;
       if (this.pending[n]) return this.pending[n];
@@ -366,7 +372,7 @@ const Engine = {
   },
   post(s) { this.w && this.w.postMessage(s); },
   /* analyse: returns {score (cp, from side to move), mate, best, pv, lines[]} */
-  analyse(fen, { depth = 12, movetime = null, multipv = 1, elo = null } = {}) {
+  analyse(fen, { depth = 12, movetime = null, multipv = 1, elo = null, skill = null } = {}) {
     this.init();
     const job = () => new Promise(resolve => {
       if (this.failed) return resolve(null);
@@ -390,6 +396,7 @@ const Engine = {
       this.post('ucinewgame');
       if (elo) { this.post('setoption name UCI_LimitStrength value true'); this.post('setoption name UCI_Elo value ' + Math.max(1320, Math.min(3190, elo))); }
       else this.post('setoption name UCI_LimitStrength value false');
+      this.post('setoption name Skill Level value ' + (skill == null ? 20 : skill));
       this.post('setoption name MultiPV value ' + multipv);
       this.post('position fen ' + fen);
       this.post(movetime ? 'go movetime ' + movetime : 'go depth ' + depth);
