@@ -48,6 +48,14 @@ const Player = {
       prog(/404|not found/i.test(e.message) ? T('That username does not exist on this site.') : T('Could not download the data. Check the username and your internet connection.'));
     } finally { this.loading = false; }
   },
+  // a report saved by an older version: rebuild it once in the background, then redraw
+  async refresh(r) {
+    if (this._upd || !navigator.onLine || this.loading) return;
+    this._upd = r.key;
+    try { const rep = await this.build(r.src, r.user); if (this.rep && this.rep.key === rep.key) { this.rep = rep; if (App.page === 'player') App.go('player'); } }
+    catch (e) { console.warn('player refresh', e); }
+    finally { this._upd = null; }
+  },
   // build and save a report without touching the page (used for your own report on Home)
   async build(src, user, months = 3) {
     await Lazy.need(['openings']);
@@ -244,10 +252,12 @@ const Player = {
     if (!r.n) return root.append(h('div', { class: 'card muted' }, T('No rated games in this period, so there is nothing to analyse yet. Choose a longer period.')));
     root.append(this.prepCard(r));
     // spider + its table
-    const sel = this.stc && r.axesBy && r.axesBy[this.stc] ? this.stc : null, AX = this.axesOf(r, sel);
+    // the rating tiles and the chart buttons choose the same time control
+    const sel = this.tc && r.axesBy && r.axesBy[this.tc] ? this.tc : null, AX = this.axesOf(r, sel);
+    if (!r.axesBy) this.refresh(r);
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, T('Strengths and weaknesses')),
-        this.spiderTabs(r, sel, t => { this.stc = t; App.go('player'); }),
+        r.axesBy ? this.spiderTabs(r, sel, t => { this.tc = t; App.go('player'); }) : h('p', { class: 'small muted', style: 'text-align:center' }, this._upd === r.key ? T('Updating the report for a chart per time control…') : ''),
         AX.length >= 3 ? this.spider(AX) : h('p', { class: 'muted small' }, T('Not enough games for the chart yet.')),
         h('p', { class: 'small muted' }, T('50 on every axis means even results. Estimated from game results, without an engine.'))),
       h('section', { class: 'card' }, h('h3', {}, T('What the chart is made of')),

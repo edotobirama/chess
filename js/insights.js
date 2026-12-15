@@ -54,7 +54,7 @@ const Insights = {
         h('button', { class: 'link small', onclick: () => { Player.rep = r; Player.tc = null; App.go('player'); } }, T('Full report') + ' →'),
         window.Invite && Cloud.user ? h('button', { class: 'link small', onclick: e => Invite.share(e.currentTarget) }, '👋 ' + T('Invite a friend')) : ''),
       h('div', { class: 'ins-grid' },
-        h('div', {}, Player.spiderTabs(r, sel, t => { this.tc = t; App.go('dashboard'); }),
+        h('div', {}, r.axesBy ? Player.spiderTabs(r, sel, t => { this.tc = t; App.go('dashboard'); }) : h('p', { class: 'small muted', style: 'text-align:center' }, T('Updating: a chart per time control is on the way…')),
           AX.length >= 3 ? Player.spider(AX) : h('p', { class: 'muted small' }, T('Play a few more rated games for the chart.'))),
         h('div', {},
           s.length >= 2 ? h('p', { class: 'small' }, h('b', { class: 'good' }, '▲ ' + T('Strongest') + ': '), T(s[0].label), ' · ', h('b', { class: 'bad' }, '▼ ' + T('Weakest') + ': '), T(s[s.length - 1].label)) : '',
