@@ -24,9 +24,10 @@ const Tactics = {
     const TS = Store.data.tactics;
     return Object.entries(TS.srs).filter(([id, c]) => SRS.isDue(c)).map(([id]) => id);
   },
-  dueMine() { return Store.data.games.myPuzzles.filter(p => SRS.isDue(p.card)); },
+  dueMine() { return Premium.locked('mine') ? [] : Store.data.games.myPuzzles.filter(p => SRS.isDue(p.card)); },
   pick() {
     const TS = Store.data.tactics; this.index();
+    if (window.Gate) Gate.guestPuzzle();
     if (this.forced) { const f = this.forced; this.forced = null; return f; }
     if (this.mode === 'repeat') {
       const due = this.dueRepeats();
@@ -52,6 +53,7 @@ const Tactics = {
   },
   render(root) {
     const TS = Store.data.tactics;
+    if (this.mode === 'mine' && !Premium.gate('mine')) this.mode = 'rated';
     const themeOpts = MOTIF_THEMES.map(t => h('option', { value: t, selected: this.theme === t }, THEME_NAMES[t] || t));
     root.append(h('div', { class: 'train' },
       h('div', { class: 'boardcol' }, h('div', { id: 'tBoard' })),
@@ -59,7 +61,7 @@ const Tactics = {
         h('div', { class: 'card' },
           h('div', { class: 'row between' }, h('h2', {}, 'Tactics'), h('div', { class: 'big' }, h('span', { class: 'muted small' }, 'Puzzle rating '), h('b', { id: 'tRating' }, Math.round(TS.rating)))),
           h('div', { class: 'seg', id: 'tModes' },
-            ...[['rated', 'Rated'], ['stretch', 'Stretch +250'], ['theme', 'Theme'], ['repeat', `Repeat (${this.dueRepeats().length})`], ['mine', `My games (${this.dueMine().length})`]]
+            ...[['rated', 'Rated'], ['stretch', 'Stretch +250'], ['theme', 'Theme'], ['repeat', `Repeat (${this.dueRepeats().length})`], ['mine', Premium.locked('mine') ? 'My games' + Premium.lock('mine') : `My games (${this.dueMine().length})`]]
               .map(([m, l]) => h('button', { class: this.mode === m ? 'on' : '', onclick: () => { this.mode = m; App.go('tactics'); } }, l))),
           this.mode === 'theme' ? h('select', { onchange: e => { this.theme = e.target.value; this.next(); } }, h('option', { value: '' }, 'Choose a theme'), ...themeOpts) : '',
           h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: Store.data.settings.calcMode, onchange: e => { Store.data.settings.calcMode = e.target.checked; Store.save(); this.load(this.p); } }),

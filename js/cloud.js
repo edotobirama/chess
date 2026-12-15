@@ -5,6 +5,8 @@ const Cloud = {
   user: null, session: null,
   cfg() { const c = window.CLOUD_CONFIG || {}; const s = (Store.data && Store.data.settings) || {}; return { url: (s.cloudUrl || c.url || '').replace(/\/$/, ''), key: s.cloudKey || c.key || '' }; },
   configured() { const c = this.cfg(); return !!(c.url && c.key); },
+  // sign-in is required when the hosted config sets a project (turn off with requireLogin: false in data/cloud-config.js)
+  required() { const c = window.CLOUD_CONFIG || {}; return !!(c.url && c.key) && c.requireLogin !== false; },
   loadSession() { try { this.session = JSON.parse(localStorage.getItem('ca.session')) || null; } catch (e) { this.session = null; } },
   saveSession() { try { this.session ? localStorage.setItem('ca.session', JSON.stringify(this.session)) : localStorage.removeItem('ca.session'); } catch (e) { } },
   async init() {
@@ -12,8 +14,11 @@ const Cloud = {
     if (location.hash.includes('access_token=')) {
       const q = new URLSearchParams(location.hash.slice(1));
       this.session = { access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: Date.now() + (+q.get('expires_in') || 3600) * 1000 };
-      this.saveSession(); history.replaceState(null, '', location.pathname + '#settings');
-    } else this.loadSession();
+      this.saveSession(); history.replaceState(null, '', location.pathname + location.search + (this.required() ? '#dashboard' : '#settings'));
+    } else {
+      if (location.hash.includes('error_description=')) { const q = new URLSearchParams(location.hash.slice(1)); setTimeout(() => toast(T('Sign-in failed: ') + q.get('error_description'), 7000), 500); history.replaceState(null, '', location.pathname + location.search); }
+      this.loadSession();
+    }
     if (!this.session || !this.configured()) return;
     try {
       await this.ensureFresh();
@@ -23,7 +28,39 @@ const Cloud = {
       if (window.Premium) Premium.refresh();
       if (!this._listening) { this._listening = true; Store.listeners.push(() => { clearTimeout(this._push); this._push = setTimeout(() => this.push(), 15000); }); }
       setInterval(() => this.ensureFresh(), 10 * 60e3);
-    } catch (e) { console.warn('cloud', e); }
+    } catch (e) {
+      console.warn('cloud', e);
+      // the server rejected the saved sign-in (expired or the account was deleted): sign in again. Offline errors keep the session.
+      if (/^(400|401|403) /.test(e.message || '')) { this.session = null; this.user = null; this.saveSession(); if (this.required()) Gate.show(); }
+    }
+  },
+  setSession(j) { this.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 }; this.saveSession(); },
+  async signedIn() { toast(T('Signed in')); Gate.hide(); await this.init(); App.go(App.page && App.page !== 'settings' ? App.page : 'dashboard'); },
+  // 6-digit code by email (the same email also carries a sign-in link)
+  async sendCode(email) {
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error(T('Enter a valid email address'));
+    const redirect = location.origin + location.pathname;
+    await this.api('/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', body: { email, create_user: true }, noAuth: true });
+  },
+  async verifyCode(email, token) {
+    const j = await this.api('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: token.replace(/\s/g, '') }, noAuth: true });
+    this.setSession(j); await this.signedIn();
+  },
+  googleEnabled() { return !!(window.CLOUD_CONFIG || {}).google; },
+  google() { const c = this.cfg(); location.href = `${c.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}`; },
+  async deleteAccount() {
+    const word = T('DELETE');
+    const typed = prompt(T('This permanently deletes your account, your synced progress, your leaderboard scores and any Premium subscription (renewals stop at once; the rest of the paid month is not refunded). Type') + ' ' + word + ' ' + T('to confirm.'));
+    if (!typed || typed.trim().toUpperCase() !== word.toUpperCase()) return toast(T('Not deleted'));
+    try {
+      await this.ensureFresh();
+      await this.api('/functions/v1/delete-account', { method: 'POST', body: {} });
+    } catch (e) { return toast(T('Could not delete the account: ') + e.message + ' ' + T('Email us from Settings → About → Contact and we will delete it within 7 days.'), 9000); }
+    try { localStorage.removeItem(Store.KEY); } catch (e) { }
+    Store.data = null; Store.normalise(); Store.save(true);
+    this.session = null; this.user = null; this.saveSession();
+    toast(T('Your account has been deleted.'), 6000);
+    if (this.required()) Gate.show(); else App.go('dashboard');
   },
   async api(path, opts = {}) {
     const c = this.cfg();
@@ -45,10 +82,9 @@ const Cloud = {
   },
   async signInPassword(email, password) {
     const j = await this.api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, noAuth: true });
-    this.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + j.expires_in * 1000 }; this.saveSession();
-    toast(T('Signed in')); await this.init(); App.go('settings');
+    this.setSession(j); await this.signedIn();
   },
-  signOut() { this.session = null; this.user = null; this.saveSession(); toast(T('Signed out')); App.go('settings'); },
+  signOut() { this.session = null; this.user = null; this.saveSession(); toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
   async pull() {
     const rows = await this.api(`/rest/v1/progress?select=data,updated_at&user_id=eq.${this.user.id}`);
     const remote = rows && rows[0] && rows[0].data;
@@ -86,7 +122,10 @@ const Cloud = {
     return h('div', { class: 'card' }, h('h3', {}, '☁ ' + T('Cloud sync & accounts')),
       h('p', { class: 'small muted' }, window.CLOUD_CONFIG && window.CLOUD_CONFIG.url ? T('Free account: sync your progress between phone and computer, appear on global leaderboards, share reports with a coach, and get Premium.') : T('Optional. Sign in to sync your progress between phone and computer, appear on global leaderboards, and share reports with a coach. Needs a free Supabase project: see CLOUD.md.')),
       this.user ? h('div', {}, h('p', {}, '✓ ' + T('Signed in as') + ' ', h('b', {}, this.user.email)),
-        h('div', { class: 'row gap' }, h('button', { class: 'btn', onclick: async () => { await this.push(); toast(T('Synced ✓')); } }, T('Sync now')), h('button', { class: 'btn', onclick: () => this.signOut() }, T('Sign out'))))
+        h('div', { class: 'row gap' }, h('button', { class: 'btn', onclick: async () => { await this.push(); toast(T('Synced ✓')); } }, T('Sync now')), h('button', { class: 'btn', onclick: () => this.signOut() }, T('Sign out'))),
+        h('details', { class: 'small', style: 'margin-top:10px' }, h('summary', {}, T('Delete my account')),
+          h('p', { class: 'small muted' }, T('Deletes your account and everything stored with it on our server. This cannot be undone.')),
+          h('button', { class: 'btn danger', onclick: () => this.deleteAccount() }, T('Delete my account'))))
         : h('div', {},
           window.CLOUD_CONFIG && window.CLOUD_CONFIG.url ? '' : h('div', { class: 'form' },
             h('label', {}, 'Supabase URL ', h('input', { value: s.cloudUrl || '', placeholder: 'https://xxxx.supabase.co', onchange: e => { s.cloudUrl = e.target.value.trim(); Store.save(); } })),
@@ -99,3 +138,54 @@ const Cloud = {
   }
 };
 window.Cloud = Cloud;
+
+/* Sign-in screen: when an account is required, nothing else opens until the user signs in.
+   A guest may try a few puzzles first. Once signed in, the saved session keeps the app working offline. */
+const Gate = {
+  guest: false, tries: 0, GUEST_PUZZLES: 3,
+  needed(page) { return Cloud.required() && !Cloud.session && !(this.guest && page === 'tactics'); },
+  hide() { const g = $('#gate'); if (g) g.remove(); document.body.classList.remove('gated'); },
+  show(msg) {
+    this.hide(); document.body.classList.add('gated');
+    let email = '';
+    const status = h('p', { class: 'small gate-msg', role: 'status' }, msg ? T(msg) : '');
+    const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent = label; };
+    const fail = (e, sending) => { status.className = 'small gate-msg bad'; const m = e.message || ''; status.textContent = /429/.test(m) ? T('Too many tries. Wait a minute and try again.') : sending ? (/^\d{3} /.test(m) ? T('Could not send the code. Check the email address and try again.') : /fetch|network/i.test(m) ? T('No internet connection. Connect and try again.') : m) : /^40[0-3] /.test(m) ? T('That code is wrong or has expired. Check it, or send a new one.') : /fetch|network/i.test(m) ? T('No internet connection. Connect and try again.') : m; };
+    const emailIn = h('input', { type: 'email', id: 'gEmail', placeholder: T('your email'), autocomplete: 'email', inputmode: 'email' });
+    const codeIn = h('input', { id: 'gCode', placeholder: '123456', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '10' });
+    const sendBtn = h('button', { class: 'btn primary wide', onclick: async () => {
+      email = emailIn.value.trim(); busy(sendBtn, true, T('Sending…'));
+      try { await Cloud.sendCode(email); step1.hidden = true; step2.hidden = false; status.className = 'small gate-msg'; status.textContent = T('We sent a code to') + ' ' + email + '. ' + T('Type it below, or tap the link in the email on this device.'); setTimeout(() => codeIn.focus(), 50); }
+      catch (e) { fail(e, true); } finally { busy(sendBtn, false, T('Email me a sign-in code')); }
+    } }, T('Email me a sign-in code'));
+    const verifyBtn = h('button', { class: 'btn primary wide', onclick: async () => {
+      if (!codeIn.value.trim()) return codeIn.focus();
+      busy(verifyBtn, true, T('Checking…'));
+      try { await Cloud.verifyCode(email, codeIn.value); } catch (e) { fail(e); busy(verifyBtn, false, T('Sign in')); }
+    } }, T('Sign in'));
+    emailIn.addEventListener('keydown', e => { if (e.key === 'Enter') sendBtn.click(); });
+    codeIn.addEventListener('keydown', e => { if (e.key === 'Enter') verifyBtn.click(); });
+    const step1 = h('div', { class: 'gate-step' }, emailIn, sendBtn);
+    const step2 = h('div', { class: 'gate-step', hidden: true }, codeIn, verifyBtn,
+      h('button', { class: 'link small', onclick: () => { step2.hidden = true; step1.hidden = false; status.textContent = ''; } }, T('Use a different email')));
+    const passBox = h('details', { class: 'small gate-pass' }, h('summary', {}, T('Sign in with a password')),
+      h('div', { class: 'gate-step' }, h('input', { type: 'email', id: 'gEmail2', placeholder: T('your email'), autocomplete: 'username' }),
+        h('input', { type: 'password', id: 'gPass', placeholder: T('password'), autocomplete: 'current-password' }),
+        h('button', { class: 'btn wide', onclick: () => Cloud.signInPassword($('#gEmail2').value.trim(), $('#gPass').value).catch(e => fail(/400/.test(e.message) ? new Error(T('Wrong email or password')) : e)) }, T('Sign in'))));
+    const guestLeft = this.GUEST_PUZZLES - this.tries;
+    document.body.append(h('div', { id: 'gate', class: 'gate', role: 'dialog', 'aria-modal': 'true', 'aria-label': T('Sign in') },
+      h('div', { class: 'gate-card card' },
+        h('img', { src: 'img/icons/icon-192.png', alt: '', class: 'gate-logo', width: 64, height: 64 }),
+        h('h1', {}, (window.BRAND && BRAND.name) || 'ChessLearner'),
+        h('p', { class: 'muted' }, T('Sign in to start training. Your plan, streak and progress are saved to your account and follow you to every device.')),
+        Cloud.googleEnabled() ? h('button', { class: 'btn wide gate-google', onclick: () => Cloud.google() }, h('b', { 'aria-hidden': 'true' }, 'G'), ' ' + T('Continue with Google')) : '',
+        Cloud.googleEnabled() ? h('div', { class: 'gate-or small muted' }, T('or')) : '',
+        step1, step2, status, passBox,
+        guestLeft > 0 ? h('button', { class: 'link small gate-guest', onclick: () => { this.guest = true; this.hide(); Tactics.mode = 'rated'; App.go('tactics'); } }, T('Not now: try a few puzzles first')) : '',
+        h('p', { class: 'small muted gate-legal', html: `${T('By continuing you agree to the')} <a href="legal/terms.html" target="_blank">${T('Terms')}</a> ${T('and')} <a href="legal/privacy.html" target="_blank">${T('Privacy policy')}</a>.` }))));
+    setTimeout(() => (Cloud.googleEnabled() ? null : emailIn.focus()), 80);
+  },
+  // called for every puzzle a guest opens
+  guestPuzzle() { if (!this.guest || Cloud.session) return; if (++this.tries > this.GUEST_PUZZLES) { this.guest = false; this.show('Nice! Create a free account to keep going. It takes ten seconds.'); } }
+};
+window.Gate = Gate;

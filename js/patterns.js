@@ -68,6 +68,8 @@ const Patterns = {
     return { games: A.length, total, top: Object.entries(cnt).sort((a, b) => b[1] - a[1]) };
   },
   card(n = 4) {
+    if (Premium.locked('mine')) return h('div', {}, h('p', { class: 'small muted' }, T('Premium finds the mistake you make most often (missed forks, hung pieces, missed mates…) and gives you the drill that fixes it.')),
+      h('button', { class: 'btn small', onclick: () => Premium.paywall('mine') }, T('See my leaks') + Premium.lock('mine')));
     const S = this.summary();
     if (!S.total) return h('p', { class: 'muted small' }, T('Analyse a few of your games in My games, and your personal leaks will show up here.'));
     return h('div', {}, h('p', { class: 'small muted' }, `${T('From your last')} ${S.games} ${T('analysed games')} (${S.total} ${T('mistakes')}):`),

@@ -432,7 +432,7 @@ const Settings = {
           h('label', { class: 'btn' }, T('Import backup'), h('input', { type: 'file', accept: '.json', style: 'display:none', onchange: async e => { try { Store.data = JSON.parse(await e.target.files[0].text()); Store.normalise(); Store.save(true); toast(T('Backup restored')); App.go('dashboard'); } catch (er) { toast(T('Invalid backup file')); } } })),
           h('button', { class: 'btn danger', onclick: () => { if (confirm(T('Erase ALL progress? Export a backup first!'))) { localStorage.removeItem(Store.KEY); Store.data = null; Store.normalise(); Store.save(true); App.go('dashboard'); } } }, T('Erase all progress')))),
         sec('Install as an app', 'On your phone, open the hosted app in Chrome, then Menu → Add to Home screen. To publish on the Google Play Store, see ANDROID.md.'),
-        sec('About', '', h('p', { class: 'small', html: ['Pricing:legal/index.html','Terms:legal/terms.html','Privacy:legal/privacy.html','Refunds and cancellation:legal/refund.html','Delivery:legal/shipping.html','Contact:legal/contact.html'].map(x => { const [t, u] = x.split(':'); return `<a href="${u}" target="_blank">${T(t)}</a>`; }).join(' · ') })),
+        sec('About', '', h('p', { class: 'small', html: ['Pricing:legal/index.html','Terms:legal/terms.html','Privacy:legal/privacy.html','Refunds and cancellation:legal/refund.html','Delivery:legal/shipping.html','Contact:legal/contact.html','Delete your account:legal/delete-account.html'].map(x => { const [t, u] = x.split(':'); return `<a href="${u}" target="_blank">${T(t)}</a>`; }).join(' · ') })),
         sec('Credits and licences', '', h('p', { class: 'small muted', html: 'Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank">Lichess puzzle database</a> (CC0). Opening names: lichess-org/chess-openings (CC0). Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank">Stockfish.js</a> (GPLv3). Tablebase and masters statistics: Lichess. Books: Project Gutenberg (public domain). Rules: chess.js (BSD-2). Pieces: Colin M.L. Burnett (GPLv2+). Book import: <a href="https://mozilla.github.io/pdf.js/" target="_blank">pdf.js</a> (Apache-2.0), <a href="https://github.com/naptha/tesseract.js" target="_blank">Tesseract.js</a> (Apache-2.0), JSZip (MIT). Fonts: Barlow, Manrope, Bricolage Grotesque, IBM Plex Sans, Lexend, Archivo, JetBrains Mono (SIL OFL).' })))));
   }
 };
@@ -446,6 +446,7 @@ const App = {
   resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings') Openings.view = 'list'; if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
   async go(page, args = {}) {
     if (!this.pages[page]) page = 'dashboard';
+    if (Gate.needed(page)) { this.page = page; Gate.show(Gate.guest ? 'Create a free account to open the rest of the app.' : ''); return; }
     this.page = page; const token = this._tok = (this._tok || 0) + 1;
     document.onkeydown = null;
     if (page !== 'lessons') { Voice.cancel(); Lessons.playing = false; }
@@ -480,7 +481,7 @@ const App = {
     Shell.build();
     Store.listeners.push(() => Shell.update());
     setTimeout(() => Streak.remind(), 4000); setInterval(() => { Streak.settle(); Streak.remind(); }, 600000);
-    Cloud.init();
+    Cloud.init(); // reads a saved or just-returned session before its first network call, so the gate below sees it
     const p = location.hash.slice(1).split('&')[0];
     this.go(this.pages[p] ? p : 'dashboard');
     setTimeout(() => Engine.init(), 500);

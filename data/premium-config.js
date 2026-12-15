@@ -9,6 +9,7 @@ window.PREMIUM_CONFIG = {
     courses: 'All opening courses: every line, with Study, Drill and the narrated lessons (the first line of each course stays free)',
     recall: 'Recall every branch: play your whole repertoire tree from memory',
     lessons: 'The full lesson curriculum: strategy, pawn structures, the endgame course, opening courses and calculation (the first lesson of each unit stays free)',
-    books: 'Add your own books: PDF, EPUB and scanned pages, with every move explained'
+    books: 'Add your own books: PDF, EPUB and scanned pages, with every move explained',
+    mine: 'Your own mistakes as puzzles, and the leaks report that shows what you get wrong most and drills it'
   }
 };

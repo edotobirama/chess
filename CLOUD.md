@@ -67,3 +67,29 @@ The coach code works like a shared password: anyone signed in who knows it can r
 - **Or just for yourself:** Settings → Cloud sync, then paste the URL and key.
 
 Then enter your email, click the link in the email, and you're signed in. Progress syncs automatically about every 15 seconds after any change, and whichever device has the newest data wins.
+
+## 4. Sign-in: required login, email code, Google, account deletion
+Everyone signs in before they can use the app (`requireLogin: true` in `data/cloud-config.js`; set it to `false` to make sign-in optional again). A new visitor can try 3 puzzles first. After the first sign-in the saved session keeps the app working offline.
+
+**Email code (do this once):** Supabase → **Authentication → Emails → Templates → Magic Link**. Put the code in the email so people can type it into the app (on phones the link can open in Chrome instead of the app):
+```html
+<h2>Your ChessLearner sign-in code</h2>
+<p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>
+<p>Or tap this link on the device you are signing in on: <a href="{{ .ConfirmationURL }}">Sign in</a></p>
+```
+Do the same for the **Confirm signup** template, because first-time users get that email instead.
+Also check **Authentication → Rate limits**: the built-in email sender allows only a few emails per hour. Before launch, add your own SMTP under **Authentication → Emails → SMTP settings** (Resend, Brevo or Zoho all have free tiers).
+
+**Google sign-in:**
+1. Google Cloud Console → **APIs & Services → Credentials → Create credentials → OAuth client ID → Web application**. Authorised redirect URI: `https://sixfkcbpcgtkbofntvwc.supabase.co/auth/v1/callback`. (Set up the OAuth consent screen first if Google asks.)
+2. Supabase → **Authentication → Sign In / Providers → Google**: turn it on and paste the Client ID and Client Secret.
+3. Make sure your site address is under **Authentication → URL Configuration → Redirect URLs**.
+4. In `data/cloud-config.js` set `google: true`. The "Continue with Google" button appears.
+
+**Account deletion (Google Play requires it):**
+```
+supabase functions deploy delete-account
+```
+(or paste `supabase/single/delete-account.ts` into a new function named `delete-account` in the dashboard). Users delete their account in **Settings → Cloud sync & accounts → Delete my account**. The public page `legal/delete-account.html` is the web link to give in Play Console → **App content → Data safety → Delete account URL**.
+
+**Play Store review:** create a test user in Supabase → **Authentication → Users → Add user** (with a password), and give that email and password in Play Console → **App content → App access**. Reviewers sign in with "Sign in with a password".

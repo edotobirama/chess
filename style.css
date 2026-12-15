@@ -459,3 +459,21 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 /* settings: long values (Windows voice names) never push a dropdown out of its card */
 .card label select, section label select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
 .card label, section label { min-width: 0; }
+
+/* sign-in gate (js/cloud.js → Gate) */
+body.gated { overflow: hidden; }
+.gate { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--bg, #10161f); overflow: auto; }
+.gate-card { width: min(400px, 100%); text-align: center; padding: 28px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.gate-card h1 { margin: 0; font-size: 1.6rem; }
+.gate-logo { align-self: center; border-radius: 16px; }
+.gate-step { display: flex; flex-direction: column; gap: 8px; }
+.gate-step[hidden] { display: none; }
+.gate-step input { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 11px 12px; }
+#gCode { letter-spacing: .3em; text-align: center; font-size: 1.25rem; }
+.btn.wide { width: 100%; justify-content: center; padding: 11px; }
+.gate-google b { font-weight: 800; color: #4285f4; }
+.gate-or { margin: 2px 0; }
+.gate-msg:empty { display: none; }
+.gate-pass { text-align: left; } .gate-pass summary { cursor: pointer; } .gate-pass .gate-step { margin-top: 8px; }
+.gate-guest { align-self: center; }
+.gate-legal { margin: 6px 0 0; }
