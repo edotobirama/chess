@@ -90,7 +90,7 @@ const Openings = {
       const c = this.courseById(cid);
       root.append(h('div', { class: 'card' },
         h('div', { class: 'row between wrap' }, h('h3', {}, c ? (c.side === 'w' ? '♔ ' : '♚ ') + c.name : T('My own lines')),
-          c ? h('div', { class: 'row gap' }, h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
+          c ? h('div', { class: 'row gap wrap' }, h('button', { class: 'btn tiny primary', onclick: () => this.drillCourse(cid) }, '🎯 ' + T('Drill')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
             h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go('openings'); } } }, T('Remove'))) : ''),
         h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true)))));
     }
@@ -162,6 +162,7 @@ const Openings = {
           h('div', {}, h('b', {}, '♚ ' + T('Black\'s plans')), h('p', { class: 'small' }, c.plans.b || ''))),
         h('div', { class: 'row gap wrap' },
           h('button', { class: 'btn primary', onclick: () => this.watch(c.lines[0]) }, '▶ ' + T('Start with the first lesson')),
+          h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill this opening')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('All lines as one tree')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall the whole course')),
           st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go('openings'); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go('openings'); } }, '+ ' + T('Add the whole course to my repertoire')))),
@@ -204,6 +205,36 @@ const Openings = {
   },
   restart() { this.idx = 0; this.offline = null; this.sideline = null; this.board.setFen(new Chess().fen()); this.board.movable = this.line.side; $('#oWhy').innerHTML = ''; this.advance(); },
   userTurn() { return (this.idx % 2 === 0) === (this.line.side === 'w'); },
+  /* ---------- which openings a course covers: a drill never leaves them ---------- */
+  GENERIC: new Set(["King's Pawn Game", "Queen's Pawn Game", "King's Knight Opening", "Indian Defense", "Zukertort Opening", "Horwitz Defense", "Van't Kruijs Opening", "Hungarian Opening", "Mieses Opening", "Saragossa Opening"]),
+  famOf(n) { // "Queen's Pawn Game: London System" -> "London System"; "Italian Game: Two Knights" -> "Italian Game"
+    if (!n) return null; const p = n[1].split(':').map(x => x.trim());
+    if (!this.GENERIC.has(p[0])) return p[0];
+    const v = p[1] && p[1].split(',')[0].trim(); return v && v !== 'Normal Variation' ? v : null;
+  },
+  famsAlong(moves) { const c = new Chess(), out = new Set(); for (const m of moves) { try { c.move(m); } catch (e) { break; } const f = this.famOf(OPENINGS[c.fen().split(' ').slice(0, 4).join(' ')]); if (f) out.add(f); } return out; },
+  scopeOf(cid) {
+    this._scope ||= {}; if (this._scope[cid]) return this._scope[cid];
+    const c = this.courseById(cid); const s = new Set(); if (c) for (const l of c.lines) for (const f of this.famsAlong(l.moves)) s.add(f);
+    return this._scope[cid] = s;
+  },
+  // true when the opponent's deviation at ply i keeps the game inside the openings this course teaches
+  inScope(l, i, o) {
+    if (!l.course || !window.OPENINGS) return true;
+    const moves = l.moves.slice(0, i).concat([o.alt, o.reply]);
+    const c = new Chess(); let n = null; for (const m of moves) { try { c.move(m); } catch (e) { return false; } n = OPENINGS[c.fen().split(' ').slice(0, 4).join(' ')] || n; }
+    const f = this.famOf(n), scope = this.scopeOf(l.course);
+    return !!f && [...scope].some(x => f === x || f.includes(x) || x.includes(f));
+  },
+  drillOptions(i) { return this.options(i).filter(o => this.inScope(this.line, i, o)); },
+  // drill every line of one opening (your repertoire lines of it, or the whole course if none are in it yet)
+  drillCourse(cid) {
+    const c = this.courseById(cid); if (!c) return;
+    let lines = c.lines.filter(l => this.inRep(l.id)); if (!lines.length) lines = c.lines.slice();
+    if (Premium.locked('courses')) lines = lines.filter(l => this.isFree(l));
+    lines.forEach(l => this.shape(c, l));
+    this.startQueue(lines.sort(() => Math.random() - .5), 'drill');
+  },
   // all opponent options at ply i: authored alternatives first, then engine ones
   options(i) {
     const l = this.line; const out = [];
@@ -260,7 +291,7 @@ const Openings = {
       setTimeout(() => {
         if (this.line !== l || this.idx !== i) return;
         // drill: sometimes the opponent leaves the main line
-        const opts = this.options(i);
+        const opts = this.drillOptions(i);
         if (this.mode === 'drill' && opts.length && Math.random() < 0.35) {
           const o = opts[Math.floor(Math.random() * opts.length)];
           this.board.play(o.alt); this.sideline = o; this.board.movable = l.side;

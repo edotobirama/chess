@@ -415,6 +415,7 @@ const Settings = {
           field('Minutes per day', sel(P.minutes, [30, 45, 60, 90, 120, 180].map(v => [v, String(v)]), v => { P.minutes = +v; Store.save(); })),
           field('chess.com username', h('input', { value: P.chesscom || '', onchange: e => { P.chesscom = e.target.value.trim(); Store.save(); } })),
           field('Lichess username', h('input', { value: P.lichess || '', onchange: e => { P.lichess = e.target.value.trim(); Store.save(); } })))),
+        sec('Daily time limit', 'An alarm tells you when you have trained for the minutes per day you chose.', DayTimer.settings()),
         sec('Daily streak', 'A day counts when you meet your daily goal. Your streak shows in the top bar, on Home and on Due today.', Streak.settings()),
         sec('Appearance', 'Light or dark, the whole look of the app, board colours and book text size. Also in the palette button at the top.', Appearance.panel(), h('div', { class: 'form' },
           field('Sounds', h('input', { type: 'checkbox', checked: S.sound, onchange: e => { S.sound = e.target.checked; Store.save(); } })))),
@@ -436,12 +437,12 @@ const Settings = {
         sec('Credits and licences', '', h('p', { class: 'small muted', html: 'Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank">Lichess puzzle database</a> (CC0). Opening names: lichess-org/chess-openings (CC0). Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank">Stockfish.js</a> (GPLv3). Tablebase and masters statistics: Lichess. Books: Project Gutenberg (public domain). Rules: chess.js (BSD-2). Pieces: Colin M.L. Burnett (GPLv2+). Book import: <a href="https://mozilla.github.io/pdf.js/" target="_blank">pdf.js</a> (Apache-2.0), <a href="https://github.com/naptha/tesseract.js" target="_blank">Tesseract.js</a> (Apache-2.0), JSZip (MIT). Fonts: Barlow, Manrope, Bricolage Grotesque, IBM Plex Sans, Lexend, Archivo, JetBrains Mono (SIL OFL).' })))));
   }
 };
-const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures'], books: [], review: ['openings'], openings: ['openings'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], dashboard: [] };
+const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures'], books: [], review: ['openings'], player: ['openings'], openings: ['openings'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], dashboard: [] };
 const App = {
   page: 'dashboard',
   get pages() {
     return { dashboard: Dashboard, queue: Queue, achievements: Achievements, roadmap: Roadmap, tactics: Tactics, calc: Calc, rush: Rush, guess: Guess, endgames: Endgames,
-      lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, review: Review, scout: Scout, play: Play, coach: Coach, library: Library, settings: Settings };
+      lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, review: Review, player: Player, scout: Scout, play: Play, coach: Coach, library: Library, settings: Settings };
   },
   resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings') Openings.view = 'list'; if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
   async go(page, args = {}) {
@@ -481,6 +482,7 @@ const App = {
     Shell.build();
     Store.listeners.push(() => Shell.update());
     setTimeout(() => Streak.remind(), 4000); setInterval(() => { Streak.settle(); Streak.remind(); }, 600000);
+    DayTimer.init();
     Cloud.init(); // reads a saved or just-returned session before its first network call, so the gate below sees it
     const p = location.hash.slice(1).split('&')[0];
     this.go(this.pages[p] ? p : 'dashboard');
