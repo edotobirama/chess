@@ -64,9 +64,7 @@ dict(id='op_legal', unit='principles', title='Punish greed: Légal\'s mate', ori
   M('g6', 'A slow move. Black is not developing his kingside.'),
   S('White can ignore the pin! Find the knight move that wins material.'),
   A('Nxe5', 'If Black takes the queen with 5...Bxd1, then 6.Bxf7+ Ke7 7.Nd5 is checkmate. And if 5...dxe5, then 6.Qxg4 wins a pawn.'),
-  M('Bxd1', 'Black grabs the queen.'),
-  M('Bxf7+'), M('Ke7'),
-  M('Nd5#', 'Légal\'s mate: three minor pieces mate the king.'),
+  S('The pin was never real: the knight could move because White had a mate ready. You can play the whole trap in the Opening traps unit.'),
   S('The lesson: before grabbing material, look at the checks and captures your opponent gets after it.'),
 ]),
 # ---------------- Unit 3: strategy ----------------

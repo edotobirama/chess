@@ -186,11 +186,20 @@ const LessonLib = {
       const c = new Chess(fen); const first = c.move(uciToMove(mv[0]));
       steps.push({ fen, say: `${T('Example')} ${k + 1}. ${T('The opponent has just played')} ${sanWords(first.san)}.` });
       steps.push({ san: first.san, words: false });
-      mv.slice(1).forEach((u, j) => {
-        const m2 = c.move(uciToMove(u));
+      // play the solution only until the motif has done its job: mate, or material won (counted after the reply)
+      const me = c.turn(), V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+      const bal = () => c.board().flat().reduce((s, q) => s + (q ? (q.color === me ? 1 : -1) * V[q.type] : 0), 0);
+      const start = bal(), rest = mv.slice(1); let cut = false;
+      for (let j = 0; j < rest.length; j++) {
+        const m2 = c.move(uciToMove(rest[j]));
         if (j % 2 === 0) steps.push({ san: m2.san, ask: true, then: '', auto: true, solution: true, theme: m.theme });
         else steps.push({ san: m2.san, words: true });
-      });
+        if (c.isCheckmate()) break;
+        const after = j % 2 === 1 || j === rest.length - 1;
+        if (after && bal() - start >= 2 && j < rest.length - 1) { cut = true; break; }
+      }
+      const side = me === 'w' ? T('White') : T('Black');
+      if (cut) steps.push({ say: `${side} ${T('has won material and the rest is simple technique, so we stop here.')}` });
       steps.push({ say: k < m.puzzles.length - 1 ? T('Next example.') : '' });
     });
     steps.push({ say: T('Practise this motif with rated puzzles.'), practice: { page: 'tactics', args: { theme: m.theme } } });
@@ -350,11 +359,27 @@ const Lessons = {
             h('button', { class: 'btn', title: T('Export this lesson for the video maker (tools/make_video.py)'), onclick: () => this.exportScript() }, '🎞')),
           h('p', { class: 'small muted', style: 'margin:6px 0 0' }, T('Tip: pause, then play any move on the board to see what it does.'))),
         h('div', { class: 'card' }, h('h3', {}, T('Transcript')), h('div', { class: 'transcript', id: 'lTr' })))));
-    this.board = new Board($('#lBoard'), { orientation: L.orientation || 'w', movable: 'none', onUserMove: mv => this.userMove(mv) });
+    this.orients(L);
+    this.board = new Board($('#lBoard'), { orientation: this.orientAt(0), movable: 'none', onUserMove: mv => this.userMove(mv) });
     const tr = $('#lTr');
     L.steps.forEach((s, k) => { const t = s.ask ? '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, t + ' ')); });
     this.seek(this.i);
   },
+  // for each new position in a lesson: the side that is asked to move there (the first "your move" before the next position)
+  orients(L) {
+    L._or = {}; let c = null, f = -1;
+    L.steps.forEach((s, k) => {
+      if (s.fen) { c = new Chess(s.fen); f = k; }
+      if (s.ask && f >= 0 && !(f in L._or) && c) L._or[f] = c.turn();
+      if (s.san && c) { try { c.move(s.san); } catch (e) { } }
+    });
+  },
+  orientAt(k) { // orientation for the position shown before/at step k
+    const L = this.lesson; let f = -1;
+    for (let j = Math.min(k, L.steps.length - 1); j >= 0; j--) if (L.steps[j].fen) { f = j; break; }
+    return (L._or && L._or[f]) || L.orientation || 'w';
+  },
+  turnBoard(k) { const o = this.orientAt(k); if (this.board && this.board.orientation !== o) this.board.flip(o); },
   stateAt(k) { // board state before step k
     const L = this.lesson; let c = null, last = null;
     for (let j = 0; j < k; j++) { const s = L.steps[j]; if (s.fen) { c = new Chess(s.fen); last = null; } if (s.san && c) { try { const m = c.move(s.san); last = { from: m.from, to: m.to }; } catch (e) { } } }
@@ -362,7 +387,7 @@ const Lessons = {
   },
   seek(k) {
     Voice.cancel(); this.waiting = false; this.exploring = null;
-    const st = this.stateAt(k); this.board.setFen(st.fen, st.last); this.allowExplore();
+    const st = this.stateAt(k); this.turnBoard(Math.max(0, k - 1)); this.board.setFen(st.fen, st.last); this.allowExplore();
     this.i = k; this.updUI();
     if (this.playing) this.step(true);
   },
@@ -385,7 +410,7 @@ const Lessons = {
     const L = this.lesson; if (App.page !== 'lessons' || !this.board) return;
     if (this.i >= L.steps.length) return this.finish();
     const s = L.steps[this.i++]; this.updUI();
-    if (s.fen) this.board.setFen(s.fen);
+    if (s.fen) { this.turnBoard(this.i - 1); this.board.setFen(s.fen); }
     if (s.arrows) this.board.setArrows(s.arrows);
     if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
     const cap = $('#lCap'); if (!cap) return;
