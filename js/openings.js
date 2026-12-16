@@ -14,7 +14,14 @@ const PACKAGES = [
   { id: 'e5', side: 'b', vs: 'e4', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna.', courses: ['e5_b'] },
   { id: 'caro', side: 'b', vs: 'e4', title: 'Caro-Kann', desc: 'Rock-solid: Advance, Classical, Exchange, Panov and all side lines.', courses: ['caro'] },
   { id: 'qgd', side: 'b', vs: 'd4', title: 'Queen\'s Gambit Declined', desc: 'Classical and solid, plus the London, Colle, Catalan, Jobava and gambits.', courses: ['qgd', 'english_b'] },
-  { id: 'kid', side: 'b', vs: 'd4', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king.', courses: ['kid', 'english_b'] }
+  { id: 'kid', side: 'b', vs: 'd4', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king.', courses: ['kid', 'english_b'] },
+  { id: 'ruy', side: 'w', title: '1.e4: Ruy Lopez and Scotch', desc: 'The two big classical answers to 1...e5. Add them to your 1.e4 to replace or vary the Italian.', courses: ['ruy', 'scotch'] },
+  { id: 'catalan', side: 'w', title: '1.d4: Catalan', desc: 'd4, c4 and g3: long-term pressure on the long diagonal.', courses: ['catalan'] },
+  { id: 'najdorf', side: 'b', vs: 'e4', title: 'Sicilian Najdorf', desc: 'The fighting Sicilian: English Attack, 6.Bg5, 6.Be2, and answers to the Alapin and 3.Bb5+.', courses: ['najdorf'] },
+  { id: 'french', side: 'b', vs: 'e4', title: 'French Defence', desc: 'A solid pawn chain and counterplay: Advance, Classical and Exchange.', courses: ['french_b'] },
+  { id: 'scandi', side: 'b', vs: 'e4', title: 'Scandinavian', desc: 'Hit e4 on move one and develop easily: 3.Nc3 Qa5 and 3.Nf3.', courses: ['scandi_b'] },
+  { id: 'slav', side: 'b', vs: 'd4', title: 'Slav Defence', desc: 'Protect d5 with ...c6 and develop the bishop to f5: main line, 4.e3 and the Exchange.', courses: ['slav', 'english_b'] },
+  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein and Classical. Against 3.Nf3 play the Queen\'s Gambit Declined.', courses: ['nimzo', 'qgd', 'english_b'] }
 ];
 const Openings = {
   view: 'list', line: null, idx: 0, board: null, errors: 0, queue: [], course: null,

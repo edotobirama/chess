@@ -1,0 +1,56 @@
+@course najdorf | Sicilian Najdorf | b | Black · 1.e4 c5
+@summary The most famous fighting defence to 1.e4: 2...d6, 5...a6 and a flexible set-up with ...e5 or ...e6. Fischer's and Kasparov's weapon.
+@intro After 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 Black has made a small, useful move: ...a6 stops Nb5 and Bb5+ and prepares ...e5 or ...b5. Black gets the half-open c-file and an extra central pawn in exchange for less space.
+@intro Against the main attacking systems (6.Be3, 6.Bg5) Black plays for counterplay on the queenside with ...b5-b4 and the c-file. Against quiet systems (6.Be2) ...e5 grabs space.
+@plans w: Attack on the kingside with f3, g4-g5 or f4, often after castling queenside; use the d5-square. || b: ...b5-b4 against White's king, ...Rc8 and ...Rxc3 sacrifices on the c-file, and the ...d5 break when it works.
+
+@line English Attack: 6.Be3 e5
+e4 {White takes the centre.}
+c5 {The Sicilian: Black fights for d4 from the side and keeps the game unbalanced.}
+Nf3 {White develops and prepares d4.} [Nc3: Nc6 {A closed Sicilian or the Grand Prix: develop with ...Nc6, ...g6 and ...Bg7.}] [c3: Nf6 {Against the Alapin, attack e4 at once: after 3.e5 Nd5 4.d4 cxd4 5.Nf3 e6 Black is fine.}]
+d6 {Prepares ...Nf6 without allowing e5, and keeps ...e5 or ...e6 for later.}
+d4 {The Open Sicilian: White opens the centre.} [Bb5+: Bd7 {The Moscow Variation. Block and offer to trade; after Bxd7+ Qxd7 Black is solid.}]
+cxd4 {Trade a wing pawn for White's central pawn: Black gets an extra centre pawn and the c-file.}
+Nxd4 {White recaptures.} [Qxd4: Nc6 {Develop with tempo on the queen.}]
+Nf6 {Attacks e4, so White must use the knight to protect it.}
+Nc3 {White protects e4.} [f3: e5 {Hit the knight at once and grab space.}]
+a6 {The Najdorf move: it stops Nb5 and Bb5+, and prepares ...e5 or ...b5.}
+Be3 {The English Attack: Be3, f3, Qd2, O-O-O and g4.} [Bg5: e6 {Against 6.Bg5, ...e6 keeps everything protected. See the 6.Bg5 line.}] [Be2: e5 {Against quiet 6.Be2, take space at once. See the 6.Be2 line.}] [Bc4: e6 {Blunt the c4-bishop with ...e6 and play ...b5 next.}] [f4: e5 {Hit the knight and the f4-pawn: Black gets a good game.}]
+e5 {Kick the knight and grab space. The d5-square is a little weak, so Black must control it with ...Be6 and ...Nbd7.}
+Nb3 {The knight retreats.} [Nf3: Be7 {Same plan: ...Be7, ...O-O and ...Be6.}]
+Be6 {Controls d5, the key square of this structure.}
+f3 {White supports e4 and prepares g4.}
+Be7 {Develop and prepare to castle.}
+Qd2 {White connects and prepares O-O-O.}
+O-O {King safety: Black castles short, White long. Now it is a race.}
+O-O-O {White castles queenside.}
+Nbd7 {Covers d5 and f6 and supports the ...b5 attack.}
+g4 {White starts the kingside pawn storm.}
+b5 {And Black starts his: ...b4 next kicks the c3-knight away from d5 and attacks White's king.}
+@lineplans w: g5, h4-h5, Nd5 at the right moment, and Kb1 to make the king safer. || b: ...b4, ...a5-a4, ...Qc7 and ...Rfc8; ...Nb6 to hit a4 and c4.
+
+@line 6.Bg5 e6
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+Bg5 {The sharpest line: White pins the f6-knight and prepares f4 and e5.}
+e6 {Keeps the d6- and f6-squares protected and prepares ...Be7.}
+f4 {White wants e5 to hit the pinned knight.}
+Be7 {Unpin and prepare to castle. (7...Qb6, the Poisoned Pawn, is famous but needs lots of theory.)} [Qb6: Qd2 {The Poisoned Pawn: if you study it, ...Qxb2 is playable, but it is very sharp.}]
+Qf3 {White brings the queen towards the kingside and prepares O-O-O.}
+Qc7 {The queen covers e5, so White's e4-e5 push is harder, and it lines up on the c-file.}
+O-O-O {White castles long.}
+Nbd7 {Black covers e5 and f6, and prepares ...b5.}
+@lineplans w: g4-g5, Bxf6 to open lines, and e5 sacrifices. || b: ...b5, ...Bb7 and ...Rc8; keep the king in the centre until it is clear where it is safe.
+
+@line 6.Be2 e5
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+Be2 {The quiet classical line: White develops and castles short.}
+e5 {Gain space and time on the knight.}
+Nb3 {The knight retreats.} [Nf3: Be7 {Same plan: ...Be7, ...O-O and ...Be6.}]
+Be7 {Develop and prepare to castle.}
+O-O {White castles.}
+O-O {Black castles too.}
+Be3 {White fights for d5.} [Kh1: Be6 {Control d5 and play ...Nbd7 and ...Qc7.}]
+Be6 {Black covers d5.}
+Qd2 {White connects the rooks.}
+Nbd7 {Covers d5 again; ...Rc8 and ...b5 follow.}
+@lineplans w: a4 to stop ...b5, Nd5 to trade the defender of d5, f4 to open the centre. || b: ...Rc8, ...Qc7, ...b5 and the ...d5 break.
