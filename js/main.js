@@ -48,8 +48,20 @@ function dailyPlan() {
       : { key: 'openingLines', target: 1, label: 'Study one line from an opening course', go: () => { Openings.view = 'library'; App.go('openings'); }, mins: Math.round(10 * scale) },
     { key: 'endgames', target: mins >= 45 ? 2 : 1, label: `${mins >= 45 ? 2 : 1} endgame position(s) vs the tablebase`, go: () => App.go('endgames'), mins: Math.round(10 * scale) },
     { key: 'lessons', target: 1, label: 'Watch 1 lesson or read 1 book section (Lessons / Books)', go: () => App.go('lessons'), mins: Math.round(10 * scale) },
-    { key: 'gamesAnalysed', target: 1, label: 'Play 1 long game (15+10 or slower), then analyse it in My games', go: () => App.go('review'), mins: Math.round(15 * scale), daily: mins >= 45 }
+    { key: 'gamesAnalysed', target: 1, label: 'Play 1 game (a long online game, or against Stockfish in Play) and have it analysed', go: () => App.go(Store.data.profile.chesscom || Store.data.profile.lichess ? 'review' : 'play'), mins: Math.round(15 * scale), daily: mins >= 45 }
   ].filter(t => t.daily !== false);
+  // your most frequent kind of mistake (from analysed games: online, imported and against Stockfish) becomes part of today's work
+  let leak = null;
+  try { if (!Premium.locked('mine')) { const S = Patterns.summary(20), top = S.top[0]; if (top && top[1] >= 3) leak = top[0]; } } catch (e) { }
+  if (leak) {
+    const L = LEAKS[leak], why = `(${T('your top leak')}: ${T(L.label).toLowerCase()})`;
+    if (leak === 'endgameTech') { const t = tasks.find(x => x.key === 'endgames'); if (t) { t.target += 1; t.label = `${t.target} ${T('endgame positions vs the tablebase')} ${why}`; } }
+    else if (leak === 'opening') { const t = tasks.find(x => x.key === 'openingLines'); if (t) { t.target += 2; t.label = `${T('Drill')} ${t.target} ${T('opening lines')} ${why}`; } }
+    else if (MOTIF_THEMES.includes(L.theme)) {
+      const n = Math.max(5, Math.round(8 * scale));
+      tasks.splice(1, 0, { key: 'th_' + L.theme, target: n, label: `${T('Fix your top leak')}: ${T(L.label).toLowerCase()}. ${T('Solve')} ${n} ${T(THEME_NAMES[L.theme] || L.theme)} ${T('puzzles')}`, go: () => { Tactics.mode = 'theme'; Tactics.theme = L.theme; App.go('tactics'); }, mins: Math.round(10 * scale) });
+    }
+  }
   if (Track.on()) tasks.splice(1, 1, { key: 'vision', target: 2, label: 'Play 2 board-vision games (squares, colours, piece reach)', go: () => { Vision.mode = null; App.go('vision'); }, mins: 5 });
   return tasks.map(t => ({ ...t, done: Math.min(L[t.key] || 0, t.target) }));
 }
@@ -499,7 +511,7 @@ const App = {
     Shell.build();
     Store.listeners.push(() => Shell.update());
     setTimeout(() => Streak.remind(), 4000); setInterval(() => { Streak.settle(); Streak.remind(); }, 600000);
-    DayTimer.init(); AutoImport.init(); Track.apply();
+    DayTimer.init(); AutoImport.init(); Track.apply(); setTimeout(() => Play.drain(), 20000);
     Cloud.init(); // reads a saved or just-returned session before its first network call, so the gate below sees it
     const p = location.hash.slice(1).split('&')[0];
     this.go(this.pages[p] ? p : 'dashboard');

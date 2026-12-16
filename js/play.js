@@ -2,7 +2,9 @@
 'use strict';
 const Play = {
   board: null, color: 'w', elo: 1900, thinking: false, startFen: null,
+  game: null, // the game in progress: { start, saved }
   render(root, args = {}) {
+    this.keep(); // a game left half-way is saved before the board is set up again
     if (args.fen) { this.startFen = args.fen; this.color = args.orientation || 'w'; }
     if (!this.startFen) this.startFen = new Chess().fen();
     root.append(h('div', { class: 'train' },
@@ -20,17 +22,20 @@ const Play = {
           h('div', { class: 'mono small', id: 'pMoves' })),
         h('div', { class: 'row gap wrap' },
           h('button', { class: 'btn', onclick: () => { this.board.undo(); this.board.undo(); this.upd(); } }, 'Take back'),
+          h('button', { class: 'btn', onclick: () => this.resign() }, T('Resign')),
           h('button', { class: 'btn', onclick: () => this.evaluate() }, 'Evaluate'),
-          h('button', { class: 'btn', onclick: () => { this.startFen = new Chess().fen(); App.go('play'); } }, 'New game'),
+          h('button', { class: 'btn', onclick: () => { this.keep(); this.startFen = new Chess().fen(); App.go('play'); } }, 'New game'),
           h('button', { class: 'btn', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(this.board.fen()); toast('FEN copied'); } }, 'Copy FEN'),
           h('button', { class: 'btn', onclick: () => { const f = prompt('Paste a FEN'); if (f) { try { new Chess(f); this.startFen = f; App.go('play'); } catch (e) { toast('Invalid FEN'); } } } }, 'Load FEN')))));
     this.board = new Board($('#pBoard'), { fen: this.startFen, orientation: this.color, movable: this.color, onUserMove: mv => { if (this.thinking) return false; this.board.play(mv); this.upd(); this.maybeEngine(); return true; } });
+    this.game = { start: Date.now(), saved: false, elo: this.elo };
     this.upd(); this.maybeEngine();
   },
   upd() {
     $('#pMoves').textContent = this.board.chess.history().map((m, i) => (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + m).join(' ');
     const c = this.board.chess;
     $('#pStatus').innerHTML = c.isCheckmate() ? '<p><b>Checkmate.</b></p>' : c.isDraw() ? '<p><b>Draw.</b></p>' : '';
+    if (c.isGameOver()) this.record(c.isCheckmate() ? (c.turn() === this.color ? 'loss' : 'win') : 'draw');
   },
   async maybeEngine() {
     const c = this.board.chess;
@@ -64,6 +69,48 @@ const Play = {
     let x = Math.random() * w.reduce((a, b) => a + b, 0);
     for (let i = 0; i < ok.length; i++) { x -= w[i]; if (x <= 0) return ok[i].pv[0]; }
     return ok[0].pv[0];
+  },
+  /* ---------- your games against Stockfish: saved, analysed in the background, mistakes become puzzles ---------- */
+  myMoves() { const c = this.board && this.board.chess; return c ? Math.ceil((c.history().length - (this.color === 'w' ? 0 : 1)) / 2) : 0; },
+  fromStart() { return this.startFen && this.startFen.split(' ')[0] === new Chess().fen().split(' ')[0]; },
+  resign() {
+    if (!this.board || this.board.chess.isGameOver()) return;
+    if (this.myMoves() < 1) { toast(T('Play a move first.')); return; }
+    this.record('loss'); $('#pStatus').innerHTML = '<p><b>' + T('You resigned.') + '</b></p>'; this.board.movable = 'none';
+  },
+  keep() { if (this.board && this.game && !this.game.saved && !this.board.chess.isGameOver()) this.record('unfinished'); },
+  record(result) {
+    const g = this.game; if (!g || g.saved || !this.board) return;
+    g.saved = true;
+    // only real games: from the starting position, with at least 6 of your own moves
+    if (!this.fromStart() || this.myMoves() < 6) return;
+    const c = new Chess(); for (const m of this.board.chess.history()) c.move(m);
+    const me = Store.data.profile.name || 'You', sf = 'Stockfish ' + (g.elo >= 3190 ? 'max' : g.elo);
+    c.setHeader('Event', 'ChessLearner: you vs Stockfish'); c.setHeader('Date', new Date(g.start).toISOString().slice(0, 10).replace(/-/g, '.'));
+    c.setHeader('White', this.color === 'w' ? me : sf); c.setHeader('Black', this.color === 'w' ? sf : me);
+    c.setHeader('Result', result === 'win' ? (this.color === 'w' ? '1-0' : '0-1') : result === 'loss' ? (this.color === 'w' ? '0-1' : '1-0') : result === 'draw' ? '1/2-1/2' : '*');
+    const D = Store.data.games; D.engineQueue = D.engineQueue || [];
+    D.engineQueue.push({ id: 'sf:' + g.start.toString(36), pgn: c.pgn(), color: this.color, opp: sf, oppRating: g.elo, result, date: Date.now(), tc: 'engine' });
+    Store.save();
+    toast(T('Game saved. It will be analysed in the background, and your mistakes become puzzles in Tactics → My games.'), 5000);
+    this.drain();
+  },
+  // analyse saved games one by one; the engine waits while you use it yourself (Play, Explorer…)
+  async drain() {
+    const D = Store.data.games; if (this.draining || !D.engineQueue || !D.engineQueue.length || Engine.failed) return;
+    this.draining = true;
+    try {
+      while (D.engineQueue.length) {
+        const g = D.engineQueue[0];
+        if (!D.analyzed[g.id]) {
+          const before = D.myPuzzles.length;
+          try { await Review.analyse({ ...g, background: true }); } catch (e) { console.warn('engine game', e); break; }
+          const n = D.myPuzzles.length - before, A = D.analyzed[g.id];
+          if (A) toast(`${T('Your game vs')} ${g.opp} ${T('is analysed')}: ${T('accuracy')} ${A.accuracy}%, ${A.counts.blunder + A.counts.mistake} ${T('mistakes')}${n ? ', ' + n + ' ' + T('new puzzles in My games') : ''}.`, 6000);
+        }
+        D.engineQueue.shift(); Store.save();
+      }
+    } finally { this.draining = false; }
   },
   async evaluate() {
     $('#pStatus').innerHTML = '<p class="muted">Analysing…</p>';

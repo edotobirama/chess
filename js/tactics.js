@@ -175,7 +175,7 @@ const Tactics = {
     if (!this.failed && !this.hintUsed) this.rate(true);
     else if (this.hintUsed && !this.failed) { this.failed = true; this.rate(false); this.queueRepeat(false); }
     if (!this.failed) this.queueRepeat(true);
-    Store.logActivity('puzzles'); Store.save();
+    Store.logActivity('puzzles'); if (this.mode === 'theme' && this.theme) Store.logActivity('th_' + this.theme); Store.save();
     if (Queue.session && this.mode === 'rated' && !Queue.counts().puzzles && $('#tMsg')) setTimeout(() => $('#tMsg') && $('#tMsg').append(Queue.continueButton()), 0);
     const themes = this.p[4].split(' ').filter(t => THEME_NAMES[t]).map(t => THEME_NAMES[t]).join(', ');
     if (!$('#tMsg')) return true;
