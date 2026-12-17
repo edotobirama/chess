@@ -181,6 +181,7 @@ function toast(msg, ms = 2600) {
 
 /* ---------------- Board ---------------- */
 class Board {
+  static sweep() { document.querySelectorAll('body > img.ghost').forEach(g => { if (!g._live) g.remove(); }); }
   constructor(el, opts = {}) {
     this.el = el; this.opts = opts;
     this.orientation = opts.orientation || 'w';
@@ -197,6 +198,11 @@ class Board {
     this.grid.addEventListener('pointerdown', e => this._down(e));
     window.addEventListener('pointermove', e => this._moveDrag(e));
     window.addEventListener('pointerup', e => this._up(e));
+    // a drag that ends any other way (the browser takes over the touch, the window loses focus, the pointer leaves):
+    // drop it, so the floating copy of the piece never stays on the screen
+    window.addEventListener('pointercancel', () => this._cancelDrag());
+    window.addEventListener('blur', () => this._cancelDrag());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this._cancelDrag(); });
     this.grid.addEventListener('contextmenu', e => e.preventDefault());
     this.render();
   }
@@ -292,7 +298,13 @@ class Board {
     if (x < 0 || y < 0 || x > 7 || y > 7) return null;
     return this.squares()[y * 8 + x];
   }
+  _cancelDrag() {
+    const d = this.drag; this.drag = null;
+    if (d && d.ghost) { d.ghost.remove(); if (d.img) d.img.style.opacity = ''; this.render(); }
+    Board.sweep();
+  }
   _down(e) {
+    if (this.drag) this._cancelDrag(); // a second finger or click while dragging: end the first drag cleanly
     if (e.button === 2) { this.marks = {}; this.render(); return; }
     const sq = this._sqFromEvent(e); if (!sq) return;
     const p = this.chess.get(sq);
@@ -305,22 +317,25 @@ class Board {
       const img = $(`[data-sq="${sq}"] .pc`, this.grid);
       if (img) {
         const r = img.getBoundingClientRect();
-        this.drag = { from: sq, img, ghost: null, sx: e.clientX, sy: e.clientY, w: r.width };
+        this.drag = { from: sq, img, ghost: null, sx: e.clientX, sy: e.clientY, w: r.width, id: e.pointerId };
+        try { this.grid.setPointerCapture(e.pointerId); } catch (x) { } // keep getting the events even outside the board
       }
     } else { this.selected = null; this.render(); }
   }
   _moveDrag(e) {
-    const d = this.drag; if (!d) return;
+    const d = this.drag; if (!d || (d.id != null && e.pointerId !== d.id)) return;
+    if (e.buttons === 0 && e.pointerType === 'mouse') return this._cancelDrag(); // the button was released outside the window
     if (!d.ghost && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 4) {
-      d.ghost = d.img.cloneNode(); d.ghost.className = 'ghost'; d.ghost.style.width = d.w + 'px';
+      Board.sweep(); d.ghost = d.img.cloneNode(); d.ghost.className = 'ghost'; d.ghost._live = true; d.ghost.style.width = d.w + 'px';
       document.body.append(d.ghost); d.img.style.opacity = .3;
     }
     if (d.ghost) { d.ghost.style.left = (e.clientX - d.w / 2) + 'px'; d.ghost.style.top = (e.clientY - d.w / 2) + 'px'; }
   }
   _up(e) {
-    const d = this.drag; this.drag = null; if (!d) return;
+    const d = this.drag; if (!d || (d.id != null && e.pointerId !== d.id)) return;
+    this.drag = null;
     if (d.ghost) {
-      d.ghost.remove();
+      d.ghost.remove(); Board.sweep();
       const to = this._sqFromEvent(e);
       if (to && to !== d.from) { this.selected = null; this._attempt(d.from, to); }
       else this.render();

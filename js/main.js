@@ -475,6 +475,7 @@ const App = {
   },
   resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings') Openings.view = 'list'; if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
   async go(page, args = {}) {
+    if (typeof Board !== 'undefined') Board.sweep(); // no floating piece from a drag on the page we are leaving
     if (!this.pages[page]) page = 'dashboard';
     if (Gate.needed(page)) { this.page = page; Gate.show(Gate.guest ? 'Create a free account to open the rest of the app.' : ''); return; }
     this.page = page; const token = this._tok = (this._tok || 0) + 1;
