@@ -62,7 +62,7 @@ const Patterns = {
     g.leaks = out; g.leaksV = 2; return out;
   },
   summary(limit = 30) {
-    const A = Object.values(Store.data.games.analyzed).sort((a, b) => b.date - a.date).slice(0, limit);
+    const A = Object.values(Store.data.games.analyzed).filter(g => !g.spectator).sort((a, b) => b.date - a.date).slice(0, limit);
     const cnt = {}; let total = 0;
     A.forEach(g => this.forGame(g).forEach(([k]) => { cnt[k] = (cnt[k] || 0) + 1; total++; }));
     return { games: A.length, total, top: Object.entries(cnt).sort((a, b) => b[1] - a[1]) };

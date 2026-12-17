@@ -626,3 +626,13 @@ div.pl-tile { cursor: default; }
 .lk-tbl { margin-top: 12px; }
 .lk-line { display: block; margin: 6px 0 2px; text-align: left; }
 @media (max-width: 520px) { .lk-mono { width: 48px; height: 48px; font-size: 18px; } .lk-name { font-size: 17px; } }
+/* Deep analysis of a game */
+.deep { display: grid; gap: 14px; margin-top: 14px; }
+.deep-sec h4 { margin: 12px 0 4px; font-size: 15px; }
+.deep-ph + .deep-ph { border-top: 1px solid var(--line); margin-top: 8px; }
+.deep-int { margin: 4px 0; padding-left: 10px; border-left: 3px solid var(--brass-soft); }
+.deep-tp { padding: 8px 0; border-top: 1px solid var(--line); } .deep-tp:first-child { border-top: 0; }
+.deep-tp p { margin: 3px 0; }
+.deep-named { background: var(--raised); border-radius: var(--radius); padding: 10px 12px; margin: 8px 0; }
+.deep-plans ul { margin: 4px 0 0; padding-left: 18px; }
+.deep .tbl td, .deep .tbl th { text-align: left; }
