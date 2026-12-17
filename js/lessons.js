@@ -103,7 +103,22 @@ const LessonLib = {
     if (L.rules && L.rules.length) steps.push({ say: T('Remember') + ': ' + L.rules.map(T).join(' '), rules: L.rules });
     steps.push({ say: L.goal === 'win' ? T('Now watch the technique. Every move here was checked against the tablebase.') : T('Now watch how the defence holds.') });
     let turn = hero;
-    (L.line || []).forEach(([san, c]) => { steps.push(c ? { san, say: T(c) } : { san, words: true, auto: turn === hero }); turn = turn === 'w' ? 'b' : 'w'; });
+    const cb = new Chess(L.fen);
+    (L.line || []).forEach(([san, c, vars]) => {
+      // "what if": another move instead of this one, played out from the same position, then back to the main line
+      if (vars && vars.length) {
+        const before = cb.fen();
+        for (const v of vars) {
+          if (!v.length) continue;
+          let fm = null; try { fm = new Chess(before).move(v[0][0]); } catch (e) { continue; }
+          steps.push({ fen: before, say: v[0][1] ? T(v[0][1]) : `${T('What if')} ${sanWords(v[0][0])}?`, arrows: [{ from: fm.from, to: fm.to, color: 'rgba(230,140,30,.9)' }], detour: true });
+          v.forEach(([s2, c2], k) => steps.push(k && c2 ? { san: s2, say: T(c2), detour: true } : { san: s2, words: true, detour: true }));
+          steps.push({ fen: before, say: T('Back to the main line.'), detour: true });
+        }
+      }
+      steps.push(c ? { san, say: T(c) } : { san, words: true, auto: turn === hero }); turn = turn === 'w' ? 'b' : 'w';
+      try { cb.move(san); } catch (e) { }
+    });
     steps.push({ say: `${T('Your turn. Press Practice and play this position against perfect defence. Remember:')} ${T(L.hint || '')}`, practice: { page: 'endgames', args: { id: e.id } } });
     return { id: 'eg-' + e.id, title: L.title, course: L.chapter || 'Endgame course', steps, orientation: hero };
   },

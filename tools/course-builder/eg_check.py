@@ -15,8 +15,9 @@ def tokens(s):
         if s[i].isspace(): i+=1; continue
         if s[i]=='{':
             j=s.index('}',i); out.append(('c',s[i+1:j].strip())); i=j+1; continue
+        if s[i] in '()': out.append((s[i],'')); i+=1; continue
         j=i
-        while j<len(s) and not s[j].isspace() and s[j]!='{': j+=1
+        while j<len(s) and not s[j].isspace() and s[j] not in '{()': j+=1
         out.append(('m',s[i:j])); i=j
     return out
 def parse(text):
@@ -24,12 +25,20 @@ def parse(text):
     def flush():
         nonlocal buf
         if ls is None: buf=[]; return
+        # (...) after a move is a "what if": another move instead of that one, stored as its 3rd element
+        stack=[ls['line']]
         for k,v in tokens(' '.join(buf)):
-            if k=='m':
+            cur=stack[-1]
+            if k=='(':
+                prev=stack[-1][-1]
+                if len(prev)<3: prev.append([])
+                prev[2].append([]); stack.append(prev[2][-1])
+            elif k==')': stack.pop()
+            elif k=='m':
                 v=re.sub(r'^\d+\.+','',v)
-                if v: ls['line'].append([v,''])
+                if v: cur.append([v,''])
             else:
-                if ls['line']: ls['line'][-1][1]=v
+                if cur: cur[-1][1]=v
                 else: ls['intro']=v
         buf=[]
     for raw in text.split('\n'):
@@ -61,7 +70,19 @@ def check(chs):
             want='win' if ls['goal']=='win' else 'draw'
             if (want=='win' and cat!='win') or (want=='draw' and cat not in ('draw','blessed-loss','cursed-win')):
                 probs.append(f"START {ls['id']} category {cat} want {want}")
-            for i,(san,cm) in enumerate(ls['line']):
+            def var_check(b0, var, tag):
+                bv=b0.copy()
+                for san,*_ in var:
+                    try: mv=bv.parse_san(san)
+                    except Exception: probs.append(f"ILLEGAL-VAR {tag} {san} fen {bv.fen()}"); return
+                    r=tb(bv.fen()); m=[x for x in r['moves'] if x['uci']==mv.uci()]
+                    if bv.turn==hero and m:
+                        c=m[0]['category']; ok=(c=='loss') if want=='win' else (c in ('draw','loss','blessed-loss','cursed-win'))
+                        if not ok: probs.append(f"SPOIL-VAR {tag} {san} -> {c}")
+                    bv.push(mv)
+            for i,entry in enumerate(ls['line']):
+                san,cm=entry[0],entry[1]
+                for vi,var in enumerate(entry[2] if len(entry)>2 else []): var_check(b, var, f"{ls['id']} #{i} var{vi}")
                 try: mv=b.parse_san(san)
                 except Exception: probs.append(f"ILLEGAL {ls['id']} #{i} {san} fen {b.fen()}"); break
                 mover=b.turn

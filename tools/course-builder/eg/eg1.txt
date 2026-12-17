@@ -51,9 +51,32 @@ Kf1 Bd3+ Kg1 Be3+ Kh1 Be4# {Mate in the corner.}
 @rule You have 50 moves: be methodical, not fast.
 @hint Push the king to a light corner (your bishop is light-squared).
 Nd2 {All three pieces head for the centre first.}
-Kd4 Ke2 Kc5 Kd3 Kd5 Nc4 Ke6 Ke4 Kf6 Ne5 Kg5 Bc4 Kf6 Kf4 Kg7 Kf5 Kh7 {The black king runs to h8, the wrong (dark) corner. It has to be driven to h1 or a8.}
+Kd4 Ke2 Kc5 Kd3 Kd5 Nc4 Ke6 Ke4 Kf6 Ne5 Kg5 Bc4 Kf6 Kf4 Kg7 Kf5
+Kh7 {The black king runs to h8, the wrong (dark) corner. It has to be driven to h1 or a8.}
+(Kf8 {What if Black runs the other way, towards a8? That is a light corner, the right one for White, so it only helps.} Kf6 Ke8 Bf7+ Kd8 Ke6 Kc7 Be8 Kb6 Kd6 Ka5 Kc5 Ka6 {The same three pieces herd the king to the a8 corner even faster, and mate follows soon.})
 Ng6 Kh6 Kf6 Kh7 Ba2 Kh6 Bg8 {The bishop closes the corner: the king must walk along the h-file.}
-Kh5 Ne5 Kh4 Bd5 Kg3 Nd3 Kg4 Kg6 Kh4 Bb3 Kg3 Bd1 {Bit by bit the king is pushed to the light corner h1. The finish needs a few more precise moves: practise it against the tablebase.}
+Kh5 Ne5
+Kh4 {The king walks down the h-file towards h1.}
+(Kh6 {What if the king tries to go back up to h8?} Ng4+ {The knight checks from g4.} Kh5 Kf5 Kh4 Kf4 Kh3 Ne3 Kh4 Nf5+ Kh3 {Every way back is cut off, and the king keeps walking down towards h1.})
+Bd5
+Kg3 {The king tries to slip out via g3.}
+(Kh5 {What if the king steps back up again?} Be4 {The bishop drops back and guards the light squares the king needs.} Kh6 Ng4+ Kh5 Kf5 Kh4 Kf4 {Same picture: the white king follows, and the black king is pushed down again.})
+Nd3 Kg4 Kg6 Kh4 Bb3 Kg3
+Bd1 {Bit by bit the king is pushed along the h-file towards the light corner h1. This bishop and knight dance is the W manoeuvre.}
+Kh4 Be2 Kg3 Kf5 Kh3 Kf4 Kh4
+Ne1 {The knight heads for g2 or f3, where it covers the last squares.}
+Kh3
+Bg4+ {Check: the king must go down to the corner.}
+Kh2 {The king slides towards g1.}
+(Kh4 {What if Black steps back with ...Kh4?} Ng2# {Mate at once: the bishop covers h3 and h5, the white king covers g3 and g5, and the knight gives check.})
+Kf3 Kg1
+Bh3 {A quiet move: the bishop guards g2 and f1, so the black king can only shuffle between g1 and h2.}
+Kh2 Kg4 Kg1
+Kg3 {The white king takes its final square, opposite the corner.}
+Kh1
+Bg2+ {The bishop checks and drives the king to g1.}
+Kg1
+Nf3# {Checkmate in the light corner: the knight gives check, the bishop covers h1 and f1, and the king covers f2 and h2.}
 
 @chapter 2. King and pawn endings | Every endgame can become a pawn ending, so these rules decide many games. The key ideas: the square of the pawn, key squares, the opposition, triangulation and the outside passed pawn.
 @lesson square | Rule of the square | 7k/8/8/8/p7/8/8/4K3 w - - 0 1 | draw | 1
