@@ -82,7 +82,7 @@ const Player = {
         const how = res === 1 ? op.result : res === 0 ? me.result : me.result;
         const sans = Scout.sans(g.pgn || ''), plies = sans.length;
         const eco = (g.eco || '').split('/openings/')[1] || '';
-        games.push({ t: (g.end_time || 0) * 1000, tc: g.time_class, rated: g.rated !== false, color, res, how: this.howCC(how, res), plies, sans: sans.slice(0, 12),
+        games.push({ t: (g.end_time || 0) * 1000, tc: g.time_class, rated: g.rated !== false, color, res, how: this.howCC(how, res), plies, sans: sans.slice(0, 12), first: sans[0], reply: sans[1], sf: Lookalike.feat(sans, color),
           my: me.rating, opp: op.rating, acc: g.accuracies ? g.accuracies[color === 'w' ? 'white' : 'black'] : null,
           opening: this.nameFromMoves(sans) || (eco ? decodeURIComponent(eco).replace(/-/g, ' ').replace(/\s+\d+\..*$/, '').trim() : null) });
       }
@@ -112,7 +112,7 @@ const Player = {
       const me = g.players[color === 'w' ? 'white' : 'black'], op = g.players[color === 'w' ? 'black' : 'white'];
       const res = !g.winner ? 0.5 : g.winner === (color === 'w' ? 'white' : 'black') ? 1 : 0;
       const sans = (g.moves || '').split(' ').filter(Boolean);
-      games.push({ t: g.lastMoveAt || g.createdAt, tc: g.speed === 'correspondence' ? 'daily' : g.speed, rated: g.rated, color, res, how: this.howLI(g.status, res), plies: sans.length, sans: sans.slice(0, 12),
+      games.push({ t: g.lastMoveAt || g.createdAt, tc: g.speed === 'correspondence' ? 'daily' : g.speed, rated: g.rated, color, res, how: this.howLI(g.status, res), plies: sans.length, sans: sans.slice(0, 12), first: sans[0], reply: sans[1], sf: Lookalike.feat(sans, color),
         my: me.rating, opp: op.rating, acc: me.analysis && me.analysis.accuracy != null ? me.analysis.accuracy : null, opening: this.nameFromMoves(sans) || (g.opening ? g.opening.name : null) });
     }
     const ratings = [];
@@ -186,7 +186,8 @@ const Player = {
     report.topOpen = P.topOpen; report.timeWins = P.timeWins;
     report.axes = this.axes(P);
     // one spider per time control with enough games
-    report.v = 3; report.axesBy = {};
+    report.v = 4; report.axesBy = {};
+    report.style = Lookalike.measure(G.filter(g => g.tc !== 'bullet').length >= 20 ? G.filter(g => g.tc !== 'bullet') : G);
     // every area stays on every chart: one this time control has too few games for keeps the all-games value, marked est
     for (const tc of tcs) if (byTC[tc].length >= 15) {
       const own = this.axes(part(byTC[tc]), 0.6);
@@ -259,7 +260,7 @@ const Player = {
     // spider + its table
     // the rating tiles and the chart buttons choose the same time control
     const sel = this.tc && r.axesBy && r.axesBy[this.tc] ? this.tc : null, AX = this.axesOf(r, sel);
-    if (r.v !== 3) this.refresh(r);
+    if (r.v !== 4) this.refresh(r);
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, T('Strengths and weaknesses')),
         r.axesBy ? this.spiderTabs(r, sel, t => { this.tc = t; App.go('player'); }) : h('p', { class: 'small muted', style: 'text-align:center' }, this._upd === r.key ? T('Updating the report for a chart per time control…') : ''),
@@ -269,6 +270,7 @@ const Player = {
         h('table', { class: 'tbl pl-axtbl' }, h('tr', {}, h('th', {}, T('Area')), h('th', {}, T('Score')), h('th', {}, T('Games'))),
           ...AX.map(a => h('tr', { title: T(a.help) }, h('td', {}, h('b', {}, T(a.label)), h('div', { class: 'small muted' }, a.est ? T('Too few games in this time control: value from all games') : T(a.help))), h('td', {}, h('b', {}, a.v + (a.est ? '*' : ''))), h('td', { class: 'muted' }, a.k === 'tactics' ? '–' : a.est ? T('all') : a.n)))),
         this.advice({ axes: AX.filter(a => !a.est) }))));
+    root.append(Lookalike.card(r));
     // rating history + results
     root.append(h('div', { class: 'grid2 pl-row' },
       h('section', { class: 'card' }, h('h3', {}, `${this.tcName(tc)} ${T('rating history')}`), this.lineChart(r.series[tc] || [])),

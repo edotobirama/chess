@@ -616,3 +616,13 @@ div.pl-tile { cursor: default; }
 .pwsave { position: absolute; top: -9px; right: 8px; background: var(--brass); color: var(--brass-ink); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
 .pl-sptabs { justify-content: center; margin: 4px 0 8px; }
 .pl-spider .dot.est { fill: var(--surface); stroke: var(--brass); stroke-width: 2; }
+/* Who do you play like? */
+.lk-top { display: flex; gap: 14px; align-items: flex-start; }
+.lk-mono { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: var(--brass-ink); font: 700 24px/1 var(--display); letter-spacing: .5px; }
+.lk-name { font: 700 20px/1.2 var(--display); }
+.lk-name .pill { font: 600 12px var(--font); vertical-align: middle; }
+.lk-grid { margin-top: 12px; gap: 12px; }
+.lk-why { margin: 4px 0 0; padding-left: 18px; }
+.lk-tbl { margin-top: 12px; }
+.lk-line { display: block; margin: 6px 0 2px; text-align: left; }
+@media (max-width: 520px) { .lk-mono { width: 48px; height: 48px; font-size: 18px; } .lk-name { font-size: 17px; } }
