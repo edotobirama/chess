@@ -6,6 +6,7 @@
 @line name
 moves... SAN {why} [alt reply {why}] <whynot {why}>
 @lineplans w: ... || b: ...
+@idea Title | what to do after the theory ends, and why | optional demo moves (SAN) from the line's last position
 """
 import re, json, sys, glob
 def tokens(s):
@@ -65,6 +66,10 @@ def parse(text):
                 line={'id':cur['id']+'-'+str(len(cur['lines'])+1),'name':rest.strip(),'moves':[],'why':[],'alts':{},'whynot':{},'plans':{}}; cur['lines'].append(line)
             elif key=='trap':
                 line['trap']=rest.strip()
+            elif key=='idea':
+                # @idea Title | explanation | optional demo moves from the line's last position (SAN)
+                p=[x.strip() for x in rest.split('|')]
+                line.setdefault('ideas',[]).append([p[0], p[1] if len(p)>1 else '', (p[2].split() if len(p)>2 and p[2] else [])])
             continue
         if line is not None: buf.append(l)
     flush()

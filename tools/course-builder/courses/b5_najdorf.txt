@@ -27,7 +27,23 @@ O-O-O {White castles queenside.}
 Nbd7 {Covers d5 and f6 and supports the ...b5 attack.}
 g4 {White starts the kingside pawn storm.}
 b5 {And Black starts his: ...b4 next kicks the c3-knight away from d5 and attacks White's king.}
+g5 {White chases your knight.}
+b4 {Counterattack: hit the c3-knight before moving yours.}
+Ne2 {White's knight steps back.}
+Ne8 {The knight retreats to e8, where it guards d6, c7 and f6.} <Nh5 {Nh5 is the other main move, but the knight can be trapped on the rim.}>
+f4 {White opens the f-file and threatens f5 against your e6-bishop.}
+a5 {Race: ...a4 next hits the b3-knight.}
+f5 {White attacks the e6-bishop.}
+a4 {Ignore the threat and attack the knight. This race is the soul of the English Attack.}
+Nbd4 {A knight sacrifice: if ...exd4, Nxd4 hits the e6-bishop again and White wins the piece back.}
+exd4 {Take the piece.} <Bc4 {Bc4 is also played, but taking is the main line.}>
+Nxd4 {White recaptures and hits the e6-bishop twice.}
+b3 {Strike first: ...b3 breaks open White's king before White takes on e6.}
 @lineplans w: g5, h4-h5, Nd5 at the right moment, and Kb1 to make the king safer. || b: ...b4, ...a5-a4, ...Qc7 and ...Rfc8; ...Nb6 to hit a4 and c4.
+@idea Open lines first | In opposite-side castling the side that opens lines first wins. ...b3 and ...bxc2 or ...bxa2 open files towards White's king.
+@idea ...Bb3 sacrifices | The e6-bishop often goes to b3 as a sacrifice: ...Bb3 opens the a-file and drags White's pawns forward.
+@idea ...Qa5 and ...Rc8 | Your queen and rooks join the queenside attack. Every tempo matters more than material here.
+@idea Know the theory | This line is very sharp and well known at top level. Check your moves against the course before trying it in a serious game.
 
 @line 6.Bg5 e6
 e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
@@ -39,7 +55,19 @@ Qf3 {White brings the queen towards the kingside and prepares O-O-O.}
 Qc7 {The queen covers e5, so White's e4-e5 push is harder, and it lines up on the c-file.}
 O-O-O {White castles long.}
 Nbd7 {Black covers e5 and f6, and prepares ...b5.}
+g4 {White starts the kingside pawn storm.}
+b5 {Counterattack on the queenside: ...b4 next hits the c3-knight.} <h6 {h6 is also played, but White keeps attacking with Bxf6 and h4-g5; ...b5 starts your counterplay at once.}>
+Bxf6 {White removes your knight to push g5.}
+Nxf6 {Recapture with the knight.}
+g5 {White chases the knight again.}
+Nd7 {The knight goes back to d7, ready for ...Nc5.}
+f5 {White hits e6, opening lines against your king.}
+O-O {Castle! Stockfish's best: your king is safer on g8 than in the centre, and you are ready for ...b4 and ...e5.} <Bxg5+ {Bxg5+ grabs a pawn, but after Kb1 Ne5 Qh5 White's attack is dangerous.}>
 @lineplans w: g4-g5, Bxf6 to open lines, and e5 sacrifices. || b: ...b5, ...Bb7 and ...Rc8; keep the king in the centre until it is clear where it is safe.
+@idea ...b4 and ...Nc5 | Kick the c3-knight with ...b4, then ...Nc5 hits e4. Your counterattack must come fast.
+@idea ...e5 in the centre | ...e5 hits the d4-knight and keeps lines closed in front of your king. | Rg1 b4 Nce2 e5
+@idea Know f6 | White's typical blow is f6, opening the long diagonal. Keep the e7-bishop ready to take, and keep ...Bxg5+ in mind once the f-file is safe.
+@idea The c-file | ...Rb8 or ...Bb7 and ...Rc8 add pressure on c3 and c2. White's king on c1 is your target.
 
 @line 6.Be2 e5
 e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
@@ -53,4 +81,13 @@ Be3 {White fights for d5.} [Kh1: Be6 {Control d5 and play ...Nbd7 and ...Qc7.}]
 Be6 {Black covers d5.}
 Qd2 {White connects the rooks.}
 Nbd7 {Covers d5 again; ...Rc8 and ...b5 follow.}
+a4 {White stops ...b5.}
+Rc8 {The rook takes the c-file.} <Nb6 {Nb6 is also common, but after a5 the knight must go back to d7.}>
+a5 {White fixes your b6 square.}
+Qc7 {The queen joins the c-file.}
+Rfd1 {White's rook hits d6.}
 @lineplans w: a4 to stop ...b5, Nd5 to trade the defender of d5, f4 to open the centre. || b: ...Rc8, ...Qc7, ...b5 and the ...d5 break.
+@idea The ...d5 break | ...d5 frees your game and removes your only weakness. Prepare it with ...h6, ...Rfd8 and ...Qc6.
+@idea ...Nc5 | The knight on c5 hits e4 and b3. A trade on c5 opens the c-file.
+@idea Control d5 | The d5-square is the key. Your e6-bishop and f6-knight guard it; White's Nd5 must be met by ...Bxd5 or ...Nxd5. | h6 Nc1 Rfd8 h3
+@idea ...h6 and ...Rfd8 | Quiet moves that improve your pieces and stop Bg5.

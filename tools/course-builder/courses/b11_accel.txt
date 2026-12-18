@@ -27,7 +27,12 @@ Qd2 {White continues with the plan.}
 Nxd4 {Trade the strong d4-knight.}
 Bxd4 {White recaptures.}
 b5 {The key idea: the pawn is taboo because of ...Qa5 and ...Nxe4 tactics, and it gains space against White's king.}
+a4 {White attacks b5 at once.}
 @lineplans b: ...a5-a4, ...Qa5, ...Rfc8 and a queenside attack. || w: O-O-O, h4-h5 and a kingside attack.
+@idea ...bxa4 and the c-file | After ...bxa4 Bxa4 your rooks get the b- and c-files. ...Qc7 and ...Rfc8 hit c3 and c2. | bxa4 Bxa4 Qc7 O-O Rfc8
+@idea ...b4 and the d5-knight | ...b4 kicks the c3-knight. After Nd5 Nxd5 the dark-squared bishops come off, and White's king is weaker.
+@idea Trade the dark-squared bishops | Your g7-bishop and White's d4-bishop face each other. Trading them leaves White's king without its best defender.
+@idea ...a5-a4 | The a-pawn joins the storm and chases the b3-bishop.
 
 @line The Maróczy Bind: 5.c4
 e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6
@@ -49,7 +54,16 @@ f3 {White protects e4.}
 Rfc8 {Rooks to the c-file, where the pressure on c4 grows.}
 b3 {White protects c4 with a pawn.}
 a6 {Prepare ...b5.}
+Na4 {White offers to trade queens and hits b6.}
+Qxd2+ {Trade: the endgame is fine for you.}
+Kxd2 {White recaptures with the king.}
+Nd7 {The knight heads for c5 or e5.}
+g4 {White stops ...f5 from freeing your game easily.}
 @lineplans b: ...b5 or ...Nd7-c5, ...Qa5 and pressure on c4. || w: Na4 to trade queens, then a slow squeeze.
+@idea The ...f5 break | Your main freeing idea: ...f5 opens the f-file and the long diagonal. | f5 exf5 gxf5 h3 Rf8
+@idea ...b5 | The other break: ...b5 opens the queenside. Prepare it with ...Rcb8 or ...Rab8. | Rcb8 Nc3 Rc8 h4 b5
+@idea Knights to c5 and e5 | Your knights love c5 and e5. A knight on c5 hits b3 and a4; on e5 it hits c4 and f3.
+@idea A solid endgame | The Maróczy Bind endgame is slightly worse but very solid. Be patient: White must find a way through.
 
 @line The Rossolimo: 3.Bb5
 e4 c5 Nf3 Nc6
@@ -67,4 +81,9 @@ cxd4 {White recaptures.}
 d5 {Now ...d5: you hit e4 and open the game for your pieces.}
 e5 {White pushes past.}
 Ne4 {The knight jumps to a strong central square.}
+Nc3 {White develops and challenges the e4-knight.}
 @lineplans b: ...Bf5, ...Qb6 and pressure on d4. || w: Nc3, Bxc6 and a fight for e4.
+@idea ...Nxc3 and ...Bg4 | Trade knights, then ...Bg4 pins the f3-knight and adds pressure on d4. | Nxc3 bxc3 Bg4
+@idea ...f6 against e5 | White's e5-pawn cramps you. ...f6 opens the f-file and frees your g7-bishop.
+@idea ...Qb6 against d4 | The queen hits d4 and b2. White must keep both protected.
+@idea ...Bf5 | Develop actively; the bishop eyes b1 and c2.

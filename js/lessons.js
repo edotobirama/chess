@@ -158,6 +158,17 @@ const LessonLib = {
     const pl = l.plans && (l.plans.w || l.plans.b) ? l.plans : c.plans;
     if (pl) steps.push({ say: `${T('The plans from here.')} ${T('White')}: ${pl.w || ''} ${T('Black')}: ${pl.b || ''}` });
     if (l.trap) steps.push({ say: l.trap });
+    // after the theory: each idea, with its demo moves played as a detour from the final position
+    if (l.ideas && l.ideas.length) {
+      const end = fenAt(l.moves.length);
+      steps.push({ fen: end, say: T('This is where the main theory ends. Here are the ideas to play from here.') });
+      l.ideas.forEach(([t, d, demo], k) => {
+        steps.push({ fen: end, say: `${k + 1}. ${t}. ${d}`, detour: !!(demo && demo.length) });
+        (demo || []).forEach(s => steps.push({ san: s, words: true, detour: true }));
+        if (demo && demo.length) steps.push({ fen: end, say: T('Back to the final position.'), detour: true });
+      });
+    }
+    if (l.master && l.master.games && l.master.games.length) { const g = l.master.games[0]; steps.push({ say: `${T('A model game to study')}: ${g[1]} – ${g[2]}${g[3] ? ', ' + g[3] : ''}.` }); }
     steps.push({ fen: new Chess().fen(), say: `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}` });
     l.moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true } : { san }));
     steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! Add this line to your repertoire if you want to drill it.'), srs: Openings.inRep(l.id) ? l.id : null });
@@ -263,13 +274,13 @@ const LessonMoves = {
 /* ---------- the curriculum ---------- */
 const CURRICULUM_UNITS = [
   { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them.' },
-  { id: 'tactics', n: 2, title: 'Tactical motifs', desc: 'Forks, pins, skewers, discoveries, deflection and more: each explained, then shown in real puzzles you solve.' },
+  { id: 'tactics', n: 2, title: 'Tactical motifs', desc: '30 motifs, from forks and pins to zugzwang, interference, x-rays and the classic mating patterns: each explained, then shown in real puzzles you solve.' },
   { id: 'traps', n: 3, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
-  { id: 'strategy', n: 4, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, good and bad bishops, prophylaxis, trades.' },
+  { id: 'strategy', n: 4, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis and trades.' },
   { id: 'structures', n: 5, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
   { id: 'endgames', n: 6, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
-  { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained, the opponent\'s alternatives with the right answer, and the plans.' },
-  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; then train it with the calculation tools.' },
+  { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' },
+  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; then train it with the calculation tools.' },
   { id: 'mates', n: 9, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette and Damiano mates: learn the shapes and you will spot them in your games.' },
   { id: 'attack', n: 10, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, and opening the h-file against a fianchetto.' }
 ];
@@ -504,6 +515,8 @@ const Lessons = {
       this.board.play(mv); this.waiting = false; this.board.movable = 'none'; Sound.good();
       let txt = s.then ? T(s.then) : '';
       if (!txt && s.auto) { const f = Explain.facts(before, m.san); txt = f ? f.text : ''; }
+      const alt = m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to);
+      if (alt && !s.solution) txt = `${m.san} ${T('is also good.')} ${T('The lesson continues with')} ${s.san}. ${txt}`;
       if ($('#lCap')) $('#lCap').innerHTML = `<p class="good">✓ ${T('Correct!')}</p>${txt ? '<p>' + esc(txt) + '</p>' : ''}`;
       // if the user found an accepted alternative, keep the lesson on its main move from here
       if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }

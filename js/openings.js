@@ -14,14 +14,14 @@ const PACKAGES = [
   { id: 'e5', side: 'b', vs: 'e4', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna.', courses: ['e5_b'] },
   { id: 'caro', side: 'b', vs: 'e4', title: 'Caro-Kann', desc: 'Rock-solid: Advance, Classical, Exchange, Panov and all side lines.', courses: ['caro'] },
   { id: 'qgd', side: 'b', vs: 'd4', title: 'Queen\'s Gambit Declined', desc: 'Classical and solid, plus the London, Colle, Catalan, Jobava and gambits.', courses: ['qgd', 'english_b'] },
-  { id: 'kid', side: 'b', vs: 'd4', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king.', courses: ['kid', 'english_b'] },
+  { id: 'kid', side: 'b', vs: 'd4', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king. Classical, Fianchetto, Sämisch, Four Pawns and Averbakh.', courses: ['kid', 'kid2', 'english_b'] },
   { id: 'ruy', side: 'w', title: '1.e4: Ruy Lopez and Scotch', desc: 'The two big classical answers to 1...e5. Add them to your 1.e4 to replace or vary the Italian.', courses: ['ruy', 'scotch'] },
-  { id: 'catalan', side: 'w', title: '1.d4: Catalan', desc: 'd4, c4 and g3: long-term pressure on the long diagonal.', courses: ['catalan'] },
-  { id: 'najdorf', side: 'b', vs: 'e4', title: 'Sicilian Najdorf', desc: 'The fighting Sicilian: English Attack, 6.Bg5, 6.Be2, and answers to the Alapin and 3.Bb5+.', courses: ['najdorf'] },
+  { id: 'catalan', side: 'w', title: '1.d4: Catalan', desc: 'd4, c4 and g3: long-term pressure on the long diagonal, with the same fianchetto against the King\'s Indian, Grünfeld, Benoni, Benko and the Bogo-Indian check.', courses: ['catalan', 'indian_w'] },
+  { id: 'najdorf', side: 'b', vs: 'e4', title: 'Sicilian Najdorf', desc: 'The fighting Sicilian: every White 6th move (Be3, Bg5, Be2, Bc4, h3, f3, f4, g3) and the anti-Sicilians: 3.Bb5+, Alapin, Smith-Morra, Grand Prix and Closed.', courses: ['najdorf', 'najdorf2', 'antisic_b'] },
   { id: 'french', side: 'b', vs: 'e4', title: 'French Defence', desc: 'A solid pawn chain and counterplay: Advance, Classical and Exchange.', courses: ['french_b'] },
   { id: 'scandi', side: 'b', vs: 'e4', title: 'Scandinavian', desc: 'Hit e4 on move one and develop easily: 3.Nc3 Qa5 and 3.Nf3.', courses: ['scandi_b'] },
   { id: 'slav', side: 'b', vs: 'd4', title: 'Slav Defence', desc: 'Protect d5 with ...c6 and develop the bishop to f5: main line, 4.e3 and the Exchange.', courses: ['slav', 'english_b'] },
-  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein and Classical. Against 3.Nf3 play the Queen\'s Gambit Declined.', courses: ['nimzo', 'qgd', 'english_b'] },
+  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein, Classical, Sämisch, 4.f3 and Leningrad. Against 3.Nf3 the Queen\'s Indian, and the Queen\'s Gambit Declined for the rest.', courses: ['nimzo', 'nimzo2', 'qgd', 'english_b'] },
   { id: 'vienna', side: 'w', title: '1.e4: Vienna Game', desc: '2.Nc3 and an early f4: the Vienna Gambit, plus answers to 2...Nc6 and 2...Bc5. A sharp alternative to the Italian.', courses: ['vienna'] },
   { id: 'english', side: 'w', title: '1.c4: English Opening', desc: 'Fianchetto and play on the queenside: Reversed Sicilian, Symmetrical and the Botvinnik set-up.', courses: ['english'] },
   { id: 'tromp', side: 'w', title: '1.d4: Trompowsky', desc: '2.Bg5 against 1...Nf6: dodge the King\'s Indian, Grünfeld and Nimzo with little theory.', courses: ['tromp'] },
@@ -394,11 +394,35 @@ const Openings = {
     $('#oAlts').append(h('h3', {}, T('Where you end up')),
       ev != null ? h('p', {}, `Stockfish: ${fmtScore(ev)}, ${Explain.evalWords(ev)}.`) : '',
       pl.w ? h('p', {}, h('b', {}, '♔ ' + T('White\'s plan') + ': '), pl.w) : '', pl.b ? h('p', {}, h('b', {}, '♚ ' + T('Black\'s plan') + ': '), pl.b) : '',
-      l.trap ? h('p', { class: 'warnbox' }, '⚠ ' + l.trap) : '');
+      l.trap ? h('p', { class: 'warnbox' }, '⚠ ' + l.trap) : '', ...this.afterTheory(l));
     const rep = this.inRep(l.id) || l.custom;
     $('#oStatus').insertAdjacentHTML('beforeend', `<p class="${ok ? 'good' : 'bad'}">${side ? T('Sideline handled!') : ok ? '✓ ' + T('Line complete!') : T('Done, with') + ' ' + this.errors + ' ' + T('mistake(s). It comes back tomorrow.')} ${rep ? T('Next review in') + ' ' + SRS.days(S[l.id]) + ' ' + T('day(s).') : ''}</p>`);
     if (Queue.session && !this.queue.length) $('#oStatus').append(Queue.continueButton());
     if (!rep) $('#oStatus').append(h('button', { class: 'btn tiny primary', onclick: e => { this.addLines([l.id]); e.target.replaceWith(h('span', { class: 'pill ok' }, '✓ ' + T('Added'))); } }, '+ ' + T('Add this line to my repertoire')));
+  },
+  // what happens after the course line ends: the ideas, what masters play here, and model games
+  afterTheory(l) {
+    const out = [], M = l.master, pct = (a, n) => Math.round(100 * a / Math.max(1, n));
+    if (l.ideas && l.ideas.length) {
+      out.push(h('h3', {}, T('After the theory: ideas')));
+      out.push(h('ol', { class: 'ideas' }, ...l.ideas.map(([t, d, demo]) => h('li', {}, h('b', {}, t), ' ', d,
+        demo && demo.length ? h('div', { class: 'small muted' }, T('For example') + ': ', h('button', { class: 'btn tiny', onclick: () => this.showDemo(l, demo) }, '▶ ' + demo.join(' '))) : ''))));
+    }
+    if (M && M.n >= 5) {
+      out.push(h('h3', {}, T('In master games')));
+      out.push(h('p', { class: 'small' }, `${M.n.toLocaleString()} ${T('games reached this position')}: ${T('White wins')} ${pct(M.w, M.n)}%, ${T('draws')} ${pct(M.d, M.n)}%, ${T('Black wins')} ${pct(M.b, M.n)}%.`));
+      if (M.moves && M.moves.length) out.push(h('p', { class: 'small' }, T('Most played next') + ': ', ...M.moves.map(([san, n, w, d, b], i) => h('span', {}, (i ? ', ' : ''), h('b', {}, san), ` (${n.toLocaleString()}, ${T('White scores')} ${pct(w + d / 2, n)}%)`))));
+      if (M.games && M.games.length) out.push(h('p', { class: 'small' }, T('Model games') + ': ', ...M.games.map(([id, wn, bn, yr, win], i) => h('span', {}, (i ? '; ' : ''), h('a', { href: 'https://lichess.org/' + id, target: '_blank', rel: 'noopener' }, `${wn} – ${bn}`), ` ${yr || ''} ${win === 'white' ? '1-0' : win === 'black' ? '0-1' : '½-½'}`))));
+    }
+    return out;
+  },
+  // play an idea's demo moves on the board from the line's end position, then go back
+  showDemo(l, demo) {
+    const ch = new Chess(); l.moves.forEach(m => ch.move(m)); const start = ch.fen();
+    this.board.setFen(start); let i = 0;
+    const bEl = $('#oBoard'); if (bEl && bEl.getBoundingClientRect().top < 0) bEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const step = () => { if (i >= demo.length) { setTimeout(() => this.board.setFen(start), 1600); return; } try { this.board.play(demo[i++]); } catch (e) { return; } setTimeout(step, 900); };
+    setTimeout(step, 500);
   },
   /* ---------- custom lines ---------- */
   renderAdd(root) {

@@ -28,3 +28,9 @@ Build: `python parse_courses.py && python validate.py && python emit_courses.py`
 
 ## Lessons (`curriculum.py`)
 Concept lessons (opening principles, strategy, calculation) and the tactical-motif lessons from the puzzle set. `python curriculum.py` checks every "your move" question with Stockfish and writes `data/curriculum.js`.
+
+## Going deeper (Dec 2026)
+- `@idea Title | explanation | demo moves` (repeatable, after `@lineplans`): what to do after the theory ends. Demo moves start from the line's last position; `validate.py` checks that they are legal and sound, and adds the masters' statistics and model games (Lichess masters database) to every line's end.
+- `depth.py`: how far master theory goes past each line's end. `sheet.py courses/x.txt`: a worksheet per line (the master continuation, then the masters' and Stockfish's moves at the new end). `skeleton.py "moves..."`: draft a new line that follows master theory but swaps in Stockfish's choice when the popular move is weaker for our side.
+- `patches/*.txt` + `apply_patch.py`: the extensions and ideas added to the existing courses, kept as patches (`@file`, `=== line number`, `+ moves`, `@idea`).
+- `lessons_more.py`: rewritten lessons (same ids, so progress is kept) and new strategy and calculation lessons; `curriculum.py` also builds 30 motif lessons from the puzzle set.

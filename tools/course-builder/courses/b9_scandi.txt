@@ -19,7 +19,17 @@ Bd2 {White unpins: now Nd5 or Nb5 tricks hit the queen.}
 c6 {A key move: it covers d5 and b5, and gives the queen a retreat to c7.}
 Bc4 {White develops.}
 e6 {Build the solid chain.}
+Nd5 {A typical trick: the knight leaves c3, so the d2-bishop now attacks your queen, and the knight hits f6.}
+Qd8 {The queen must move. On d8 it also attacks the d5-knight.}
+Nxf6+ {White trades the knight.}
+Qxf6 {Take with the queen: it stays active and your pawns stay healthy.} <gxf6 {gxf6 opens the g-file but weakens your pawns; Stockfish gives White a bigger edge.}>
+Qe2 {White develops and prepares O-O-O.}
+Nd7 {Develop the last minor piece and prepare ...Nb6 or castling.}
 @lineplans w: Qe2, O-O-O and d4-d5 or Ne5. || b: ...Bb4, ...Nbd7, ...O-O and ...Qc7.
+@idea ...Nb6 against c4 | The knight on b6 hits the c4-bishop and can go to d5. | O-O-O Nb6 Bg5 Qg6
+@idea Choose your castle | ...O-O-O puts the rook on the d-file against d4; ...Be7 and ...O-O is safer if White castles long.
+@idea ...Bg4 pin | The bishop on g4 pins the f3-knight to the queen and adds pressure on d4.
+@idea White's d4-d5 break | White wants d5 to open lines. Keep enough control of d5 with ...c6, ...e6 and your knight.
 
 @line 3.Nf3 Bg4
 e4 d5 exd5 Qxd5
@@ -30,3 +40,7 @@ Nc6 {Develop and pressure d4.}
 d4 {White takes the centre.}
 O-O-O {Castle long: all Black's pieces join the fight against d4.}
 @lineplans w: c4 to gain space and kick the queen, Be3 and O-O. || b: ...e6, ...Nf6, pressure on d4 with ...Bxf3.
+@idea ...e5 | Strike in the centre: ...e5 opens lines for your pieces and uses your lead in development. | Be3 e5 Nc3 Qa5
+@idea Pressure on d4 | Your queen, the c6-knight and the rook on d8 all hit d4. ...Bxf3 removes a defender.
+@idea ...Qa5 or ...Qh5 | The queen leaves the centre with tempo and stays active.
+@idea Watch c4 | White's c4 gains a tempo on your queen; have a good square ready (f5, a5 or h5).

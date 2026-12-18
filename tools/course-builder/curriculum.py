@@ -150,6 +150,13 @@ dict(id='calc_blunder', unit='calc', title='The blunder check', fen='r2qkb1r/pp2
 
 from new_lessons import NEW_LESSONS  # checkmate patterns and attacking the king
 LESSONS += NEW_LESSONS
+from lessons_more import OVERRIDES, MORE_LESSONS  # rewritten thin lessons (same ids) and new lessons
+_ov = {L['id']: L for L in OVERRIDES}
+LESSONS = [_ov.get(L['id'], L) for L in LESSONS]
+_pos = {}
+for L in MORE_LESSONS:  # insert each new lesson after the last lesson of its unit
+    last = max(i for i, x in enumerate(LESSONS) if x['unit'] == L['unit'])
+    LESSONS.insert(last + 1, L)
 
 MOTIFS = [
   ('fork', 'Fork', 'One piece attacks two or more targets at once. The opponent can save only one.'),
@@ -166,6 +173,22 @@ MOTIFS = [
   ('trappedPiece', 'Trapped piece', 'A piece with no safe squares can be attacked and won.'),
   ('hangingPiece', 'Hanging piece', 'Undefended pieces are the easiest tactical targets. Always look for them, for both sides.'),
   ('mateIn2', 'Mate in two', 'Checks first: forcing moves are the shortest path to mate.'),
+  ('discoveredCheck', 'Discovered check', 'Move a piece out of the way to give check with the piece behind it. The moving piece can then capture or attack anything, because the opponent must answer the check first.'),
+  ('sacrifice', 'Sacrifice', 'Give up material to get something bigger: mate, more material back, or a winning attack. Calculate the forcing line to its end before you give anything.'),
+  ('quietMove', 'Quiet move', 'Not every winning move is a check or a capture. A quiet move can set up a threat that cannot be stopped, or take away the last escape square.'),
+  ('defensiveMove', 'Defensive move', 'Sometimes the best move only defends: it stops the opponent\'s threat and keeps your advantage. Look at the opponent\'s threats before your own.'),
+  ('exposedKing', 'Exposed king', 'A king without pawn cover is a target. Bring pieces towards it and open lines with checks; the attack often plays itself.'),
+  ('advancedPawn', 'Advanced pawn', 'A pawn on the sixth or seventh rank is worth far more than a pawn: it threatens to promote and ties down the defence.'),
+  ('promotion', 'Promotion', 'Clear the way for a pawn to promote: deflect the blocker, win the square in front of it, or sacrifice to break through.'),
+  ('zugzwang', 'Zugzwang', 'Any move the opponent makes worsens the position. Often the winning move is a waiting move that hands over the duty to move.'),
+  ('interference', 'Interference', 'Put a piece between an enemy piece and the square or piece it protects, cutting the line of defence.'),
+  ('xRayAttack', 'X-ray attack', 'A piece attacks through an enemy piece. When the front piece is traded or moves, the piece behind it is exposed.'),
+  ('attackingF2F7', 'Attacking f2 and f7', 'At the start f2 and f7 are protected only by the king. Many early attacks and traps aim at these squares.'),
+  ('kingsideAttack', 'Kingside attack', 'When both kings have castled short, attacks often break through with sacrifices on h7, g7 or f7, or with a pawn storm.'),
+  ('hookMate', 'Hook mate', 'A rook protected by a knight, itself protected by a pawn, mates the king on the edge of the board.'),
+  ('operaMate', 'Opera mate', 'A rook mates on the back rank, protected by a bishop from far away. Named after Morphy\'s Opera Game of 1858.'),
+  ('pillsburysMate', 'Pillsbury\'s mate', 'A rook mates on the g-file or the back rank while a bishop on the long diagonal covers the escape square.'),
+  ('enPassant', 'En passant', 'A pawn that has just moved two squares can be captured as if it had moved one. Sometimes this rare capture is the winning move.'),
 ]
 
 def check_lessons():
@@ -207,14 +230,18 @@ def check_lessons():
 
 def motif_lessons():
     import subprocess
-    js = subprocess.run(['node', '-e', 'global.window=global;require("'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','..','data','puzzles.js')).replace('\\','/')+'");process.stdout.write(JSON.stringify(PUZZLES.filter(p=>p[3]<1650&&p[2].split(" ").length<=4)))'], capture_output=True, text=True).stdout
+    js = subprocess.run(['node', '-e', 'global.window=global;require("'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','..','data','puzzles.js')).replace('\\','/')+'");process.stdout.write(JSON.stringify(PUZZLES.filter(p=>p[3]<1950&&p[2].split(" ").length<=6)))'], capture_output=True, text=True).stdout
     P = json.loads(js)
     out = []
     for th, name, desc in MOTIFS:
-        cands = [p for p in P if th in p[4].split() and 'mate' not in p[4].split() or (th in p[4].split() and th.startswith('mate')) or (th in p[4].split() and th == 'backRankMate')]
+        mateish = th.startswith('mate') or th.endswith('Mate')
+        cands = [p for p in P if th in p[4].split() and (mateish or 'mate' not in p[4].split())]
         cands = [p for p in cands if th in p[4].split()]
-        cands.sort(key=lambda p: (abs(p[3] - 1450), p[0]))
-        pick = cands[:3]
+        # prefer easy, short examples; relax only when the theme is rare
+        strict = [p for p in cands if p[3] < 1650 and len(p[2].split()) <= 4]
+        pool = strict if len(strict) >= 3 else cands
+        pool.sort(key=lambda p: (abs(p[3] - 1450), p[0]))
+        pick = pool[:3]
         out.append({'id': 'mt_' + th, 'unit': 'tactics', 'title': name, 'theme': th, 'desc': desc, 'puzzles': pick})
     return out
 

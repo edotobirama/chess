@@ -1,12 +1,12 @@
 import json
 c=json.load(open('courses.checked.json'))
-order=['italian', 'ruy', 'scotch', 'vienna', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'london_w', 'tromp', 'english', 'e5_b', 'petrov', 'najdorf', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'grunfeld', 'nimzo', 'qgd', 'slav', 'dutch', 'benko', 'english_b']
+order=['italian', 'ruy', 'scotch', 'vienna', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'indian_w', 'london_w', 'tromp', 'english', 'e5_b', 'petrov', 'najdorf', 'najdorf2', 'antisic_b', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'kid2', 'grunfeld', 'nimzo', 'nimzo2', 'qgd', 'slav', 'dutch', 'benko', 'english_b']
 c.sort(key=lambda x: order.index(x['id']))
 for co in c:
     for l in co['lines']:
         l['auto']={k:v for k,v in l.get('auto',{}).items() if int(k)>=2}
         for k in list(l.keys()):
-            if k not in ('id','name','moves','why','alts','whynot','auto','evals','plans','trap'): del l[k]
+            if k not in ('id','name','moves','why','alts','whynot','auto','evals','plans','trap','ideas','master'): del l[k]
         if not l.get('plans'): l.pop('plans',None)
-s='/* Opening courses: every move explained, the opponent\'s alternatives with the right answer, and plans. Checked with Stockfish 16 (depth 16). */\nwindow.COURSES='+json.dumps(c,separators=(',',':'),ensure_ascii=False)+';\n'
+s='/* Opening courses: every move explained, the opponent\'s alternatives with the right answer, and plans. Checked with Stockfish 16 (depth 16); master statistics and model games from the Lichess masters database. */\nwindow.COURSES='+json.dumps(c,separators=(',',':'),ensure_ascii=False)+';\n'
 open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '..', 'data', 'courses.js'),'w').write(s); print(len(s))

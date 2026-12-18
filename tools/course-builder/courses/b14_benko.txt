@@ -25,7 +25,15 @@ Bg2 {White develops.}
 O-O {Castle.}
 O-O {White castles.}
 Nbd7 {The knight goes to b6 or e5 later.}
+Rb1 {White protects b2 in advance.}
+Qa5 {The queen joins the queenside pressure.}
+Bd2 {White covers c3.}
+Rfb8 {Both rooks on the a- and b-files: the Benko battery.}
 @lineplans b: ...Qa5, ...Rfb8, ...Rb4 and pressure on b2 and a2. || w: Qc2, Rd1 and e4-e5 to break in the centre.
+@idea ...Ne8-c7-b5 | The knight tour: from b5 it hits c3, d4 and a3. | h3 Ne8 Qc2 Nc7
+@idea ...Rb4 | The rook on b4 hits b2, c4 and e4.
+@idea Benko endgames | With queens off, your pressure on the a- and b-files remains. Many Benko endgames favour Black.
+@idea ...Nb6-c4 | A knight on c4 is a great piece.
 
 @line Declined: 4.Nf3
 d4 Nf6 c4 c5 d5 b5
@@ -36,5 +44,13 @@ Qa5+ {A check that wrecks White's plan: the a4-pawn is pinned and ...b4 keeps th
 Bd2 {White blocks.}
 b4 {Close the queenside: your queen and bishop stand actively.}
 e4 {White takes the centre.} [Na3: e6 {Hit d5 at once: after ...exd5 the e-file opens for your pieces.}]
-d6 {Hold e5 and prepare ...Nbd7 and ...g6.}
-@lineplans b: ...Nbd7, ...g6, ...Bg7 and ...O-O with the queen on a5. || w: Bd3, O-O and e4-e5.
+Nxe4 {Grab the pawn: e4 was not protected. White has some development for it, but Stockfish says Black is fine.} <d6 {d6 is safe and solid, but taking the pawn is stronger.}>
+Bf4 {White develops and stops ...Nxd2 ideas.}
+e6 {Hit d5 and open the f8-bishop.}
+Qe2 {White's queen attacks the e4-knight.}
+Nf6 {The knight goes back to safety; you keep the extra pawn.}
+@lineplans b: ...Be7, ...O-O, ...exd5 and ...d6: develop and keep the extra pawn. || w: Nbd2, O-O-O or g3 and Bg2, and d5-d6 tricks.
+@idea Develop and castle | ...Be7 and ...O-O, then ...d6. Your extra pawn matters once your king is safe. | Nbd2 Be7
+@idea ...exd5 | Take on d5 when it opens the e-file for you, not for White.
+@idea Watch d6 | White's d5-d6 can cramp you; ...Bxd6 or ...exd5 first keeps control.
+@idea Queenside space | Your b4-pawn and the queen on a5 keep White's queenside tied up.

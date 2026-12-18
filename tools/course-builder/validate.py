@@ -23,12 +23,39 @@ def san_line(board, ucis, n=4):
         if m not in b.legal_moves: break
         out.append(b.san(m)); b.push(m)
     return out
+import re, urllib.request, urllib.parse, time
+MCACHE='/tmp/masters_top.pkl'
+mcache=pickle.load(open(MCACHE,'rb')) if os.path.exists(MCACHE) else {}
+def masters(ucis):
+    """Lichess masters database at this position: games, results, the main continuations, and model games."""
+    k=','.join(ucis)
+    if k not in mcache:
+        url='https://explorer.lichess.ovh/masters?'+urllib.parse.urlencode({'play':k,'moves':5,'topGames':4})
+        d=None
+        for _ in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'ChessLearner course research'}), timeout=20) as r: d=json.load(r); break
+            except Exception: time.sleep(3)
+        time.sleep(0.3); mcache[k]=d; pickle.dump(mcache, open(MCACHE,'wb'))
+    d=mcache[k]
+    if not d: return None
+    n=d['white']+d['draws']+d['black']
+    if n<5: return {'n':n}
+    mv=[[m['san'], m['white']+m['draws']+m['black'], m['white'], m['draws'], m['black']] for m in d['moves'][:4] if m['white']+m['draws']+m['black']>=3]
+    games=[[g['id'], g['white']['name'].replace('..','.'), g['black']['name'].replace('..','.'), g.get('year'), g.get('winner')] for g in d.get('topGames',[])[:4]]
+    return {'n':n,'w':d['white'],'d':d['draws'],'b':d['black'],'moves':mv,'games':games}
 courses=json.load(open('courses.json'))
-pathwhy={}
-for c in courses:
+ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
+if ONLY: courses=[c for c in courses if c['id'] in ONLY]
+pathwhy={}  # (side, path) -> why; a comment written for the other side is reused only if it does not say "you"
+import re as _re
+for c in json.load(open('courses.json')):
     for l in c['lines']:
         for i,w in enumerate(l['why']):
-            if w: pathwhy.setdefault(' '.join(l['moves'][:i+1]), w)
+            if not w: continue
+            p=' '.join(l['moves'][:i+1])
+            pathwhy.setdefault((c['side'],p), w)
+            if not _re.search(r"\b(you|your|yours)\b", w, _re.I): pathwhy.setdefault(('any',p), w)
 problems=[]
 for c in courses:
     side = chess.WHITE if c['side']=='w' else chess.BLACK
@@ -36,7 +63,7 @@ for c in courses:
         b=chess.Board(); l['evals']=[]; l['auto']={}
         for i,san in enumerate(l['moves']):
             path=' '.join(l['moves'][:i+1])
-            if not l['why'][i] and path in pathwhy: l['why'][i]=pathwhy[path]
+            if not l['why'][i]: l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
             try: mv=b.parse_san(san)
             except Exception as e:
                 problems.append(f"ILLEGAL {l['id']} ply{i} {san} in {' '.join(l['moves'][:i])}"); break
@@ -92,9 +119,27 @@ for c in courses:
         if len(l['evals'])==len(l['moves']):
             fe=l['evals'][-1]
             if (fe< -60 and side==chess.WHITE) or (fe>60 and side==chess.BLACK): problems.append(f"ENDEVAL {fe} {l['id']}")
+        # ideas after the theory: demo moves must be legal and sound (the mover's moves near the engine's best)
+        if len(l['evals'])==len(l['moves']):
+            for idea in l.get('ideas',[]):
+                demo=[re.sub(r'^\d+\.+','',x) for x in idea[2] if not re.match(r'^\d+\.+$',x)]; idea[2]=demo
+                bb=b.copy(); ok=True
+                for j,ds in enumerate(demo):
+                    try: dm=bb.parse_san(ds)
+                    except Exception: problems.append(f"ILLEGAL IDEA {l['id']} '{idea[0]}' {ds} at {bb.fen()}"); ok=False; break
+                    best=an(bb)[0]; played=cp_after(bb,dm); loss=best[0]-played
+                    lim = 70 if bb.turn==side else 150
+                    if loss>lim: problems.append(f"IDEALOSS {loss} {l['id']} '{idea[0]}' {ds} best={bb.san(chess.Move.from_uci(best[1][0]))} pv {' '.join(san_line(bb,best[1],5))}")
+                    bb.push(dm)
+                if ok and demo and not bb.is_game_over():
+                    e=an(bb)[0][0]; idea.append(int(e if bb.turn==chess.WHITE else -e))
+            ucis=[m.uci() for m in b.move_stack]
+            ms=masters(ucis)
+            if ms: l['master']=ms
+            if not l.get('ideas'): problems.append(f"NOIDEAS {l['id']}")
         missing=[i for i,w in enumerate(l['why']) if not w]
         if missing: problems.append(f"NOWHY {l['id']} plies {missing}")
 pickle.dump(cache, open(CACHE,'wb'))
-json.dump(courses, open('courses.checked.json','w'))
+json.dump(courses, open('courses.checked.json' if not ONLY else '/tmp/courses.partial.json','w'))
 eng.quit()
 print('\n'.join(problems)); print(len(problems),'problems')

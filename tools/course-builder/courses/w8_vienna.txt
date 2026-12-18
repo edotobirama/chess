@@ -19,10 +19,15 @@ Qe2 {Attack the e4-knight. It has no good retreat, so Black usually trades it.} 
 Nxc3 {Black trades.} [Ng5: d4 {The knight on g5 is offside: build the centre and develop.}] [f5: d3 {Push the knight away; Black's e6 and g6 squares will be weak.}]
 dxc3 {Take back towards the centre: the c1-bishop's diagonal opens and the queen can come to d1-d3 later.}
 c5 {Black gains space and stops d4.}
-Bf4 {Develop with tempo against nothing: the bishop protects e5 and eyes the queenside.}
-Nc6 {Black develops and adds pressure on e5.}
-O-O-O {Castle long: your rook comes to the d-file at once and hits d5.}
-@lineplans w: Rd1 against d5, h4 and g4 on the kingside, Ne1-d3 to support e5. || b: ...Be6, ...Qa5 and a queenside pawn storm against your king.
+Qf2 {The queen steps off the e-file and gets ready for Qg3, hitting g7. From f2 it also eyes the c5-pawn along the diagonal.} <Bf4 {Bf4 Nc6 O-O-O is the old main line, but after ...Be6 and ...Qa5 Black's queenside attack is faster: Stockfish prefers Black there.}>
+O-O {Black castles before Qg3 makes it awkward.} [Nc6: Qg3 {Hit g7: after ...g6 Bh6 Black can no longer castle short, and Bb5 follows.}] [Qb6: Be2 {Develop and castle; the queen on b6 does not hurt you.}]
+Be3 {Develop and aim at c5, Black's loose pawn. Qg3 and O-O-O or Be2 and O-O come next.} <Qg3 {Qg3 at once is also fine, but Be3 first develops a piece.}>
+@lineplans w: Qg3 against g7, Be2 or Bd3, castling, and c4 to undermine d5; the e5-pawn cramps Black's kingside. || b: ...Qa5, ...Nc6 and ...Bf5, and the ...d4 push against your c3-pawn.
+@idea Qg3 against g7 | The queen goes to g3, hitting g7. Black must answer with ...Kh8 or ...g6, and then Bh6 or Bg5 brings another attacker. | Qa5 Qg3 Kh8 Be2 Bf5 O-O
+@idea The e5-pawn cramps Black | The pawn takes f6 and d6 away from Black's pieces. Keep it protected with the f3-knight and the e3-bishop; Black's kingside lacks defenders.
+@idea c4 against d5 | Black's d5-pawn is the centre of Black's position. c4 attacks it; after ...d4 the e4-square is yours, and after ...dxc4 Bxc4 your bishop hits f7.
+@idea Choose your king's home | With Be2 you can castle short; with Qg3, O-O-O and the rook on d1 you go long and aim at d5. Decide after Black shows where the queen goes.
+@idea Black's ...d4 | Black's main try is ...d4, opening the c5-pawn's diagonal to your king. Be ready to answer cxd4 cxd4 Bxd4 or Bd2 with a solid position.
 
 @line 2...Nc6 3.Bc4
 e4 e5 Nc3 Nc6 {Black develops and protects e5.}
@@ -38,6 +43,11 @@ Ng5 {Counter the threat: now O-O and the knight are both defended.}
 O-O {Black castles and dares you to take on f7.}
 f5 {Gain space on the kingside and keep e5 locked. Your attack comes with h3, Qf3 and g4.}
 @lineplans w: h3 chasing the g4-knight, Qf3, g4-g5 and a kingside attack. || b: ...Nf2 ideas, ...h6 to chase the g5-knight, and ...Nd4 in the centre.
+@idea h3: chase the g4-knight | If the knight stays on g4, h3 asks it to go back to f6 or to try ...Bf2+ tricks. Careful with Qf3 while ...Nd4 can hit the queen and c2.
+@idea The g4-g5 storm | With the f5-pawn fixed and Black's knights pushed back, g4 and g5 open lines against the black king. Your king stays in the centre or goes long.
+@idea Nd5: a great square | A knight on d5 can only be chased by ...c6, which weakens d6. Use it to trade Black's f6-knight, a key defender, then open lines with g4-g5. | Nf6 Nd5 h6 h4
+@idea Know the ...Bf2+ trick | Black can play ...Bf2+ Kf1 Ne3+, winning the exchange of bishops. After Bxe3 Bxe3 your king is safe on f1 and Qg4 or h4 continues the attack. | Bf2+ Kf1 Ne3+ Bxe3 Bxe3 h4
+@idea Qh5 or Qf3 | Your queen joins the attack via f3 or h5. With the knight on g5 and the bishop on c4, f7 and h7 are your targets.
 
 @line 2...Bc5 3.Nf3
 e4 e5 Nc3 Bc5 {Black develops the bishop to its active diagonal and stops f4 for a moment, because f2-f4 would open g1 to the bishop.}
@@ -51,3 +61,8 @@ Be2 {Develop and keep it simple: castle next.}
 O-O {Black castles.}
 O-O {You castle too. Your space in the centre gives you an easy game.}
 @lineplans w: Be3, Qd2, f4 and Rad1: a classic central bind. || b: ...Re8, ...Bb6 and ...Nc6 to pressure the d4-knight.
+@idea Nb3: chase the c5-bishop | The bishop on c5 hits your king. Nb3 asks it to leave; after ...Bb6 you can trade it with Be3 or Na4. | Re8 Nb3 Bb6 Bg5 h6 Bh4
+@idea Be3, Qd2 and Rad1: the bind | A classic set-up: pieces on the third rank and the d-file, the d6-pawn as a target, and f4 or Bf3 later.
+@idea f4 and the kingside | With the knight on d4 and pawns on e4 and f4, you have a broad centre. f5 or e5 breaks later depending on where Black's pieces stand.
+@idea Black's pressure on e4 | Black's ...Re8 and ...Nc6 hit e4. Bf3 or f3 keeps it solid; do not let the e4-pawn become a target.
+@idea Do not rush | This is an Italian-style position with more space for you. Improve every piece before you open the game.
