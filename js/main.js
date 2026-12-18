@@ -466,14 +466,14 @@ const Settings = {
         sec('Credits and licences', '', h('p', { class: 'small muted', html: 'Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank">Lichess puzzle database</a> (CC0). Opening names: lichess-org/chess-openings (CC0). Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank">Stockfish.js</a> (GPLv3). Tablebase and masters statistics: Lichess. Books: Project Gutenberg (public domain). Rules: chess.js (BSD-2). Pieces: Colin M.L. Burnett (GPLv2+). Book import: <a href="https://mozilla.github.io/pdf.js/" target="_blank">pdf.js</a> (Apache-2.0), <a href="https://github.com/naptha/tesseract.js" target="_blank">Tesseract.js</a> (Apache-2.0), JSZip (MIT). Fonts: Barlow, Manrope, Bricolage Grotesque, IBM Plex Sans, Lexend, Archivo, JetBrains Mono (SIL OFL).' })))));
   }
 };
-const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures'], books: [], review: ['openings'], player: ['openings'], openings: ['openings'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], dashboard: [] };
+const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures'], books: [], review: ['openings'], player: ['openings'], openings: ['openings'], drills: ['openings'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], dashboard: [] };
 const App = {
   page: 'dashboard',
   get pages() {
     return { dashboard: Dashboard, queue: Queue, achievements: Achievements, roadmap: Roadmap, tactics: Tactics, calc: Calc, vision: Vision, rush: Rush, guess: Guess, endgames: Endgames,
-      lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, review: Review, player: Player, scout: Scout, play: Play, coach: Coach, library: Library, settings: Settings };
+      lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, drills: Drills, review: Review, player: Player, scout: Scout, play: Play, coach: Coach, library: Library, settings: Settings };
   },
-  resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings') Openings.view = 'list'; if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
+  resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings' || k === 'drills') { if (Openings.view === 'train') Openings.view = 'list'; Openings.home = null; } if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
   async go(page, args = {}) {
     if (typeof Board !== 'undefined') Board.sweep(); // no floating piece from a drag on the page we are leaving
     if (!this.pages[page]) page = 'dashboard';

@@ -59,6 +59,8 @@ const Openings = {
   pgn(moves, max = 99, start = 0) {
     return moves.slice(0, max * 2).map((m, i) => { const k = i + start; return (k % 2 === 0 ? (k / 2 + 1) + '.' : (i === 0 ? Math.floor(k / 2) + 1 + '...' : '')) + m; }).join(' ') + (moves.length > max * 2 ? ' …' : '');
   },
+  // the trainer stays under Train when it was opened from Opening drills
+  pg() { return this.home === 'drills' && this.view === 'train' ? 'drills' : 'openings'; },
   render(root, args = {}) {
     if (args.view) this.view = args.view;
     if (args.course) { this.course = args.course; this.view = 'course'; }
@@ -70,7 +72,7 @@ const Openings = {
     return this.renderList(root);
   },
   tabs(cur) {
-    const t = (k, label) => h('button', { class: cur === k ? 'on' : '', onclick: () => { this.view = k; App.go('openings'); } }, T(label));
+    const t = (k, label) => h('button', { class: cur === k ? 'on' : '', onclick: () => { this.view = k; App.go(this.pg()); } }, T(label));
     return h('div', { class: 'seg', role: 'tablist' }, t('list', 'My repertoire'), t('library', 'Course library'), t('add', '+ Add your own line'));
   },
   /* ---------- My repertoire ---------- */
@@ -86,7 +88,7 @@ const Openings = {
       h('div', { class: 'row gap wrap' },
         h('button', { class: 'btn primary', disabled: !dueN, onclick: () => this.startQueue(this.due()) }, `${T('Review due lines')} (${dueN})`),
         h('button', { class: 'btn', disabled: !newN, onclick: () => this.startQueue(this.unlearned().slice(0, 3), 'study') }, `${T('Learn 3 new lines')} (${newN} ${T('left')})`),
-        h('button', { class: 'btn', onclick: () => { this.view = 'library'; App.go('openings'); } }, T('Add more openings'))),
+        h('button', { class: 'btn', onclick: () => { this.view = 'library'; App.go(this.pg()); } }, T('Add more openings'))),
       h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
         ...['w', 'b'].filter(sd => mine.some(l => l.side === sd)).flatMap(sd => [
           h('button', { class: 'btn', onclick: () => RepTree.open({ side: sd }) }, '🌳 ' + T(sd === 'w' ? 'My White tree' : 'My Black tree')),
@@ -98,7 +100,7 @@ const Openings = {
       root.append(h('div', { class: 'card' },
         h('div', { class: 'row between wrap' }, h('h3', {}, c ? (c.side === 'w' ? '♔ ' : '♚ ') + c.name : T('My own lines')),
           c ? h('div', { class: 'row gap wrap' }, h('button', { class: 'btn tiny primary', onclick: () => this.drillCourse(cid) }, '🎯 ' + T('Drill')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
-            h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go('openings'); } } }, T('Remove'))) : ''),
+            h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } } }, T('Remove'))) : ''),
         h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true)))));
     }
   },
@@ -114,8 +116,8 @@ const Openings = {
         l.why ? h('button', { class: 'btn tiny', title: T('Narrated lesson: every move explained, with the other options'), onclick: () => this.watch(l) }, '▶ ' + T('Watch')) : '',
         h('button', { class: 'btn tiny', title: T('Play through it with explanations'), onclick: () => this.startQueue([l], 'study') }, '📖 ' + T('Study')),
         h('button', { class: 'btn tiny', title: T('Find the moves yourself; the opponent varies'), onclick: () => this.startQueue([l], 'drill') }, '🎯 ' + T('Drill')),
-        !l.custom && !mine ? (this.inRep(l.id) ? h('button', { class: 'btn tiny', onclick: () => { this.removeLines([l.id]); App.go('openings'); } }, '✓ ' + T('In repertoire')) : h('button', { class: 'btn tiny primary', onclick: () => { this.addLines([l.id]); toast(T('Added to your repertoire')); App.go('openings'); } }, '+ ' + T('Add'))) : '',
-        l.custom ? h('button', { class: 'link small', onclick: () => { if (confirm(T('Delete this custom line?'))) { Store.data.openings.custom = Store.data.openings.custom.filter(x => x.id !== l.id); Store.save(); App.go('openings'); } } }, T('delete')) : ''));
+        !l.custom && !mine ? (this.inRep(l.id) ? h('button', { class: 'btn tiny', onclick: () => { this.removeLines([l.id]); App.go(this.pg()); } }, '✓ ' + T('In repertoire')) : h('button', { class: 'btn tiny primary', onclick: () => { this.addLines([l.id]); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add'))) : '',
+        l.custom ? h('button', { class: 'link small', onclick: () => { if (confirm(T('Delete this custom line?'))) { Store.data.openings.custom = Store.data.openings.custom.filter(x => x.id !== l.id); Store.save(); App.go(this.pg()); } } }, T('delete')) : ''));
   },
   picker() {
     const box = h('div', { class: 'card hero' },
@@ -126,7 +128,7 @@ const Openings = {
       return h('div', { class: 'pkg' + (has ? ' on' : '') },
         h('b', {}, T(p.title)), h('p', { class: 'small muted' }, T(p.desc)),
         h('div', { class: 'row gap wrap' },
-          h('button', { class: 'btn tiny' + (has ? '' : ' primary'), onclick: () => { if (has) p.courses.forEach(id => this.removeLines(this.courseById(id).lines.map(l => l.id))); else p.courses.forEach(id => this.addCourse(id)); App.go('openings'); } }, has ? '✓ ' + T('Added') : '+ ' + T('Add to my repertoire')),
+          h('button', { class: 'btn tiny' + (has ? '' : ' primary'), onclick: () => { if (has) p.courses.forEach(id => this.removeLines(this.courseById(id).lines.map(l => l.id))); else p.courses.forEach(id => this.addCourse(id)); App.go(this.pg()); } }, has ? '✓ ' + T('Added') : '+ ' + T('Add to my repertoire')),
           h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: p.courses[0] }) }, T('Look first'))));
     })));
     box.append(
@@ -150,7 +152,7 @@ const Openings = {
             h('p', { class: 'small' }, c.summary),
             h('div', { class: 'row gap wrap' },
               h('button', { class: 'btn tiny primary', onclick: () => App.go('openings', { course: c.id }) }, T('Open course')),
-              st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go('openings'); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines')))));
+              st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines')))));
       }))));
     }
   },
@@ -160,7 +162,7 @@ const Openings = {
     c.lines.forEach(l => this.shape(c, l));
     const st = this.courseInRep(c);
     root.append(
-      h('div', { class: 'row gap wrap', style: 'margin-bottom:10px' }, h('button', { class: 'btn', onclick: () => { this.view = 'library'; App.go('openings'); } }, '← ' + T('Course library'))),
+      h('div', { class: 'row gap wrap', style: 'margin-bottom:10px' }, h('button', { class: 'btn', onclick: () => { this.view = 'library'; App.go(this.pg()); } }, '← ' + T('Course library'))),
       h('div', { class: 'card hero' },
         h('div', { class: 'small muted' }, c.group), h('h2', {}, c.name),
         ...c.intro.map(p => h('p', {}, p)),
@@ -172,7 +174,7 @@ const Openings = {
           h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill this opening')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('All lines as one tree')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall the whole course')),
-          st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go('openings'); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go('openings'); } }, '+ ' + T('Add the whole course to my repertoire')))),
+          st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add the whole course to my repertoire')))),
       h('div', { class: 'card' }, h('h3', {}, T('Lines')), h('p', { class: 'small muted' }, T('Watch = narrated lesson with every alternative. Study = play through it with explanations; you may also try your own moves and see what happens. Drill = find the moves yourself while the opponent varies its replies.')),
         h('div', { class: 'lines' }, ...c.lines.map(l => this.lineRow(l, false)))));
   },
@@ -181,7 +183,8 @@ const Openings = {
   startQueue(lines, mode = 'drill') {
     if (mode === true) mode = 'study';
     if (lines.some(l => !this.isFree(l)) && !Premium.gate('courses')) return;
-    this.queue = lines.slice(); this.mode = mode; this.view = 'train'; this.nextLine(); App.go('openings');
+    this.home = App.page === 'drills' ? 'drills' : 'openings';
+    this.queue = lines.slice(); this.mode = mode; this.view = 'train'; this.nextLine(); App.go(this.pg());
   },
   nextLine() { this.line = this.queue.shift() || null; this.idx = 0; this.errors = 0; this.offline = null; this.sideline = null; },
   renderTrainer(root) {
@@ -194,12 +197,12 @@ const Openings = {
           h('button', { class: 'btn', onclick: () => this.showMove() }, T('Show move')),
           h('button', { class: 'btn', onclick: () => this.restart() }, T('Restart line')),
           h('button', { class: 'btn', onclick: () => App.go('play', { fen: this.board.fen(), orientation: l.side }) }, T('Play from here')),
-          h('button', { class: 'btn primary', onclick: () => { this.nextLine(); App.go('openings'); } }, this.queue.length ? `${T('Next line')} (${this.queue.length})` : T('Done')))),
+          h('button', { class: 'btn primary', onclick: () => { this.nextLine(); App.go(this.pg()); } }, this.queue.length ? `${T('Next line')} (${this.queue.length})` : T('Done')))),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
           h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, (l.side === 'w' ? T('You play White') : T('You play Black')) + ' · ' + (c ? c.name : l.chapter)), h('h2', {}, l.name)),
-            h('button', { class: 'link', onclick: () => { this.view = c ? 'course' : 'list'; App.go('openings'); } }, '← ' + T('back'))),
-          h('div', { class: 'seg' }, ...[['study', 'Study'], ['drill', 'Drill']].map(([k, lab]) => h('button', { class: this.mode === k ? 'on' : '', onclick: () => { this.mode = k; App.go('openings'); } }, T(lab)))),
+            h('button', { class: 'link', onclick: () => { if (this.home === 'drills') { this.view = 'list'; this.line = null; return App.go('drills'); } this.view = c ? 'course' : 'list'; App.go(this.pg()); } }, '← ' + T('back'))),
+          h('div', { class: 'seg' }, ...[['study', 'Study'], ['drill', 'Drill']].map(([k, lab]) => h('button', { class: this.mode === k ? 'on' : '', onclick: () => { this.mode = k; App.go(this.pg()); } }, T(lab)))),
           h('div', { id: 'oStatus' }),
           h('div', { id: 'oWhy', class: 'why' }),
           h('div', { class: 'mono small olist', id: 'oMoves' })),
@@ -415,7 +418,7 @@ const Openings = {
       if (moves.length < 2) return toast(T('Play at least 2 moves.'));
       const id = 'C' + Date.now().toString(36);
       Store.data.openings.custom.push({ id, custom: true, side: $('#aSide').value, chapter: $('#aChapter').value || 'My lines', name: $('#aName').value || 'Custom line', moves, note: $('#aNote').value, plans: $('#aNote').value ? { [$('#aSide').value]: $('#aNote').value } : null });
-      Store.save(); toast(T('Line saved')); this.view = 'list'; App.go('openings');
+      Store.save(); toast(T('Line saved')); this.view = 'list'; App.go(this.pg());
     };
   }
 };
