@@ -43,7 +43,7 @@ Send it to me (or add it yourself): it goes into `.well-known/assetlinks.json` n
 
 ## 6. Subscriptions (can be set up during the test)
 1. **Monetize with Play → Payments profile**: create it (bank account for payouts; Indian merchants also add GST details if registered).
-2. **Products → Subscriptions**: create `premium_monthly` (₹99 / month) and `premium_yearly` (₹799 / year), exactly as in LISTING.md, and **Activate** each base plan.
+2. **Products → Subscriptions**: create `premium_monthly` (₹59 / month) and `premium_yearly` (₹499 / year), exactly as in LISTING.md, and **Activate** each base plan.
 3. Connect Play to the server so purchases unlock Premium: the four steps at the end of LISTING.md (service account → `GOOGLE_SERVICE_ACCOUNT_JSON` secret in Supabase).
 4. Deploy the updated `play-verify` function (Supabase → Edge Functions → play-verify → paste `supabase/single/play-verify.ts`). It accepts both products.
 5. Add your own Gmail under **Settings → License testing**, so your test purchases are free.
@@ -53,7 +53,7 @@ Dashboard → **Apply for production**. Play asks a few questions about the test
 Then **Production → Create release** → add the same bundle (or a newer one) → roll out, ideally to 20% first, then 100%.
 
 ## 8. Switch Premium on at launch (the same day production goes live)
-1. Razorpay (for the website): create the yearly plan (Subscriptions → Plans → **Yearly**, every 1 year, ₹799), add the secret **RAZORPAY_PLAN_ID_YEARLY**, and paste the new `supabase/single/razorpay-subscribe.ts` into that function.
+1. Razorpay (for the website): create the yearly plan (Subscriptions → Plans → **Yearly**, every 1 year, ₹499), add the secret **RAZORPAY_PLAN_ID_YEARLY**, and paste the new `supabase/single/razorpay-subscribe.ts` into that function.
 2. Supabase SQL Editor: run `supabase/sql/referrals.sql`, and create the function **referral** from `supabase/single/referral.ts` (Verify JWT off).
 3. In `data/premium-config.js` set `enabled: true`, then push. The web app and the Android app both update on their own (no new bundle needed).
 

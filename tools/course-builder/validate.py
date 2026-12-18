@@ -2,7 +2,9 @@ import json, chess, chess.engine, sys, os, pickle
 DEPTH=int(os.environ.get('DEPTH','16'))
 CACHE='evalcache.pkl'
 cache=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}
-eng=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads':2,'Hash':128})
+eng=chess.engine.SimpleEngine.popen_uci(os.environ.get('STOCKFISH', '/usr/games/stockfish').split('|')); 
+try: eng.configure({'Threads':2,'Hash':128})
+except Exception: eng.configure({'Hash':128})
 def an(board, multipv=1):
     k=(board.fen(), multipv, DEPTH)
     if k in cache: return cache[k]

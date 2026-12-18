@@ -1,3 +1,4 @@
+import os
 """Builds data/curriculum.js: concept lessons (opening principles, strategy, calculation) and tactic motif lessons
 from the Lichess puzzle set. Every ask-move is checked with Stockfish."""
 import json, chess, chess.engine, re, sys
@@ -147,6 +148,9 @@ dict(id='calc_blunder', unit='calc', title='The blunder check', fen='r2qkb1r/pp2
 ]),
 ]
 
+from new_lessons import NEW_LESSONS  # checkmate patterns and attacking the king
+LESSONS += NEW_LESSONS
+
 MOTIFS = [
   ('fork', 'Fork', 'One piece attacks two or more targets at once. The opponent can save only one.'),
   ('pin', 'Pin', 'A piece cannot move without exposing a more valuable piece behind it. Pinned pieces are targets: attack them again.'),
@@ -165,7 +169,7 @@ MOTIFS = [
 ]
 
 def check_lessons():
-    eng = chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish')
+    eng = chess.engine.SimpleEngine.popen_uci(os.environ.get('STOCKFISH', '/usr/games/stockfish').split('|'))
     out = []; probs = []
     for L in LESSONS:
         b = chess.Board(L.get('fen') or chess.STARTING_FEN)

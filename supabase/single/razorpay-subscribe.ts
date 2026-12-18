@@ -1,4 +1,4 @@
-// Creates (or reuses) a Razorpay subscription (body { plan: 'monthly' | 'yearly' }: ₹99/month or ₹799/year) for the signed-in user and returns its id for Checkout.
+// Creates (or reuses) a Razorpay subscription (body { plan: 'monthly' | 'yearly' }: ₹59/month or ₹499/year) for the signed-in user and returns its id for Checkout.
 // Single-file version for the Supabase dashboard editor (helpers inlined).
 // Shared helpers for the Razorpay functions. Secrets live only in Supabase (never in the app).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';

@@ -21,7 +21,15 @@ const PACKAGES = [
   { id: 'french', side: 'b', vs: 'e4', title: 'French Defence', desc: 'A solid pawn chain and counterplay: Advance, Classical and Exchange.', courses: ['french_b'] },
   { id: 'scandi', side: 'b', vs: 'e4', title: 'Scandinavian', desc: 'Hit e4 on move one and develop easily: 3.Nc3 Qa5 and 3.Nf3.', courses: ['scandi_b'] },
   { id: 'slav', side: 'b', vs: 'd4', title: 'Slav Defence', desc: 'Protect d5 with ...c6 and develop the bishop to f5: main line, 4.e3 and the Exchange.', courses: ['slav', 'english_b'] },
-  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein and Classical. Against 3.Nf3 play the Queen\'s Gambit Declined.', courses: ['nimzo', 'qgd', 'english_b'] }
+  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein and Classical. Against 3.Nf3 play the Queen\'s Gambit Declined.', courses: ['nimzo', 'qgd', 'english_b'] },
+  { id: 'vienna', side: 'w', title: '1.e4: Vienna Game', desc: '2.Nc3 and an early f4: the Vienna Gambit, plus answers to 2...Nc6 and 2...Bc5. A sharp alternative to the Italian.', courses: ['vienna'] },
+  { id: 'english', side: 'w', title: '1.c4: English Opening', desc: 'Fianchetto and play on the queenside: Reversed Sicilian, Symmetrical and the Botvinnik set-up.', courses: ['english'] },
+  { id: 'tromp', side: 'w', title: '1.d4: Trompowsky', desc: '2.Bg5 against 1...Nf6: dodge the King\'s Indian, Grünfeld and Nimzo with little theory.', courses: ['tromp'] },
+  { id: 'petrov', side: 'b', vs: 'e4', title: 'Petrov Defence', desc: 'Counterattack e4 with 2...Nf6: the most solid answer to 1.e4, with the classical 5.d4, 5.Nc3 and 3.d4.', courses: ['petrov'] },
+  { id: 'accel', side: 'b', vs: 'e4', title: 'Sicilian Accelerated Dragon', desc: 'The Dragon bishop without the Yugoslav Attack: the ...b5 trick, the Maróczy Bind and the Rossolimo.', courses: ['accel'] },
+  { id: 'grunfeld', side: 'b', vs: 'd4', title: 'Grünfeld Defence', desc: 'Let White build a big centre, then destroy it: the Exchange Variation and the Russian System.', courses: ['grunfeld', 'english_b'] },
+  { id: 'dutch', side: 'b', vs: 'd4', title: 'Dutch: Leningrad', desc: '1...f5 and a kingside fianchetto: main line, 2.Bg5 and the Staunton Gambit.', courses: ['dutch'] },
+  { id: 'benko', side: 'b', vs: 'd4', title: 'Benko Gambit', desc: 'Give a pawn for lasting pressure on the a- and b-files: accepted and declined.', courses: ['benko', 'english_b'] }
 ];
 const Openings = {
   view: 'list', line: null, idx: 0, board: null, errors: 0, queue: [], course: null,

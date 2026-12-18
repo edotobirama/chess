@@ -387,7 +387,7 @@ const Engine = {
   },
   post(s) { this.w && this.w.postMessage(s); },
   /* analyse: returns {score (cp, from side to move), mate, best, pv, lines[]} */
-  analyse(fen, { depth = 12, movetime = null, multipv = 1, elo = null, skill = null } = {}) {
+  analyse(fen, { depth = 12, movetime = null, multipv = 1, elo = null, skill = null, chess960 = false } = {}) {
     this.init();
     const job = () => new Promise(resolve => {
       if (this.failed) return resolve(null);
@@ -413,6 +413,7 @@ const Engine = {
       else this.post('setoption name UCI_LimitStrength value false');
       this.post('setoption name Skill Level value ' + (skill == null ? 20 : skill));
       this.post('setoption name MultiPV value ' + multipv);
+      this.post('setoption name UCI_Chess960 value ' + (chess960 ? 'true' : 'false'));
       this.post('position fen ' + fen);
       this.post(movetime ? 'go movetime ' + movetime : 'go depth ' + depth);
     });

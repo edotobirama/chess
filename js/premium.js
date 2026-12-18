@@ -1,4 +1,4 @@
-/* Premium: ₹99/month through Razorpay subscriptions. The app never sees the secret key: a Supabase Edge Function
+/* Premium: ₹59/month through Razorpay subscriptions. The app never sees the secret key: a Supabase Edge Function
    creates the subscription, Razorpay Checkout takes the payment, another function checks the signature, and a
    webhook keeps renewals and cancellations up to date. See PAYMENTS.md. */
 'use strict';
@@ -56,7 +56,11 @@ const Premium = {
   preview() {
     try { const q = new URLSearchParams(location.search).get('premium-preview'); if (q !== null) localStorage.setItem('premiumPreview', q === '1' ? '1' : ''); return localStorage.getItem('premiumPreview') === '1'; } catch (e) { return false; }
   },
-  on() { return !!((this.cfg().enabled || this.preview()) && Cloud.configured()); },
+  // true inside the Android app installed from Google Play (Trusted Web Activity), even where Play Billing is unavailable
+  inApp() {
+    try { if (document.referrer.startsWith('android-app://' + this.PLAY.pkg)) localStorage.setItem('storeBuild', 'play'); return localStorage.getItem('storeBuild') === 'play'; } catch (e) { return false; }
+  },
+  on() { const c = this.cfg(); if (this.inApp() && !c.app && !this.preview()) return false; return !!((c.enabled || this.preview()) && Cloud.configured()); },
   state() { return Store.data.premium || {}; },
   active() {
     if (!this.on()) return true;

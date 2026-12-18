@@ -1,6 +1,6 @@
 import json
 c=json.load(open('courses.checked.json'))
-order=['italian','ruy','scotch','alapin','french_adv','caro_adv_w','scandi_w','pirc_w','alekhine_w','qg_w','catalan','london_w','e5_b','najdorf','french_b','caro','scandi_b','kid','nimzo','qgd','slav','english_b']
+order=['italian', 'ruy', 'scotch', 'vienna', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'london_w', 'tromp', 'english', 'e5_b', 'petrov', 'najdorf', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'grunfeld', 'nimzo', 'qgd', 'slav', 'dutch', 'benko', 'english_b']
 c.sort(key=lambda x: order.index(x['id']))
 for co in c:
     for l in co['lines']:

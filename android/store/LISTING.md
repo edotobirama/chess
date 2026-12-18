@@ -44,11 +44,15 @@ HEALTHY HABITS
 READ CHESS BOOKS ON A LIVE BOARD
 • Classic books with live diagrams, and you can import your own PDF, EPUB, PGN or scanned pages: every move in the text is played on the board and explained.
 
+PLAY ONLINE AND 15 VARIANTS
+• Quick matches against other ChessLearner players, invite links for friends, or play on Lichess with your own account.
+• Chess960, Crazyhouse, Atomic, Antichess, King of the Hill, Three-check, Racing Kings, Horde, Fog of War and more, against the computer or a friend.
+
 PLAY AND REVIEW
 • Play a human-like engine at any level. Your games are saved and their mistakes feed your daily plan.
 • Deep analysis of any game or PGN file: the plans, the pawn structure, each side's intentions, the turning points and the lessons to take away.
 
-Free to use. ChessLearner Premium (₹99 a month or ₹799 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
+Free to use. ChessLearner Premium (₹59 a month or ₹499 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
 **Contact email:** ganeshmaharaj444@gmail.com
@@ -65,8 +69,8 @@ Create them after the first app bundle is uploaded (Play only shows this page th
 
 | Product ID | Name | Base plan |
 |---|---|---|
-| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹99 |
-| **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹799 |
+| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹59 |
+| **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹499 |
 
 Benefits (both): All opening courses · Repertoire recall · Full lesson curriculum · Book import · Puzzles from your mistakes.
 Play converts the price for other countries; you can set them yourself.
