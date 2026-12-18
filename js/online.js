@@ -124,6 +124,7 @@ const Online = {
   },
   /* ---------- ChessLearner lobby ---------- */
   clLobby() {
+    if (Cloud.configured() && Cloud.session && !Cloud.user) { clearTimeout(this._wait); this._wait = setTimeout(() => this.refreshLobby(), 700); return h('p', { class: 'muted' }, T('Loading…')); } // still signing in
     if (!Cloud.configured() || !Cloud.user) return h('p', {}, T('Sign in (Settings → Cloud sync) to play other ChessLearner players.'));
     const seg = (val, opts, set) => h('div', { class: 'seg' }, ...opts.map(([k, l]) => h('button', { class: val === k ? 'on' : '', onclick: () => { set(k); this.refreshLobby(); } }, l)));
     const box = h('div', {},
