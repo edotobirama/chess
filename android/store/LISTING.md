@@ -51,7 +51,7 @@ PLAY AND REVIEW
 Free to use. ChessLearner Premium (₹99 a month or ₹799 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
-**Contact email:** support@contacts.angains.com
+**Contact email:** ganeshmaharaj444@gmail.com
 **Website:** https://edotobirama.github.io/chess/
 **Privacy policy URL:** https://edotobirama.github.io/chess/legal/privacy.html
 
