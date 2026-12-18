@@ -1,4 +1,4 @@
-// Creates (or reuses) a Razorpay subscription (body { plan: 'monthly' | 'yearly' }: ₹59/month or ₹499/year) for the signed-in user and returns its id for Checkout.
+// Creates (or reuses) a Razorpay subscription (body { plan: 'monthly' | 'yearly' }: ₹60/month or ₹500/year) for the signed-in user and returns its id for Checkout.
 import { cors, json, admin, userFrom, rzp, rzpKey, iso } from '../_shared/razorpay.ts';
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });

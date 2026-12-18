@@ -69,7 +69,7 @@ Create them after the first app bundle is uploaded (Play only shows this page th
 
 | Product ID | Name | Base plan |
 |---|---|---|
-| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹60 (Play rounds INR to tens) |
+| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹60 |
 | **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹500 |
 
 Benefits (both): All opening courses · Repertoire recall · Full lesson curriculum · Book import · Puzzles from your mistakes.

@@ -53,7 +53,7 @@ Dashboard → **Apply for production**. Play asks a few questions about the test
 Then **Production → Create release** → add the same bundle (or a newer one) → roll out, ideally to 20% first, then 100%.
 
 ## 8. Switch Premium on at launch (the same day production goes live)
-1. Razorpay (for the website): create the yearly plan (Subscriptions → Plans → **Yearly**, every 1 year, ₹499), add the secret **RAZORPAY_PLAN_ID_YEARLY**, and paste the new `supabase/single/razorpay-subscribe.ts` into that function.
+1. Razorpay (for the website): create the yearly plan (Subscriptions → Plans → **Yearly**, every 1 year, ₹500), add the secret **RAZORPAY_PLAN_ID_YEARLY**, and paste the new `supabase/single/razorpay-subscribe.ts` into that function.
 2. Supabase SQL Editor: run `supabase/sql/referrals.sql`, and create the function **referral** from `supabase/single/referral.ts` (Verify JWT off).
 3. In `data/premium-config.js` set `enabled: true`, then push. The web app and the Android app both update on their own (no new bundle needed).
 

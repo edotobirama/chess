@@ -1,4 +1,4 @@
-/* Premium: ₹59/month through Razorpay subscriptions. The app never sees the secret key: a Supabase Edge Function
+/* Premium: ₹60/month through Razorpay subscriptions. The app never sees the secret key: a Supabase Edge Function
    creates the subscription, Razorpay Checkout takes the payment, another function checks the signature, and a
    webhook keeps renewals and cancellations up to date. See PAYMENTS.md. */
 'use strict';

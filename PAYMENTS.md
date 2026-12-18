@@ -1,10 +1,10 @@
-# Premium with Razorpay (₹59 / month or ₹499 / year)
+# Premium with Razorpay (₹60 / month or ₹500 / year)
 
 Premium is **off** until you set it up. While `enabled: false` in `data/premium-config.js`, every feature is free and nothing shows a lock.
 
 How it works:
 1. The user signs in (Cloud sync, see CLOUD.md) and presses **Subscribe**.
-2. The Supabase function `razorpay-subscribe` creates a Razorpay subscription on the plan the user picked (₹59 monthly or ₹499 yearly; the paywall shows yearly first). The secret key stays on the server.
+2. The Supabase function `razorpay-subscribe` creates a Razorpay subscription on the plan the user picked (₹60 monthly or ₹500 yearly; the paywall shows yearly first). The secret key stays on the server.
 3. Razorpay Checkout opens in the app (UPI, cards, netbanking, wallets) and the user pays.
 4. `razorpay-verify` checks Razorpay's signature and switches Premium on until the end of the paid month.
 5. Every month Razorpay charges again and calls `razorpay-webhook`, which extends Premium (or marks it halted or cancelled).
@@ -15,8 +15,8 @@ Use the same account. Do NOT generate new API keys if your other site uses the c
 
 ## 1. Razorpay
 1. Sign up at https://razorpay.com and complete KYC (needed before live payments; test mode works at once).
-2. **Subscriptions → Plans → Create plan**: billing frequency **Monthly**, every **1** month, amount **₹59**, name "ChessLearner Premium". Copy the **plan id** (`plan_...`).
-   Create a second plan: **Yearly**, every **1** year, amount **₹499**, name "ChessLearner Premium (yearly)". Copy its plan id too.
+2. **Subscriptions → Plans → Create plan**: billing frequency **Monthly**, every **1** month, amount **₹60**, name "ChessLearner Premium". Copy the **plan id** (`plan_...`).
+   Create a second plan: **Yearly**, every **1** year, amount **₹500**, name "ChessLearner Premium (yearly)". Copy its plan id too.
 3. **Account & Settings → API keys → Generate key**: copy the **Key ID** (`rzp_test_...` or `rzp_live_...`) and the **Key Secret**.
 4. Start in **Test mode** and switch to Live mode (new keys and a new plan in Live) when it all works.
 

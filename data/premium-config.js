@@ -1,17 +1,12 @@
-/* Premium (Razorpay, ₹59/month). Leave `enabled: false` until payments are set up (see PAYMENTS.md):
+/* Premium (Razorpay, ₹60/month). Leave `enabled: false` until payments are set up (see PAYMENTS.md):
    while it is off, every feature is free and nothing is locked. */
 window.PREMIUM_CONFIG = {
   enabled: true, // website: Premium on (Razorpay)
   app: false,     // Android app (Google Play): Premium off, so nothing is locked or sold in the app. Set true to sell through Play Billing.
-  price: '₹59',
+  price: '₹60',
   period: 'month',
   // the plans people can choose; the amounts charged come from the Razorpay plans and the Google Play products (keep them the same)
   plans: {
-    yearly: { price: '₹499', period: 'year', perMonth: '₹42', save: 'Save 30%', sku: 'premium_yearly' },
-    monthly: { price: '₹59', period: 'month', sku: 'premium_monthly' }
-  },
-  // the Android app sells through Google Play, which rounds INR prices to whole tens, so the app shows these
-  appPlans: {
     yearly: { price: '₹500', period: 'year', perMonth: '₹42', save: 'Save 30%', sku: 'premium_yearly' },
     monthly: { price: '₹60', period: 'month', sku: 'premium_monthly' }
   },
