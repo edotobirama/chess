@@ -52,7 +52,7 @@ PLAY AND REVIEW
 • Play a human-like engine at any level. Your games are saved and their mistakes feed your daily plan.
 • Deep analysis of any game or PGN file: the plans, the pawn structure, each side's intentions, the turning points and the lessons to take away.
 
-Free to use, with no ads: every feature in the app is included. (Premium is sold on the website only; set `app: true` in data/premium-config.js and update this line before selling it through Google Play.)
+Free to use, with no ads. ChessLearner Premium (₹59 a month or ₹499 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes. (During the closed test Premium is off in the app; set `app: true` in data/premium-config.js at the public launch.)
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
 **Contact email:** ganeshmaharaj444@gmail.com
