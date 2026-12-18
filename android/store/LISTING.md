@@ -87,6 +87,9 @@ Play converts the price for other countries; you can set them yourself.
 - **Government app / financial features / health:** No.
 
 ## Connecting Google Play to the server (needed for Premium to unlock)
+Status (Dec 19, 2026): steps 1 and 3 are done (project `second-core-517817-d2`, account `play-billing@second-core-517817-d2.iam.gserviceaccount.com`,
+ChessLearner access with View financial data + Manage orders and subscriptions), and `play-verify` is deployed with both products.
+Left: step 2's key (Keys → Add key → JSON) and step 4 (paste it into the secret).
 1. Google Cloud Console → create a project → enable "Google Play Android Developer API".
 2. IAM → Service accounts → create one (e.g. `play-billing`), then Keys → Add key → JSON. A file downloads.
 3. Play Console → Users and permissions → Invite new user → the service account's email → grant "View financial data" and "Manage orders and subscriptions" for ChessLearner.
