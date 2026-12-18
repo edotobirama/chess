@@ -10,7 +10,7 @@ Learn chess with courses, puzzles and endgames: every move explained.
 ChessLearner is a complete chess training app that explains the why behind every move.
 
 OPENING COURSES THAT EXPLAIN EVERYTHING
-• Build your own repertoire with White and Black: 22 courses including the Italian, Ruy Lopez, Scotch, Catalan, Queen's Gambit, London, Najdorf Sicilian, Caro-Kann, French, Slav, Nimzo-Indian, King's Indian and Scandinavian.
+• Build your own repertoire with White and Black: 30 courses including the Italian, Ruy Lopez, Scotch, Catalan, Queen's Gambit, London, Najdorf Sicilian, Caro-Kann, French, Slav, Nimzo-Indian, King's Indian, Scandinavian, Vienna, English, Petrov, Grünfeld, Dutch and Benko.
 • Every move comes with the idea behind it, what to do if your opponent plays something else, and the plan that follows.
 • Study mode, Drill mode and a repertoire tree: recall every branch from memory with spaced repetition.
 
@@ -35,7 +35,7 @@ ENDGAMES DONE RIGHT
 • Practise each position against perfect defence until your technique is solid.
 
 STRUCTURED LESSONS
-• Narrated lessons on principles, tactics, pawn structures and strategy. Moves mentioned in a lesson are played on the board as you hear them.
+• Narrated lessons on principles, tactics, pawn structures and strategy, plus checkmate patterns and attacking the king. Moves mentioned in a lesson are played on the board as you hear them.
 • Opening traps: ten famous traps (Légal's mate, the Elephant trap, the Lasker trap and more). Spring them yourself, then learn how to avoid them.
 
 HEALTHY HABITS
@@ -52,7 +52,7 @@ PLAY AND REVIEW
 • Play a human-like engine at any level. Your games are saved and their mistakes feed your daily plan.
 • Deep analysis of any game or PGN file: the plans, the pawn structure, each side's intentions, the turning points and the lessons to take away.
 
-Free to use. ChessLearner Premium (₹59 a month or ₹499 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
+Free to use, with no ads: every feature in the app is included. (Premium is sold on the website only; set `app: true` in data/premium-config.js and update this line before selling it through Google Play.)
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
 **Contact email:** ganeshmaharaj444@gmail.com
