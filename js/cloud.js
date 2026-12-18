@@ -115,8 +115,16 @@ const Cloud = {
     try { await this.api('/rest/v1/reports', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { coach_code: code, student_id: this.user.id, name: report.name, report, updated_at: new Date().toISOString() } }); toast(T('Report sent to your coach ✓')); }
     catch (e) { toast(T('Could not send: ') + e.message); }
   },
-  async fetchReports(code) { try { return (await this.api(`/rest/v1/reports?select=report&coach_code=eq.${encodeURIComponent(code)}`)).map(r => r.report); } catch (e) { toast(e.message); return []; } },
-  async publishAssignment(code, a) { try { await this.api('/rest/v1/assignments', { method: 'POST', body: { id: a.id, coach_code: code, data: a } }); toast(T('Homework published ✓')); } catch (e) { toast(e.message); } },
+  // a coach code belongs to the first coach who uses it; only that coach can read reports sent to it
+  newCoachCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(8)); return 'C-' + [...b].map(x => A[x % A.length]).join(''); },
+  async claimCode(code) {
+    if (!code || code.length < 6) { toast(T('A coach code needs at least 6 characters.')); return false; }
+    try { await this.api('/rest/v1/coach_codes', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates' }, body: { code } }); } catch (e) { }
+    try { const mine = await this.api(`/rest/v1/coach_codes?select=code&code=eq.${encodeURIComponent(code)}`); if (mine && mine.length) return true; } catch (e) { }
+    toast(T('That coach code is already used by another coach. Pick a different one.')); return false;
+  },
+  async fetchReports(code) { if (!(await this.claimCode(code))) return []; try { return (await this.api(`/rest/v1/reports?select=report&coach_code=eq.${encodeURIComponent(code)}`)).map(r => r.report); } catch (e) { toast(e.message); return []; } },
+  async publishAssignment(code, a) { if (!(await this.claimCode(code))) return; try { await this.api('/rest/v1/assignments', { method: 'POST', body: { id: a.id, coach_code: code, data: a } }); toast(T('Homework published ✓')); } catch (e) { toast(e.message); } },
   async fetchAssignments(code) { try { return (await this.api(`/rest/v1/assignments?select=data&coach_code=eq.${encodeURIComponent(code)}`)).map(r => r.data); } catch (e) { toast(e.message); return []; } },
   settingsCard() {
     const s = Store.data.settings, c = this.cfg();
