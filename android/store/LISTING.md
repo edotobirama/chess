@@ -10,7 +10,7 @@ Learn chess with courses, puzzles and endgames: every move explained.
 ChessLearner is a complete chess training app that explains the why behind every move.
 
 OPENING COURSES THAT EXPLAIN EVERYTHING
-• Build your own repertoire with White and Black: Italian Game, Caro-Kann, French Advance, Queen's Gambit, King's Indian, London System and more.
+• Build your own repertoire with White and Black: 22 courses including the Italian, Ruy Lopez, Scotch, Catalan, Queen's Gambit, London, Najdorf Sicilian, Caro-Kann, French, Slav, Nimzo-Indian, King's Indian and Scandinavian.
 • Every move comes with the idea behind it, what to do if your opponent plays something else, and the plan that follows.
 • Study mode, Drill mode and a repertoire tree: recall every branch from memory with spaced repetition.
 
@@ -19,6 +19,7 @@ KNOW YOUR GAME
 • A weekly plan aimed at your two weakest areas, right on the home screen.
 • New games are imported and analysed by Stockfish automatically.
 • Opponent prep sheet: see what any player plays, the lines they follow and how to meet them.
+• Who do you play like? Your style is matched against 13 world champions and legends, from Tal and Morphy to Carlsen and Capablanca.
 
 NEW TO CHESS? START HERE
 • A beginner track from your first moves: checks, piece values, hanging pieces, castling, special moves and basic mates.
@@ -44,7 +45,8 @@ READ CHESS BOOKS ON A LIVE BOARD
 • Classic books with live diagrams, and you can import your own PDF, EPUB, PGN or scanned pages: every move in the text is played on the board and explained.
 
 PLAY AND REVIEW
-• Play the Stockfish engine at any level and review your games.
+• Play a human-like engine at any level. Your games are saved and their mistakes feed your daily plan.
+• Deep analysis of any game or PGN file: the plans, the pawn structure, each side's intentions, the turning points and the lessons to take away.
 
 Free to use. ChessLearner Premium (₹99 a month or ₹799 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes.
 
