@@ -10,6 +10,11 @@ window.PREMIUM_CONFIG = {
     yearly: { price: '₹499', period: 'year', perMonth: '₹42', save: 'Save 30%', sku: 'premium_yearly' },
     monthly: { price: '₹59', period: 'month', sku: 'premium_monthly' }
   },
+  // the Android app sells through Google Play, which rounds INR prices to whole tens, so the app shows these
+  appPlans: {
+    yearly: { price: '₹500', period: 'year', perMonth: '₹42', save: 'Save 30%', sku: 'premium_yearly' },
+    monthly: { price: '₹60', period: 'month', sku: 'premium_monthly' }
+  },
   // what Premium unlocks. Remove a key to make that feature free.
   features: {
     courses: 'All opening courses: every line, with Study, Drill and the narrated lessons (the first line of each course stays free)',

@@ -52,7 +52,7 @@ PLAY AND REVIEW
 • Play a human-like engine at any level. Your games are saved and their mistakes feed your daily plan.
 • Deep analysis of any game or PGN file: the plans, the pawn structure, each side's intentions, the turning points and the lessons to take away.
 
-Free to use, with no ads. ChessLearner Premium (₹59 a month or ₹499 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes. (During the closed test Premium is off in the app; set `app: true` in data/premium-config.js at the public launch.)
+Free to use, with no ads. ChessLearner Premium (₹60 a month or ₹500 a year) unlocks every opening line, full repertoire recall, the complete lesson curriculum, book import and puzzles made from your own mistakes. (During the closed test Premium is off in the app; set `app: true` in data/premium-config.js at the public launch.)
 
 **Category:** Education (or Games → Board). **Tags:** chess, education.
 **Contact email:** ganeshmaharaj444@gmail.com
@@ -69,8 +69,8 @@ Create them after the first app bundle is uploaded (Play only shows this page th
 
 | Product ID | Name | Base plan |
 |---|---|---|
-| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹59 |
-| **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹499 |
+| **premium_monthly** | ChessLearner Premium (monthly) | auto-renewing, every 1 month, ₹60 (Play rounds INR to tens) |
+| **premium_yearly** | ChessLearner Premium (yearly) | auto-renewing, every 1 year, ₹500 |
 
 Benefits (both): All opening courses · Repertoire recall · Full lesson curriculum · Book import · Puzzles from your mistakes.
 Play converts the price for other countries; you can set them yourself.

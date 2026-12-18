@@ -5,7 +5,7 @@
 const Premium = {
   cfg() { return window.PREMIUM_CONFIG || { enabled: false, features: {} }; },
   plan: 'yearly',
-  plans() { const c = this.cfg(); return c.plans || { monthly: { price: c.price, period: c.period, sku: 'premium_monthly' } }; },
+  plans() { const c = this.cfg(); if (c.appPlans && (this.isPlay() || this.inApp())) return c.appPlans; return c.plans || { monthly: { price: c.price, period: c.period, sku: 'premium_monthly' } }; },
   cur() { const P = this.plans(); return P[this.plan] || P.monthly || Object.values(P)[0]; },
   // Google Play build (Trusted Web Activity): Premium is sold through Google Play Billing there, Razorpay everywhere else
   PLAY: { method: 'https://play.google.com/billing', sku: 'premium_monthly', pkg: 'io.github.edotobirama.chess' },
@@ -156,7 +156,7 @@ const Premium = {
     const P = this.state(), act = this.active();
     return h('section', { class: 'card' }, h('h3', {}, '⭐ ' + T('Premium')),
       act ? h('p', {}, P.provider === 'referral' ? `${T('Free days from invites, until')} ${new Date(P.until).toLocaleDateString()}.` : P.status === 'cancel_scheduled' ? `${T('Active until')} ${new Date(P.until).toLocaleDateString()} (${T('cancelled, no more charges')})` : `${T('Active. Renews on')} ${new Date(P.until).toLocaleDateString()}.`)
-        : h('p', {}, `${T('Unlock everything for')} ${this.plans().yearly ? this.plans().yearly.price + ' / ' + T('year') + ' ' + T('or') + ' ' : ''}${this.cfg().price} / ${T(this.cfg().period)}.`),
+        : h('p', {}, `${T('Unlock everything for')} ${this.plans().yearly ? this.plans().yearly.price + ' / ' + T('year') + ' ' + T('or') + ' ' : ''}${(this.plans().monthly || this.cur()).price} / ${T('month')}.`),
       h('div', { class: 'row gap wrap' },
         act ? (P.provider === 'referral' ? h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()) : P.provider === 'play' ? h('a', { class: 'btn', href: this.playManageUrl(), target: '_blank', rel: 'noopener' }, T('Manage in Google Play')) : P.status !== 'cancel_scheduled' ? h('button', { class: 'btn', onclick: () => this.cancel() }, T('Cancel subscription')) : '') : h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()),
         Cloud.user ? h('button', { class: 'btn', onclick: async () => { await this.refresh(); App.go('settings'); } }, T('Refresh status')) : ''));

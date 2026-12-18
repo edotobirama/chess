@@ -43,7 +43,7 @@ Send it to me (or add it yourself): it goes into `.well-known/assetlinks.json` n
 
 ## 6. Subscriptions (can be set up during the test)
 1. **Monetize with Play → Payments profile**: create it (bank account for payouts; Indian merchants also add GST details if registered).
-2. **Products → Subscriptions**: create `premium_monthly` (₹59 / month) and `premium_yearly` (₹499 / year), exactly as in LISTING.md, and **Activate** each base plan.
+2. **Products → Subscriptions**: create `premium_monthly` (₹60 / month) and `premium_yearly` (₹500 / year), exactly as in LISTING.md, and **Activate** each base plan.
 3. Connect Play to the server so purchases unlock Premium: the four steps at the end of LISTING.md (service account → `GOOGLE_SERVICE_ACCOUNT_JSON` secret in Supabase).
 4. Deploy the updated `play-verify` function (Supabase → Edge Functions → play-verify → paste `supabase/single/play-verify.ts`). It accepts both products.
 5. Add your own Gmail under **Settings → License testing**, so your test purchases are free.
