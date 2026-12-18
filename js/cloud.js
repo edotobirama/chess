@@ -181,17 +181,27 @@ const Gate = {
       h('div', { class: 'gate-step' }, h('input', { type: 'email', id: 'gEmail2', placeholder: T('your email'), autocomplete: 'username' }),
         h('input', { type: 'password', id: 'gPass', placeholder: T('password'), autocomplete: 'current-password' }),
         h('button', { class: 'btn wide', onclick: () => Cloud.signInPassword($('#gEmail2').value.trim(), $('#gPass').value).catch(e => fail(/400/.test(e.message) ? new Error(T('Wrong email or password')) : e)) }, T('Sign in'))));
+    // accounts are for ages 13 and up (COPPA): ask once, remember on this device
+    let ageOk = (() => { try { return localStorage.getItem('chessAscent.age13') === '1'; } catch (e) { return false; } })();
+    const ageBox = h('label', { class: 'small gate-age' }, h('input', { type: 'checkbox', id: 'gAge', checked: ageOk, onchange: e => { ageOk = e.target.checked; try { localStorage.setItem('chessAscent.age13', ageOk ? '1' : '0'); } catch (er) { } if (ageOk) status.textContent = ''; } }), ' ' + T('I am 13 or older'));
     const guestLeft = this.GUEST_PUZZLES - this.tries;
     document.body.append(h('div', { id: 'gate', class: 'gate', role: 'dialog', 'aria-modal': 'true', 'aria-label': T('Sign in') },
       h('div', { class: 'gate-card card' },
         h('img', { src: 'img/icons/icon-192.png', alt: '', class: 'gate-logo', width: 64, height: 64 }),
         h('h1', {}, (window.BRAND && BRAND.name) || 'ChessLearner'),
         h('p', { class: 'muted' }, T('Sign in to start training. Your plan, streak and progress are saved to your account and follow you to every device.')),
+        ageBox,
         Cloud.googleEnabled() ? h('button', { class: 'btn wide gate-google', onclick: () => Cloud.google() }, h('b', { 'aria-hidden': 'true' }, 'G'), ' ' + T('Continue with Google')) : '',
         Cloud.googleEnabled() ? h('div', { class: 'gate-or small muted' }, T('or')) : '',
         step1, step2, status, passBox,
         guestLeft > 0 ? h('button', { class: 'link small gate-guest', onclick: () => { this.guest = true; this.hide(); Tactics.mode = 'rated'; App.go('tactics'); } }, T('Not now: try a few puzzles first')) : '',
         h('p', { class: 'small muted gate-legal', html: `${T('By continuing you agree to the')} <a href="legal/terms.html" target="_blank">${T('Terms')}</a> ${T('and')} <a href="legal/privacy.html" target="_blank">${T('Privacy policy')}</a>.` }))));
+    // no account (Google, email code or password) until the age box is ticked; guest puzzles and links still work
+    $('#gate .gate-card').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || ageOk || b.classList.contains('gate-guest') || b.classList.contains('link')) return;
+      e.preventDefault(); e.stopImmediatePropagation(); status.textContent = T('Please confirm you are 13 or older to create an account.'); $('#gAge').focus();
+    }, true);
+    emailIn.addEventListener('keydown', e => { if (e.key === 'Enter' && !ageOk) { e.stopImmediatePropagation(); status.textContent = T('Please confirm you are 13 or older to create an account.'); } }, true);
     setTimeout(() => (Cloud.googleEnabled() ? null : emailIn.focus()), 80);
   },
   // called for every puzzle a guest opens

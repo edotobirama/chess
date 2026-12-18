@@ -126,7 +126,8 @@ const Premium = {
       p.save ? h('span', { class: 'pwsave' }, T(p.save)) : '', h('b', {}, T(k === 'yearly' ? 'Yearly' : 'Monthly')), h('span', { class: 'pp' }, p.price), h('small', {}, p.perMonth ? `${p.perMonth} / ${T('month')}` : `/ ${T(p.period)}`))));
   },
   billNote() {
-    const per = this.cur().period === 'year' ? T('Renews every year') : T('Renews monthly');
+    const c = this.cur(), amt = (this.isPlay() && this._playPrices && this._playPrices[c.sku]) || c.price;
+    const per = c.period === 'year' ? `${amt} ${T('now, then')} ${amt} ${T('every year until you cancel')}` : `${amt} ${T('now, then')} ${amt} ${T('every month until you cancel')}`;
     return Cloud.user ? (this.isPlay() ? `${T('Billed through Google Play.')} ${per}; ${T('cancel any time in Google Play → Subscriptions.')}` : `${T('Pay with UPI, cards or netbanking through Razorpay.')} ${per}; ${T('cancel any time in Settings.')}`) : T('You need a free account first (Settings → Cloud sync), so Premium follows you to every device.');
   },
   paywall(feature) {
