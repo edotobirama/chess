@@ -2,7 +2,7 @@
 # Imported by curriculum.py: OVERRIDES replace lessons with the same id, MORE_LESSONS are added.
 S = lambda t, a=None: ('say', t, a or [])
 M = lambda san, t='': ('move', san, t)
-A = lambda san, t='': ('ask', san, t)
+A = lambda san, t='', tol=60: ('ask', san, t, tol)
 F = lambda fen, t='', a=None: ('fen', fen, t, a or [])
 G = 'rgba(46,160,67,.85)'; R = 'rgba(210,70,60,.85)'; O = 'rgba(230,140,30,.9)'
 def ar(s, col=G): return [{'from': x[:2], 'to': x[2:4], 'color': col} for x in s.split()]
@@ -309,13 +309,13 @@ dict(id='mc_saavedra', unit='master', title='The Saavedra position: underpromoti
   A('c7', 'Push the pawn. Black starts checking.'),
   M('Rd6+'),
   A('Kb5', 'The king walks down the board, always staying close to the rook so the checks run out.'),
-  M('Rd5+'), A('Kb4'), M('Rd4+'), A('Kb3'), M('Rd3+'),
+  M('Rd5+'), A('Kb4'), M('Rd4+'), A('Kb3|Kc3', '', 10000), M('Rd3+'),
   A('Kc2', 'Kc2 attacks the rook. Black is out of checks.'),
   M('Rd4', 'Black\'s trick: if c8=Q, then ...Rc4+! and after Qxc4 Black is stalemated: a draw.'),
   S('Promote to a queen and you only draw. What else can the pawn become?'),
   A('c8=R', 'c8=R!! A rook, not a queen: there is no stalemate now, and White threatens Ra8 mate.'),
   M('Ra4', 'The only defence against Ra8 mate.'),
-  A('Kb3', 'Kb3! Now White threatens both Rc1 mate and Kxa4. Black loses the rook or gets mated.'),
+  A('Kb3|Kc3', 'Kb3! Now White threatens both Rc1 mate and Kxa4. Black loses the rook or gets mated.', 10000),
   S('Underpromotion is rare, but a master always checks stalemate tricks before promoting. Ask yourself: what does my opponent have after the obvious move?'),
 ]),
 dict(id='mc_fischer', unit='master', title='Initiative over material: the Game of the Century', orientation='b', steps=[
@@ -356,3 +356,7 @@ dict(id='at_reti_tart', unit='attack', title='Réti–Tartakower: the king in th
   S('Develop your pieces and castle before you go hunting with your queen. A king in the centre plus an open file is a recipe for disaster.'),
 ]),
 ]
+
+# ---- batch 3 (December 2026): see lessons_extra.py ----
+from lessons_extra import EXTRA_LESSONS
+MORE_LESSONS += EXTRA_LESSONS

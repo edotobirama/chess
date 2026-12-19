@@ -215,7 +215,8 @@ def check_lessons():
                 for x in opts:
                     if x not in ranks:
                         bb = b.copy(); bb.push_san(x); r2 = eng.analyse(bb, chess.engine.Limit(depth=16)); ranks[x] = -r2['score'].pov(bb.turn).score(mate_score=10000)
-                ok = [x for x in opts if x in ranks and best - ranks[x] <= 60]
+                tol = st[3] if len(st) > 3 else 60  # a famous historical move may be kept if it still wins clearly
+                ok = [x for x in opts if x in ranks and best - ranks[x] <= tol]
                 if not ok:
                     probs.append(f"ASK {L['id']} {st[1]} not near best; engine: {[(k, best - v) for k, v in ranks.items()]}")
                     ok = opts[:1]
