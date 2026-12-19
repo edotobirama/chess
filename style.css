@@ -161,6 +161,9 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 .eg:hover, .lcard:hover { border-color: var(--brass); } .eg.done, .lcard.done { border-color: var(--good); }
 .tbl { width: 100%; border-collapse: collapse; font-size: 15px; } .tbl th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 .tbl td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); }
+.tbl.games td.who { overflow-wrap: anywhere; } .tbl.games td.act { text-align: right; white-space: nowrap; }
+/* phones: a table never pushes past its card; if it is still too wide it scrolls sideways inside the card */
+@media (max-width: 560px) { .card .tbl { display: block; max-width: 100%; overflow-x: auto; } .tbl td, .tbl th { padding: 6px 5px; } }
 tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 .form label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; max-width: 520px; }
 .stage { border-left: 3px solid var(--brass); padding-left: 14px; margin: 14px 0; }

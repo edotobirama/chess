@@ -25,12 +25,13 @@ const Review = {
       window.AutoImport ? AutoImport.card() : '',
       this.profileCard(A),
       h('div', { class: 'card' }, h('h3', {}, `Analysed games (${A.length})`),
-        A.length ? h('table', { class: 'tbl' }, h('tr', {}, ...['Date', 'Opponent', 'Result', 'Opening', 'Accuracy', '??', '?', ''].map(x => h('th', {}, x))),
+        A.length ? h('table', { class: 'tbl games' }, h('tr', {}, ...['Game', 'Result', 'Accuracy', '??', '?', ''].map(x => h('th', {}, x))),
           ...A.map(g => h('tr', {},
-            h('td', {}, new Date(g.date).toLocaleDateString()), h('td', {}, `${g.opp} (${g.oppRating || '?'})`),
-            h('td', { class: g.result === 'win' ? 'good' : g.result === 'loss' ? 'bad' : '' }, g.result), h('td', { class: 'small' }, g.opening || ''),
+            h('td', { class: 'who' }, h('div', {}, `${g.opp} (${g.oppRating || '?'})`),
+              h('div', { class: 'small muted' }, new Date(g.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + (g.opening ? ' · ' + g.opening : ''))),
+            h('td', { class: g.result === 'win' ? 'good' : g.result === 'loss' ? 'bad' : '' }, g.result),
             h('td', {}, g.accuracy + '%'), h('td', {}, g.counts.blunder), h('td', {}, g.counts.mistake),
-            h('td', {}, h('button', { class: 'link', onclick: () => App.go('review', { id: g.id }) }, 'open'))))) : h('p', { class: 'muted' }, 'No games analysed yet.')));
+            h('td', { class: 'act' }, h('button', { class: 'link', onclick: () => App.go('review', { id: g.id }) }, 'open'))))) : h('p', { class: 'muted' }, 'No games analysed yet.')));
     if (this.fetched.length) this.showFetched();
   },
   profileCard(A) {
@@ -102,10 +103,11 @@ const Review = {
     const An = Store.data.games.analyzed;
     const pending = this.fetched.filter(g => !An[g.id]);
     el.append(h('div', { class: 'row gap' }, h('button', { class: 'btn primary', disabled: this.running || !pending.length, onclick: () => this.batch(pending.slice(0, 5)) }, `Analyse the 5 most recent new games`), h('span', { id: 'rProg', class: 'muted small' })),
-      h('table', { class: 'tbl' }, ...this.fetched.map(g => h('tr', {},
-        h('td', {}, new Date(g.date).toLocaleDateString()), h('td', {}, g.tc), h('td', {}, (g.color === 'w' ? '♔ ' : '♚ ') + 'vs ' + g.opp + ' (' + g.oppRating + ')'),
+      h('table', { class: 'tbl games' }, ...this.fetched.map(g => h('tr', {},
+        h('td', { class: 'who' }, h('div', {}, (g.color === 'w' ? '♔ ' : '♚ ') + 'vs ' + g.opp + (g.oppRating ? ' (' + g.oppRating + ')' : '')),
+          h('div', { class: 'small muted' }, new Date(g.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' · ' + (g.tc || ''))),
         h('td', { class: g.result === 'win' ? 'good' : g.result === 'loss' ? 'bad' : '' }, g.result),
-        h('td', {}, An[g.id] ? h('button', { class: 'link', onclick: () => App.go('review', { id: g.id }) }, 'open') : h('button', { class: 'link', disabled: this.running, onclick: () => this.batch([g]) }, 'analyse'))))));
+        h('td', { class: 'act' }, An[g.id] ? h('button', { class: 'link', onclick: () => App.go('review', { id: g.id }) }, 'open') : h('button', { class: 'link', disabled: this.running, onclick: () => this.batch([g]) }, 'analyse'))))));
   },
   async batch(list) {
     if (this.running) return; this.running = true;
