@@ -707,3 +707,8 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .updbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 2000; background: var(--surface); color: var(--text); border: 1px solid var(--brass); border-radius: 12px; padding: 10px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 24px); }
 
 .lrow.last { box-shadow: 0 0 0 2px var(--brass); }
+
+.levelhead { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px; padding: 10px 14px; border-radius: var(--radius); background: var(--raised); border-left: 4px solid var(--line); scroll-margin-top: 70px; }
+.levelhead.mine { border-left-color: var(--brass); }
+.levelhead .lvicon { font-size: 26px; } .levelhead > div { flex: 1; } .levelhead .pill { white-space: nowrap; }
+@media (max-width: 560px) { .levelhead { flex-wrap: wrap; } .levelhead > div { flex-basis: calc(100% - 50px); } .levelhead .pill { margin-left: 38px; } }

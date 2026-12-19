@@ -5,10 +5,7 @@ const Track = {
   LIMIT: 1500,
   on() { const P = Store.data && Store.data.profile; return !!P && (+P.currentRating || 1800) < this.LIMIT; },
   BASICS: { id: 'basics', n: '★', title: 'Chess basics', desc: 'Check and mate, piece values, hanging pieces, castling, special moves, mating patterns and a thinking routine. For players below 1500.' },
-  apply() {
-    const has = CURRICULUM_UNITS[0] && CURRICULUM_UNITS[0].id === 'basics';
-    if (this.on() && !has) CURRICULUM_UNITS.unshift(this.BASICS);
-    if (!this.on() && has) CURRICULUM_UNITS.shift();
-  }
+  // the Chess basics unit is now part of Level 1 for everyone (see CURRICULUM_UNITS)
+  apply() { }
 };
 window.Track = Track;

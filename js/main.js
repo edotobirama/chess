@@ -79,6 +79,15 @@ const Dashboard = {
     else if (st === 'journey') HomeJourney.render(root);
     else if (st === 'analyst') HomeAnalyst.render(root);
     else this.renderHall(root);
+    // a clear starting point for your level: complete beginners and masters get their own lessons first
+    try {
+      const r = +Store.data.profile.currentRating || 1200, done = Store.data.lessons || {};
+      const fsDone = Curriculum.lessonsOf('firststeps').every(l => done[l.key]), mcDone = Curriculum.lessonsOf('master').every(l => done[l.key]);
+      const card = r < 1000 && !fsDone ? [ '🌱', T('New to chess? Start here'), T('Eight short lessons: the board, how each piece moves, capturing and getting out of check. Then the Chess basics unit.'), 'firststeps' ]
+        : r >= 2100 && !mcDone ? [ '👑', T('Master class'), T('Réti\'s king walk, the Saavedra underpromotion and Fischer\'s Game of the Century: lessons for strong players.'), 'master' ] : null;
+      if (card) root.insertBefore(h('div', { class: 'card hero startcard' }, h('h3', {}, card[0] + ' ' + card[1]), h('p', { class: 'small' }, card[2]),
+        h('button', { class: 'btn primary', onclick: () => { const l = Curriculum.lessonsOf(card[3]).find(x => !done[x.key]) || Curriculum.lessonsOf(card[3])[0]; Lessons.play({ ...l, unit: card[3] }); } }, '▶ ' + T('Start'))), root.children[0] || null);
+    } catch (e) { console.warn(e); }
     // your strengths and weekly plan, second on Home in every style
     try { const c = Insights.card(); root.insertBefore(c, root.children[1] || null); } catch (e) { console.warn(e); }
   },
@@ -473,11 +482,14 @@ const App = {
     return { dashboard: Dashboard, queue: Queue, achievements: Achievements, roadmap: Roadmap, tactics: Tactics, calc: Calc, vision: Vision, rush: Rush, guess: Guess, endgames: Endgames,
       lessons: Lessons, books: Books, explorer: Explorer, openings: Openings, drills: Drills, review: Review, player: Player, scout: Scout, play: Play, online: Online, variants: Variants, coach: Coach, library: Library, settings: Settings };
   },
-  resetPage(k) { if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings' || k === 'drills') { if (Openings.view === 'train') Openings.view = 'list'; Openings.home = null; } if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
+  resetPage(k) { this._navReset = true; if (k === 'books') { Books.stop(); Books.book = null; } if (k === 'endgames') Endgames.cur = null; if (k === 'review') Review.cur = null; if (k === 'openings' || k === 'drills') { if (Openings.view === 'train') Openings.view = 'list'; Openings.home = null; } if (k === 'lessons') Lessons.lesson = null; if (k === 'guess') Guess.g = null; },
   async go(page, args = {}) {
     if (typeof Board !== 'undefined') Board.sweep(); // no floating piece from a drag on the page we are leaving
     if (!this.pages[page]) page = 'dashboard';
     if (Gate.needed(page)) { this.page = page; Gate.show(Gate.guest ? 'Create a free account to open the rest of the app.' : ''); return; }
+    // the same page drawn again after a tap inside it (a toggle, a filter, a setting) keeps your place on the page
+    const same = page === this.page && !Object.keys(args).length && !this._navReset, keepY = window.scrollY; this._navReset = false;
+    if (same) args = { keepScroll: keepY };
     this.page = page; const token = this._tok = (this._tok || 0) + 1;
     document.onkeydown = null;
     if (page !== 'lessons') { Voice.cancel(); Lessons.playing = false; }
@@ -503,7 +515,7 @@ const App = {
     else if (first && label) { const t = first.textContent.replace(/[^\p{L}\p{N}& ]/gu, '').trim().toLowerCase(); if (t === label || label.includes(t) && t.length > 3) { const card = first.parentElement; first.remove(); if (card && card.classList.contains('card') && !card.textContent.trim()) card.remove(); } }
     // stay where you were (opening a unit), go to a given spot (back to a list), or start at the top
     if (args.keepScroll != null) window.scrollTo(0, args.keepScroll);
-    else if (args.scrollTo) { const el = root.querySelector(args.scrollTo); if (el) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
+    else if (args.scrollTo) { const el = root.querySelector(args.scrollTo); if (el) { if (el.offsetHeight > innerHeight * 0.6) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (innerWidth <= 980 ? 64 : 12)); else el.scrollIntoView({ block: 'center' }); } else window.scrollTo(0, 0); }
     else window.scrollTo(0, 0);
     if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
   },
