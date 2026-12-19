@@ -1,6 +1,73 @@
 /* Optional cloud sync via Supabase (free tier): email-link sign-in, progress sync across devices,
    global leaderboards, and online coach reports/homework. Configure in Settings or in data/cloud-config.js. See CLOUD.md. */
 'use strict';
+/* Three-way merge of the training data. base = what this device last agreed with the server; local = this device
+   now; remote = the server now. A field changed on one side only takes that side's value. A field changed on both:
+   counters add both changes (puzzles solved on the phone + on the computer), records keep the best, spaced-repetition
+   cards keep the most recent review, lists and maps are combined, and settings keep this device's choice. */
+const Sync = {
+  obj: v => v !== null && typeof v === 'object' && !Array.isArray(v),
+  str(v) { return JSON.stringify(v); },
+  eq(a, b) { return a === b || (typeof a === 'object' && typeof b === 'object' && this.str(a) === this.str(b)); },
+  // equal apart from the bookkeeping in meta
+  same(a, b) { if (!a || !b) return a === b; const x = { ...a, meta: null }, y = { ...b, meta: null }; return this.str(x) === this.str(y); },
+  ATOMIC: [/(^|\.)srs\.[^.]+$/, /(^|\.)card$/, /^games\.analyzed\.[^.]+$/],
+  ADD: [/^log\./, /^tactics\.(games|rating)$/, /^tactics\.themes\./, /^variants\.[^.]+\.[wdl]$/],
+  LOCAL: /^(settings|profile)(\.|$)/,
+  stamp(c) { return c && typeof c === 'object' ? (c.last || c.date || c.t || c.updated || c.reviewed || 0) : 0; },
+  merge(base, local, remote) {
+    this.first = !base; // first sync on this device: the account's own profile and settings win
+    const out = this.m(base, local, remote, '');
+    out.meta = { ...(local.meta || {}), updated: Math.max((local.meta || {}).updated || 0, (remote.meta || {}).updated || 0) };
+    return out;
+  },
+  m(b, l, r, path) {
+    if (l === undefined) return r; if (r === undefined) return l;
+    if (this.eq(l, r)) return l;
+    if (b !== undefined && b !== null) { if (this.eq(l, b)) return r; if (this.eq(r, b)) return l; }
+    // both sides changed this field
+    if (this.ATOMIC.some(x => x.test(path)) && this.obj(l) && this.obj(r)) return this.stamp(r) > this.stamp(l) ? r : l;
+    if (this.obj(l) && this.obj(r)) {
+      const B = this.obj(b) ? b : {}, out = {};
+      for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+        const p = path ? path + '.' + k : k, inB = k in B;
+        if (!(k in l) && inB && this.eq(r[k], B[k])) continue; // deleted here, untouched there
+        if (!(k in r) && inB && this.eq(l[k], B[k])) continue; // deleted there, untouched here
+        const v = this.m(B[k], l[k], r[k], p); if (v !== undefined) out[k] = v;
+      }
+      return out;
+    }
+    if (Array.isArray(l) && Array.isArray(r)) return this.arr(Array.isArray(b) ? b : null, l, r, path);
+    if (this.LOCAL.test(path) && this.first && r !== '' && r != null) return r;
+    if (typeof l === 'number' && typeof r === 'number') {
+      if (this.LOCAL.test(path)) return l;
+      if (this.ADD.some(x => x.test(path)) && typeof b === 'number') return b + (l - b) + (r - b);
+      return Math.max(l, r);
+    }
+    if (typeof l === 'boolean' && typeof r === 'boolean' && !this.LOCAL.test(path)) return l || r;
+    return l;
+  },
+  arr(b, l, r, path) {
+    const key = x => x && typeof x === 'object' && !Array.isArray(x) ? (x.id != null ? 'id:' + x.id : x.key != null ? 'k:' + x.key : null) : (typeof x === 'object' ? null : 'v:' + this.str(x));
+    // history-like lists of [time, value]: everything from both sides, in time order
+    if ([...l, ...r].every(x => Array.isArray(x) && typeof x[0] === 'number')) {
+      const seen = new Set(), all = [];
+      for (const x of [...l, ...r]) { const k = this.str(x); if (!seen.has(k)) { seen.add(k); all.push(x); } }
+      all.sort((p, q) => p[0] - q[0]);
+      return all.slice(-Math.max(l.length, r.length, 3000));
+    }
+    if (![...l, ...r].every(x => key(x) !== null)) return l;
+    const B = new Map((b || []).map(x => [key(x), x])), L = new Map(l.map(x => [key(x), x])), R = new Map(r.map(x => [key(x), x]));
+    const out = [];
+    for (const [k, x] of L) {
+      if (!R.has(k) && B.has(k) && this.eq(x, B.get(k))) continue; // removed on the other device
+      out.push(R.has(k) ? this.m(B.get(k), x, R.get(k), path + '[]') : x);
+    }
+    for (const [k, x] of R) if (!L.has(k) && !(B.has(k) && this.eq(x, B.get(k)))) out.push(x); // added on the other device
+    return out;
+  }
+};
+window.Sync = Sync;
 const Cloud = {
   user: null, session: null,
   cfg() { const c = window.CLOUD_CONFIG || {}; const s = (Store.data && Store.data.settings) || {}; return { url: (s.cloudUrl || c.url || '').replace(/\/$/, ''), key: s.cloudKey || c.key || '' }; },
@@ -24,10 +91,16 @@ const Cloud = {
       await this.ensureFresh();
       const u = await this.api('/auth/v1/user');
       this.user = { id: u.id, email: u.email };
-      await this.pull();
+      await this.sync('open');
       if (window.Premium) Premium.refresh();
       if (window.Invite) Invite.claim();
-      if (!this._listening) { this._listening = true; Store.listeners.push(() => { clearTimeout(this._push); this._push = setTimeout(() => this.push(), 15000); }); }
+      if (!this._listening) {
+        this._listening = true;
+        // every change is sent a few seconds later; the other device's changes come in when the app is opened or shown again, and every 90 seconds
+        Store.listeners.push(() => { if (this._applying) return; clearTimeout(this._push); this._push = setTimeout(() => this.sync('change'), 4000); });
+        document.addEventListener('visibilitychange', () => { if (!this.user) return; if (document.hidden) { clearTimeout(this._push); this.sync('hide'); } else if (Date.now() - (this.lastSync || 0) > 15000) this.sync('show'); });
+        setInterval(() => { if (this.user && !document.hidden) this.sync('poll'); }, 90e3);
+      }
       setInterval(() => this.ensureFresh(), 10 * 60e3);
     } catch (e) {
       console.warn('cloud', e);
@@ -86,20 +159,59 @@ const Cloud = {
     this.setSession(j); await this.signedIn();
   },
   signOut() { this.session = null; this.user = null; this.saveSession(); toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
-  async pull() {
-    const rows = await this.api(`/rest/v1/progress?select=data,updated_at&user_id=eq.${this.user.id}`);
-    const remote = rows && rows[0] && rows[0].data;
-    if (remote && remote.meta && remote.meta.updated > (Store.data.meta.updated || 0) + 5000) {
-      Store.data = remote; Store.normalise(); Store.save(true); toast(T('Progress loaded from the cloud ☁')); if (App.page) App.go(App.page);
-    } else await this.push();
-  },
-  async push() {
+  /* Sync without losing anything: the app keeps a copy of what it last agreed with the server (the "base").
+     Changes made on this device since then and changes made on the other device are merged field by field
+     (see Sync.merge), then written back with a check that nobody wrote in between. */
+  async sync(reason) {
     if (!this.user) return;
-    try {
-      await this.api('/rest/v1/progress', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { user_id: this.user.id, data: Store.data, updated_at: new Date().toISOString() } });
-      this.lastSync = Date.now();
-    } catch (e) { console.warn('push failed', e); }
+    if (this._syncing) { this._again = true; return this._syncing; }
+    this._syncing = (async () => {
+      const uid = this.user.id, BK = 'syncBase:' + uid;
+      try {
+        await this.ensureFresh();
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const head = await this.api(`/rest/v1/progress?select=updated_at&user_id=eq.${uid}`);
+          const remoteAt = head && head[0] ? head[0].updated_at : null;
+          const base = await IDB.get(BK);
+          const mine = !Store.data.meta.uid || Store.data.meta.uid === uid; // data left by another account is not mixed in
+          let merged = mine ? Store.data : null, remote = null;
+          if (remoteAt && !(base && base.at === remoteAt && mine)) {
+            const rows = await this.api(`/rest/v1/progress?select=data,updated_at&user_id=eq.${uid}`);
+            remote = rows && rows[0] ? rows[0].data : null;
+            if (remote) merged = mine ? Sync.merge(base && base.at ? base.data : null, Store.data, remote) : remote;
+          }
+          if (!merged) { merged = Store.defaults(); }
+          merged.meta = { ...(merged.meta || {}), uid };
+          const fromOther = remote && !Sync.same(merged, Store.data);
+          if (fromOther) this.apply(merged);
+          const dirty = !remoteAt || !base || !Sync.same(merged, base.data) || base.at !== remoteAt;
+          let at = remoteAt;
+          if (dirty && !(remoteAt && remote && Sync.same(merged, remote))) {
+            const body = { user_id: uid, data: Store.data, updated_at: new Date().toISOString() };
+            const res = remoteAt
+              ? await this.api(`/rest/v1/progress?user_id=eq.${uid}&updated_at=eq.${encodeURIComponent(remoteAt)}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body })
+              : await this.api('/rest/v1/progress', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body });
+            if (!res || !res.length) continue; // the other device wrote first: merge again
+            at = res[0].updated_at;
+          }
+          await IDB.set(BK, { at, data: JSON.parse(JSON.stringify(Store.data)) });
+          this.lastSync = Date.now(); this.syncError = null;
+          if (fromOther && reason !== 'hide') { toast(T('Progress from your other device is here ☁')); this.refreshPage(); }
+          break;
+        }
+      } catch (e) { this.syncError = e.message; console.warn('sync failed', e); }
+      finally { this._syncing = null; if (this._again) { this._again = false; setTimeout(() => this.sync('again'), 500); } }
+    })();
+    return this._syncing;
   },
+  apply(d) { this._applying = true; Store.data = d; Store.normalise(); Store.save(true); setTimeout(() => { this._applying = false; }, 600); if (window.Tactics) Tactics.byId = Tactics.byId; if (window.Shell) Shell.update(); },
+  // redraw the page with the merged data, but never in the middle of a puzzle, game or lesson
+  refreshPage() {
+    const busy = ['tactics', 'play', 'variants', 'calc', 'rush', 'vision', 'guess', 'online', 'drills'].includes(App.page) || (App.page === 'lessons' && $('#lBoard')) || (App.page === 'openings' && Openings.view === 'train');
+    if (!busy && App.page) App.go(App.page);
+  },
+  push() { return this.sync('manual'); },
+  pull() { return this.sync('manual'); },
   async submitScore(mode, score, secs) {
     try { await this.api('/rest/v1/scores', { method: 'POST', body: { user_id: this.user.id, name: Store.data.profile.name || 'Player', mode, score, secs } }); } catch (e) { }
   },
@@ -131,7 +243,8 @@ const Cloud = {
     return h('div', { class: 'card' }, h('h3', {}, '☁ ' + T('Cloud sync & accounts')),
       h('p', { class: 'small muted' }, window.CLOUD_CONFIG && window.CLOUD_CONFIG.url ? T('Free account: sync your progress between phone and computer, appear on global leaderboards, share reports with a coach, and get Premium.') : T('Optional. Sign in to sync your progress between phone and computer, appear on global leaderboards, and share reports with a coach. Needs a free Supabase project: see CLOUD.md.')),
       this.user ? h('div', {}, h('p', {}, '✓ ' + T('Signed in as') + ' ', h('b', {}, this.user.email)),
-        h('div', { class: 'row gap' }, h('button', { class: 'btn', onclick: async () => { await this.push(); toast(T('Synced ✓')); } }, T('Sync now')), h('button', { class: 'btn', onclick: () => this.signOut() }, T('Sign out'))),
+        h('p', { class: 'small muted' }, this.syncError ? '⚠ ' + T('Last sync failed') + ': ' + this.syncError : this.lastSync ? T('Synced') + ' ' + new Date(this.lastSync).toLocaleTimeString() + '. ' + T('Use the same email on your phone and computer: progress from both is combined.') : ''),
+        h('div', { class: 'row gap' }, h('button', { class: 'btn', onclick: async () => { await this.sync('manual'); toast(this.syncError ? T('Sync failed') + ': ' + this.syncError : T('Synced ✓')); if (App.page === 'settings') App.go('settings'); } }, T('Sync now')), h('button', { class: 'btn', onclick: () => this.signOut() }, T('Sign out'))),
         h('details', { class: 'small', style: 'margin-top:10px' }, h('summary', {}, T('Delete my account')),
           h('p', { class: 'small muted' }, T('Deletes your account and everything stored with it on our server. This cannot be undone.')),
           h('button', { class: 'btn danger', onclick: () => this.deleteAccount() }, T('Delete my account'))))
