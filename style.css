@@ -717,7 +717,7 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 /* lessons: the real position and, while an idea is explained, a second board with the idea */
 .lessonp .boards .btitle { display: none; font-size: 12.5px; color: var(--muted); text-align: center; margin-bottom: 3px; }
 .lessonp .boards .ideaslot { display: none; }
-.lessonp .boards.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.lessonp .boards.two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; align-items: start; } /* the board that is moving gets more room */
 .lessonp .boards.two .btitle { display: block; }
 .lessonp .boards.two .ideaslot { display: block; }
 .lessonp .boards.two .ideaslot .btitle { color: var(--brass); font-weight: 600; }

@@ -155,7 +155,7 @@ dict(id='st_worst', unit='strategy', title='Improve your worst piece', orientati
   M('Nb8', 'The Breyer Variation. Black\'s c6-knight blocked the c-pawn and had no future, so it goes back to b8, to come out again on d7.'),
   M('d4'), M('Nbd7'),
   S('Now White\'s worst piece is the b1-knight: it cannot go to c3, where the c-pawn stands. Start its journey.', ar('b1d2', O)),
-  A('Nbd2', 'Nbd2, the first step of the famous route d2-f1-g3.'),
+  A('Nbd2', 'Nbd2, the first step of the famous route Nd2-f1-g3.'),
   M('Bb7', 'Black\'s bishop goes to the long diagonal and hits e4.'),
   M('Bc2', 'White protects e4 and clears the way.'),
   M('Re8'),

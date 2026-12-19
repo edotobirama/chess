@@ -204,7 +204,7 @@ const LessonLib = {
     steps.push({ say: T('Pause here and try the typical plans on the board yourself: the app explains every move you play. Or press Play from here.') });
     return { id: 'st-' + st.id, title: st.title, course: 'Pawn structures', steps, orientation: st.orientation };
   },
-  concept(L) { return { id: 'c-' + L.id, title: L.title, course: (CURRICULUM_UNITS.find(u => u.id === L.unit) || {}).title || '', steps: L.steps, orientation: L.orientation }; },
+  concept(L) { return { id: 'c-' + L.id, unit: L.unit, title: L.title, course: (CURRICULUM_UNITS.find(u => u.id === L.unit) || {}).title || '', steps: L.steps, orientation: L.orientation }; },
   motif(m) {
     const steps = [{ fen: (m.puzzles[0] || [0, new Chess().fen()])[1], say: `${T(m.title)}. ${T(m.desc)}` }];
     m.puzzles.forEach((p, k) => {
@@ -240,21 +240,46 @@ const LessonLib = {
 
 /* ---------- moves inside narration: find them, tie them to a position, speak them as words ---------- */
 const LessonMoves = {
-  RE: /(\d{1,3})(\.\s*\.\s*\.|\.{1,3}|…)\s*|(\.\.\.|…)(?=[KQRBNOa-h])|(?<![\w-])([KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)(?![\w])[!?]*/g,
+  RE: /(?<![\w.])(\d{1,3})(\.\s*\.\s*\.|\.{1,3}|…)\s*|(\.\.\.|…)(?=[KQRBNOa-h])|(?<![\w-])([KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)(?![\w])[!?]*/g,
   /* Every move the text names is shown on the board as the voice reaches it:
      - moves that can be played from the position (or follow each other: "after ...exd4 Nxd4") are played;
      - plan moves that need time ("...Nc5 and ...Bd7", "Nd2-f1-g3", "the e4 break") are placed on a copy of the
        position, one after another, so you see how the board will look, with an arrow for each;
      - key squares ("the d5-square") are ringed.
      opts.plans false: only real moves (used before a "find the move" question, so the answer is not given away). */
+  // moves told in words: "the knight heads for e6", "the c6-knight goes back to b8", "the king walks to h6", "the knight takes on e4"
+  PROSE: /\b(the|your|white's|black's|its|his|her|my|a|one|this)\s+(?:(?:light|dark)-squared\s+)?([a-h][1-8]-)?(king|queen|rook|bishop|knight|pawn|[a-h]-pawn)(?:\s+on\s+([a-h][1-8]))?\s+(?:(?:can|will|could|must|should|then|now|soon|later|finally|first|also|simply|even)\s+)?(?:wants\s+to\s+|is\s+heading\s+|is\s+going\s+|tries\s+to\s+|has\s+to\s+|is\s+ready\s+to\s+)?(go(?:es)?|head(?:s|ing)?|jump(?:s)?|come(?:s)?|swing(?:s)?|walk(?:s)?|run(?:s)?|land(?:s)?|return(?:s)?|retreat(?:s)?|move(?:s)?|step(?:s)?|travel(?:s)?|reach(?:es)?|arrive(?:s)?|settle(?:s)?|march(?:es)?|take(?:s)?|capture(?:s)?|recapture(?:s)?|drop(?:s)?|slide(?:s)?)\s+(?:back\s+|over\s+|across\s+|up\s+|down\s+|forward\s+|out\s+)?(?:to|for|into|onto|on|at|via|in)?\s*(?:the\s+)?([a-h][1-8])(?![-\w])((?:\s*(?:,|and|then)\s*(?:on\s+)?(?:to\s+)?[a-h][1-8](?![-\w]))*)/gi,
+  proseTokens(text, me) {
+    const L = { king: 'K', queen: 'Q', rook: 'R', bishop: 'B', knight: 'N' };
+    return text.replace(this.PROSE, (all, who, fromA, piece, fromB, verb, to, more, at, whole) => {
+      const altWord = /\b(or|if|after|when|instead)\W*$/i.test(whole.slice(Math.max(0, at - 14), at));
+      const w = who.toLowerCase(), col = w === "white's" ? 'w' : w === "black's" ? 'b' : (w === 'your' || w === 'my') && me ? me : '';
+      const open = col === 'w' ? '\u2061' : col === 'b' ? '\u2062' : '\u2063';
+      const p = piece.toLowerCase(), from = (fromA ? fromA.slice(0, 2) : '') || fromB || '';
+      const cap = /^(take|capture|recapture)/i.test(verb) ? 'x' : '';
+      const rest = (more || '').match(/[a-h][1-8]/g) || []; // "the king heads for d3 and c4": one route
+      let tok;
+      if (p.endsWith('pawn')) tok = (p.length === 6 && cap ? p[0] + 'x' : '') + to;
+      else tok = L[p] + (from && !cap ? from + '-' + to : (from ? from[0] : '') + cap + to);
+      if (rest.length && !cap) tok += '-' + rest.join('-');
+      return all + open + tok + (altWord ? '\u2064' : '\u2063');
+    });
+  },
   parse(text, bases, opts = {}) {
-    const marks = []; let out = '', last = 0, chain = null, lastEnd = -99, black = null, numbered = false; let m;
-    let planFen = bases[0];
+    text = this.proseTokens(text, opts.me);
+    const marks = []; let out = '', last = 0, chain = null, lastEnd = -99, black = null, numbered = false, num = 0, numEnd = -1; let m;
+    let planFen = bases[0], lastColor = null;
+    const hist = opts.history || []; let skipped = 0, lastFrom = null;
     const re = new RegExp(this.RE.source, 'g');
+    const skip = opts.skip; // the move that was just played on the main board: do not repeat it, continue after it
     while ((m = re.exec(text))) {
-      if (m[1]) { black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
-      if (m[3]) { black = true; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
-      const tok = m[4].replace(/[!?]+$/, ''); const bare = /^[a-h][1-8]$/.test(tok);
+      if (m[1]) { black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; num = +m[1]; numEnd = re.lastIndex; out += text.slice(last, m.index); last = re.lastIndex; continue; }
+      if (m[3]) { black = true; numbered = true; num = 0; numEnd = re.lastIndex; out += text.slice(last, m.index); last = re.lastIndex; continue; }
+      if (m.index !== numEnd) { black = null; numbered = false; num = 0; } // "1891. ... e4": a number far away is not this move's number
+      const tok = m[4].replace(/[!?]+$/, ''); const hidden = /[\u2061\u2062\u2063]/.test(text[m.index - 1] || ''), forced = text[m.index - 1] === '\u2061' ? 'w' : text[m.index - 1] === '\u2062' ? 'b' : null; const bare = /^[a-h][1-8]$/.test(tok) && !hidden;
+      if (hidden) { out += text.slice(last, m.index - 1); last = re.lastIndex + 1; } // a move told in words: nothing extra is spoken
+      if (hidden) { const t = (tok.match(/[a-h][1-8]/g) || []).pop(), pc = t && new Chess(bases[0]).get(t), ty = /^[KQRBN]/.test(tok) ? tok[0].toLowerCase() : 'p';
+        if (pc && pc.type === ty && !tok.includes('x')) { lastEnd = re.lastIndex; continue; } }
       const near = m.index - lastEnd <= 4;
       const before = text.slice(Math.max(0, m.index - 16), m.index).toLowerCase(), after = text.slice(re.lastIndex, re.lastIndex + 14);
       // a square named as a square: ring it
@@ -265,47 +290,91 @@ const LessonMoves = {
       // a lone square is a pawn move only when the words say so ("prepare d4", "the e4 break"), or right after another move ("...Nc5 and a4")
       const moveWords = /(prepare|play|push|break|meet|threat|wants?|aim[s]? for|go for|plans?:?)\s*$/.test(before) || /^\s*(break|push|advance|thrust|lever|comes)/.test(after) || (m.index - lastEnd <= 7 && /(and|or|then|,)\s*$/.test(before));
       if (bare && !numbered && !near && !moveWords) { black = null; continue; } // "controls d5" in prose is not a move
-      const route = tok.includes('-');
-      let hit = null;
-      if (!route) {
-        const tries = [];
-        if (chain && near) tries.push(chain);
-        for (const b of bases) if (b && !tries.includes(b)) tries.push(b);
+      const route = tok.includes('-') && !tok.startsWith('O');
+      const pre = before.replace(/(\d{1,3}\.)?\s*(\.\.\.|…)?\s*$/, '');
+      // "after X", "if X", "or X": a new line that starts again from the lesson position
+      let branch = /\b(after|if|when|against|instead of|answers?|answering|meets?|than|unlike)\W*$/.test(pre);
+      // "A or B", "A, B or C": alternatives to the previous move, from the same position
+      let alt = /\bor\W*$/.test(pre);
+      if (!alt && /,\s*$/.test(pre)) { const rest = text.slice(re.lastIndex).split(/[.;:!?](\s|$)/)[0]; if (/\bor\b/.test(rest) && !/\band\b/.test(rest)) alt = true; }
+      // "...Nc5 and ...Bd7", "h4, h5 and hxg6": joined to the previous move; anything else by the same side is another option
+      const joined = m.index - lastEnd <= 16 && /(\band|\bthen|\bnext|followed by|,|:)\s*$/.test(pre);
+      if (!alt && !joined && lastColor && m.index - lastEnd > 4) { const col0 = black === true ? 'b' : black === false ? 'w' : null; if (col0 === lastColor) alt = true; }
+      if (hidden && text[re.lastIndex] === '\u2064') alt = true; // "...or the rook goes to c7"
+      if (alt) branch = true;
+      let hit = null, plan = false;
+      if (!route && !hidden) {
+        const tries = []; const add = f => { if (f && !tries.includes(f)) tries.push(f); };
+        // "3.Nxe5", "19...Bd4": the position with that move number, from the line being described or from the lesson so far
+        if (num) { const side = black ? 'b' : 'w'; const fits = f => f && +f.split(' ')[5] === num && f.split(' ')[1] === side;
+          if (fits(chain)) add(chain); for (let k = hist.length - 1; k >= 0; k--) if (fits(hist[k])) add(hist[k]); bases.filter(fits).forEach(add); }
+        if (alt) { add(lastFrom); bases.forEach(add); add(chain); } else if (branch) { bases.forEach(add); add(lastFrom); add(chain); } else { add(chain); bases.forEach(add); }
+        if (black == null) tries.sort((x, y) => (x.split(' ')[1] === 'b') - (y.split(' ')[1] === 'b'));
         for (const f of tries) {
           if (black != null && (f.split(' ')[1] === 'b') !== black) continue;
+          // the same side moving twice in a row ("Nf3 and Bd3", "...Nc5 and ...Bd7") is a plan, not a jump back to the start
+          if (f !== chain && chain && !branch && lastColor && joined) {
+            const col = black === true ? 'b' : black === false ? 'w' : lastColor;
+            if (col === lastColor && chain.split(' ')[1] !== col && window.BoardIdeas) {
+              const c0 = BoardIdeas.withTurn(chain, col); const r0 = c0 && BookImport.match(c0.fen(), tok, false);
+              if (r0 && !r0.guess && tok.includes('x') === !!r0.mv.captured) { planFen = planFen !== bases[0] ? planFen : chain; plan = true; break; }
+            }
+          }
           const r = BookImport.match(f, tok, false); if (r && !r.guess && tok.includes('x') === !!r.mv.captured) { hit = { f, mv: r.mv }; break; }
+        }
+        // a move that was played earlier in the lesson ("here ...dxe5 opened the d-file")
+        if (!hit && !plan) for (let k = hist.length - 2; k >= 0; k--) {
+          if (black != null && (hist[k].split(' ')[1] === 'b') !== black) continue;
+          const r = BookImport.match(hist[k], tok, false); if (!r || r.guess) continue; const c = new Chess(hist[k]); try { c.move(r.mv.san); } catch (e) { continue; }
+          if (c.fen().split(' ')[0] === hist[k + 1].split(' ')[0]) { hit = { f: hist[k], mv: r.mv }; break; }
         }
       }
       const color = black === true ? 'b' : 'w';
       numbered = false; black = null;
+      // the move just played: continue after it, do not show it again
+      if (hit && skip && hit.f === skip.fen && !marks.length && hit.mv.san.replace(/[+#]/g, '') === skip.san.replace(/[+#]/g, '')) {
+        const c = new Chess(hit.f); c.move(hit.mv.san); chain = c.fen(); lastEnd = re.lastIndex; lastColor = hit.f.split(' ')[1]; skipped++; continue;
+      }
+      const isBranch = !!(hit && chain && hit.f !== chain);
+      if (isBranch) planFen = bases[0];
       // once a plan is being shown, a later move joins the plan picture instead of jumping back to the real position
-      if (hit && planFen !== bases[0] && hit.f !== chain && opts.plans !== false && window.BoardIdeas) {
+      if (hit && !isBranch && planFen !== bases[0] && hit.f !== chain && opts.plans !== false && window.BoardIdeas) {
         const c0 = new Chess(hit.f); const mm = c0.move(hit.mv.san), col = hit.f.split(' ')[1];
         const nf = BoardIdeas.place(planFen, mm.from, mm.to, col);
-        if (nf) { out += text.slice(last, m.index); const at = out.length; out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
+        if (nf) { if (!hidden) out += text.slice(last, m.index); const at = out.length; if (!hidden) { out += sanWords(mm.san); last = re.lastIndex; } lastEnd = re.lastIndex; lastColor = col;
           marks.push({ at, plan: true, fen: planFen, after: nf, from: mm.from, to: mm.to, color: col, label: (col === 'b' ? '…' : '') + mm.san + ' ⇢' }); planFen = nf; continue; }
       }
       if (hit) {
         const c = new Chess(hit.f); const mm = c.move(hit.mv.san);
-        out += text.slice(last, m.index); const at = out.length;
-        out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
-        marks.push({ at, fen: hit.f, san: mm.san, from: mm.from, to: mm.to, label: (hit.f.split(' ')[1] === 'b' ? '…' : '') + mm.san });
-        chain = c.fen();
+        if (!hidden) out += text.slice(last, m.index); const at = out.length;
+        if (!hidden) { out += sanWords(mm.san); last = re.lastIndex; } lastEnd = re.lastIndex; lastColor = hit.f.split(' ')[1];
+        marks.push({ at, fen: hit.f, san: mm.san, from: mm.from, to: mm.to, branch: isBranch, label: (hit.f.split(' ')[1] === 'b' ? '…' : '') + mm.san });
+        chain = c.fen(); lastFrom = hit.f;
         continue;
       }
       // a plan move: place it on a copy of the position
       if (opts.plans === false || !window.BoardIdeas || !planFen) continue;
-      const segs = BoardIdeas.resolve(planFen, tok, color); if (!segs) continue;
-      out += text.slice(last, m.index); const at = out.length;
-      out += route ? tok.split('-').map((x, i) => i ? x : sanWords(x)).join(' ' + T('to') + ' ') : sanWords(tok); last = re.lastIndex; lastEnd = re.lastIndex;
+      let pcol = plan ? lastColor : color;
+      let newLine = false;
+      if (branch && marks.some(x => !x.square)) { planFen = bases[0]; newLine = true; } // "...or the rook goes to c7": another idea, from the start
+      else if (hidden && chain && planFen === bases[0]) planFen = chain; // "...Kxe7 and the king walks to d7": continue the line being shown
+      let segs = BoardIdeas.resolve(planFen, tok, pcol);
+      if (hidden) { // whose piece? the side that just moved, else the side to move, else the other
+        const pref = opts.skip ? opts.skip.fen.split(' ')[1] : planFen.split(' ')[1];
+        for (const cc of forced ? [forced] : [pref, pref === 'w' ? 'b' : 'w']) { segs = BoardIdeas.resolve(planFen, tok, cc); if (segs) { pcol = cc; break; } }
+      }
+      if (!segs) continue;
+      if (!hidden) out += text.slice(last, m.index); const at = out.length;
+      if (!hidden) { out += route ? tok.split('-').map((x, i) => i ? x : sanWords(x)).join(' ' + T('to') + ' ') : sanWords(tok); last = re.lastIndex; } lastEnd = re.lastIndex;
       for (const [j, sg] of segs.entries()) {
-        const nf = BoardIdeas.place(planFen, sg.from, sg.to, color); if (!nf) break;
-        marks.push({ at, plan: true, fen: planFen, after: nf, from: sg.from, to: sg.to, color, label: j ? null : (color === 'b' ? '…' : '') + tok + ' ⇢' });
+        const nf = BoardIdeas.place(planFen, sg.from, sg.to, pcol); if (!nf) break;
+        marks.push({ at, plan: true, prose: hidden, fen: planFen, after: nf, from: sg.from, to: sg.to, color: pcol, branch: newLine && !j, label: j ? null : (pcol === 'b' ? '…' : '') + tok + ' ⇢' });
         planFen = nf;
       }
+      lastColor = pcol; chain = null;
     }
     out += text.slice(last);
-    return { spoken: out, marks };
+    return { spoken: out, marks, skipped };
   }
 };
 
@@ -486,6 +555,54 @@ const Lessons = {
     for (let j = 0; j < k; j++) { const s = L.steps[j]; if (s.fen) { c = new Chess(s.fen); last = null; } if (s.san && c) { try { const m = c.move(s.san); last = { from: m.from, to: m.to }; } catch (e) { } } }
     return { fen: c ? c.fen() : (L.steps[0].fen || new Chess().fen()), last };
   },
+  historyTo(k) { // every position of the lesson's line up to step k (for "3.Nxe5"-style references)
+    const L = this.lesson, out = []; let c = null;
+    for (let j = 0; j < k && j < L.steps.length; j++) { const s = L.steps[j]; if (s.fen) { c = new Chess(s.fen); out.push(c.fen()); } else if (!c) { c = new Chess(); out.push(c.fen()); } if (s.san && c) { try { c.move(s.san); out.push(c.fen()); } catch (e) { } } }
+    return out;
+  },
+  /* Speak a text and play every move it names on the idea board, in time with the voice.
+     bases: [position after the move just played, position before it]. Returns false if the text names no moves. */
+  narrate(L, lead, say, bases, o = {}) {
+    if (!say || !window.BoardIdeas) return false;
+    const N0 = LessonMoves.parse(say, bases, { plans: o.plans !== false, skip: o.skip, history: o.history, me: L.orientation });
+    // a move the text names in notation is shown (the words already say it); a hint told only in words ("your queen can reach h6")
+    // does not get played out before the question it hints at
+    const marks = []; let cut = false;
+    for (const mk of N0.marks) { if (mk.square || mk.branch) cut = false; if (cut) continue; if (!mk.square && mk.prose && o.avoid && o.avoid.has(mk.from + mk.to)) { cut = true; continue; } marks.push(mk); }
+    if (!marks.length) return false;
+    const full = lead + N0.spoken, off = lead.length;
+    const hasPlan = marks.some(mk => mk.plan);
+    const IB = this.ideaOn(hasPlan ? T('The plan') : T('The line'), bases[0]) || this.board;
+    let fired = 0; const timers = [], ideaArrows = [];
+    const show = mk => {
+      if (this.lesson !== L) return;
+      if (mk.branch) { ideaArrows.length = 0; IB.marks = {}; } // a new line ("after ...") starts again from the lesson position
+      if (mk.square) { IB.marks = { ...IB.marks, [mk.square]: 'idea' }; IB.render(); IB.setArrows(ideaArrows); }
+      else if (mk.plan) {
+        if (IB.fen().split(' ')[0] !== mk.fen.split(' ')[0]) IB.setFen(mk.fen);
+        const rects = IB.squareRects();
+        try { IB.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
+        IB.animate({ from: mk.from, to: mk.to, flags: '' }, rects, false);
+        Sound.play('move');
+        ideaArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 11 });
+        IB.setArrows(ideaArrows);
+      } else {
+        if (IB.fen().split(' ')[0] !== mk.fen.split(' ')[0] || IB.fen().split(' ')[1] !== mk.fen.split(' ')[1]) IB.setFen(mk.fen);
+        try { IB.play(mk.san); } catch (e) { }
+        IB.setArrows(ideaArrows); // played moves are shown by the move itself (and its highlight), not by an arrow
+      }
+      const c2 = $('#lCap .mvlist'); if (c2) { let cur = fired - 1; while (cur > 0 && !marks[cur].label) cur--; c2.querySelectorAll('b').forEach(b => b.classList.toggle('on', +b.dataset.i === cur)); }
+    };
+    const fire = ci => { while (fired < marks.length && marks[fired].at + off <= ci + 2) { fired++; show(marks[fired - 1]); } };
+    const labels = marks.map((mk, i) => mk.label ? `${mk.branch ? '<span class="muted">|</span> ' : ''}<b data-i="${i}">${esc(mk.label)}</b>` : '').filter(Boolean);
+    const cap = $('#lCap');
+    if (cap && labels.length) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T(hasPlan ? 'On the idea board (the plan)' : 'On the idea board')}: ${labels.join(' ')}</p>`);
+    const perChar = 1000 / (2.6 * this.rate * 5.6);
+    // the idea board keeps its final picture until the next step; the main board never leaves the real position
+    const end = () => { timers.forEach(clearTimeout); fire(1e9); if (o.onend) setTimeout(o.onend, 900); };
+    Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
+    return true;
+  },
   seek(k) {
     Voice.cancel(); this.waiting = false; this.exploring = null;
     const st = this.stateAt(k); this.turnBoard(Math.max(0, k - 1)); this.board.setFen(st.fen, st.last); this.ideaOff(); this.allowExplore();
@@ -523,7 +640,12 @@ const Lessons = {
     const s = L.steps[this.i++]; this.updUI();
     if (this.board.marks && Object.values(this.board.marks).includes('idea')) { this.board.marks = {}; this.board.render(); }
     if (s.fen) { this.turnBoard(this.i - 1); this.board.setFen(s.fen); }
-    if (s.arrows) this.board.setArrows(s.arrows);
+    if (s.arrows) { // arrows mark threats, lines and targets; above the beginner units they never give away the coming answer
+      const nx = L.steps[this.i]; let hide = null;
+      if (nx && nx.ask && L.unit && !['firststeps', 'basics', 'principles', 'mates'].includes(L.unit)) { hide = new Set(); const c0 = new Chess(this.board.fen()); if (s.san) { try { c0.move(s.san); } catch (e) { } } for (const san of [nx.san, ...(nx.accept || [])]) { try { const mv = new Chess(c0.fen()).move(san); if (mv) hide.add(mv.from + mv.to); } catch (e) { } } }
+      s._arrows = hide ? s.arrows.filter(a => !hide.has(a.from + a.to)) : s.arrows;
+      this.board.setArrows(s._arrows);
+    }
     if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
     const cap = $('#lCap'); if (!cap) return;
     if (s.ask) {
@@ -550,43 +672,16 @@ const Lessons = {
       // never show the answer to the coming "your move" question (unless the lesson's own arrows already do)
       const ask = L.steps[this.i] && L.steps[this.i].ask ? L.steps[this.i] : null, avoid = new Set();
       if (ask) for (const san of [ask.san, ...(ask.accept || [])]) { try { const mv = new Chess(after).move(san); if (mv) avoid.add(mv.from + mv.to); } catch (e) { } }
-      (s.arrows || []).forEach(a => avoid.delete(a.from + a.to));
-      const N0 = s.say ? LessonMoves.parse(T(s.say), [after, before], { plans: !s.ask }) : null;
-      const N = N0 && { ...N0, marks: N0.marks.filter(mk => mk.square || !avoid.has(mk.from + mk.to)) };
-      const ideas = () => { if (this.lesson !== L || !s.say) return; const r = BoardIdeas.show(this.board, T(s.say), { me: L.orientation, keep: s.arrows || [] }); if (avoid.size) this.board.setArrows(this.board.arrows.filter(a => !avoid.has(a.from + a.to))); };
-      // a detour step ("what if ...") already uses the main board; everything else that is only talked about goes on the idea board
-      if (!N || !N.marks.length) { if (s.fen || s.san) this.ideaOff(); ideas(); if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
-      const lead = text.slice(0, Math.max(0, text.length - T(s.say).length)); // e.g. the move's own words before the explanation
-      const full = lead + N.spoken, off = lead.length;
-      const hasPlan = N.marks.some(mk => mk.plan);
-      const IB = this.ideaOn(hasPlan ? T('The plan') : T('The line'), after) || this.board;
-      ideas(); // the main board keeps the real position, with the ideas drawn as arrows
-      let fired = 0; const timers = [], ideaArrows = [];
-      const show = mk => {
-        if (this.lesson !== L) return;
-        if (mk.square) { IB.marks = { ...IB.marks, [mk.square]: 'idea' }; IB.render(); IB.setArrows(ideaArrows); }
-        else if (mk.plan) {
-          const rects = IB.squareRects();
-          try { IB.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
-          IB.animate({ from: mk.from, to: mk.to, flags: '' }, rects, false);
-          Sound.play('move');
-          ideaArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 13 });
-          IB.setArrows(ideaArrows);
-        } else {
-          if (IB.fen() !== mk.fen) IB.setFen(mk.fen);
-          try { IB.play(mk.san); } catch (e) { }
-          ideaArrows.push({ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)', width: 13 });
-          IB.setArrows(ideaArrows);
-        }
-        const c2 = $('#lCap .mvlist'); if (c2) { let cur = fired - 1; while (cur > 0 && !N.marks[cur].label) cur--; c2.querySelectorAll('b').forEach(b => b.classList.toggle('on', +b.dataset.i === cur)); }
-      };
-      const fire = ci => { while (fired < N.marks.length && N.marks[fired].at + off <= ci + 2) { fired++; show(N.marks[fired - 1]); } };
-      const labels = N.marks.map((m, i) => m.label ? `<b data-i="${i}">${esc(m.label)}</b>` : '').filter(Boolean);
-      if (cap && labels.length) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T(hasPlan ? 'On the idea board (the plan)' : 'On the idea board')}: ${labels.join(' ')}</p>`);
-      const perChar = 1000 / (2.6 * this.rate * 5.6);
-      // the idea board keeps its final picture until the next idea; the main board never left the real position
-      const end = () => { timers.forEach(clearTimeout); fire(1e9); if (this.playing) setTimeout(go, 1200); };
-      Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); N.marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
+      (s._arrows || []).forEach(a => avoid.delete(a.from + a.to));
+      const say = s.say ? T(s.say) : '';
+      const lead = text.slice(0, Math.max(0, text.length - say.length)); // e.g. the move's own words before the explanation
+      const used = this.narrate(L, lead, say, [after, before], { avoid, plans: !s.ask, skip: s.san ? { fen: before, san: s.san } : null, history: this.historyTo(this.i), onend: () => { if (this.playing) go(); } });
+      if (used) this.board.setArrows(s._arrows || []); // the main board: the real position and the lesson's own arrows only
+      else {
+        this.ideaOff();
+        if (s.say) { BoardIdeas.show(this.board, say, { me: L.orientation, keep: s._arrows || [], linesOnly: true }); if (avoid.size) this.board.setArrows(this.board.arrows.filter(a => !avoid.has(a.from + a.to))); }
+        if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go);
+      }
       this.allowExplore();
     };
     if (s.san && s.arrowFirst) {
@@ -634,7 +729,12 @@ const Lessons = {
       // if the user found an accepted alternative, keep the lesson on its main move from here
       if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }
       const cont = () => { if (this.playing) setTimeout(() => this.step(true), 450); else this.allowExplore(); };
-      if (txt) Voice.speak(txt, this.rate, cont); else cont();
+      // the explanation's moves ("...Qxe7 loses to Rxc8+") are played on the idea board too
+      const said = s.then ? T(s.then) : '', lead = txt.slice(0, Math.max(0, txt.length - said.length));
+      let afterMain = null; try { const c2 = new Chess(before); c2.move(s.san); afterMain = c2.fen(); } catch (e) { }
+      const L = this.lesson;
+      const used = afterMain && said && this.narrate(L, lead, said, [afterMain, before], { skip: { fen: before, san: s.san }, history: this.historyTo(this.i), onend: cont });
+      if (!used) { if (txt) Voice.speak(txt, this.rate, cont); else cont(); }
       return true;
     }
     Sound.bad(); this.misses = (this.misses || 0) + 1;

@@ -46,12 +46,42 @@ const BoardIdeas = {
       const cands = [];
       for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color && (!dfile || p.square[0] === dfile) && (!drank || p.square[1] === drank)
         && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || type === 'p' || this.pathClear(c, p.square, target))) cands.push(p.square);
-      if (cands.length !== 1) return null; // unclear which piece: better no arrow than a wrong one
+      if (cands.length !== 1) {
+        // a king or pawn that walks several steps ("the king walks to h6", "the pawn runs to a8"): one step at a time
+        const walk = this.walk(c, type, color, target, dfile);
+        if (!walk) return null;
+        return [...walk, ...route.slice(1).map((to, i) => ({ from: route[i], to, legal: false }))];
+      }
       from = cands[0];
     }
     const segs = [{ from, to: target, legal: isLegal }];
     for (let i = 1; i < route.length; i++) segs.push({ from: route[i - 1], to: route[i], legal: false });
     return segs;
+  },
+  walk(c, type, color, target, dfile) {
+    if (type !== 'k' && type !== 'p') return null;
+    const own = []; for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color && (!dfile || p.square[0] === dfile)) own.push(p.square);
+    let from;
+    if (type === 'k') from = own[0];
+    else { const dir = color === 'w' ? 1 : -1; const f = own.filter(q => q[0] === target[0] && (+target[1] - +q[1]) * dir > 0); if (f.length !== 1) return null; from = f[0]; }
+    if (!from) return null;
+    if (type === 'k' && /^e[18]$/.test(from) && /^[cg][18]$/.test(target) && from[1] === target[1]) return null; // that is castling, not a walk
+    const segs = [];
+    if (type === 'k') { // the shortest walk around its own pieces
+      const sq = (x, y) => String.fromCharCode(x) + y, prev = { [from]: null }, q = [from];
+      while (q.length && !(target in prev)) { const cur = q.shift(); const x = cur.charCodeAt(0), y = +cur[1];
+        for (const [dx, dy] of [[0, 1], [1, 1], [-1, 1], [1, 0], [-1, 0], [0, -1], [1, -1], [-1, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 97 || nx > 104 || ny < 1 || ny > 8) continue; const n = sq(nx, ny); if (n in prev) continue; const occ = c.get(n); if (occ && occ.color === color) continue; prev[n] = cur; q.push(n); } }
+      if (!(target in prev)) return null;
+      for (let t = target; prev[t]; t = prev[t]) segs.unshift({ from: prev[t], to: t, legal: false });
+      return segs.length > 1 && segs.length <= 7 ? segs : null;
+    }
+    let x = from.charCodeAt(0), y = +from[1]; const tx = target.charCodeAt(0), ty = +target[1];
+    while ((x !== tx || y !== ty) && segs.length < 8) {
+      const nx = x, ny = y + Math.sign(ty - y);
+      const sq = String.fromCharCode(nx) + ny; const occ = c.get(sq); if (occ) return null;
+      segs.push({ from: String.fromCharCode(x) + y, to: sq, legal: false }); x = nx; y = ny;
+    }
+    return segs.length > 1 ? segs : null;
   },
   /* text -> { arrows, marks }. opts: me ('w'|'b': whose moves are green), skip (a SAN not to draw, e.g. the move just played), max */
   parse(fen, text, opts = {}) {
@@ -95,7 +125,8 @@ const BoardIdeas = {
     if (!board) return { arrows: [] };
     const r = this.parse(board.fen(), text, opts);
     board.marks = { ...(opts.keepMarks ? board.marks : {}), ...r.marks }; board.render();
-    board.setArrows([...(opts.keep || []), ...r.arrows]);
+    // opts.linesOnly: moves are played on a board elsewhere, so arrows here only mark lines (diagonals, files)
+    board.setArrows([...(opts.keep || []), ...(opts.linesOnly ? r.arrows.filter(a => a.color === this.COL.line) : r.arrows)]);
     return r;
   }
 };

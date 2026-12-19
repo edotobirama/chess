@@ -69,7 +69,7 @@ dict(id='calc_blunder', unit='calc', title='The blunder check', fen='r2qkb1r/pp2
   S('Here White wants to play Qb3, hitting b7. It looks good, so check it first.', ar('d1b3', O)),
   A('Qb3|Be2|h3|Bb5', 'Fine. Before Qb3 you should see the replies: ...Bxf3 gxf3 damages your pawns, and ...Na5 attacks the queen. A five-second check like this saves points every game.'),
   F('rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3', 'Another everyday check: are all my pieces protected? Black has just played ...d5 against your e4-pawn.', ar('d5e4', R)),
-  A('exd5|Nxe5|Nc3|d3', 'Good. Now one more check: after exd5, can Black take back on d5? Yes, with the queen, but then Nc3 gains time on it. That is the point of the blunder check: you look one move further.'),
+  A('exd5|Nxe5|Nc3|d3', 'Good. Now one more check: after exd5, can Black take back? Yes, exd5 ...Qxd5, but then Nc3 gains time on the queen. That is the point of the blunder check: you look one move further.'),
   S('Make it a ritual: decide on a move, then before playing it look at all checks and captures for your opponent. Most lost games are lost by one move that this ritual would have caught.'),
 ]),
 ]
