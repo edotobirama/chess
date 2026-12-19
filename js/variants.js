@@ -47,7 +47,7 @@ class VBoard extends Board {
     if (!this.R.promoteKing) return super.askPromotion(color);
     return new Promise(res => {
       const ov = h('div', { class: 'promo' }, ...['q', 'r', 'b', 'n', 'k'].map(p =>
-        h('img', { src: `img/pieces/${color}${p.toUpperCase()}.svg`, onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
+        h('img', { src: pieceSrc(color, p), onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
       ov.addEventListener('click', () => { ov.remove(); res(null); });
       this.el.append(ov);
     });
@@ -72,7 +72,7 @@ function pocketBar(board, color, clickable) {
   return h('div', { class: 'pocket' }, ...['q', 'r', 'b', 'n', 'p'].map(t => P[t] ? h('button', {
     class: 'pk' + (board.dropPick === t && color === g.turn() ? ' on' : ''), disabled: !clickable || color !== g.turn(), title: T('Drop'),
     onclick: () => board.pick(t)
-  }, h('img', { src: `img/pieces/${color}${t.toUpperCase()}.svg`, alt: t }), P[t] > 1 ? h('b', {}, P[t]) : '') : ''), Object.values(P).some(x => x) ? '' : h('span', { class: 'small muted' }, T('empty pocket')));
+  }, h('img', { src: pieceSrc(color, t), alt: t }), P[t] > 1 ? h('b', {}, P[t]) : '') : ''), Object.values(P).some(x => x) ? '' : h('span', { class: 'small muted' }, T('empty pocket')));
 }
 
 /* the bot in a worker, Stockfish for Chess960 */

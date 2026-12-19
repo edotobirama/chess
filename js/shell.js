@@ -206,6 +206,12 @@ const Appearance = {
             return h('button', { class: 'apboard' + (on ? ' on' : ''), title: T(name), 'aria-label': T(name), 'aria-pressed': String(on), onclick: () => { S.board = id; Store.save(); Shell.applyTheme(); draw(); } },
               h('span', { class: 'mb4', style: `background:conic-gradient(${d} 0 25%, ${l} 0 50%, ${d} 0 75%, ${l} 0) 0 0/50% 50%` }), h('small', {}, T(name)));
           }))),
+        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Pieces')),
+          h('div', { class: 'appieces' }, ...PIECE_SETS.map(([id, name, credit]) => {
+            const on = (S.pieces || 'cburnett') === id, dir = 'img/pieces/' + (id === 'cburnett' ? '' : id + '/');
+            return h('button', { class: 'appiece' + (on ? ' on' : ''), title: T(name) + ' · ' + credit, 'aria-label': T(name), 'aria-pressed': String(on), onclick: () => { Themes.setPieces(id); draw(); } },
+              h('span', { class: 'pp' }, h('img', { src: dir + 'wN.svg', alt: '' }), h('img', { src: dir + 'bQ.svg', alt: '' })), h('small', {}, T(name)));
+          }))),
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Book text size')),
           seg(S.bookSize || 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']], v => { S.bookSize = v; Store.save(); Shell.applyTheme(); draw(); })));
     };

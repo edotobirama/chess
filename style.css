@@ -45,6 +45,12 @@ html[data-palette]:not([data-palette="classic"]) body { background-image: var(--
 .aptheme .tbd { position: absolute; right: 4px; bottom: 4px; width: 16px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .aptheme .tick { position: absolute; top: 2px; right: 6px; color: var(--brass); font-weight: 700; }
 .aptheme .nm { text-align: center; }
+.appieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+.appiece { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-s); color: var(--text); cursor: pointer; font: inherit; }
+.appiece.on { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass); }
+.appiece .pp { display: flex; background: linear-gradient(90deg, var(--light) 50%, var(--dark) 50%); border-radius: 4px; }
+.appiece .pp img { width: 30px; height: 30px; display: block; }
+.appiece small { font-size: 11.5px; }
 a { color: var(--brass); text-underline-offset: 2px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .005em; line-height: 1.15; margin: 0 0 .4em; }
 h2 { font-size: 26px; } h3 { font-size: 20px; }

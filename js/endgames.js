@@ -152,7 +152,7 @@ function miniBoard(fen) {
     let fi = 0;
     for (const ch of r) {
       if (/\d/.test(ch)) { for (let k = 0; k < +ch; k++) { s += `<i class="${(ri + fi) % 2 ? 'd' : 'l'}"></i>`; fi++; } }
-      else { const c = ch === ch.toUpperCase() ? 'w' : 'b'; s += `<i class="${(ri + fi) % 2 ? 'd' : 'l'}"><img src="img/pieces/${c}${ch.toUpperCase()}.svg"></i>`; fi++; }
+      else { const c = ch === ch.toUpperCase() ? 'w' : 'b'; s += `<i class="${(ri + fi) % 2 ? 'd' : 'l'}"><img src="${pieceSrc(c, ch)}"></i>`; fi++; }
     }
   });
   return s + '</div>';

@@ -85,7 +85,7 @@ const Vision = {
         if (need.has(s)) { this.found.add(s); el.classList.add('hit'); this.score++; Sound.good(); this.upd(); if (this.found.size === need.size) setTimeout(() => this.next(), 250); }
         else { this.flash(el, false); this.bad(); }
       });
-      const home = b.querySelector(`[data-sq="${target}"]`); home.append(h('img', { src: `img/pieces/w${p.toUpperCase()}.svg`, alt: p, draggable: 'false' })); home.classList.add('home');
+      const home = b.querySelector(`[data-sq="${target}"]`); home.append(h('img', { src: pieceSrc('w', p), alt: p, draggable: 'false' })); home.classList.add('home');
       st.append(b);
     }
   },

@@ -1,5 +1,7 @@
 /* core utilities (storage, spaced repetition, board, engine, tablebase) */
 'use strict';
+/* piece sets: cburnett lives in img/pieces/, the others in img/pieces/<set>/ (see js/themes.js) */
+function pieceSrc(c, t) { const s = (typeof Store !== 'undefined' && Store.data && Store.data.settings.pieces) || 'cburnett'; return `img/pieces/${s === 'cburnett' ? '' : s + '/'}${c}${t.toUpperCase()}.svg`; }
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const h = (tag, attrs = {}, ...kids) => {
@@ -234,7 +236,7 @@ class Board {
       const p = this.hidePieces ? null : disp.get(sq);
       if (p) {
         if (inCheck && p.type === 'k' && p.color === turn) d.classList.add('check');
-        d.append(h('img', { class: 'pc', src: `img/pieces/${p.color}${p.type.toUpperCase()}.svg`, draggable: 'false', alt: p.color + p.type }));
+        d.append(h('img', { class: 'pc', src: pieceSrc(p.color, p.type), draggable: 'false', alt: p.color + p.type }));
       }
       if (dests.includes(sq)) d.append(h('span', { class: p ? 'cap' : 'dot' }));
       if (i % 8 === 0) d.append(h('span', { class: 'coord rank' }, sq[1]));
@@ -355,7 +357,7 @@ class Board {
   askPromotion(color) {
     return new Promise(res => {
       const ov = h('div', { class: 'promo' }, ...['q', 'r', 'b', 'n'].map(p =>
-        h('img', { src: `img/pieces/${color}${p.toUpperCase()}.svg`, onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
+        h('img', { src: pieceSrc(color, p), onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
       ov.addEventListener('click', () => { ov.remove(); res(null); });
       this.el.append(ov);
     });
