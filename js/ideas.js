@@ -34,21 +34,28 @@ const BoardIdeas = {
     if (tok.startsWith('O-O')) { const r = color === 'w' ? '1' : '8'; return c.get('e' + r) && c.get('e' + r).type === 'k' ? [{ from: 'e' + r, to: (tok === 'O-O' ? 'g' : 'c') + r, legal: true }] : null; }
     const m = /^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])((?:-[a-h][1-8])*)$/.exec(tok.replace(/[+#!?]/g, ''));
     if (!m) return null;
-    const type = (m[1] || 'p').toLowerCase(), dfile = m[2], drank = m[3], cap = !!m[4];
-    const route = [m[5], ...(m[6] ? m[6].slice(1).split('-') : [])];
+    const type = (m[1] || 'p').toLowerCase(), cap = !!m[4]; let dfile = m[2], drank = m[3];
+    let route = [m[5], ...(m[6] ? m[6].slice(1).split('-') : [])];
+    // "Bg4xf3", "Bd7-c6" written with a square the piece is not on yet: go there first, then on
+    if (dfile && drank) { const q = c.get(dfile + drank); if (!(q && q.type === type && q.color === color)) { route = [dfile + drank, ...route]; dfile = drank = undefined; } }
     // a route that starts on the piece's square: "Nd2-f1-g3", "a5-a4" (the pawn already stands on a5)
     const first = c.get(route[0]);
     if (route.length > 1 && first && first.type === type && first.color === color && !dfile) return route.slice(1).map((to, i) => ({ from: route[i], to, legal: i === 0 }));
     const target = route[0];
+    { const t0 = c.get(target); if (t0 && t0.color === color) return null; } // a square of its own piece: no move goes there
     const legal = c.moves({ verbose: true }).filter(x => x.piece === type && x.to === target && (!dfile || x.from[0] === dfile) && (!drank || x.from[1] === drank));
     let from = legal.length ? legal[0].from : null, isLegal = !!legal.length;
     if (!from) {
       const cands = [];
       for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color && (!dfile || p.square[0] === dfile) && (!drank || p.square[1] === drank)
         && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || type === 'p' || this.pathClear(c, p.square, target))) cands.push(p.square);
-      if (cands.length !== 1) {
-        // a king or pawn that walks several steps ("the king walks to h6", "the pawn runs to a8"): one step at a time
-        const walk = this.walk(c, type, color, target, dfile);
+      if (cands.length > 1) { // two pieces could go there: take the nearer one
+        const d = q => Math.max(Math.abs(q.charCodeAt(0) - target.charCodeAt(0)), Math.abs(+q[1] - +target[1]));
+        cands.sort((x, y) => d(x) - d(y));
+      }
+      if (!cands.length) {
+        // a piece that needs several moves ("the king walks to h6", "the pawn runs to a8", "...Nb6-c4" from d7): step by step
+        const walk = type === 'k' || type === 'p' ? this.walk(c, type, color, target, dfile) : this.path(c, type, color, target);
         if (!walk) return null;
         return [...walk, ...route.slice(1).map((to, i) => ({ from: route[i], to, legal: false }))];
       }
@@ -57,6 +64,29 @@ const BoardIdeas = {
     const segs = [{ from, to: target, legal: isLegal }];
     for (let i = 1; i < route.length; i++) segs.push({ from: route[i - 1], to: route[i], legal: false });
     return segs;
+  },
+  // knights: the shortest tour (up to three jumps); bishops, rooks, queens: two moves via a free square
+  path(c, type, color, target) {
+    const own = []; for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color) own.push(p.square);
+    const sq = (x, y) => String.fromCharCode(x) + y, X = q => q.charCodeAt(0), Y = q => +q[1];
+    const tgt = c.get(target); if (tgt && tgt.color === color) return null;
+    if (type === 'n') {
+      let best = null;
+      for (const from of own) {
+        const prev = { [from]: null }, q = [from], depth = { [from]: 0 };
+        while (q.length && !(target in prev)) { const cur = q.shift(); if (depth[cur] >= 3) continue;
+          for (const [dx, dy] of [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]) { const nx = X(cur) + dx, ny = Y(cur) + dy; if (nx < 97 || nx > 104 || ny < 1 || ny > 8) continue; const n = sq(nx, ny); if (n in prev) continue; const occ = c.get(n); if (occ && (occ.color === color || n !== target)) continue; prev[n] = cur; depth[n] = depth[cur] + 1; q.push(n); } }
+        if (target in prev && (!best || depth[target] < best.d)) { const segs = []; for (let t = target; prev[t]; t = prev[t]) segs.unshift({ from: prev[t], to: t, legal: false }); best = { d: depth[target], segs }; }
+      }
+      return best ? best.segs : null;
+    }
+    if (!'brq'.includes(type)) return null;
+    for (const from of own) for (let x = 97; x <= 104; x++) for (let y = 1; y <= 8; y++) {
+      const mid = sq(x, y); if (mid === from || mid === target || c.get(mid)) continue;
+      if (!this.reach(type, color, from, mid) || !this.pathClear(c, from, mid) || !this.reach(type, color, mid, target) || !this.pathClear(c, mid, target)) continue;
+      return [{ from, to: mid, legal: false }, { from: mid, to: target, legal: false }];
+    }
+    return null;
   },
   walk(c, type, color, target, dfile) {
     if (type !== 'k' && type !== 'p') return null;
