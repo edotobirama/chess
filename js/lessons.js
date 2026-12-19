@@ -441,7 +441,10 @@ const Lessons = {
   renderPlayer(root) {
     const L = this.lesson;
     root.append(h('div', { class: 'train lessonp' },
-      h('div', { class: 'boardcol' }, h('div', { id: 'lBoard' }),
+      h('div', { class: 'boardcol' },
+        h('div', { class: 'boards', id: 'lBoards' },
+          h('div', { class: 'bslot' }, h('div', { class: 'btitle' }, T('The position')), h('div', { id: 'lBoard' })),
+          h('div', { class: 'bslot ideaslot' }, h('div', { class: 'btitle', id: 'lIdeaT' }, '💡 ' + T('The idea')), h('div', { id: 'lIdeaBoard' }))),
         h('div', { class: 'progress' }, h('div', { id: 'lProg' }))),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
@@ -485,10 +488,20 @@ const Lessons = {
   },
   seek(k) {
     Voice.cancel(); this.waiting = false; this.exploring = null;
-    const st = this.stateAt(k); this.turnBoard(Math.max(0, k - 1)); this.board.setFen(st.fen, st.last); this.allowExplore();
+    const st = this.stateAt(k); this.turnBoard(Math.max(0, k - 1)); this.board.setFen(st.fen, st.last); this.ideaOff(); this.allowExplore();
     this.i = k; this.updUI();
     if (this.playing) this.step(true);
   },
+  // the second board: what the narration describes (a plan, a line), next to the real position
+  ideaOn(title, fen) {
+    const box = $('#lBoards'); if (!box) return null;
+    if (!this.ideaBoard || !document.body.contains(this.ideaBoard.el)) this.ideaBoard = new Board($('#lIdeaBoard'), { orientation: this.board.orientation, interactive: false, movable: 'none' });
+    if (this.ideaBoard.orientation !== this.board.orientation) this.ideaBoard.flip(this.board.orientation);
+    $('#lIdeaT').textContent = '💡 ' + title;
+    this.ideaBoard.marks = {}; this.ideaBoard.setFen(fen); box.classList.add('two');
+    return this.ideaBoard;
+  },
+  ideaOff() { const box = $('#lBoards'); if (box) box.classList.remove('two'); },
   allowExplore() { if (!this.board) return; this.board.movable = this.playing || this.waiting ? (this.waiting ? this.board.chess.turn() : 'none') : 'turn'; },
   toggle() {
     Voice.unlock();
@@ -514,6 +527,7 @@ const Lessons = {
     if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
     const cap = $('#lCap'); if (!cap) return;
     if (s.ask) {
+      this.ideaOff();
       this.waiting = s; this.misses = 0; this.board.movable = this.board.chess.turn();
       const c = new Chess(this.board.fen()); const m = c.move(s.san);
       cap.innerHTML = `<p class="ask">🎯 ${T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.')}</p>`;
@@ -540,35 +554,38 @@ const Lessons = {
       const N0 = s.say ? LessonMoves.parse(T(s.say), [after, before], { plans: !s.ask }) : null;
       const N = N0 && { ...N0, marks: N0.marks.filter(mk => mk.square || !avoid.has(mk.from + mk.to)) };
       const ideas = () => { if (this.lesson !== L || !s.say) return; const r = BoardIdeas.show(this.board, T(s.say), { me: L.orientation, keep: s.arrows || [] }); if (avoid.size) this.board.setArrows(this.board.arrows.filter(a => !avoid.has(a.from + a.to))); };
-      if (!N || !N.marks.length) { ideas(); if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
+      // a detour step ("what if ...") already uses the main board; everything else that is only talked about goes on the idea board
+      if (!N || !N.marks.length) { if (s.fen || s.san) this.ideaOff(); ideas(); if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
       const lead = text.slice(0, Math.max(0, text.length - T(s.say).length)); // e.g. the move's own words before the explanation
       const full = lead + N.spoken, off = lead.length;
-      let fired = 0; const timers = [], planArrows = [];
-      const hasPlan = N.marks.some(mk => mk.plan || mk.square);
+      const hasPlan = N.marks.some(mk => mk.plan);
+      const IB = this.ideaOn(hasPlan ? T('The plan') : T('The line'), after) || this.board;
+      ideas(); // the main board keeps the real position, with the ideas drawn as arrows
+      let fired = 0; const timers = [], ideaArrows = [];
       const show = mk => {
         if (this.lesson !== L) return;
-        if (mk.square) { this.board.marks = { ...this.board.marks, [mk.square]: 'idea' }; this.board.render(); this.board.setArrows(planArrows); }
+        if (mk.square) { IB.marks = { ...IB.marks, [mk.square]: 'idea' }; IB.render(); IB.setArrows(ideaArrows); }
         else if (mk.plan) {
-          const rects = this.board.squareRects();
-          try { this.board.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
-          this.board.animate({ from: mk.from, to: mk.to, flags: '' }, rects, false);
+          const rects = IB.squareRects();
+          try { IB.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
+          IB.animate({ from: mk.from, to: mk.to, flags: '' }, rects, false);
           Sound.play('move');
-          planArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 13 });
-          this.board.setArrows(planArrows);
+          ideaArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 13 });
+          IB.setArrows(ideaArrows);
         } else {
-          if (this.board.fen() !== mk.fen) this.board.setFen(mk.fen);
-          try { this.board.play(mk.san); } catch (e) { }
-          this.board.setArrows([{ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)' }]);
+          if (IB.fen() !== mk.fen) IB.setFen(mk.fen);
+          try { IB.play(mk.san); } catch (e) { }
+          ideaArrows.push({ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)', width: 13 });
+          IB.setArrows(ideaArrows);
         }
         const c2 = $('#lCap .mvlist'); if (c2) { let cur = fired - 1; while (cur > 0 && !N.marks[cur].label) cur--; c2.querySelectorAll('b').forEach(b => b.classList.toggle('on', +b.dataset.i === cur)); }
       };
       const fire = ci => { while (fired < N.marks.length && N.marks[fired].at + off <= ci + 2) { fired++; show(N.marks[fired - 1]); } };
-      const restore = () => { if (this.lesson !== L) return; const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); if (s.arrows) this.board.setArrows(s.arrows); };
       const labels = N.marks.map((m, i) => m.label ? `<b data-i="${i}">${esc(m.label)}</b>` : '').filter(Boolean);
-      if (cap && labels.length) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T(hasPlan ? 'On the board (the plan)' : 'On the board')}: ${labels.join(' ')}</p>`);
+      if (cap && labels.length) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T(hasPlan ? 'On the idea board (the plan)' : 'On the idea board')}: ${labels.join(' ')}</p>`);
       const perChar = 1000 / (2.6 * this.rate * 5.6);
-      // after the voice: keep the final picture a moment, then back to the real position with the ideas drawn as arrows
-      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); ideas(); if (this.playing) setTimeout(go, hasPlan ? 1200 : 0); }, hasPlan ? 1800 : 700); };
+      // the idea board keeps its final picture until the next idea; the main board never left the real position
+      const end = () => { timers.forEach(clearTimeout); fire(1e9); if (this.playing) setTimeout(go, 1200); };
       Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); N.marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
       this.allowExplore();
     };
@@ -585,6 +602,7 @@ const Lessons = {
   },
   // paused: the user tries their own move; explain it with Stockfish
   async explore(mv) {
+    this.ideaOff();
     const fen = this.board.fen(); const c = new Chess(fen); let m; try { m = c.move(mv); } catch (e) { return; }
     if (!m) return;
     if (!this.exploring) this.exploring = { fen, last: this.board.lastMove };

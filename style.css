@@ -713,3 +713,13 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .levelhead .lvicon { font-size: 26px; } .levelhead > div { flex: 1; } .levelhead .pill { white-space: nowrap; }
 @media (max-width: 560px) { .levelhead { flex-wrap: wrap; } .levelhead > div { flex-basis: calc(100% - 50px); } .levelhead .pill { margin-left: 38px; } }
 .mvlist b { padding: 0 3px; border-radius: 4px; } .mvlist b.on { background: var(--brass-soft); outline: 1px solid var(--brass); }
+
+/* lessons: the real position and, while an idea is explained, a second board with the idea */
+.lessonp .boards .btitle { display: none; font-size: 12.5px; color: var(--muted); text-align: center; margin-bottom: 3px; }
+.lessonp .boards .ideaslot { display: none; }
+.lessonp .boards.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.lessonp .boards.two .btitle { display: block; }
+.lessonp .boards.two .ideaslot { display: block; }
+.lessonp .boards.two .ideaslot .btitle { color: var(--brass); font-weight: 600; }
+.lessonp .boards.two #lBoard, .lessonp .boards.two #lIdeaBoard { width: 100%; max-width: none; margin: 0; }
+@media (max-width: 980px) { .lessonp .boards.two { gap: 6px; } .lessonp .boards.two + .progress { margin-top: 4px; } }
