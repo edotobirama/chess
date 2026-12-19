@@ -34,6 +34,17 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+/* colour themes (js/themes.js): a background picture and an effect layer behind the app */
+html[data-palette]:not([data-palette="classic"]) body { background-image: var(--theme-bg); background-attachment: fixed; }
+.fxlayer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+.apthemes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.aptheme { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 5px; background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-s); color: var(--text); cursor: pointer; font: inherit; font-size: 12.5px; }
+.aptheme.on { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass); }
+.aptheme .tsw { position: relative; height: 44px; border-radius: calc(var(--radius-s) - 2px); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.aptheme .ticon { font-size: 20px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.aptheme .tbd { position: absolute; right: 4px; bottom: 4px; width: 16px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.aptheme .tick { position: absolute; top: 2px; right: 6px; color: var(--brass); font-weight: 700; }
+.aptheme .nm { text-align: center; }
 a { color: var(--brass); text-underline-offset: 2px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .005em; line-height: 1.15; margin: 0 0 .4em; }
 h2 { font-size: 26px; } h3 { font-size: 20px; }

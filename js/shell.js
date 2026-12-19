@@ -155,12 +155,13 @@ const Shell = {
     d.setAttribute('data-theme', this.theme());
     d.setAttribute('data-board', s.board || 'green');
     d.setAttribute('data-booksize', s.bookSize || 'm');
+    if (window.Themes) Themes.apply();
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(d).getPropertyValue('--surface').trim() || '#152031';
   },
   /* switch the whole look: colours, fonts, board, menu layout and home screen */
   setStyle(id) {
     const st = STYLES.find(x => x.id === id); if (!st) return;
-    const S = Store.data.settings; S.style = id; S.theme = st.mode; S.board = st.board; Store.save();
+    const S = Store.data.settings; S.style = id; if (!window.Themes || Themes.id() === 'classic') { S.theme = st.mode; S.board = st.board; } Store.save();
     this._lastGrp = null; this.build(); App.go(App.page === 'dashboard' || App.page === 'settings' ? App.page : App.page);
     toast(T('Style') + ': ' + T(st.name));
   },
@@ -169,7 +170,7 @@ const Shell = {
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (Store.data && Store.data.settings.theme === 'auto') { Shell.applyTheme(); Shell.update(); } });
 
 /* ---------- Appearance: one panel for light/dark, the whole look, board colours and text size ---------- */
-const BOARDS = [['green', 'Tournament green', '#ebe6d3', '#7a9a62'], ['walnut', 'Walnut', '#ecd3a8', '#a87650'], ['ice', 'Ice blue', '#e3ebf2', '#7d9bb8'], ['slate', 'Slate', '#d9dde3', '#6b7a8f'], ['violet', 'Violet', '#ece9fb', '#8a7fd6'], ['steel', 'Steel', '#dee3e6', '#8ca2ad']];
+const BOARDS = [['green', 'Tournament green', '#ebe6d3', '#7a9a62'], ['walnut', 'Walnut', '#ecd3a8', '#a87650'], ['ice', 'Ice blue', '#e3ebf2', '#7d9bb8'], ['slate', 'Slate', '#d9dde3', '#6b7a8f'], ['violet', 'Violet', '#ece9fb', '#8a7fd6'], ['steel', 'Steel', '#dee3e6', '#8ca2ad'], ...THEME_BOARDS.map(b => b.slice(0, 4))];
 const Appearance = {
   panel() {
     const S = Store.data.settings;
@@ -181,6 +182,17 @@ const Appearance = {
       box.append(
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Mode')),
           seg(mode, [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['auto', 'Auto']], v => { S.theme = v; Store.save(); Shell.applyTheme(); Shell.update(); draw(); })),
+        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Theme'), h('small', { class: 'muted' }, ' · ' + T('colours, board and background'))),
+          h('div', { class: 'apthemes' }, ...THEMES.map(t => {
+            const on = t.id === Themes.id(); const v = t.dark ? (Shell.theme() === 'light' ? t.light : t.dark) : null;
+            const bd = THEME_BOARDS.find(b => b[0] === t.board);
+            return h('button', { class: 'aptheme' + (on ? ' on' : ''), title: T(t.desc), 'aria-pressed': String(on), onclick: () => { Themes.set(t.id); draw(); } },
+              h('span', { class: 'tsw', style: v ? `background:linear-gradient(135deg, ${v[0]} 0 45%, ${v[2]} 45% 70%, ${v[8]} 70%)` : 'background:linear-gradient(135deg, var(--bg) 0 45%, var(--raised) 45% 70%, var(--brass) 70%)' },
+                h('span', { class: 'ticon' }, t.icon), bd ? h('i', { class: 'tbd', style: `background:conic-gradient(${bd[3]} 0 25%, ${bd[2]} 0 50%, ${bd[3]} 0 75%, ${bd[2]} 0) 0 0/50% 50%` }) : ''),
+              h('span', { class: 'nm' }, T(t.name)), on ? h('span', { class: 'tick' }, '✓') : '');
+          })),
+          Themes.id() !== 'classic' && Themes.cur().fx ? h('div', { class: 'row gap', style: 'align-items:center;margin-top:8px' }, h('small', { class: 'muted' }, T('Animated background')),
+            seg(Themes.fxOn() ? 'on' : 'off', [['on', 'On'], ['off', 'Off']], v => { S.fx = v === 'on'; Store.save(); Themes.apply(); draw(); })) : ''),
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Style'), h('small', { class: 'muted' }, ' · ' + T('colours, fonts, menu layout and home screen'))),
           h('div', { class: 'apstyles' }, ...STYLES.map(st => {
             const [bg, nav, line, acc] = st.sw; const on = st.id === Shell.styleId();
