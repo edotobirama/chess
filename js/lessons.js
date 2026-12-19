@@ -324,7 +324,10 @@ const Lessons = {
     this.renderCatalog(root);
   },
   open(lesson) { Voice.cancel(); this.lesson = lesson; this.i = 0; this.playing = false; this.exploring = null; this.misses = 0; },
-  play(entry) { if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; App.go('lessons', { view: 'player' }); },
+  play(entry) { if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return; if (App.page === 'lessons' && !$('#lBoard')) this.listY = window.scrollY; this.lastKey = entry.key; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; Promise.resolve(App.go('lessons', { view: 'player' })).then(() => this.toBoard()); },
+  // show the board (not the page title) when a lesson starts
+  toBoard() { const b = $('#lBoard') || $('#main .board-wrap'); if (b) { const top = b.getBoundingClientRect().top + window.scrollY - (innerWidth <= 980 ? 70 : 12); window.scrollTo(0, Math.max(0, top)); } },
+  backToList() { Voice.cancel(); this.playing = false; const k = this.lastKey; App.go('lessons', k ? { view: 'list', scrollTo: `[data-key="${k}"]` } : { view: 'list', keepScroll: this.listY || 0 }); },
   renderCatalog(root) {
     const done = Store.data.lessons || (Store.data.lessons = {});
     const next = Curriculum.firstUndone();
@@ -345,7 +348,7 @@ const Lessons = {
         let chap = null;
         list.forEach((l, i) => {
           if (l.chapter && l.chapter !== chap) { chap = l.chapter; body.append(h('div', { class: 'small muted chap' }, l.chapter)); }
-          body.append(h('button', { class: 'lrow' + (done[l.key] ? ' done' : ''), onclick: () => this.play(l) },
+          body.append(h('button', { class: 'lrow' + (done[l.key] ? ' done' : '') + (l.key === this.lastKey ? ' last' : ''), 'data-key': l.key, onclick: () => this.play(l) },
             h('span', { class: 'num' }, done[l.key] ? '✓' : String(i + 1)), h('div', { class: 'mini', html: miniBoard(l.fen) }),
             h('span', { class: 'lt' }, h('b', {}, T(l.title) + (!Curriculum.FREE_UNITS.includes(u.id) && i > 0 ? Premium.lock('lessons') : '')), l.sub ? h('small', { class: 'muted' }, T(l.sub)) : '')));
         });
@@ -355,7 +358,7 @@ const Lessons = {
         if (u.id === 'calc') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => App.go('calc') }, T('Calculation trainer')), h('button', { class: 'btn', onclick: () => App.go('guess') }, T('Guess the move'))));
       }
       root.append(h('div', { class: 'card unit' + (open ? ' open' : '') },
-        h('button', { class: 'unithead', 'aria-expanded': String(open), onclick: () => { this.openUnit = open ? null : u.id; App.go('lessons', { view: 'list' }); } },
+        h('button', { class: 'unithead', 'aria-expanded': String(open), onclick: () => { this.openUnit = open ? null : u.id; App.go('lessons', { view: 'list', keepScroll: window.scrollY }); } },
           h('span', { class: 'un' }, String(u.n)), h('span', { class: 'ut' }, h('b', {}, T(u.title)), h('small', { class: 'muted' }, T(u.desc))),
           h('span', { class: 'uprog' }, `${k}/${list.length}`, bar0(100 * k / list.length)), h('span', { class: 'chev' }, open ? '▾' : '▸')),
         body));
@@ -376,7 +379,7 @@ const Lessons = {
         h('div', { class: 'progress' }, h('div', { id: 'lProg' }))),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
-          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title))), h('button', { class: 'link', onclick: () => { Voice.cancel(); this.playing = false; App.go('lessons', { view: 'list' }); } }, '← ' + T('all lessons'))),
+          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title))), h('button', { class: 'link', onclick: () => this.backToList() }, '← ' + T('all lessons'))),
           h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
           h('div', { class: 'row gap wrap ctrl' },
             h('button', { class: 'btn', title: T('Restart'), 'aria-label': T('Restart'), onclick: () => this.seek(0) }, '⏮'),

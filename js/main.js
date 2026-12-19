@@ -501,7 +501,10 @@ const App = {
     const DUP = ['endgame academy', 'opening repertoire', 'calculation trainer', 'play  analyse', 'play & analyse', 'roadmap from 1800 to master', 'roadmap from beginner to master', 'free library', 'my games the most important training there is', 'scout & my repertoire', 'due today', 'coach', 'achievements', 'lessons', 'guess the move', 'puzzle rush'];
     if (first && DUP.includes(first.textContent.replace(/[^\p{L}\p{N}& ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase())) { const card = first.parentElement; first.remove(); if (card && card.classList.contains('card') && !card.textContent.trim()) card.remove(); }
     else if (first && label) { const t = first.textContent.replace(/[^\p{L}\p{N}& ]/gu, '').trim().toLowerCase(); if (t === label || label.includes(t) && t.length > 3) { const card = first.parentElement; first.remove(); if (card && card.classList.contains('card') && !card.textContent.trim()) card.remove(); } }
-    window.scrollTo(0, 0);
+    // stay where you were (opening a unit), go to a given spot (back to a list), or start at the top
+    if (args.keepScroll != null) window.scrollTo(0, args.keepScroll);
+    else if (args.scrollTo) { const el = root.querySelector(args.scrollTo); if (el) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
+    else window.scrollTo(0, 0);
     if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
   },
   async init() {

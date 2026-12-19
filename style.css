@@ -705,3 +705,5 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .warlog { margin-top: 10px; min-height: 120px; } .warlog div { padding: 2px 0; border-bottom: 1px solid var(--line-soft); } .warlog .cap { font-weight: 600; }
 
 .updbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 2000; background: var(--surface); color: var(--text); border: 1px solid var(--brass); border-radius: 12px; padding: 10px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 24px); }
+
+.lrow.last { box-shadow: 0 0 0 2px var(--brass); }
