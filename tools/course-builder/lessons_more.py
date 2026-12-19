@@ -360,3 +360,5 @@ dict(id='at_reti_tart', unit='attack', title='Réti–Tartakower: the king in th
 # ---- batch 3 (December 2026): see lessons_extra.py ----
 from lessons_extra import EXTRA_LESSONS
 MORE_LESSONS += EXTRA_LESSONS
+from lessons_extra2 import EXTRA2_LESSONS
+MORE_LESSONS += EXTRA2_LESSONS

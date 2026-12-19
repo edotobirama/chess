@@ -311,19 +311,19 @@ const LessonMoves = {
 
 /* ---------- the curriculum ---------- */
 const CURRICULUM_UNITS = [
-  { id: 'firststeps', level: 1, n: 1, title: 'First steps: how the pieces move', desc: 'Never played before? Start here: the board, each piece, capturing and getting out of check, one short lesson each.' },
+  { id: 'firststeps', level: 1, n: 1, title: 'First steps: how the pieces move', desc: 'Never played before? Start here: the board, each piece, capturing, getting out of check and your first checkmates, one short lesson each.' },
   { id: 'basics', level: 1, n: 2, title: 'Chess basics', desc: 'Check and mate, piece values, hanging pieces, castling, special moves, mating patterns and a thinking routine.' },
-  { id: 'principles', level: 1, n: 3, title: 'Opening principles', desc: 'Centre, development, king safety, gaining time with threats, meeting gambits and guarding the f-pawn, and how to punish opponents who ignore the rules, with Morphy\'s Opera Game.' },
-  { id: 'mates', level: 1, n: 4, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette, Damiano, Lolli, Greco, Morphy and Blackburne mates, and the queen-and-knight mate on h7: learn the shapes and you will spot them in your games.' },
+  { id: 'principles', level: 1, n: 3, title: 'Opening principles', desc: 'Centre, development, king safety, gaining time with threats, meeting gambits, guarding the f-pawn and keeping knights off the rim, and how to punish opponents who ignore the rules, with Morphy\'s Opera Game.' },
+  { id: 'mates', level: 1, n: 4, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette, Damiano, Lolli, Greco, Morphy and Blackburne mates, the queen-and-knight mate on h7 and the two-rook ladder: learn the shapes and you will spot them in your games.' },
   { id: 'tactics', level: 2, n: 1, title: 'Tactical motifs', desc: '30 motifs, from forks and pins to zugzwang, interference, x-rays and the classic mating patterns: each explained, then shown in real puzzles you solve.' },
-  { id: 'traps', level: 2, n: 2, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
-  { id: 'calc', level: 2, n: 3, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; looking for a better move; the fork trick; calculating into a pawn ending; then train it with the calculation tools.' },
-  { id: 'attack', level: 2, n: 4, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, opening the h-file, Lasker\'s double bishop sacrifice, the exchange sacrifice on c3, and three classics: the Immortal Game, Réti–Tartakower and Edward Lasker\'s king hunt.' },
-  { id: 'defence', level: 2, n: 5, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks, the desperado rook, opposite-coloured bishops and how to refute a Greek gift: how to hold when you are worse.' },
-  { id: 'strategy', level: 3, n: 1, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis, trades, space and improving your worst piece.' },
+  { id: 'traps', level: 2, n: 2, title: 'Opening traps', desc: 'Fifteen famous traps that still win games, from Fool\'s mate to the Tarrasch trap: spring them yourself, then see how to avoid them from the other side.' },
+  { id: 'calc', level: 2, n: 3, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; looking for a better move; the fork trick; calculating into a pawn ending; pawn races; then train it with the calculation tools.' },
+  { id: 'attack', level: 2, n: 4, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, opening the h-file, Lasker\'s double bishop sacrifice, the exchange sacrifice on c3, and four classics: the Immortal Game, the Evergreen Game, Réti–Tartakower and Edward Lasker\'s king hunt.' },
+  { id: 'defence', level: 2, n: 5, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks, the desperado rook, opposite-coloured bishops, refuting a Greek gift, the calm defence to the Two Knights and meeting a wing attack in the centre: how to hold when you are worse.' },
+  { id: 'strategy', level: 3, n: 1, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis, trades, space, improving your worst piece, the big centre, doubled pawns and getting the bishop outside the pawn chain.' },
   { id: 'structures', level: 3, n: 2, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
   { id: 'endgames', level: 3, n: 3, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
-  { id: 'master', level: 4, n: 1, title: 'Master class', desc: 'Studies and classic games that grandmasters still learn from: Réti\'s king walk, the Saavedra underpromotion, Fischer\'s Game of the Century, Rubinstein\'s Immortal, Steinitz–von Bardeleben, Botvinnik–Capablanca, the Immortal Zugzwang Game and Kasparov–Topalov.' },
+  { id: 'master', level: 4, n: 1, title: 'Master class', desc: 'Studies and classic games that grandmasters still learn from: Réti\'s king walk, the Saavedra, Fischer\'s Game of the Century, Rubinstein\'s Immortal, Steinitz–von Bardeleben, Botvinnik–Capablanca, the Immortal Zugzwang Game, Kasparov–Topalov, Fischer–Spassky game 6, Alekhine\'s gun, Marshall\'s gold coins and Short\'s king walk.' },
   { id: 'openings', level: 5, n: 1, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' }
 ];
 /* the four levels of the course; every unit belongs to one. Opening courses are for every level. */
@@ -337,7 +337,7 @@ const LESSON_LEVELS = [
 const Curriculum = {
   lessonsOf(unit) {
     const CU = window.CURRICULUM || { concept: [], motifs: [] };
-    if (unit === 'traps') return (window.TRAP_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
+    if (unit === 'traps') return (window.TRAP_LESSONS || []).concat(CU.concept.filter(l => l.unit === 'traps')).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'basics') return (window.BEGINNER_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (['principles', 'strategy', 'calc', 'mates', 'attack', 'defence', 'firststeps', 'master'].includes(unit)) return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: () => LessonLib.motif(m) }));
