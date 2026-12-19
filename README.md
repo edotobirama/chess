@@ -95,3 +95,15 @@ Lessons and Read aloud use your browser's built-in text-to-speech (free, offline
 
 ## Credits & licences
 Puzzles: Lichess puzzle database (CC0). Book: Capablanca, *Chess Fundamentals* (1921), public domain, text from Project Gutenberg #33870; diagrams converted to positions by this project (every diagram followed by moves was verified against them). Master statistics: Lichess masters opening explorer. Opening names: lichess-org/chess-openings (CC0). Engine: Stockfish.js (GPLv3, `engine/STOCKFISH-LICENSE-GPL3.txt`). Tablebase: Lichess tablebase API. Rules: chess.js (BSD-2, `lib/CHESSJS-LICENSE.txt`). Pieces: Colin M.L. Burnett (GPLv2+). Game import: chess.com Published-Data API and the Lichess API.
+
+## Releasing (keep the app fast)
+
+The service worker serves the app from the phone first, so it opens at once even on a slow network. That means
+**every change must come with a new version number**, or phones keep the old files:
+
+1. `python3 tools/release.py` (bumps the version in `sw.js` and lists the app files it keeps ready offline)
+2. commit and push.
+
+Phones download the new version in the background and show "A new version of ChessLearner is ready".
+If you change `data/puzzles.js`, also run `python3 tools/split_puzzles.py` (the app loads puzzles in rating bands from `data/pz/`).
+

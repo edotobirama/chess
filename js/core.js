@@ -139,11 +139,35 @@ const Lazy = {
   files: { puzzles_easy: 'data/puzzles_easy.js', puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_lasker: 'data/book_lasker.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_el: 'data/book_el.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
   done: {}, pending: {},
   need(names) {
-    if (names.includes('puzzles') && !this.done.puzzles) return Promise.all([this.need(['puzzles_easy']), this.load(names)]).then(r => { this.mergePuzzles(); return r[1]; });
+    if (names.includes('puzzles')) return Promise.all([this.puzzles(), this.load(names.filter(n => n !== 'puzzles'))]);
     return this.load(names);
   },
-  // beginner puzzles (400-1299) go in front of the main set, so the list stays sorted by rating
-  mergePuzzles() { if (window.PUZZLES && window.PUZZLES_EASY && !window.PUZZLES._easy) { window.PUZZLES = PUZZLES_EASY.concat(PUZZLES); PUZZLES._easy = true; if (window.Tactics) Tactics.byId = null; } },
+  /* puzzles come in rating bands (data/pz/<from>.js): the band around your rating first, the rest in the background */
+  PZ_BANDS: [1300, 1600, 1800, 2000, 2200, 2400],
+  puzzles() {
+    if (this._pz) return this._pz;
+    const r = (Store.data && Store.data.tactics && Store.data.tactics.rating) || 1500;
+    const B = this.PZ_BANDS, mine = B.filter((b, i) => r + 250 >= b && r - 250 < (B[i + 1] || 9999));
+    const first = [r < 1500 ? 'puzzles_easy' : null, ...mine.map(b => 'pz' + b)].filter(Boolean);
+    if (!first.some(n => n.startsWith('pz'))) first.push('pz1300');
+    B.forEach(b => { this.files['pz' + b] = 'data/pz/' + b + '.js'; });
+    this._pz = this.load(first).then(() => { this.mergePuzzles(); this.done.puzzles = true;
+      // the rest, one file at a time, without blocking anything
+      const rest = ['puzzles_easy', ...B.map(b => 'pz' + b)].filter(n => !first.includes(n));
+      const next = () => { const n = rest.shift(); if (!n) { window.PUZZLES._full = true; return; } this.load([n]).then(() => { this.mergePuzzles(); setTimeout(next, 150); }); };
+      setTimeout(next, 400);
+    });
+    return this._pz;
+  },
+  // all loaded bands, sorted by rating (the list must stay sorted: the trainers search it by rating)
+  mergePuzzles() {
+    const C = window.PZ_CHUNKS || {}; let all = [];
+    if (window.PUZZLES_EASY) all = all.concat(PUZZLES_EASY);
+    for (const b of this.PZ_BANDS) if (C[b]) all = all.concat(C[b]);
+    const full = window.PUZZLES && window.PUZZLES._full;
+    window.PUZZLES = all; if (full) PUZZLES._full = true;
+    if (window.Tactics) Tactics.byId = null;
+  },
   load(names) {
     return Promise.all(names.map(n => {
       if (this.done[n]) return true;

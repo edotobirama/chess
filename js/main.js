@@ -517,7 +517,16 @@ const App = {
     const p = location.hash.slice(1).split('&')[0];
     this.go(this.pages[p] ? p : 'dashboard');
     setTimeout(() => Engine.init(), 500);
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const had = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js').catch(() => { });
+      // a new version finished downloading in the background: offer to switch now
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || $('#updBar')) return;
+        document.body.append(h('div', { id: 'updBar', class: 'updbar' }, '✨ ' + T('A new version of ChessLearner is ready.'), ' ', h('button', { class: 'btn tiny primary', onclick: () => location.reload() }, T('Update now')), h('button', { class: 'link', onclick: () => $('#updBar').remove() }, T('Later')))); });
+    }
+    // get the puzzles for your level ready in the background, so Tactics opens at once
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
+    setTimeout(() => idle(() => { const c = navigator.connection; if (!(c && c.saveData)) Lazy.need(['puzzles']); }), 3500);
   }
 };
 window.addEventListener('DOMContentLoaded', () => App.init());

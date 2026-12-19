@@ -32,8 +32,11 @@ const Tactics = {
     if (this.mode === 'repeat') {
       const due = this.dueRepeats();
       if (!due.length) return null;
-      const id = due[Math.floor(Math.random() * due.length)];
-      return this.byId[id] != null ? PUZZLES[this.byId[id]] : (delete TS.srs[id], this.pick());
+      // puzzles still loading in the background are skipped for now (never deleted)
+      const have = due.filter(id => this.byId[id] != null);
+      if (!have.length) { if (PUZZLES._full) due.forEach(id => delete TS.srs[id]); return null; }
+      const id = have[Math.floor(Math.random() * have.length)];
+      return PUZZLES[this.byId[id]];
     }
     if (this.mode === 'mine') {
       const due = this.dueMine(); if (!due.length) return null;
