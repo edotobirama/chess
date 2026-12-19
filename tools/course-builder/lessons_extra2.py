@@ -173,7 +173,7 @@ dict(id='st_bishopout', unit='strategy', title='Get the bishop out before the ch
   M('Be2'),
   A('c5', '...c5! Attack the base of White\'s chain, as in the French, but with a much better bishop.'),
   M('Be3'),
-  S('In the French, Black spends moves on ...b6 and ...Ba6 to trade the bad bishop; here it is already active on f5. White uses the same idea in the London System: Bf4 before e3. Before you build a pawn chain on one colour, get the bishop of that colour outside it.'),
+  S('In the French, Black has to spend two moves on the queenside to trade the bad bishop; here it is already active on f5. White uses the same idea in the London System, where the dark-squared bishop comes out before the e-pawn moves. Before you build a pawn chain on one colour, get the bishop of that colour outside it.'),
 ]),
 # ---------------- Attacking the king ----------------
 dict(id='at_evergreen', unit='attack', title='The Evergreen Game: Anderssen\'s combination', orientation='w', steps=[

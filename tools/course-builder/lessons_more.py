@@ -43,7 +43,7 @@ dict(id='st_majority', unit='strategy', title='Pawn majorities: a healthy majori
   A('Kf4|Kd4|f4', 'The king supports the kingside majority.'),
   M('Ke6'),
   S('Now push the majority. The rule: the candidate pawn goes first. That is the pawn with no enemy pawn in front of it, here the e-pawn.'),
-  A('e5|h4|g4', 'The majority starts moving. White will play f4, g4 and f5 to create a passed pawn, and Black has no answer on the queenside.'),
+  A('e5|h4|g4', 'The majority starts moving. White will play g4, h4 and g5, and later f4, to create a passed pawn, and Black has no answer on the queenside.'),
   S('Lasker won many games with this ending, and it is why the Exchange Ruy is still played. When you choose a pawn structure, look at the majorities: a healthy one is a winning plan for the endgame.'),
 ]),
 dict(id='st_trades', unit='strategy', title='When to trade pieces', fen='r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 16', orientation='w', steps=[
@@ -97,7 +97,7 @@ dict(id='st_knightbishop', unit='strategy', title='Good knight against bad bisho
   M('Kf8'),
   A('Ke2|Nd2', 'Keep coming.'),
   M('Ke7'),
-  A('Kd3|Nd2', 'The king reaches d3. The next stops are c4 and b5, or the knight goes to c4 to hit a5 and d6.'),
+  A('Kd3|Nd2', 'The king reaches d3. The king\'s next stops are c4 and b5, or the knight goes to c4 to hit a5 and d6.'),
   S('Notice that Black\'s bishop has no target at all: White\'s pawns on a4, d5 and e4 are on light squares, out of its reach. A good knight against a bad bishop is often a winning endgame, even with equal pawns.'),
 ]),
 dict(id='st_breaks', unit='strategy', title='Pawn breaks: how to open the position', orientation='b', steps=[
@@ -146,8 +146,8 @@ dict(id='def_stalemate', unit='defence', title='Stalemate: trick and trap', fen=
   S('You are winning easily. Black\'s king is in the corner. Careful: Qf7?? would take away every square without giving check, and the game would be a draw by stalemate.', ar('f1f7', R)),
   A('Qf8#', 'Checkmate. The queen gives check along the eighth rank, and your king covers g7 and h7.'),
   F('6k1/8/8/8/8/6q1/7R/7K w - - 0 1', 'Now you are the one losing: Black has a queen against your rook. Your king on h1 has no moves at all. That is your chance: if you can get rid of the rook, it is stalemate or a dead draw.', ar('h2h8', O)),
-  A('Rg2', 'Rg2! The rook attacks the queen and blocks it. If Black takes, Qxg2+ Kxg2 leaves king against king: a draw. Black\'s queen must run, and your rook keeps checking or offering itself.'),
-  S('Rh8+ looks tempting, but after ...Kf7 the black king walks out of the checks and you lose. The desperado rook only works when it cannot be ignored: Rg2 attacks the queen and gives Black no good answer. When your king has no moves, look for a way to give away your last piece.'),
+  A('Rg2', 'Rg2! The rook attacks the queen and blocks it. If Black takes, ...Qxg2+ Kxg2 leaves king against king: a draw. Black\'s queen must run, and your rook keeps checking or offering itself.'),
+  S('A rook check on h8 looks tempting, but the black king walks out of the checks via f7 and you lose. The desperado rook only works when it cannot be ignored: Rg2 attacks the queen and gives Black no good answer. When your king has no moves, look for a way to give away your last piece.'),
 ]),
 ]
 

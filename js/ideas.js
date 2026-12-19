@@ -18,10 +18,12 @@ const BoardIdeas = {
       case 'k': return adx <= 1 && ady <= 1;
       case 'p': { const dir = color === 'w' ? 1 : -1, home = color === 'w' ? 2 : 7;
         if (capture) return adx === 1 && dy === dir;
-        return !adx && (dy === dir || (dy === 2 * dir && fy === home) || (dy * dir > 0 && dy * dir <= 3)); }
+        return !adx && (dy === dir || (dy === 2 * dir && fy === home)); }
     }
     return false;
   },
+  // a pawn taking on an empty square: only en passant, with the enemy pawn beside it ("b4 ...cxb3")
+  epVictim(c, from, to, color) { const q = c.get(to[0] + from[1]); return !!(q && q.type === 'p' && q.color !== color && from[1] === (color === 'w' ? '5' : '4')); },
   pathClear(c, from, to) { // nothing in between (for sliding pieces)
     const fx = from.charCodeAt(0), fy = +from[1], tx = to.charCodeAt(0), ty = +to[1];
     const sx = Math.sign(tx - fx), sy = Math.sign(ty - fy); let x = fx + sx, y = fy + sy, n = 0;
@@ -48,12 +50,17 @@ const BoardIdeas = {
     if (route.length > 1 && first && first.type === type && first.color === color && (!dfile || !drank)) return route.slice(1).map((to, i) => ({ from: route[i], to, legal: i === 0 }));
     const target = route[0];
     { const t0 = c.get(target); if (t0 && t0.color === color) return null; } // a square of its own piece: no move goes there
-    const legal = c.moves({ verbose: true }).filter(x => x.piece === type && x.to === target && (!dfile || x.from[0] === dfile) && (!drank || x.from[1] === drank));
+    { const tl = c.get(route[route.length - 1]); if (route.length > 1 && tl && tl.type === type && tl.color === color) return null; } // "...Nd8-e6" with the knight already on e6
+    // a pawn move written without "x" goes straight ("g4" is never hxg4); a capture needs something to take
+    if (type === 'p' && !cap && !dfile) dfile = target[0];
+    let legal = c.moves({ verbose: true }).filter(x => x.piece === type && x.to === target && (!dfile || x.from[0] === dfile) && (!drank || x.from[1] === drank) && !(type === 'p' && !cap && x.from[0] !== target[0]));
+    if (o.avoid && legal.length > 1) { const l2 = legal.filter(x => !o.avoid.includes(x.from)); if (l2.length) legal = l2; } // "...Rb8 and ...Rc8": the other rook
     let from = legal.length ? legal[0].from : null, isLegal = !!legal.length;
     if (!from) {
       const cands = [];
       for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color && (!dfile || p.square[0] === dfile) && (!drank || p.square[1] === drank)
-        && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || this.pathClear(c, p.square, target)) && !(type === 'p' && !cap && c.get(target))) cands.push(p.square);
+        && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || this.pathClear(c, p.square, target)) && !(type === 'p' && !cap && c.get(target)) && !(type === 'p' && cap && !c.get(target) && !this.epVictim(c, p.square, target, color))) cands.push(p.square);
+      if (o.avoid && cands.length > 1) { const c2 = cands.filter(q => !o.avoid.includes(q)); if (c2.length) cands.splice(0, cands.length, ...c2); }
       if (cands.length > 1) { // two pieces could go there: take the nearer one
         const d = q => Math.max(Math.abs(q.charCodeAt(0) - target.charCodeAt(0)), Math.abs(+q[1] - +target[1]));
         cands.sort((x, y) => d(x) - d(y));
@@ -152,6 +159,7 @@ const BoardIdeas = {
     let nf = null;
     try { const m = c.move({ from, to, promotion: 'q' }); if (m) nf = c.fen(); } catch (e) { }
     if (!nf) { try { const p = c.get(from); if (!p) return null; const own = c.get(to); if (own && own.color === p.color) return null;
+      if (p.type === 'p' && from[0] !== to[0] && !c.get(to)) c.remove(to[0] + from[1]); // en passant
       c.remove(from); c.remove(to); c.put(p, to);
       // castling placed by hand (the rights may be gone in the FEN): the rook comes along
       if (p.type === 'k' && from[0] === 'e' && (to[0] === 'g' || to[0] === 'c') && from[1] === to[1]) { const rf = (to[0] === 'g' ? 'h' : 'a') + to[1], rt = (to[0] === 'g' ? 'f' : 'd') + to[1], rk = c.get(rf); if (rk && rk.type === 'r') { c.remove(rf); c.put(rk, rt); } }

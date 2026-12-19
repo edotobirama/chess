@@ -1,6 +1,6 @@
 @course qg_w | Queen's Gambit | w | White · 1.d4 d5
 @summary The classical 1.d4: 2.c4 attacks Black's centre from the side. You learn the answers to every main reply: the Declined (2...e6), the Accepted (2...dxc4), the Slav (2...c6) and the Albin Counter-Gambit (2...e5).
-@intro The c4-pawn is offered, but it is not a real gambit: if Black takes and tries to keep it, you win it back with e3 and Bxc4, or with a4 against ...b5. The real point is that the c-pawn pulls Black's d-pawn away from the centre, so you can build e4 and d4.
+@intro After 1.d4 d5 2.c4 the c4-pawn is offered, but it is not a real gambit: if ...dxc4 and Black tries to keep the pawn, you win it back with e3 and Bxc4, or with a4 against ...b5. The real point is that the c-pawn pulls Black's d-pawn away from the centre, so you can build e4 and d4.
 @intro Three structures matter. The Carlsbad (after cxd5 exd5): your plan is the minority attack b4-b5. The isolated d-pawn (after ...c5 and swaps): active pieces and a kingside attack. The Slav centre with pawns on c6 and d5: a fight for e4.
 @plans w: Pressure on d5 with Nc3, Bg5 and Rc1; minority attack b4-b5 in the Carlsbad; e4 when Black allows it. || b: Free the c8-bishop: ...c5, ...e5, or ...b6 and ...Bb7; trade pieces.
 
@@ -31,7 +31,7 @@ Rxc3 {Recapture with the rook: it is active on the third rank.}
 e5 {The freeing break: Black's c8-bishop is free at last.}
 @lineplans w: Bb3, Qc2, Re1, and play against Black's queenside with e3-e4 or d4-d5. || b: ...exd4, ...Nf6, ...Bg4 and full equality.
 @idea Bb3 and Qc2: aim at f7 and e4 | Keep the bishop on the a2-g8 diagonal. If Black pushes ...e4, Nd2 and Qc2 attack the pawn, and f3 can open the f-file later. | Bb3 e4 Nd2 Nf6 Qc2 Bf5
-@idea The isolated pawn after ...exd4 | If Black takes on d4 and you recapture with the e-pawn, you get an isolated d-pawn: Re1, Ne5 and a kingside attack, with the c3-rook ready to swing to g3.
+@idea The isolated pawn after ...exd4 | After ...exd4 exd4 you get an isolated d-pawn: Re1, Ne5 and a kingside attack, with the c3-rook ready to swing to g3.
 @idea The c-file | Your rook on c3 and the open c-file are your queenside trump. Rfc1 doubles; Black's c6-pawn needs constant care.
 @idea Black's freeing plan | Black has freed the game with ...dxc4, ...Nd5 and ...e5. The position is near equal: aim for small edges (bishop vs knight, the c-file) rather than a direct attack.
 
@@ -52,7 +52,7 @@ Re8 {Black prepares ...Nf8.}
 O-O {Castle.}
 Nf8 {Black's knight heads for g6 to defend the king.}
 Rab1 {Prepares b4-b5: the minority attack. Two of your queenside pawns attack three of Black's to leave him with a weak pawn on c6.}
-a5 {Black slows down b4: after b4 axb4 axb4 the a-file opens for Black's rook too.} [Ne4: Bxe7 {Trade the dark bishops: ...Qxe7 Bxe4 dxe4 Nd2 and the e4-pawn is weak.}] [Ng6: b4 {Go on with the minority attack.}]
+a5 {Black slows down b4: after b4 axb4 Rxb4 the a-file opens for Black's rook.} [Ne4: Bxe7 {Trade the dark bishops: ...Qxe7 Bxe4 dxe4 Nd2 and the e4-pawn is weak.}] [Ng6: b4 {Go on with the minority attack.}]
 a3 {Prepare b4 anyway: the minority attack goes on.}
 @lineplans w: b4, a4, b5 and bxc6: Black is left with a weak c6- or d5-pawn. || b: ...Ne4 and ...f5, a kingside attack, or ...a6 to slow b5.
 @idea The minority attack | b4 and b5 attack c6. When Black takes or lets you take, Black is left with a weak pawn on c6 or d5 that your pieces can hit for the rest of the game. | Ng6 Bxf6 Bxf6 h3 Kh8 b4
@@ -135,9 +135,9 @@ Bg2 {Develops: your king is safe and the pawn extra.}
 @line Semi-Slav: the Anti-Meran 6.Qc2
 d4 d5 c4 c6 Nf3 Nf6 Nc3
 e6 {The Semi-Slav: Black protects d5 with both c6 and e6 and keeps ...dxc4 and ...b5 in reserve.} [dxc4: a4 {See the Slav line: stop ...b5 and win the pawn back.}]
-e3 {Solid: if Black takes on c4, Bxc4 develops with tempo. You avoid the razor-sharp Botvinnik and Moscow lines after Bg5.} <Bg5 {Bg5 leads to the Botvinnik and Moscow variations: very sharp and full of theory.}>
+e3 {Solid: if ...dxc4, Bxc4 develops with tempo. You avoid Bg5, which leads to the razor-sharp Botvinnik and Moscow lines.} <Bg5 {Bg5 leads to the Botvinnik and Moscow variations: very sharp and full of theory.}>
 Nbd7 {Black develops and prepares ...dxc4 with ...b5, or ...Bd6 and ...e5.} [a6: b3 {See the 5...a6 line.}] [Bd6: Qc2 {Same plan: Qc2, Bd3 and e4.}]
-Qc2 {The Anti-Meran: the queen supports e4 and stops ...e5 tricks. If Black takes on c4, Bxc4 comes with tempo.} <Bd3 {Bd3 dxc4 Bxc4 b5 is the Meran: fine, but very theoretical.}>
+Qc2 {The Anti-Meran: the queen supports e4 and stops ...e5 tricks. If ...dxc4, Bxc4 comes with tempo.} <Bd3 {Bd3 dxc4 Bxc4 b5 is the Meran: fine, but very theoretical.}>
 Bd6 {Black develops and supports ...e5.} [b6: Bd3 {Develop; e4 is coming.}]
 Bd3 {Develop the bishop towards h7.}
 O-O {Black castles.} [dxc4: Bxc4 {Take back: you have developed a piece for free.}]
@@ -175,7 +175,7 @@ Qc2 {Stop ...e5 tricks and aim at h7.}
 @lineplans w: c5 to gain queenside space, Rae1 and e4, or cxd5 at the right moment. || b: ...e5 or ...h6 and ...Re8, ...b5.
 @idea c5: gain space | c5 pushes the d6-bishop back and gives you the queenside. | h6 c5 Bc7 Rae1
 @idea The e4 break | With Rae1, e4 opens the centre while your pieces are better placed.
-@idea Meet ...e5 with cxd5 | If Black breaks with ...e5, take on d5 first: after ...cxd5 e4 opens the position in your favour. | e5 cxd5 cxd5 e4
+@idea Meet ...e5 with cxd5 | If Black breaks with ...e5, take first with cxd5: after ...cxd5 e4 opens the position in your favour. | e5 cxd5 cxd5 e4
 @idea Watch ...b5 | Black's ...b5 can gain space; a4 or c5 keeps the queenside under control.
 
 @line Cambridge Springs
@@ -195,7 +195,7 @@ c5 {Black hits the centre.} [e5: O-O {Castle; the centre opens in your favour.}]
 @idea Nb3: hit the queen | The knight on b3 kicks the a5-queen and controls d4 and c5. | Nb3 Qc7 Bf4
 @idea Castle | O-O brings your king to safety before the centre opens. | O-O cxd4 Nb3 Qd8
 @idea Bxf6 | Trading on f6 removes Black's best defender and pressure on e4.
-@idea Do not fear ...dxc4 | If Black takes on c4, Nxc4 hits the queen and your knight is excellent.
+@idea Do not fear ...dxc4 | If ...dxc4, Nxc4 hits the queen and your knight is excellent.
 
 @course london_w | London System | w | White · 1.d4
 @summary A system: the same moves against almost everything. d4, Bf4, e3, Nf3, c3, Nbd2, Bd3 and castle. Easy to learn, solid, and with a clear plan: Ne5, a kingside attack, or e3-e4.
