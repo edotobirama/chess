@@ -31,7 +31,12 @@ const BoardIdeas = {
   // find which piece the token means: a legal move first, else the nearest piece that could get there
   resolve(fen, tok, color) {
     const c = this.withTurn(fen, color); if (!c) return null;
-    if (tok.startsWith('O-O')) { const r = color === 'w' ? '1' : '8'; return c.get('e' + r) && c.get('e' + r).type === 'k' ? [{ from: 'e' + r, to: (tok === 'O-O' ? 'g' : 'c') + r, legal: true }] : null; }
+    if (tok.startsWith('O-O')) { // only when it can really happen: king and rook at home, nothing in between
+      const r = color === 'w' ? '1' : '8', long = tok.startsWith('O-O-O'), k = c.get('e' + r), rk = c.get((long ? 'a' : 'h') + r);
+      if (!k || k.type !== 'k' || k.color !== color || !rk || rk.type !== 'r' || rk.color !== color) return null;
+      if ((long ? ['b', 'c', 'd'] : ['f', 'g']).some(f => c.get(f + r))) return null;
+      return [{ from: 'e' + r, to: (long ? 'c' : 'g') + r, legal: true }];
+    }
     const m = /^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])((?:-[a-h][1-8])*)$/.exec(tok.replace(/[+#!?]/g, ''));
     if (!m) return null;
     const type = (m[1] || 'p').toLowerCase(), cap = !!m[4]; let dfile = m[2], drank = m[3];
@@ -48,7 +53,7 @@ const BoardIdeas = {
     if (!from) {
       const cands = [];
       for (const row of c.board()) for (const p of row) if (p && p.type === type && p.color === color && (!dfile || p.square[0] === dfile) && (!drank || p.square[1] === drank)
-        && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || type === 'p' || this.pathClear(c, p.square, target))) cands.push(p.square);
+        && this.reach(type, color, p.square, target, cap) && (type === 'n' || type === 'k' || this.pathClear(c, p.square, target)) && !(type === 'p' && !cap && c.get(target))) cands.push(p.square);
       if (cands.length > 1) { // two pieces could go there: take the nearer one
         const d = q => Math.max(Math.abs(q.charCodeAt(0) - target.charCodeAt(0)), Math.abs(+q[1] - +target[1]));
         cands.sort((x, y) => d(x) - d(y));
@@ -145,7 +150,11 @@ const BoardIdeas = {
     const c = this.withTurn(fen, color); if (!c) return null;
     let nf = null;
     try { const m = c.move({ from, to, promotion: 'q' }); if (m) nf = c.fen(); } catch (e) { }
-    if (!nf) { try { const p = c.get(from); if (!p) return null; c.remove(from); c.remove(to); c.put(p, to); nf = c.fen(); } catch (e) { return null; } }
+    if (!nf) { try { const p = c.get(from); if (!p) return null; const own = c.get(to); if (own && own.color === p.color) return null;
+      c.remove(from); c.remove(to); c.put(p, to);
+      // castling placed by hand (the rights may be gone in the FEN): the rook comes along
+      if (p.type === 'k' && from[0] === 'e' && (to[0] === 'g' || to[0] === 'c') && from[1] === to[1]) { const rf = (to[0] === 'g' ? 'h' : 'a') + to[1], rt = (to[0] === 'g' ? 'f' : 'd') + to[1], rk = c.get(rf); if (rk && rk.type === 'r') { c.remove(rf); c.put(rk, rt); } }
+      nf = c.fen(); } catch (e) { return null; } }
     const parts = nf.split(' '); parts[1] = color === 'w' ? 'b' : 'w'; parts[3] = '-';
     try { new Chess(parts.join(' ')); } catch (e) { return null; }
     return parts.join(' ');

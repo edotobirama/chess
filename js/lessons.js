@@ -280,9 +280,18 @@ const LessonMoves = {
     const re = new RegExp(this.RE.source, 'g');
     const skip = opts.skip; // the move that was just played on the main board: do not repeat it, continue after it
     while ((m = re.exec(text))) {
-      if (m[1]) { black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; num = +m[1]; numEnd = re.lastIndex; out += text.slice(last, m.index); last = re.lastIndex; continue; }
+      if (m[1]) {
+        // "1. Hanging pawns", "3. c5 against ...", "2. ...Bb3": a list item, not a move number (moves are written "3.Nxe5", "3...d6")
+        const rest = text.slice(m.index + m[1].length);
+        if (/^\.\s+/.test(rest)) {
+          const it = /^\.\s+(\.\.\.|…)/.exec(rest), keep = m.index + m[1].length + 1;
+          if (it) { black = true; numbered = true; num = 0; numEnd = m.index + m[1].length + it[0].length; out += text.slice(last, keep); last = numEnd; re.lastIndex = numEnd; continue; }
+          black = null; numbered = false; num = 0; numEnd = -1; re.lastIndex = keep; continue;
+        }
+        black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; num = +m[1]; numEnd = re.lastIndex; out += text.slice(last, m.index); last = re.lastIndex; continue; }
       if (m[3]) { black = true; numbered = true; num = 0; numEnd = re.lastIndex; out += text.slice(last, m.index); last = re.lastIndex; continue; }
       if (m.index !== numEnd) { black = null; numbered = false; num = 0; } // "1891. ... e4": a number far away is not this move's number
+      if (/[\u2061-\u2064]/.test(text[re.lastIndex] || '') && !/[\u2061-\u2063]/.test(text[m.index - 1] || '')) { black = null; numbered = false; lastSq = re.lastIndex; continue; } // the square that ends a move told in words ("Bishop e7"): the move itself follows as a hidden token
       const tok = m[4].replace(/[!?]+$/, ''); const hidden = /[\u2061\u2062\u2063]/.test(text[m.index - 1] || ''), forced = text[m.index - 1] === '\u2061' ? 'w' : text[m.index - 1] === '\u2062' ? 'b' : null; const bare = /^[a-h][1-8]$/.test(tok) && !hidden;
       if (hidden) { out += text.slice(last, m.index - 1); last = re.lastIndex + 1; } // a move told in words: nothing extra is spoken
       const say = () => { if (!hidden && !/^[a-h][1-8]$/.test(tok)) { out += text.slice(last, m.index) + sanWords(tok); last = re.lastIndex; } }; // read a move as words even when it cannot be shown
@@ -300,7 +309,7 @@ const LessonMoves = {
       // a lone square: a pawn move, unless the words make it a square ("controls d5", "the squares d4 and e4", "on e5", "d5 is weak")
       if (bare && !numbered && !near) {
         const sent = text.slice(Math.max(0, m.index - 60), m.index).split(/[.!?;]\s/).pop().toLowerCase();
-        const sqWord = /\b(on|to|at|from|the|only|clears?|frees?|vacates?|empty|controls?control|controlling|hits?|hitting|attacks?|attacking|covers?|covering|guards?|guarding|eyes?|eyeing|watch(es|ing)?|over|of|via|against|takes?|protects?|protecting|defends?|defending|towards?|for|in|into|onto|blockades?|through|behind|near|around|reach(es)?|occupy|occupies|occupying|at|targets?|targeting|weak|strong|dark|light|both|between|pressure on|pressing|press|squares?|lands? on)\s*$/.test(before);
+        const sqWord = /\b(on|to|at|from|the|only|clears?|frees?|vacates?|empty|controls?|controlling|hits?|hitting|attacks?|attacking|covers?|covering|guards?|guarding|eyes?|eyeing|watch(es|ing)?|over|of|via|against|takes?|protects?|protecting|defends?|defending|towards?|for|in|into|onto|blockades?|through|behind|near|around|reach(es)?|occupy|occupies|occupying|at|targets?|targeting|weak|strong|dark|light|both|between|pressure on|pressing|press|squares?|lands? on)\s*$/.test(before);
         const sqAfter = /^\s+(is|was|are|were|becomes?|stays?|remains?|falls?|hangs?|square|and [a-h][1-8] (are|squares))\b/.test(text.slice(re.lastIndex, re.lastIndex + 24));
         const sqList = /(\band|\bor|,)\s*$/.test(before) && m.index - lastSq <= 9;
         const sqSentence = /\bsquares?\b/.test(sent) && !moveWords;
@@ -310,41 +319,54 @@ const LessonMoves = {
       const pre = before.replace(/(\d{1,3}\.)?\s*(\.\.\.|…)?\s*$/, '');
       // "after X", "if X", "or X": a new line that starts again from the lesson position
       let branch = /\b(after|if|when|against|instead of|answers?|answering|meets?|than|unlike)\W*$/.test(pre);
+      // "If the bishop were missing, ...Kg8 ...": the first move of an if-clause starts again from the lesson position
+      { const cs = Math.max(text.lastIndexOf('. ', m.index), text.lastIndexOf('; ', m.index), text.lastIndexOf('? ', m.index), text.lastIndexOf('! ', m.index)) + 1;
+        if (lastEnd < cs && /^\s*(if|after|when|instead|without|had)\b/i.test(text.slice(cs, m.index))) branch = true; }
       // "A or B", "A, B or C": alternatives to the previous move, from the same position
       let alt = /\bor\W*$/.test(pre);
       if (!alt && /,\s*$/.test(pre)) { const rest = text.slice(re.lastIndex).split(/[.;:!?](\s|$)/)[0], upTo = rest.split(/\bor\b/)[0];
         // only a bare list of moves up to the "or" ("...Bxg5, ...Kg6 or ...Kh6") makes the commas alternatives
-        if (/\bor\b/.test(rest) && !/[a-z]{3,}/i.test(upTo.replace(/(\d+\.)?(\.\.\.|…)?(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#!?]*/g, ''))) alt = true; }
-      // "...Nc5 and ...Bd7", "h4, h5 and hxg6": joined to the previous move; anything else by the same side is another option
-      const joined = m.index - lastEnd <= 16 && /(\band|\bthen|\bnext|followed by|,|:)\s*$/.test(pre);
-      if (!alt && !joined && lastColor && m.index - lastEnd > 4) { const col0 = black === true ? 'b' : black === false ? 'w' : null; if (col0 === lastColor) alt = true; }
+        if (/\bor\b/.test(rest) && !/\band\b/.test(rest) && !/[a-z]{3,}/i.test(upTo.replace(/(\d+\.)?(\.\.\.|…)?(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#!?]*/g, ''))) alt = true; }
+      // the story goes on from the picture being built ("...Nc5 and ...Bd7", "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 ... c3 and d3"),
+      // unless the words between say it is another option ("or", "but", "instead", "rather")
+      const between = lastEnd > 0 ? text.slice(lastEnd, m.index).toLowerCase() : '';
+      if (!alt && lastColor && /\b(or|but|instead|rather|otherwise|alternatively|either|whereas)\b[^:]{0,30}$/.test(between) && !/[:.]\s/.test(between.slice(-30))) { const col0 = black === true ? 'b' : black === false ? 'w' : 'w'; if (col0 === lastColor) alt = true; }
+      const story = !!chain || planFen !== bases[0];
       if (hidden && text[re.lastIndex] === '\u2064') alt = true; // "...or the rook goes to c7"
+      // "Qd1 or Qe2" inside a plan: the other option replaces the previous one on the same picture
+      const lastMk = marks.length ? marks[marks.length - 1] : null;
+      let altPlan = false;
+      if (alt && lastMk && lastMk.plan && !hidden && !route) { let k = marks.length - 1; while (k > 0 && !marks[k].label) k--; planFen = marks[k].fen; altPlan = true; alt = false; }
       if (alt) branch = true;
-      let hit = null, plan = false;
-      if (!route && (!hidden || chain)) {
+      let hit = null, plan = false, picTried = false, forceCol = null;
+      if (altPlan) { plan = true; forceCol = black === true ? 'b' : black === false ? 'w' : lastColor; }
+      if (!route && (!hidden || chain) && !altPlan) {
         const tries = []; const add = f => { if (f && !tries.includes(f)) tries.push(f); };
         // "3.Nxe5", "19...Bd4": the position with that move number, from the line being described or from the lesson so far
         if (num) { const side = black ? 'b' : 'w'; const fits = f => f && +f.split(' ')[5] === num && f.split(' ')[1] === side;
           if (fits(chain)) add(chain); for (let k = hist.length - 1; k >= 0; k--) if (fits(hist[k])) add(hist[k]); bases.filter(fits).forEach(add); }
         if (hidden) add(chain); // a move told in words that continues the line being shown ("...Nf6 loses to Queen takes f7")
         else if (alt) { add(lastFrom); bases.forEach(add); add(chain); } else if (branch) { bases.forEach(add); add(lastFrom); add(chain); } else { add(chain); bases.forEach(add); }
-        if (black == null) tries.sort((x, y) => (x.split(' ')[1] === 'b') - (y.split(' ')[1] === 'b'));
+        if (black == null) tries.sort((x, y) => (y === chain && !branch) - (x === chain && !branch) || (x.split(' ')[1] === 'b') - (y.split(' ')[1] === 'b')); // the line being told comes first
         for (const f of tries) {
           if (black != null && (f.split(' ')[1] === 'b') !== black) continue;
           // by the texts' convention a move without "..." is White's; a black reading is only taken when it continues the line being told ("Bxh7+ Kxh7")
           if (black == null && f.split(' ')[1] === 'b' && f !== chain && !(alt && f === lastFrom)) continue;
-          // the same side moving twice in a row ("Nf3 and Bd3", "...Nc5 and ...Bd7") is a plan, not a jump back to the start
-          if (f !== chain && chain && !branch && lastColor && joined) {
-            const col = black === true ? 'b' : black === false ? 'w' : lastColor;
-            if (col === lastColor && chain.split(' ')[1] !== col && window.BoardIdeas) {
-              const c0 = BoardIdeas.withTurn(chain, col); const r0 = c0 && BookImport.match(c0.fen(), tok, false);
-              if (r0 && !r0.guess && tok.includes('x') === !!r0.mv.captured) { planFen = planFen !== bases[0] ? planFen : chain; plan = true; break; }
-            }
+          // not a reply in the line being told: put it on the picture being built ("Nf3 and Bd3", "...c3 and d3 hold the centre"),
+          // and only start again from the real position when the picture cannot take it
+          if (f !== chain && story && !branch && !num && !picTried && window.BoardIdeas) {
+            picTried = true;
+            const pic = planFen !== bases[0] ? planFen : chain, col = black === true ? 'b' : black === false ? 'w' : (chain && lastColor && chain.split(' ')[1] !== lastColor ? lastColor : 'w');
+            const sg = pic && BoardIdeas.resolve(pic, tok, col);
+            if (sg && sg.length) { const c0 = new Chess(pic), pc = c0.get(sg[0].from), tg = c0.get(sg[0].to);
+              if (pc && pc.color === col && !(tg && tg.color === col) && (tok.includes('x') ? !!tg : true) && !('brq'.includes(pc.type) && !BoardIdeas.pathClear(c0, sg[0].from, sg[0].to))) { planFen = pic; plan = true; forceCol = col; break; } }
           }
           const r = BookImport.match(f, tok, false); if (r && !r.guess && tok.includes('x') === !!r.mv.captured) { hit = { f, mv: r.mv }; break; }
         }
         // a move that was played earlier in the lesson ("here ...dxe5 opened the d-file")
-        if (!hit && !plan && !hidden) for (let k = hist.length - 2; k >= 0; k--) {
+        const clause = text.slice(Math.max(0, text.lastIndexOf('. ', m.index) + 1, text.lastIndexOf('; ', m.index) + 1), re.lastIndex + 40).toLowerCase();
+        const lookingBack = /\b(played|plays|opened|took|was|were|had|just|earlier|already|came|went|after|answer\w*|instead of|here)\b/.test(clause);
+        if (!hit && !plan && !hidden && lookingBack) for (let k = hist.length - 2; k >= 0; k--) {
           if (black != null && (hist[k].split(' ')[1] === 'b') !== black) continue;
           const r = BookImport.match(hist[k], tok, false); if (!r || r.guess) continue; const c = new Chess(hist[k]); try { c.move(r.mv.san); } catch (e) { continue; }
           if (c.fen().split(' ')[0] === hist[k + 1].split(' ')[0]) { hit = { f: hist[k], mv: r.mv }; break; }
@@ -359,6 +381,13 @@ const LessonMoves = {
       const isBranch = !!(hit && chain && hit.f !== chain);
       if (isBranch) planFen = bases[0];
       // once a plan is being shown, a later move joins the plan picture instead of jumping back to the real position
+      if (hit && !isBranch && planFen !== bases[0] && hit.f !== chain && opts.plans !== false && window.BoardIdeas) {
+        const c0 = new Chess(hit.f); const mm = c0.move(hit.mv.san), col = hit.f.split(' ')[1];
+        // in the plan picture the piece may stand elsewhere, or the way may be blocked: then work the move out on the picture itself
+        const cp = new Chess(planFen), pc = cp.get(mm.from), tg = cp.get(mm.to);
+        const ok = pc && pc.type === mm.piece && pc.color === col && !(tg && tg.color === col) && !('brq'.includes(pc.type) && !BoardIdeas.pathClear(cp, mm.from, mm.to)) && !(pc.type === 'p' && mm.from[0] === mm.to[0] && (tg || !BoardIdeas.pathClear(cp, mm.from, mm.to)));
+        if (!ok) { hit = null; forceCol = col; }
+      }
       if (hit && !isBranch && planFen !== bases[0] && hit.f !== chain && opts.plans !== false && window.BoardIdeas) {
         const c0 = new Chess(hit.f); const mm = c0.move(hit.mv.san), col = hit.f.split(' ')[1];
         const nf = BoardIdeas.place(planFen, mm.from, mm.to, col);
@@ -376,13 +405,13 @@ const LessonMoves = {
       }
       // a plan move: place it on a copy of the position
       if (opts.plans === false || !window.BoardIdeas || !planFen) { say(); continue; }
-      let pcol = plan ? lastColor : color;
+      let pcol = forceCol || (plan ? lastColor : color);
       let newLine = false;
       if (branch && marks.some(x => !x.square)) { planFen = bases[0]; newLine = true; } // "...or the rook goes to c7": another idea, from the start
       else if (hidden && chain && planFen === bases[0]) planFen = chain; // "...Kxe7 and the king walks to d7": continue the line being shown
       let segs = BoardIdeas.resolve(planFen, tok, pcol);
       if (hidden) { // whose piece? the side that just moved, else the side to move, else the other
-        const pref = opts.skip ? opts.skip.fen.split(' ')[1] : planFen.split(' ')[1];
+        const pref = lastColor || opts.me || (opts.skip ? opts.skip.fen.split(' ')[1] : planFen.split(' ')[1]); // the side whose moves are being told
         // whose piece, if the words do not say: the one that gets there sooner (then the side that just moved)
         let best = null;
         for (const cc of forced ? [forced] : [pref, pref === 'w' ? 'b' : 'w']) { const sg = BoardIdeas.resolve(planFen, tok, cc); if (sg && (!best || sg.length < best.sg.length)) best = { sg, cc }; }
@@ -392,6 +421,11 @@ const LessonMoves = {
       if (!hidden) out += text.slice(last, m.index); const at = out.length;
       if (!hidden) { out += route ? tok.split('-').map((x, i) => i ? x : sanWords(x)).join(' ' + T('to') + ' ') : sanWords(tok); last = re.lastIndex; } lastEnd = re.lastIndex;
       for (const [j, sg] of segs.entries()) {
+        // never draw an impossible picture: the piece must be there, and a long-range piece needs a free path
+        { const c0 = new Chess(planFen), pc = c0.get(sg.from), tg = c0.get(sg.to);
+          if (!pc || pc.color !== pcol || (tg && tg.color === pcol)) break;
+          if ('brq'.includes(pc.type) && !BoardIdeas.pathClear(c0, sg.from, sg.to)) break;
+          if (pc.type === 'p' && sg.from[0] === sg.to[0] && (tg || !BoardIdeas.pathClear(c0, sg.from, sg.to))) break; }
         const nf = BoardIdeas.place(planFen, sg.from, sg.to, pcol); if (!nf) break;
         marks.push({ at, plan: true, prose: hidden, fen: planFen, after: nf, from: sg.from, to: sg.to, color: pcol, branch: newLine && !j, label: j ? null : (pcol === 'b' ? '…' : '') + tok + ' ⇢' });
         planFen = nf;
