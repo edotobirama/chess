@@ -11,3 +11,9 @@ android/local.properties
 *.jks
 signing/
 *.aab
+
+# course-builder build outputs
+tools/course-builder/__pycache__/
+tools/course-builder/courses.json
+tools/course-builder/courses.checked.json
+tools/course-builder/evalcache.pkl
