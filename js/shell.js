@@ -212,6 +212,10 @@ const Appearance = {
             return h('button', { class: 'appiece' + (on ? ' on' : ''), title: T(name) + ' · ' + credit, 'aria-label': T(name), 'aria-pressed': String(on), onclick: () => { Themes.setPieces(id); draw(); } },
               h('span', { class: 'pp' }, h('img', { src: dir + 'wN.svg', alt: '' }), h('img', { src: dir + 'bQ.svg', alt: '' })), h('small', {}, T(name)));
           }))),
+        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Move sounds')),
+          seg(S.sound === false ? 'off' : (S.soundStyle || 'wood'), [['wood', 'Wood'], ['soft', 'Soft'], ['retro', 'Retro'], ['off', 'Off']], v => { if (v === 'off') S.sound = false; else { S.sound = true; S.soundStyle = v; } Store.save(); draw(); if (v !== 'off') { Sound.play('move'); setTimeout(() => Sound.play('capture'), 380); setTimeout(() => Sound.play('check'), 800); } })),
+        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Piece animation')),
+          seg(S.animate === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']], v => { S.animate = v === 'on'; Store.save(); draw(); })),
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Book text size')),
           seg(S.bookSize || 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']], v => { S.bookSize = v; Store.save(); Shell.applyTheme(); draw(); })));
     };

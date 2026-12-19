@@ -7,6 +7,21 @@ const COURSE_GROUPS = [
   ['e4', 'For Black against 1.e4', c => c.side === 'b' && /1\.e4/.test(c.group)],
   ['d4', 'For Black against 1.d4, 1.c4 and 1.Nf3', c => c.side === 'b' && !/1\.e4/.test(c.group)]
 ];
+/* opening families: every course of one opening together, for both colours (all the Sicilians in one place) */
+const OPENING_FAMILIES = [
+  { id: 'open', title: 'Open games: 1.e4 e5', desc: 'Italian, Ruy Lopez, Scotch, Vienna, Petrov and the gambits.', w: ['italian', 'ruy', 'scotch', 'vienna'], b: ['e5_b', 'e5_gambits', 'petrov'] },
+  { id: 'sicilian', title: 'Sicilian Defence: 1.e4 c5', desc: 'Every Sicilian course: the Alapin and 2.Nf3 for White; the Najdorf, the anti-Sicilians and the Accelerated Dragon for Black.', w: ['alapin', 'sicilian_w'], b: ['najdorf', 'najdorf2', 'antisic_b', 'accel'] },
+  { id: 'french', title: 'French Defence: 1.e4 e6', desc: 'The Advance for White; the full French for Black.', w: ['french_adv'], b: ['french_b'] },
+  { id: 'caro', title: 'Caro-Kann: 1.e4 c6', desc: 'The Advance for White; the full Caro-Kann for Black.', w: ['caro_adv_w'], b: ['caro'] },
+  { id: 'scandi', title: 'Scandinavian: 1.e4 d5', desc: 'Both sides of 1...d5.', w: ['scandi_w'], b: ['scandi_b'] },
+  { id: 'e4other', title: 'Pirc, Modern and Alekhine', desc: 'White\'s answers to the other replies to 1.e4.', w: ['pirc_w', 'alekhine_w'], b: [] },
+  { id: 'qg', title: 'Queen\'s Gambit and Slav: 1.d4 d5', desc: 'The Queen\'s Gambit for White; the Declined and the Slav for Black.', w: ['qg_w'], b: ['qgd', 'slav'] },
+  { id: 'indian', title: 'Indian defences: 1.d4 Nf6', desc: 'Catalan, fianchetto and Trompowsky for White; Nimzo-Indian, King\'s Indian, Grünfeld and Benko for Black.', w: ['catalan', 'indian_w', 'tromp'], b: ['nimzo', 'nimzo2', 'kid', 'kid2', 'grunfeld', 'benko'] },
+  { id: 'd4sys', title: 'London, Dutch and 1.d4 sidelines', desc: 'The London System and White\'s answers to the Dutch, Budapest, Tarrasch, Chigorin and Englund; the Leningrad Dutch for Black.', w: ['london_w', 'd4_rest'], b: ['dutch'] },
+  { id: 'flank', title: 'Flank openings: 1.c4, 1.Nf3, 1.f4, 1.b3', desc: 'The English for White; Black\'s answers to the English, Réti, Bird, Larsen and Polish.', w: ['english'], b: ['english_b', 'flank_b'] },
+];
+const FAMILY_ORDER = OPENING_FAMILIES.flatMap(f => [...f.w, ...f.b]);
+const familyOf = id => OPENING_FAMILIES.find(f => f.w.includes(id) || f.b.includes(id));
 const PACKAGES = [
   { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w'] },
   { id: 'qg', side: 'w', title: '1.d4: Queen\'s Gambit', desc: 'The classical 1.d4 d5 2.c4, with the Declined, Accepted, Slav, Semi-Slav, Cambridge Springs, Albin, Tarrasch and Chigorin, plus the Dutch, Budapest and Englund.', courses: ['qg_w', 'd4_rest'] },
@@ -34,7 +49,7 @@ const PACKAGES = [
 ];
 const Openings = {
   view: 'list', line: null, idx: 0, board: null, errors: 0, queue: [], course: null,
-  courses() { return window.COURSES || []; },
+  courses() { if (!this._sorted && window.COURSES) { const k = id => { const i = FAMILY_ORDER.indexOf(id); return i < 0 ? 999 : i; }; window.COURSES.sort((a, b) => k(a.id) - k(b.id)); this._sorted = true; } return window.COURSES || []; },
   courseById(id) { return this.courses().find(c => c.id === id); },
   lineById(id) {
     for (const c of this.courses()) { const l = c.lines.find(x => x.id === id); if (l) return this.shape(c, l); }
@@ -104,9 +119,11 @@ const Openings = {
           h('button', { class: 'btn', onclick: () => RepTree.open({ side: sd }, 'recall') }, '🧠 ' + T(sd === 'w' ? 'Recall all my White lines' : 'Recall all my Black lines'))]))));
     const byCourse = {};
     for (const l of mine) (byCourse[l.course || 'custom'] ||= []).push(l);
-    for (const [cid, lines] of Object.entries(byCourse)) {
-      const c = this.courseById(cid);
+    const fk = id => { const i = FAMILY_ORDER.indexOf(id); return i < 0 ? 999 : i; };
+    for (const [cid, lines] of Object.entries(byCourse).sort((x, y) => fk(x[0]) - fk(y[0]))) {
+      const c = this.courseById(cid); const F = c && familyOf(cid);
       root.append(h('div', { class: 'card' },
+        F ? h('div', { class: 'small muted' }, T(F.title)) : '',
         h('div', { class: 'row between wrap' }, h('h3', {}, c ? (c.side === 'w' ? '♔ ' : '♚ ') + c.name : T('My own lines')),
           c ? h('div', { class: 'row gap wrap' }, h('button', { class: 'btn tiny primary', onclick: () => this.drillCourse(cid) }, '🎯 ' + T('Drill')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
             h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } } }, T('Remove'))) : ''),
@@ -151,18 +168,25 @@ const Openings = {
   renderLibrary(root) {
     root.append(this.tabs('library'),
       h('p', { class: 'muted' }, T('Every course explains each move for both sides, shows what to do when the opponent plays something else, and ends with the plans. Open a course to watch or study it; add the lines you want to your repertoire.')));
-    for (const [, title, f] of COURSE_GROUPS) {
-      const list = this.courses().filter(f); if (!list.length) continue;
-      root.append(h('div', { class: 'card' }, h('h3', {}, T(title)), h('div', { class: 'coursegrid' }, ...list.map(c => {
-        const st = this.courseInRep(c);
-        return h('div', { class: 'coursecard' },
-          h('div', { class: 'mini', html: miniBoard(this.fenAfter(c.lines[0].moves.slice(0, Math.min(c.lines[0].moves.length, 6)))) }),
-          h('div', { class: 'cc' }, h('b', {}, c.name), h('div', { class: 'small muted' }, `${c.group} · ${c.lines.length} ${T('lines')}`),
-            h('p', { class: 'small' }, c.summary),
-            h('div', { class: 'row gap wrap' },
-              h('button', { class: 'btn tiny primary', onclick: () => App.go('openings', { course: c.id }) }, T('Open course')),
-              st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines')))));
-      }))));
+    const side = this.libSide || 'both';
+    root.append(h('div', { class: 'seg', style: 'margin:6px 0 12px' }, ...[['both', 'Both colours'], ['w', 'As White'], ['b', 'As Black']].map(([k, lab]) => h('button', { class: side === k ? 'on' : '', onclick: () => { this.libSide = k; App.go(this.pg()); } }, T(lab)))));
+    const card = c => { const st = this.courseInRep(c);
+      return h('div', { class: 'coursecard' },
+        h('div', { class: 'mini', html: miniBoard(this.fenAfter(c.lines[0].moves.slice(0, Math.min(c.lines[0].moves.length, 6)))) }),
+        h('div', { class: 'cc' }, h('b', {}, (c.side === 'w' ? '♔ ' : '♚ ') + c.name), h('div', { class: 'small muted' }, `${c.group} · ${c.lines.length} ${T('lines')}`),
+          h('p', { class: 'small' }, c.summary),
+          h('div', { class: 'row gap wrap' },
+            h('button', { class: 'btn tiny primary', onclick: () => App.go('openings', { course: c.id }) }, T('Open course')),
+            st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines'))))); };
+    const nav = h('div', { class: 'famnav' });
+    root.append(nav);
+    for (const F of OPENING_FAMILIES) {
+      const cols = ['w', 'b'].filter(sd => side === 'both' || side === sd).map(sd => [sd, F[sd].map(id => this.courseById(id)).filter(Boolean)]).filter(([, l]) => l.length);
+      if (!cols.length) continue;
+      const n = cols.reduce((t, [, l]) => t + l.reduce((u, c) => u + c.lines.length, 0), 0);
+      nav.append(h('a', { href: '#fam-' + F.id, onclick: e => { e.preventDefault(); const t = document.getElementById('fam-' + F.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, T(F.title.split(':')[0])));
+      root.append(h('div', { class: 'card fam', id: 'fam-' + F.id }, h('h3', {}, T(F.title)), h('p', { class: 'small muted' }, `${T(F.desc)} ${n} ${T('lines')}.`),
+        ...cols.map(([sd, list]) => h('div', { class: 'famside' }, h('div', { class: 'aplabel' }, T(sd === 'w' ? 'As White' : 'As Black')), h('div', { class: 'coursegrid' }, ...list.map(card))))));
     }
   },
   fenAfter(moves) { const c = new Chess(); moves.forEach(m => { try { c.move(m); } catch (e) { } }); return c.fen(); },
@@ -184,7 +208,7 @@ const Openings = {
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('All lines as one tree')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall the whole course')),
           st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add the whole course to my repertoire')))),
-      h('div', { class: 'card' }, h('h3', {}, T('Lines')), h('p', { class: 'small muted' }, T('Watch = narrated lesson with every alternative. Study = play through it with explanations; you may also try your own moves and see what happens. Drill = find the moves yourself while the opponent varies its replies.')),
+      h('div', { class: 'card' }, h('h3', {}, T('Lines')), h('p', { class: 'small muted' }, T('Watch = narrated lesson with every alternative. Study = play through it with explanations; try your own moves and the app plays against you and explains its replies. Drill = find the moves yourself while the opponent varies its replies.')),
         h('div', { class: 'lines' }, ...c.lines.map(l => this.lineRow(l, false)))));
   },
   watch(l) { if (!this.isFree(l) && !Premium.gate('courses')) return; const c = this.courseById(l.course); Lessons.open(LessonLib.courseLine(c, l)); Lessons.playing = true; App.go('lessons', { view: 'player' }); },
@@ -217,12 +241,12 @@ const Openings = {
           h('div', { class: 'mono small olist', id: 'oMoves' })),
         h('div', { class: 'card', id: 'oAlts' }),
         h('div', { class: 'card small muted' }, this.mode === 'study'
-          ? T('STUDY: the green arrow shows the course move and the panel says why. Want to know what happens after a different move? Just play it: the app explains it with Stockfish, then you can go back.')
+          ? T('STUDY: the green arrow shows the course move and the dashed arrows show the ideas in the explanation. Want to try a different move? Just play it: the app answers with a real move, a different kind each time, explains the idea behind it, and you can keep playing or go back to the course line.')
           : T('DRILL: find the moves yourself. The opponent does not always play the main line: sometimes it picks one of the other options, and you must know the answer. Clean runs push the next review further out.')))));
     this.board = new Board($('#oBoard'), { orientation: l.side, movable: l.side, onUserMove: mv => this.userMove(mv) });
     this.restart();
   },
-  restart() { this.idx = 0; this.offline = null; this.sideline = null; this.board.setFen(new Chess().fen()); this.board.movable = this.line.side; $('#oWhy').innerHTML = ''; this.advance(); },
+  restart() { this.idx = 0; this.offline = null; this.sideline = null; this.spar = null; this.ideas = null; this.board.setFen(new Chess().fen()); this.board.movable = this.line.side; $('#oWhy').innerHTML = ''; this.advance(); },
   userTurn() { return (this.idx % 2 === 0) === (this.line.side === 'w'); },
   /* ---------- which openings a course covers: a drill never leaves them ---------- */
   GENERIC: new Set(["King's Pawn Game", "Queen's Pawn Game", "King's Knight Opening", "Indian Defense", "Zukertort Opening", "Horwitz Defense", "Van't Kruijs Opening", "Hungarian Opening", "Mieses Opening", "Saragossa Opening"]),
@@ -269,6 +293,8 @@ const Openings = {
     let text = w;
     if (!text) { const f = Explain.facts(fenB, san); text = f ? f.text : ''; }
     el.innerHTML = `<p><span class="pill">${T(mover)}</span> <b class="mvbig">${esc(san)}</b> ${esc(text)}</p>`;
+    this.ideas = this.mode === 'study' && w ? BoardIdeas.parse(this.board.fen(), w, { me: l.side, skip: san }) : null;
+    if (this.ideas) { this.board.marks = this.ideas.marks; this.board.render(); this.board.setArrows(this.ideas.arrows); }
     const wn = (l.whynot || {})[i];
     if (wn && this.mode === 'study') el.insertAdjacentHTML('beforeend', wn.map(x => `<p class="small"><b>${T('Why not')} ${esc(x[0])}?</b> ${esc(x[1])}${x[2] && x[2].length ? ` <span class="muted mono">${esc(this.pgn(x[2], 3, i + 1))}</span>` : ''}</p>`).join(''));
   },
@@ -331,13 +357,14 @@ const Openings = {
       if (w) $('#oStatus').insertAdjacentHTML('beforeend', `<p class="small"><b class="good">${esc(l.moves[this.idx])}</b>: ${esc(w)}</p>`);
     }
   },
-  arrow() { const c = new Chess(this.board.fen()); const m = c.move(this.line.moves[this.idx]); this.board.setArrows([{ from: m.from, to: m.to }]); },
+  arrow() { const c = new Chess(this.board.fen()); const m = c.move(this.line.moves[this.idx]); this.board.setArrows([...((this.ideas && this.ideas.arrows) || []).filter(a => a.from + a.to !== m.from + m.to), { from: m.from, to: m.to }]); },
   userMove(mv) {
     if (this.explaining) return false;
     const c = new Chess(this.board.fen());
     let m; try { m = c.move(mv); } catch (e) { return false; }
     if (!m) return false;
     if (this.previewing) { this.previewing = false; this.board.setFen(this.fenAfter(this.line.moves.slice(0, this.idx))); return false; }
+    if (this.spar) { this.sparMove(mv); return true; }
     // answering a sideline in the drill
     if (this.sideline) {
       const o = this.sideline;
@@ -353,7 +380,8 @@ const Openings = {
     }
     const exp = this.line.moves[this.idx];
     if (m.san === exp) { this.board.play(mv); const i = this.idx; this.idx++; this.showWhy(i); $('#oAlts').style.display = 'none'; this.advance(); return true; }
-    if (this.mode === 'drill') this.errors++;
+    if (this.mode === 'study') { this.startSpar(this.board.fen(), exp); this.sparMove(mv); return true; }
+    this.errors++;
     Sound.bad();
     this.explainOther(mv, m, exp);
     return false;
@@ -376,6 +404,102 @@ const Openings = {
     } finally { this.explaining = false; }
     const u = $('#oUndo'); if (u) u.onclick = () => { this.board.undo(); this.board.setArrows([]); if (this.sideline) { st.innerHTML = `<p>${T('Find the best answer to')} ${esc(this.sideline.alt)}.</p>`; } else this.advance(); };
   },
+  /* ---------- sparring: you try your own moves, the app answers with real moves of different kinds and explains them ---------- */
+  startSpar(fen, courseMove, afterLine) {
+    this.spar = { fen, idx: this.idx, courseMove, afterLine, used: [], hist: [] };
+    this.board.movable = this.line.side; this.board.setArrows([]);
+    $('#oAlts').style.display = 'none';
+    if (afterLine && this.board.chess.turn() !== this.line.side) this.sparReply();
+    else this.sparPanel(`<p>${T('Your move. I will answer with a real move and explain the idea behind it.')}</p>`);
+  },
+  sparPanel(html) {
+    const st = $('#oStatus'); if (!st) return;
+    st.innerHTML = `<p class="pill">${T('Sparring')}</p>` + html;
+    st.append(h('div', { class: 'row gap wrap', style: 'margin-top:6px' },
+      this.spar && this.spar.hist.length ? h('button', { class: 'btn tiny', onclick: () => this.sparUndo() }, '↶ ' + T('Take back')) : '',
+      h('button', { class: 'btn tiny primary', onclick: () => this.endSpar() }, this.spar && this.spar.afterLine ? '✓ ' + T('Stop') : '↩ ' + T('Back to the course line'))));
+  },
+  endSpar() {
+    const S = this.spar; if (!S) return; this.spar = null; this.board.setFen(S.fen); this.board.movable = this.line.side;
+    if (S.afterLine) { $('#oStatus').innerHTML = ''; this.complete(); return; }
+    this.idx = S.idx; $('#oWhy').innerHTML = ''; this.advance(true);
+  },
+  sparUndo() { const S = this.spar; if (!S || !S.hist.length || this.explaining) return; this.board.setFen(S.hist.pop()); this.board.movable = this.line.side; this.sparPanel(`<p>${T('Your move.')}</p>`); },
+  treeIdx(fen) { if (!window.OTREE) return null; Explorer.init(); const p = fen.split(' ').slice(0, 4); const k = Explorer.idx[p.join(' ')]; if (k != null) return k; p[3] = '-'; return Explorer.idx[p.join(' ')]; },
+  // what kind of move is it? (to vary the replies and to name the idea)
+  moveKind(fen, san) {
+    const c = new Chess(fen); let m; try { m = c.move(san); } catch (e) { return ['quiet', 'A quiet improving move']; }
+    const back = m.color === 'w' ? '1' : '8';
+    if (m.flags.includes('k') || m.flags.includes('q')) return ['castle', 'King safety: castles'];
+    if (m.san.includes('+')) return ['check', 'With check, gaining time'];
+    if (m.captured) return ['capture', m.piece === 'p' ? 'A pawn capture that changes the structure' : 'A capture'];
+    if (m.piece === 'p') return 'cdef'.includes(m.to[0]) ? ['centre', 'A central pawn strike'] : ['wing', 'A wing pawn move: space or a hook'];
+    if ((m.piece === 'n' || m.piece === 'b') && m.from[1] === back) return ['develop', 'Develops a piece'];
+    if (m.piece === 'q') return ['queen', 'An active queen move'];
+    if (m.piece === 'r') return ['rook', 'A rook to a better file'];
+    if (m.piece === 'k') return ['king', 'A king move'];
+    return ['reroute', 'Improves a piece'];
+  },
+  async sparMove(mv) {
+    const S = this.spar; if (!S || this.explaining) return;
+    const before = this.board.fen(); const m = this.board.play(mv); if (!m) return;
+    S.hist.push(before);
+    const f = Explain.facts(before, m.san);
+    this.sparPanel(`<p><b class="mvbig">${esc(m.san)}</b> ${esc(f ? f.text : '')}</p><p class="muted small">${T('Thinking about my reply…')}</p>`);
+    $('#oWhy').innerHTML = '';
+    await this.sparReply(before, m.san);
+  },
+  async sparReply(userBefore, userSan) {
+    const S = this.spar; if (!S) return;
+    this.explaining = true; this.board.movable = 'none';
+    try {
+      const fen = this.board.fen(); const myTurn = new Chess(fen).turn();
+      if (new Chess(fen).isGameOver()) { this.sparPanel(`<p>${T('The game is over.')}</p>`); return; }
+      const [now, prev] = await Promise.all([Engine.analyse(fen, { depth: 12, multipv: 5 }), userBefore ? Engine.analyse(userBefore, { depth: 12 }) : null, Lazy.need(['tree'])]);
+      if (this.spar !== S) return;
+      // how good was your move?
+      let verdict = '';
+      if (prev && now && now.lines.length) {
+        const loss = prev.score + now.score; // both from the mover's view: before (you) and after (me)
+        const v = loss <= 25 ? ['ok', 'A good move.'] : loss <= 70 ? ['', 'Playable, but not the most precise.'] : loss <= 180 ? ['warn', 'An inaccuracy: it gives the opponent chances.'] : ['bad', 'A mistake: it loses material or the advantage.'];
+        verdict = `<span class="pill ${v[0]}">${T(v[1])}</span>`;
+        if (loss > 70 && prev.best) { try { const bm = new Chess(userBefore).move(uciToMove(prev.best)); verdict += ` <span class="small">${T('Better was')} <b>${esc(bm.san)}</b>.</span>`; } catch (e) { } }
+      }
+      // candidate replies: engine moves close to the best, plus known theory moves from the opening tree
+      const best = now && now.lines.length ? now.lines[0].cp : 0;
+      const cands = [];
+      const add = (san, cp, theory) => { if (cands.some(x => x.san === san)) { if (theory) cands.find(x => x.san === san).theory = true; return; } const k = this.moveKind(fen, san); cands.push({ san, cp, theory, kind: k[0], label: k[1] }); };
+      for (const L of (now ? now.lines : [])) { if (!L.pv || !L.pv[0]) continue; if (best - L.cp > 60 && cands.length) continue; try { add(new Chess(fen).move(uciToMove(L.pv[0])).san, L.cp, false); } catch (e) { } }
+      try { Explorer.init(); const i = this.treeIdx(fen); if (i != null) { const n = Explorer.node(i); for (const k of Explorer.kids(n).slice(0, 4)) { const sgn = myTurn === 'w' ? 1 : -1; if (best - sgn * k.ev <= 60) add(k.san, sgn * k.ev, true); } } } catch (e) { }
+      if (!cands.length) { this.sparPanel(`<p>${T('I could not find a reply.')}</p>`); return; }
+      // vary the kind of reply: prefer a kind I have not used yet in this session
+      const fresh = cands.filter(c => !S.used.includes(c.kind));
+      const pool = (fresh.length ? fresh : cands).slice(0, 4);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      S.used.push(pick.kind); if (S.used.length > 4) S.used.shift();
+      await new Promise(r => setTimeout(r, 350));
+      if (this.spar !== S) return;
+      this.sparPlay(fen, pick, cands, verdict, userSan);
+    } finally { this.explaining = false; if (this.board) this.board.movable = this.line.side; }
+  },
+  sparPlay(fen, pick, cands, verdict, userSan) {
+    const S = this.spar; if (!S) return;
+    if (this.board.fen() !== fen) this.board.setFen(fen);
+    const m = this.board.play(pick.san); if (!m) return;
+    const f = Explain.facts(fen, pick.san);
+    let name = ''; try { const i = this.treeIdx(this.board.fen()); const n = i != null && Explorer.node(i); if (n && n.name) name = n.name[1]; } catch (e) { }
+    const evW = new Chess(fen).turn() === 'w' ? pick.cp : -pick.cp;
+    const others = cands.filter(c => c.san !== pick.san);
+    this.sparPanel((userSan ? `<p class="small"><b>${esc(userSan)}</b> ${verdict}</p>` : '') +
+      `<p>${T('My reply')}: <b class="mvbig">${esc(m.san)}</b> <span class="pill">${esc(T(pick.label))}</span>${pick.theory ? ` <span class="pill ok">${T('theory')}</span>` : ''}</p>` +
+      `<p>${esc(f ? f.text : '')}</p>` + (name ? `<p class="small muted">${esc(name)}</p>` : '') +
+      `<p class="small muted">Stockfish: ${fmtScore(evW)}, ${esc(Explain.evalWords(evW))}.</p>`);
+    // the idea behind the reply, on the board: the move itself plus what its explanation mentions
+    const ideas = BoardIdeas.parse(this.board.fen(), f ? f.text : '', { me: this.line.side });
+    this.board.setArrows([{ from: m.from, to: m.to, color: 'rgba(225,110,40,.55)', width: 10 }, ...ideas.arrows]);
+    if (others.length) $('#oStatus').append(h('div', { class: 'small', style: 'margin-top:6px' }, T('Other good replies — tap one to see it instead') + ': ',
+      ...others.slice(0, 4).map(c => h('button', { class: 'btn tiny', style: 'margin:2px', title: T(c.label), onclick: () => { if (this.explaining) return; this.board.undo(); this.sparPlay(fen, c, cands, verdict, userSan); } }, `${c.san} · ${T(c.label)}`))));
+  },
   showMove() {
     if (this.mode === 'drill') this.errors++;
     if (this.sideline) { const c = new Chess(this.board.fen()); const m = c.move(this.sideline.reply); this.board.setArrows([{ from: m.from, to: m.to }]); return; }
@@ -394,11 +518,13 @@ const Openings = {
     $('#oAlts').innerHTML = '';
     $('#oAlts').append(h('h3', {}, T('Where you end up')),
       ev != null ? h('p', {}, `Stockfish: ${fmtScore(ev)}, ${Explain.evalWords(ev)}.`) : '',
-      pl.w ? h('p', {}, h('b', {}, '♔ ' + T('White\'s plan') + ': '), pl.w) : '', pl.b ? h('p', {}, h('b', {}, '♚ ' + T('Black\'s plan') + ': '), pl.b) : '',
+      pl.w ? h('p', { class: 'ideaitem', title: T('Show it on the board'), onclick: e => this.showIdea(l, pl.w, e.currentTarget) }, h('b', {}, '♔ ' + T('White\'s plan') + ': '), pl.w, ' ', h('span', { class: 'eye' }, '👁')) : '', pl.b ? h('p', { class: 'ideaitem', title: T('Show it on the board'), onclick: e => this.showIdea(l, pl.b, e.currentTarget) }, h('b', {}, '♚ ' + T('Black\'s plan') + ': '), pl.b, ' ', h('span', { class: 'eye' }, '👁')) : '',
       l.trap ? h('p', { class: 'warnbox' }, '⚠ ' + l.trap) : '', ...this.afterTheory(l));
+    const myPlan = l.side === 'w' ? pl.w : pl.b; if (myPlan) setTimeout(() => { if (this.line === l) this.showIdea(l, myPlan, $$('#oAlts .ideaitem')[l.side === 'w' ? 0 : (pl.w ? 1 : 0)]); }, 600);
     const rep = this.inRep(l.id) || l.custom;
     $('#oStatus').insertAdjacentHTML('beforeend', `<p class="${ok ? 'good' : 'bad'}">${side ? T('Sideline handled!') : ok ? '✓ ' + T('Line complete!') : T('Done, with') + ' ' + this.errors + ' ' + T('mistake(s). It comes back tomorrow.')} ${rep ? T('Next review in') + ' ' + SRS.days(S[l.id]) + ' ' + T('day(s).') : ''}</p>`);
     if (Queue.session && !this.queue.length) $('#oStatus').append(Queue.continueButton());
+    $('#oStatus').append(h('button', { class: 'btn tiny', onclick: () => { this.startSpar(this.board.fen(), null, true); } }, '♟ ' + T('Keep playing from here')), ' ');
     if (!rep) $('#oStatus').append(h('button', { class: 'btn tiny primary', onclick: e => { this.addLines([l.id]); e.target.replaceWith(h('span', { class: 'pill ok' }, '✓ ' + T('Added'))); } }, '+ ' + T('Add this line to my repertoire')));
   },
   // what happens after the course line ends: the ideas, what masters play here, and model games
@@ -406,7 +532,7 @@ const Openings = {
     const out = [], M = l.master, pct = (a, n) => Math.round(100 * a / Math.max(1, n));
     if (l.ideas && l.ideas.length) {
       out.push(h('h3', {}, T('After the theory: ideas')));
-      out.push(h('ol', { class: 'ideas' }, ...l.ideas.map(([t, d, demo]) => h('li', {}, h('b', {}, t), ' ', d,
+      out.push(h('ol', { class: 'ideas' }, ...l.ideas.map(([t, d, demo]) => h('li', { class: 'ideaitem', title: T('Show it on the board'), onclick: e => { if (e.target.closest('button')) return; this.showIdea(l, t + '. ' + d, e.currentTarget); } }, h('b', {}, t), ' ', d, ' ', h('span', { class: 'eye' }, '👁'),
         demo && demo.length ? h('div', { class: 'small muted' }, T('For example') + ': ', h('button', { class: 'btn tiny', onclick: () => this.showDemo(l, demo) }, '▶ ' + demo.join(' '))) : ''))));
     }
     if (M && M.n >= 5) {
@@ -416,6 +542,14 @@ const Openings = {
       if (M.games && M.games.length) out.push(h('p', { class: 'small' }, T('Model games') + ': ', ...M.games.map(([id, wn, bn, yr, win], i) => h('span', {}, (i ? '; ' : ''), h('a', { href: 'https://lichess.org/' + id, target: '_blank', rel: 'noopener' }, `${wn} – ${bn}`), ` ${yr || ''} ${win === 'white' ? '1-0' : win === 'black' ? '0-1' : '½-½'}`))));
     }
     return out;
+  },
+  // draw an idea (moves, routes, squares in its text) on the line's final position
+  showIdea(l, text, el) {
+    const ch = new Chess(); l.moves.forEach(m => ch.move(m)); if (this.board.fen() !== ch.fen()) this.board.setFen(ch.fen());
+    const r = BoardIdeas.show(this.board, text, { me: l.side });
+    $$('.ideaitem.on').forEach(x => x.classList.remove('on')); if (el) el.classList.add('on');
+    if (!r.arrows.length && !Object.keys(r.marks).length) toast(T('This idea is about the whole position: no single move to draw.'));
+    const bEl = $('#oBoard'); if (bEl && bEl.getBoundingClientRect().top < 0) bEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   },
   // play an idea's demo moves on the board from the line's end position, then go back
   showDemo(l, demo) {

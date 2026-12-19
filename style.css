@@ -146,7 +146,15 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 .sq.sel { box-shadow: inset 0 0 0 4px rgba(212,168,74,.9); } .sq.hint { box-shadow: inset 0 0 0 5px #3d8bfd; }
 .sq.check { background: radial-gradient(circle, #ff4b3b 0%, rgba(224,0,0,.5) 40%, transparent 75%) !important; }
 .pc { width: 92%; height: 92%; pointer-events: none; z-index: 1; }
-.ghost { position: fixed; pointer-events: none; z-index: 1000; }
+.ghost { position: fixed; pointer-events: none; z-index: 1000; transform: scale(1.08); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.pc { will-change: transform; }
+.famnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; } .famnav a { padding: 5px 10px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line-soft); color: var(--text); text-decoration: none; font-size: 13.5px; } .famnav a:hover { border-color: var(--brass); }
+.fam { scroll-margin-top: 70px; } .famside + .famside { margin-top: 14px; }
+.ideaitem { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin-left: -4px; } .ideaitem:hover, .ideaitem.on { background: var(--brass-soft); } .ideaitem .eye { opacity: .55; font-size: 13px; }
+.sq.idea::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(80,140,230,.75); pointer-events: none; }
+.pc.captured { position: absolute; inset: 4%; width: 92%; height: 92%; z-index: 2; animation: pcCaptured .32s ease-in forwards; }
+@keyframes pcCaptured { to { opacity: 0; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .pc.captured { display: none; } }
 .dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(20,30,40,.25); z-index: 2; }
 .cap { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(20,30,40,.25); z-index: 2; }
 .coord { position: absolute; font-size: 11px; font-weight: 600; z-index: 0; } .coord.rank { top: 2px; left: 3px; } .coord.file { bottom: 1px; right: 4px; }

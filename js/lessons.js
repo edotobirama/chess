@@ -133,7 +133,7 @@ const LessonLib = {
     l.moves.forEach((san, i) => {
       const mine = (i % 2 === 0) === (side === 'w');
       const w = (l.why || [])[i];
-      steps.push(w ? { san, say: w, arrowFirst: mine } : { san, words: true, auto: true, arrowFirst: mine });
+      steps.push(w ? { san, say: w, arrowFirst: mine, ideas: true } : { san, words: true, auto: true, arrowFirst: mine });
       // why not another move for us?
       for (const wn of ((l.whynot || {})[i] || [])) {
         const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(wn[0]); } catch (e) { continue; }
@@ -150,20 +150,20 @@ const LessonLib = {
           const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(a.alt); } catch (e) { return; }
           steps.push({ fen: before, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${T('plays')} ${sanWords(a.alt)} ${T('instead')}?`, arrows: [{ from: m.from, to: m.to, color: 'rgba(230,140,30,.9)' }], detour: true });
           steps.push({ san: a.alt, words: true, detour: true });
-          steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
+          steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true, ideas: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
           steps.push({ fen: fenAt(i + 1), say: T('Back to the main line.'), detour: true });
         });
       }
     });
     const pl = l.plans && (l.plans.w || l.plans.b) ? l.plans : c.plans;
-    if (pl) steps.push({ say: `${T('The plans from here.')} ${T('White')}: ${pl.w || ''} ${T('Black')}: ${pl.b || ''}` });
+    if (pl) { steps.push({ fen: fenAt(l.moves.length), say: `${T('The plans from here.')} ${T('White')}: ${pl.w || ''}`, ideas: true }); steps.push({ fen: fenAt(l.moves.length), say: `${T('Black')}: ${pl.b || ''}`, ideas: true }); }
     if (l.trap) steps.push({ say: l.trap });
     // after the theory: each idea, with its demo moves played as a detour from the final position
     if (l.ideas && l.ideas.length) {
       const end = fenAt(l.moves.length);
       steps.push({ fen: end, say: T('This is where the main theory ends. Here are the ideas to play from here.') });
       l.ideas.forEach(([t, d, demo], k) => {
-        steps.push({ fen: end, say: `${k + 1}. ${t}. ${d}`, detour: !!(demo && demo.length) });
+        steps.push({ fen: end, say: `${k + 1}. ${t}. ${d}`, detour: !!(demo && demo.length), ideas: true });
         (demo || []).forEach(s => steps.push({ san: s, words: true, detour: true }));
         if (demo && demo.length) steps.push({ fen: end, say: T('Back to the final position.'), detour: true });
       });
@@ -275,15 +275,15 @@ const LessonMoves = {
 const CURRICULUM_UNITS = [
   { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them, ending with Morphy\'s Opera Game.' },
   { id: 'tactics', n: 2, title: 'Tactical motifs', desc: '30 motifs, from forks and pins to zugzwang, interference, x-rays and the classic mating patterns: each explained, then shown in real puzzles you solve.' },
-  { id: 'traps', n: 3, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
-  { id: 'strategy', n: 4, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis and trades.' },
-  { id: 'structures', n: 5, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
-  { id: 'endgames', n: 6, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
-  { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' },
-  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; looking for a better move; then train it with the calculation tools.' },
-  { id: 'mates', n: 9, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette, Damiano and Lolli mates: learn the shapes and you will spot them in your games.' },
-  { id: 'defence', n: 11, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks, the desperado rook and opposite-coloured bishops: how to hold a draw when you are losing.' },
-  { id: 'attack', n: 10, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, opening the h-file, Lasker\'s double bishop sacrifice and the exchange sacrifice on c3.' }
+  { id: 'mates', n: 3, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette, Damiano and Lolli mates: learn the shapes and you will spot them in your games.' },
+  { id: 'calc', n: 4, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; looking for a better move; then train it with the calculation tools.' },
+  { id: 'traps', n: 5, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
+  { id: 'attack', n: 6, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, opening the h-file, Lasker\'s double bishop sacrifice and the exchange sacrifice on c3.' },
+  { id: 'defence', n: 7, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks, the desperado rook and opposite-coloured bishops: how to hold a draw when you are losing.' },
+  { id: 'strategy', n: 8, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis and trades.' },
+  { id: 'structures', n: 9, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
+  { id: 'endgames', n: 10, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
+  { id: 'openings', n: 11, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' }
 ];
 const Curriculum = {
   lessonsOf(unit) {
@@ -296,8 +296,8 @@ const Curriculum = {
     if (unit === 'endgames') return (window.EGCOURSE || []).flatMap(ch => ch.lessons.map(l => ({ key: 'eg-' + l.id, title: l.title, chapter: ch.title, fen: l.fen, build: () => LessonLib.endgame(ENDGAMES.find(e => e.id === l.id) || l) })));
     if (unit === 'openings') {
       const mine = new Set(Openings.all().map(l => l.course));
-      const cs = Openings.courses().slice().sort((a, b) => (mine.has(b.id) ? 1 : 0) - (mine.has(a.id) ? 1 : 0));
-      return cs.flatMap(c => c.lines.map(l => ({ key: 'rep-' + l.id, title: l.name, chapter: (c.side === 'w' ? '♔ ' : '♚ ') + c.name + (mine.has(c.id) ? ' · ' + T('in your repertoire') : ''), fen: Openings.fenAfter(l.moves.slice(0, 8)), build: () => LessonLib.courseLine(c, Openings.shape(c, l)) })));
+      const cs = Openings.courses().slice(); // already in family order: all the Sicilians together, and so on
+      return cs.flatMap(c => c.lines.map(l => ({ key: 'rep-' + l.id, title: l.name, chapter: ((familyOf(c.id) || {}).title ? T(familyOf(c.id).title.split(':')[0]) + ' · ' : '') + (c.side === 'w' ? '♔ ' : '♚ ') + c.name + (mine.has(c.id) ? ' · ' + T('in your repertoire') : ''), fen: Openings.fenAfter(l.moves.slice(0, 8)), build: () => LessonLib.courseLine(c, Openings.shape(c, l)) })));
     }
     return [];
   },
@@ -439,6 +439,7 @@ const Lessons = {
     const L = this.lesson; if (App.page !== 'lessons' || !this.board) return;
     if (this.i >= L.steps.length) return this.finish();
     const s = L.steps[this.i++]; this.updUI();
+    if (this.board.marks && Object.values(this.board.marks).includes('idea')) { this.board.marks = {}; this.board.render(); }
     if (s.fen) { this.turnBoard(this.i - 1); this.board.setFen(s.fen); }
     if (s.arrows) this.board.setArrows(s.arrows);
     if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
@@ -464,7 +465,8 @@ const Lessons = {
     const speakNow = () => {
       const after = this.board.fen();
       const N = s.say ? LessonMoves.parse(T(s.say), [after, before]) : null;
-      if (!N || !N.marks.length) { if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
+      const ideas = () => { if (s.ideas && this.lesson === L) BoardIdeas.show(this.board, T(s.say), { me: L.orientation, keep: this.board.arrows.length ? this.board.arrows : (s.arrows || []) }); };
+      if (!N || !N.marks.length) { ideas(); if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
       const spoken = (s.san && !s.say ? '' : (s.san ? '' : '')) + N.spoken;
       const lead = text.slice(0, Math.max(0, text.length - T(s.say).length)); // e.g. the move's own words before the explanation
       const full = lead + spoken, off = lead.length;
@@ -474,7 +476,7 @@ const Lessons = {
       const restore = () => { if (this.lesson !== L) return; const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); if (s.arrows) this.board.setArrows(s.arrows); };
       if (cap) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T('On the board')}: ${N.marks.map(m => '<b>' + esc(m.label) + '</b>').join(' ')}</p>`);
       const perChar = 1000 / (2.6 * this.rate * 5.6);
-      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); if (this.playing) go(); }, 700); };
+      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); ideas(); if (this.playing) setTimeout(go, s.ideas ? 900 : 0); }, 700); };
       Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); N.marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
       this.allowExplore();
     };

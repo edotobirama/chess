@@ -158,20 +158,72 @@ const Lazy = {
 };
 
 /* ---------------- Sounds ---------------- */
+/* Sounds, made with WebAudio (no sound files): a wooden "tock" for moves, heavier for captures, a ping for check,
+   two taps for castling, a chime for promotion. Styles: wood (default), soft, retro. */
 const Sound = {
-  ctx: null,
-  beep(freq = 440, dur = 0.06, vol = 0.08) {
-    if (!Store.data.settings.sound) return;
+  ctx: null, noiseBuf: null,
+  on() { const s = Store.data && Store.data.settings; return !!(s && s.sound !== false); },
+  style() { return (Store.data && Store.data.settings.soundStyle) || 'wood'; },
+  ac() {
+    if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (!this.noiseBuf) { const n = this.ctx.sampleRate * 0.25, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.noiseBuf = b; }
+    return this.ctx;
+  },
+  // a short knock: filtered noise for the attack plus a pitched body
+  knock(t0, { freq = 180, q = 6, dur = 0.09, vol = 0.5, body = 0.35 } = {}) {
+    const c = this.ac(), out = c.createGain(); out.gain.value = 1; out.connect(c.destination);
+    const n = c.createBufferSource(); n.buffer = this.noiseBuf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 6; bp.Q.value = q;
+    const gn = c.createGain(); gn.gain.setValueAtTime(vol, t0); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.6);
+    n.connect(bp); bp.connect(gn); gn.connect(out); n.start(t0); n.stop(t0 + dur);
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq * 1.6, t0); o.frequency.exponentialRampToValueAtTime(freq, t0 + dur);
+    const go = c.createGain(); go.gain.setValueAtTime(body, t0); go.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(go); go.connect(out); o.start(t0); o.stop(t0 + dur + 0.02);
+  },
+  tone(t0, freq, dur, vol = 0.12, type = 'sine') {
+    const c = this.ac(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  },
+  play(kind) {
+    if (!this.on()) return;
     try {
-      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.frequency.value = freq; g.gain.value = vol; o.connect(g); g.connect(this.ctx.destination);
-      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur); o.stop(this.ctx.currentTime + dur);
+      const c = this.ac(), t = c.currentTime + 0.005, st = this.style();
+      if (st === 'retro') {
+        const sq = (f, d, dt = 0, v = 0.06) => this.tone(t + dt, f, d, v, 'square');
+        ({ move: () => sq(440, .05), capture: () => { sq(330, .05); sq(220, .07, .05); }, check: () => { sq(880, .06); sq(1175, .08, .07); }, castle: () => { sq(440, .04); sq(523, .05, .06); },
+          promote: () => [523, 659, 784, 1047].forEach((f, i) => sq(f, .07, i * .06)), good: () => { sq(660, .06); sq(990, .09, .07); }, bad: () => sq(150, .18, 0, .07), end: () => [784, 659, 523].forEach((f, i) => sq(f, .1, i * .1)) }[kind] || (() => { }))();
+        return;
+      }
+      const soft = st === 'soft';
+      const K = (dt, o) => this.knock(t + dt, soft ? { ...o, vol: (o.vol || .5) * .45, body: (o.body || .35) * .7, q: 3 } : o);
+      ({
+        move: () => K(0, { freq: 190 }),
+        capture: () => { K(0, { freq: 150, vol: .7, body: .5, dur: .12 }); K(.045, { freq: 120, vol: .45, dur: .1 }); },
+        check: () => { K(0, { freq: 190 }); this.tone(t + .03, 1046, .25, soft ? .04 : .07); this.tone(t + .03, 1568, .18, soft ? .02 : .035); },
+        castle: () => { K(0, { freq: 200 }); K(.11, { freq: 170 }); },
+        promote: () => { K(0, { freq: 190 }); [784, 988, 1175].forEach((f, i) => this.tone(t + .06 + i * .07, f, .22, soft ? .04 : .07, 'triangle')); },
+        good: () => { this.tone(t, 784, .16, .08, 'triangle'); this.tone(t + .09, 1175, .24, .08, 'triangle'); },
+        bad: () => { this.tone(t, 220, .22, .07, 'triangle'); this.tone(t + .06, 196, .26, .06, 'triangle'); },
+        end: () => [523, 659, 784, 1047].forEach((f, i) => this.tone(t + i * .09, f, .35, .07, 'triangle'))
+      }[kind] || (() => { }))();
     } catch (e) { }
   },
-  move() { this.beep(330, 0.05); },
-  good() { this.beep(660, 0.09); setTimeout(() => this.beep(880, 0.12), 90); },
-  bad() { this.beep(200, 0.2, 0.1); }
+  // the sound that fits a chess.js move object
+  forMove(m, chess) {
+    if (!m) return this.play('move');
+    if (chess && chess.isCheckmate && chess.isCheckmate()) return this.play('end');
+    if (m.san && m.san.includes('+')) return this.play('check');
+    if (m.promotion) return this.play('promote');
+    if (m.san && m.san.startsWith('O-O')) return this.play('castle');
+    if (m.captured) return this.play('capture');
+    this.play('move');
+  },
+  beep() { this.play('move'); },
+  move() { this.play('move'); },
+  good() { this.play('good'); },
+  bad() { this.play('bad'); }
 };
 
 function toast(msg, ms = 2600) {
@@ -339,7 +391,7 @@ class Board {
     if (d.ghost) {
       d.ghost.remove(); Board.sweep();
       const to = this._sqFromEvent(e);
-      if (to && to !== d.from) { this.selected = null; this._attempt(d.from, to); }
+      if (to && to !== d.from) { this.selected = null; this._dropped = d.from + to; this._attempt(d.from, to); }
       else this.render();
     }
   }
@@ -362,15 +414,52 @@ class Board {
       this.el.append(ov);
     });
   }
-  play(mv) {
+  play(mv, opts = {}) {
     let m;
+    const before = this.squareRects();
     try { m = this.chess.move(mv); } catch (e) { return null; }
     if (!m) return null;
     this.lastMove = { from: m.from, to: m.to }; this.selected = null; this.arrows = []; this.displayChess = null;
-    Sound.move(); this.render();
+    for (const k in this.marks) if (this.marks[k] === 'idea') delete this.marks[k];
+    Sound.forMove(m, this.chess); this.render();
+    if (opts.animate !== false) this.animate(m, before, this._dropped === m.from + m.to);
+    this._dropped = null;
     return m;
   }
-  undo() { const m = this.chess.undo(); const hist = this.chess.history({ verbose: true }); const l = hist[hist.length - 1]; this.lastMove = l ? { from: l.from, to: l.to } : null; this.render(); return m; }
+  undo() {
+    const before = this.squareRects();
+    const m = this.chess.undo(); const hist = this.chess.history({ verbose: true }); const l = hist[hist.length - 1]; this.lastMove = l ? { from: l.from, to: l.to } : null; this.render();
+    if (m) this.animate({ ...m, from: m.to, to: m.from, captured: null, flags: m.flags.includes('k') || m.flags.includes('q') ? m.flags : '' }, before, false, true);
+    return m;
+  }
+  squareRects() { const r = {}; this.grid.querySelectorAll('.sq').forEach(d => { r[d.dataset.sq] = d.getBoundingClientRect(); }); return r; }
+  /* slide the moved piece (and the castling rook) from its old square; fade out a captured piece */
+  animate(m, before, dropped, back) {
+    if (Board.reduced() || !before[m.from] || !before[m.to]) return;
+    const dur = Math.round(Math.min(320, 140 + 45 * Math.hypot(m.from.charCodeAt(0) - m.to.charCodeAt(0), m.from[1] - m.to[1])));
+    const slide = (from, to) => {
+      const img = this.grid.querySelector(`[data-sq="${to}"] .pc`); if (!img || !before[from]) return;
+      const a = before[from], b = before[to]; const dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy) return;
+      img.style.transition = 'none'; img.style.transform = `translate(${dx}px, ${dy}px)`; img.style.zIndex = 5;
+      img.getBoundingClientRect();
+      img.style.transition = `transform ${dur}ms cubic-bezier(.25,.8,.3,1)`; img.style.transform = '';
+      setTimeout(() => { img.style.transition = ''; img.style.zIndex = ''; }, dur + 30);
+    };
+    if (!dropped) slide(m.from, m.to);
+    // castling: the rook moves too
+    if (m.flags && (m.flags.includes('k') || m.flags.includes('q'))) {
+      const r = m.to[1], king = m.flags.includes('k');
+      const rf = (king ? 'h' : 'a') + r, rt = (king ? 'f' : 'd') + r;
+      setTimeout(() => back ? slide(rt, rf) : slide(rf, rt), 0);
+    }
+    if (m.captured && !back) {
+      const capSq = m.flags && m.flags.includes('e') ? m.to[0] + m.from[1] : m.to;
+      const holder = this.grid.querySelector(`[data-sq="${capSq}"]`); if (!holder) return;
+      const ghost = h('img', { class: 'pc captured', src: pieceSrc(m.color === 'w' ? 'b' : 'w', m.captured), alt: '' });
+      holder.append(ghost); setTimeout(() => ghost.remove(), dur + 200);
+    }
+  }
+  static reduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches || (typeof Store !== 'undefined' && Store.data && Store.data.settings.animate === false); }
 }
 const uciToMove = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
 const moveToUci = m => m.from + m.to + (m.promotion || '');
