@@ -29,7 +29,7 @@ const BoardIdeas = {
     return true;
   },
   // find which piece the token means: a legal move first, else the nearest piece that could get there
-  resolve(fen, tok, color) {
+  resolve(fen, tok, color, o = {}) { // o.walk: the words say the piece travels ("the king walks to h6", a route): several moves allowed
     const c = this.withTurn(fen, color); if (!c) return null;
     if (tok.startsWith('O-O')) { // only when it can really happen: king and rook at home, nothing in between
       const r = color === 'w' ? '1' : '8', long = tok.startsWith('O-O-O'), k = c.get('e' + r), rk = c.get((long ? 'a' : 'h') + r);
@@ -45,7 +45,7 @@ const BoardIdeas = {
     if (dfile && drank) { const q = c.get(dfile + drank); if (!(q && q.type === type && q.color === color)) { route = [dfile + drank, ...route]; dfile = drank = undefined; } }
     // a route that starts on the piece's square: "Nd2-f1-g3", "a5-a4" (the pawn already stands on a5)
     const first = c.get(route[0]);
-    if (route.length > 1 && first && first.type === type && first.color === color && !dfile) return route.slice(1).map((to, i) => ({ from: route[i], to, legal: i === 0 }));
+    if (route.length > 1 && first && first.type === type && first.color === color && (!dfile || !drank)) return route.slice(1).map((to, i) => ({ from: route[i], to, legal: i === 0 }));
     const target = route[0];
     { const t0 = c.get(target); if (t0 && t0.color === color) return null; } // a square of its own piece: no move goes there
     const legal = c.moves({ verbose: true }).filter(x => x.piece === type && x.to === target && (!dfile || x.from[0] === dfile) && (!drank || x.from[1] === drank));
@@ -59,6 +59,7 @@ const BoardIdeas = {
         cands.sort((x, y) => d(x) - d(y));
       }
       if (!cands.length) {
+        if (!o.walk && route.length === 1) return null; // no invented journeys for a plain move like "Ng3"
         // a piece that needs several moves ("the king walks to h6", "the pawn runs to a8", "...Nb6-c4" from d7): step by step
         const walk = type === 'k' || type === 'p' ? this.walk(c, type, color, target, dfile) : this.path(c, type, color, target);
         if (!walk) return null;
