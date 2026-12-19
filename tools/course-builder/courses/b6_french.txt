@@ -72,3 +72,84 @@ f6 {Push the bishop away and control e5.}
 @idea ...Bf5 to trade the good bishop | Trading White's d3-bishop takes away its attack on h7 and makes your king safer.
 @idea The e-file | ...Qd7 and ...Rae8 put your rooks on the open file. Do not let White own it.
 @idea ...f6 weakened e6 | Your ...f6 stopped Bg5 tricks but the e6-square is weaker. Keep a minor piece ready to guard it.
+
+@line Tarrasch: 3.Nd2
+e4 e6 d4 d5
+Nd2 {The Tarrasch: the knight avoids the pin ...Bb4 and keeps the c-pawn free.}
+Nf6 {Hit e4: White must decide.} <c5 {c5 is the other main move; ...Nf6 keeps the course's French structures.}>
+e5 {White closes the centre.}
+Nfd7 {The knight goes back to d7.}
+Bd3 {White develops.} [c3: c5 {Hit d4 at once.}] [f4: c5 {Hit the base of the chain.}]
+c5 {Hit d4, the base of the chain.}
+c3 {White supports d4.}
+Nc6 {More pressure on d4.}
+Ne2 {White's knight goes to e2 to protect d4.}
+cxd4 {Open the c-file.}
+cxd4 {White recaptures.}
+f6 {Hit the head of the chain, e5.}
+exf6 {White takes.}
+Nxf6 {Recapture: your pieces are active and the e6-pawn is strong.}
+Nf3 {White develops.} [O-O: Bd6 {Develop; ...Qc7 and ...O-O follow.}]
+Bd6 {Develop.}
+O-O {White castles.}
+Qc7 {Connect, and hit h2 with the queen and bishop.}
+Bg5 {White pins.}
+O-O {Castle.}
+@lineplans b: ...e5 to free your game, ...Bd7, ...Ng4 or ...Nh5, ...Rae8 and play on the f-file. || w: Rc1, Re1 and Bh4-g3 to trade your good bishop; the e5-square.
+@idea The ...e5 break | Your big plan: ...e5 frees the c8-bishop and turns the isolated e6-pawn into an active centre. | Bh4 Bd7 Nc3 a6
+@idea The f-file | Your rooks on f8 and e8 and the knight on f6 give you play on the kingside.
+@idea Watch e5 | White wants a knight on e5. Keep ...Bd6 and ...Nc6 ready to trade it.
+@idea Stockfish gives White an edge | The engine likes White here, but the position is rich. Your pieces are active; play for ...e5.
+
+@line Classical: 4.Bg5 (the Burn)
+e4 e6 d4 d5 Nc3 Nf6
+Bg5 {White pins the f6-knight.}
+dxe4 {The Burn Variation: take on e4 and simplify.} <Be7 {Be7 allows e5 and the Classical main lines; ...dxe4 is easier.}>
+Nxe4 {White recaptures.}
+Be7 {Develop and break the pin.}
+Bxf6 {White takes.}
+gxf6 {Take with the g-pawn: you get the bishop pair and the g-file.} <Bxf6 {Bxf6 is solid too; ...gxf6 keeps more dynamism.}>
+Nf3 {White develops.}
+f5 {Kick the knight and gain space.}
+Nc3 {White's knight goes back.}
+a6 {Prepare ...b5 and ...Bb7.}
+g3 {White fianchettoes.} [Qe2: b5 {Same plan.}] [Qd2: b5 {Same plan.}]
+b5 {Gain queenside space.}
+Bg2 {White develops.}
+Bb7 {Your bishop fights for the long diagonal.}
+O-O {White castles.}
+O-O {Castle.}
+@lineplans b: The bishop pair, ...Bf6, ...c5 and play on the g-file. || w: Ne5, Qe2 and Re1; pressure on your weakened kingside.
+@idea The bishop pair | Your two bishops are a long-term trump. Open the position with ...c5.
+@idea Trade the g2-bishop | ...Bxg2 Kxg2 removes White's best defender of the light squares; then ...Qd5+ and ...Bf6 put your pieces on the long diagonal. | Ne5 Bxg2 Kxg2 b4
+@idea The g-file | Your rook can use the half-open g-file against White's king.
+@idea Watch d5 | White's d5 push can open lines against your king. Keep e6 protected.
+
+@line King's Indian Attack: 2.d3
+e4 e6
+d3 {The King's Indian Attack: White plays d3, Nd2, Ngf3, g3 and Bg2.}
+d5 {Take the centre.}
+Nd2 {White supports e4.}
+Nf6 {Develop.}
+Ngf3 {White develops.}
+c5 {Gain space: your queenside play is the counterweight to White's kingside attack.}
+g3 {White fianchettoes.}
+Nc6 {Develop.}
+Bg2 {White develops.}
+Be7 {Develop.}
+O-O {White castles.}
+O-O {Castle.}
+Re1 {White prepares e5.} [e5: Nd7 {The knight goes back; ...b5 next.}]
+b5 {Queenside expansion: your main plan.}
+e5 {White gains space.}
+Nd7 {The knight goes back.}
+Nf1 {White's knight heads for h2-g4 or e3.}
+a5 {Keep expanding.}
+h4 {White starts the kingside attack.}
+b4 {Gain more space.}
+N1h2 {White's knight heads for g4.}
+@lineplans b: ...a4-a3, ...Ba6, ...c4 to open lines; defend the kingside in time. || w: Ng4, h5-h6 and a kingside attack.
+@idea ...a4-a3 | Open lines on the queenside. | a4 Bf4 a3 b3
+@idea ...Ba6 and ...c4 | The bishop and the ...c4 break open the queenside.
+@idea Defend in time | White's attack (Ng4, h5, h6) is real. Keep a knight near your king.
+@idea Race | Count moves: your attack must arrive before White's.

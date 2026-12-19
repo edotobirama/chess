@@ -155,8 +155,8 @@ _ov = {L['id']: L for L in OVERRIDES}
 LESSONS = [_ov.get(L['id'], L) for L in LESSONS]
 _pos = {}
 for L in MORE_LESSONS:  # insert each new lesson after the last lesson of its unit
-    last = max(i for i, x in enumerate(LESSONS) if x['unit'] == L['unit'])
-    LESSONS.insert(last + 1, L)
+    idx = [i for i, x in enumerate(LESSONS) if x['unit'] == L['unit']]
+    LESSONS.insert(idx[-1] + 1 if idx else len(LESSONS), L)
 
 MOTIFS = [
   ('fork', 'Fork', 'One piece attacks two or more targets at once. The opponent can save only one.'),

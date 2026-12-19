@@ -121,3 +121,32 @@ dict(id='calc_count', unit='calc', title='Counting attackers and defenders', fen
   S('The rules: count attackers and defenders; a pinned piece is a weak defender; and when values differ, count the material, not only the number of pieces. Trading a pawn for a pawn is equal, trading a knight for a pawn is not.'),
 ]),
 ]
+
+MORE_LESSONS += [
+dict(id='def_perpetual', unit='defence', title='Perpetual check', fen='3r1rk1/5p1p/8/8/8/8/3Q1PPP/6K1 w - - 0 1', orientation='w', steps=[
+  S('You are two rooks down. In a normal game that is lost, but chess has a rescue: perpetual check. If you can check the enemy king forever, the game is a draw by repetition.'),
+  S('Black\'s king has lost the g-pawn. The g5- and f6-squares are open to your queen, and the king cannot escape to f8 because its own rook stands there.', ar('d2g5 g5f6', O)),
+  A('Qg5+', 'Check! The king has only one square.'),
+  M('Kh8'),
+  A('Qf6+', 'Check again, from the other side.'),
+  M('Kg8'),
+  A('Qg5+', 'And again. Black cannot escape the checks, so the position repeats and the game is drawn.'),
+  S('How to find perpetuals: look for an exposed king with few squares, and two or three squares from which your queen can check it in turn. Before you resign, always ask: can I check forever?'),
+]),
+dict(id='def_fortress', unit='defence', title='The fortress: the wrong bishop', fen='8/5k2/8/4K2P/8/8/4B3/8 b - - 0 1', orientation='b', steps=[
+  S('White is a bishop and a pawn up, yet this is a draw if you know one trick. White\'s pawn will queen on h8, a dark square. White\'s bishop moves on light squares, so it can never drive your king out of the h8-corner.', ar('h5h8', O)),
+  S('A fortress is a position the stronger side cannot break, however long it tries. Here the fortress is your king in the corner. Go there.'),
+  A('Kg7|Kg8|Kf8', 'Yes: the king heads for the h8-corner. Once it gets there, White can never win.'),
+  M('Bd3', 'White tries to keep your king away.'),
+  A('Kh8|Kh6|Kg8', 'Good. Your king reaches the corner or stays next to it. White can only stalemate you or let you shuffle forever.'),
+  S('Remember the rule: with a rook\'s pawn, a bishop that does not control the promotion square cannot win against a king in the corner. The same idea holds many fortresses: when you are worse, look for a set-up the opponent cannot break, then just wait.'),
+]),
+dict(id='def_stalemate', unit='defence', title='Stalemate: trick and trap', fen='7k/8/6K1/8/8/8/8/5Q2 w - - 0 1', orientation='w', steps=[
+  S('Stalemate means the side to move has no legal moves and is not in check. It is a draw. For the winning side it is a trap; for the losing side it is a hope.'),
+  S('You are winning easily. Black\'s king is in the corner. Careful: Qf7?? would take away every square without giving check, and the game would be a draw by stalemate.', ar('f1f7', R)),
+  A('Qf8#', 'Checkmate. The queen gives check along the eighth rank, and your king covers g7 and h7.'),
+  F('6k1/8/8/8/8/6q1/7R/7K w - - 0 1', 'Now you are the one losing: Black has a queen against your rook. Your king on h1 has no moves at all. That is your chance: if you can get rid of the rook, it is stalemate or a dead draw.', ar('h2h8', O)),
+  A('Rg2', 'Rg2! The rook attacks the queen and blocks it. If Black takes, Qxg2+ Kxg2 leaves king against king: a draw. Black\'s queen must run, and your rook keeps checking or offering itself.'),
+  S('Rh8+ looks tempting, but after ...Kf7 the black king walks out of the checks and you lose. The desperado rook only works when it cannot be ignored: Rg2 attacks the queen and gives Black no good answer. When your king has no moves, look for a way to give away your last piece.'),
+]),
+]

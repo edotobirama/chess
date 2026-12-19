@@ -282,6 +282,7 @@ const CURRICULUM_UNITS = [
   { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' },
   { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; then train it with the calculation tools.' },
   { id: 'mates', n: 9, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette and Damiano mates: learn the shapes and you will spot them in your games.' },
+  { id: 'defence', n: 11, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks and the desperado rook: how to hold a draw when you are losing.' },
   { id: 'attack', n: 10, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, and opening the h-file against a fianchetto.' }
 ];
 const Curriculum = {
@@ -289,7 +290,7 @@ const Curriculum = {
     const CU = window.CURRICULUM || { concept: [], motifs: [] };
     if (unit === 'traps') return (window.TRAP_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'basics') return (window.BEGINNER_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
-    if (unit === 'principles' || unit === 'strategy' || unit === 'calc' || unit === 'mates' || unit === 'attack') return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
+    if (unit === 'principles' || unit === 'strategy' || unit === 'calc' || unit === 'mates' || unit === 'attack' || unit === 'defence') return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: () => LessonLib.concept(l) }));
     if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: () => LessonLib.motif(m) }));
     if (unit === 'structures') return (window.STRUCTURES || []).map(s => ({ key: 'st-' + s.id, title: s.title, fen: (() => { const c = new Chess(); s.moves.forEach(m => c.move(m)); return c.fen(); })(), build: () => LessonLib.structure(s) }));
     if (unit === 'endgames') return (window.EGCOURSE || []).flatMap(ch => ch.lessons.map(l => ({ key: 'eg-' + l.id, title: l.title, chapter: ch.title, fen: l.fen, build: () => LessonLib.endgame(ENDGAMES.find(e => e.id === l.id) || l) })));
