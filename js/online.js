@@ -129,7 +129,7 @@ const Online = {
     const seg = (val, opts, set) => h('div', { class: 'seg' }, ...opts.map(([k, l]) => h('button', { class: val === k ? 'on' : '', onclick: () => { set(k); this.refreshLobby(); } }, l)));
     const box = h('div', {},
       h('div', { class: 'small muted' }, T('Variant')),
-      h('select', { onchange: e => { this.variant = e.target.value; } }, ...Object.entries(VChess.VARIANTS).map(([k, v]) => h('option', { value: k, selected: k === this.variant }, T(v.name)))),
+      h('select', { onchange: e => { this.variant = e.target.value; } }, ...Object.entries(VChess.VARIANTS).filter(([, v]) => !v.local).map(([k, v]) => h('option', { value: k, selected: k === this.variant }, T(v.name)))),
       h('div', { class: 'small muted', style: 'margin-top:10px' }, T('Time (minutes + seconds per move)')),
       seg(this.tc, this.TCS.map(t => [t, t]), k => this.tc = k),
       h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: this.rated, onchange: e => this.rated = e.target.checked }), ' ' + T('Rated')),
@@ -166,7 +166,7 @@ const Online = {
     } catch (e) { el.textContent = ''; }
   },
   clock() { const [m, s] = this.tc.split('+').map(Number); return { initial: Math.round(m * 60), inc: s }; },
-  startFen(variant) { return variant === 'chess960' ? VChess.chess960Fen().fen : null; },
+  startFen(variant) { return variant === 'chess960' ? VChess.chess960Fen().fen : variant === 'elemental' ? VChess.elementalFen() : null; },
   async quick() {
     const { initial, inc } = this.clock();
     if (initial < 60) return toast(T('Choose at least 1 minute.'));
@@ -242,6 +242,7 @@ const Online = {
     const g = this.game, me = this.myColor();
     if (!me || g.status !== 'active' || this.vg.turn() !== me || this.sending) return false;
     const ply = this.vg.history().length;
+    if (this.vg.R.drunk && window.Variants) { const d = Variants.stumble(this.vg, mv); if (d.stumbled) { mv = d.mv; toast('🍺 ' + d.text, 3500); } }
     const m = this.board.play(mv); if (!m) return false;
     this.updGame();
     const st = this.vg.status();

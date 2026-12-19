@@ -690,3 +690,16 @@ div.pl-tile { cursor: default; }
 ol.ideas { padding-left: 1.2em; margin: .3em 0 .8em; }
 ol.ideas li { margin: .45em 0; line-height: 1.45; }
 ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left; }
+
+/* fantasy variants */
+.sq .elem { position: absolute; right: 2%; bottom: 2%; font-size: clamp(8px, 1.6vw, 15px); line-height: 1; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 2px rgba(0,0,0,.55)); }
+.sq .spellmark { position: absolute; left: 3%; top: 3%; font-size: clamp(9px, 1.7vw, 16px); z-index: 3; pointer-events: none; }
+.sq.frozen::before { content: ''; position: absolute; inset: 0; background: rgba(140,200,255,.38); pointer-events: none; z-index: 2; }
+.sq.shielded::before { content: ''; position: absolute; inset: 4%; border-radius: 8px; box-shadow: inset 0 0 0 4px rgba(250,210,80,.9); pointer-events: none; z-index: 2; }
+.sq.pickarea::after { content: ''; position: absolute; inset: 0; background: rgba(120,90,230,.32); pointer-events: none; z-index: 2; }
+.spells { margin: 8px 0; } .spells .btn { margin: 2px 0; }
+.elemlegend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0; }
+.elemlegend .el-chip { padding: 2px 8px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line-soft); }
+.elemlegend.small .el-chip { padding: 1px 5px; }
+.elemlegend > .small { flex-basis: 100%; }
+.warlog { margin-top: 10px; min-height: 120px; } .warlog div { padding: 2px 0; border-bottom: 1px solid var(--line-soft); } .warlog .cap { font-weight: 600; }
