@@ -101,8 +101,10 @@ Puzzles: Lichess puzzle database (CC0). Book: Capablanca, *Chess Fundamentals* (
 The service worker serves the app from the phone first, so it opens at once even on a slow network. That means
 **every change must come with a new version number**, or phones keep the old files:
 
-1. `python3 tools/release.py` (bumps the version in `sw.js` and lists the app files it keeps ready offline)
+1. `python3 tools/release.py`: builds `app.min.js` (all the app's scripts in one minified file) and `index.html` from `dev.html`, bumps the version in `sw.js` and lists the files it keeps ready offline. Minifying needs esbuild (`npm i -g esbuild`); without it the scripts are just joined.
 2. commit and push.
+
+To add or remove a script, edit `dev.html` (not `index.html`, which is generated). `dev.html` also runs the app straight from the source files, handy while developing.
 
 Phones download the new version in the background and show "A new version of ChessLearner is ready".
 If you change `data/puzzles.js`, also run `python3 tools/split_puzzles.py` (the app loads puzzles in rating bands from `data/pz/`).

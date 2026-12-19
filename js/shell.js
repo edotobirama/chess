@@ -260,7 +260,7 @@ const Palette = {
       else if (e.key === 'Enter' && this.shown[this.sel]) { this.shown[this.sel].go(); this.close(); }
     });
     this.index(); this.render('', res);
-    Lazy.need(['tree']).then(() => { this.index(); this.render(input.value, res); });
+    Lazy.need(['tree', 'courses']).then(() => { this.items = null; this.index(); this.render(input.value, res); });
   },
   close() { const b = $('.palette-bg'); if (b) b.remove(); },
   index() {

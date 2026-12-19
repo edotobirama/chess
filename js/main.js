@@ -466,7 +466,7 @@ const Settings = {
         sec('Credits and licences', '', h('p', { class: 'small muted', html: 'Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank">Lichess puzzle database</a> (CC0). Opening names: lichess-org/chess-openings (CC0). Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank">Stockfish.js</a> (GPLv3). Tablebase and masters statistics: Lichess. Books: Project Gutenberg (public domain). Rules: chess.js (BSD-2). Pieces: Colin M.L. Burnett (GPLv2+; the Ice, Fire, Ocean, Jade, Gold, Neon and Sakura sets are recoloured from it), Merida by Armando Hernandez Marroquin (GPLv2+), Chessnut by Alexis Luengas (Apache-2.0), Fantasy, Spatial and Celtic by Maurizio Monge (MIT), MPChess by Maxime Chupin (GPLv3+), Firi by James Faure, Totoy by Kosal Sen and Papercut by Nikolay Anzarov (CC BY 4.0), Wooden by RhosGFX (CC0); via the lichess-org/lila repository. Book import: <a href="https://mozilla.github.io/pdf.js/" target="_blank">pdf.js</a> (Apache-2.0), <a href="https://github.com/naptha/tesseract.js" target="_blank">Tesseract.js</a> (Apache-2.0), JSZip (MIT). Fonts: Barlow, Manrope, Bricolage Grotesque, IBM Plex Sans, Lexend, Archivo, JetBrains Mono (SIL OFL).' })))));
   }
 };
-const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures'], books: [], review: ['openings'], player: ['openings'], openings: ['openings'], drills: ['openings'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], dashboard: [] };
+const DEPS = { tactics: ['puzzles'], calc: ['puzzles'], rush: ['puzzles'], queue: ['puzzles', 'courses'], explorer: ['tree', 'openings'], lessons: ['tree', 'openings', 'structures', 'courses'], books: [], review: ['openings', 'courses'], player: ['openings', 'courses'], openings: ['openings', 'courses'], drills: ['openings', 'courses'], guess: ['masters', 'openings'], scout: ['openings', 'tree'], coach: ['courses'], dashboard: [] };
 const App = {
   page: 'dashboard',
   get pages() {
@@ -527,6 +527,8 @@ const App = {
       navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || $('#updBar')) return;
         document.body.append(h('div', { id: 'updBar', class: 'updbar' }, '✨ ' + T('A new version of ChessLearner is ready.'), ' ', h('button', { class: 'btn tiny primary', onclick: () => location.reload() }, T('Update now')), h('button', { class: 'link', onclick: () => $('#updBar').remove() }, T('Later')))); });
     }
+    // the opening courses load right after the first screen; then the due counts are refreshed
+    Lazy.need(['courses']).then(() => { Shell.update(); if (this.page === 'dashboard' && !document.querySelector('#main input:focus')) this.go('dashboard', { keepScroll: window.scrollY }); });
     // get the puzzles for your level ready in the background, so Tactics opens at once
     const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
     setTimeout(() => idle(() => { const c = navigator.connection; if (!(c && c.saveData)) Lazy.need(['puzzles']); }), 3500);

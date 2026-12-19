@@ -1,10 +1,12 @@
+import subprocess, sys
+subprocess.run([sys.executable, __import__("os").path.join(__import__("os").path.dirname(__file__), "build.py")], check=True)
 """Before every push: bump the app version and list the files the service worker keeps ready offline.
    python3 tools/release.py   (rewrites the VERSION and CORE lines of sw.js)"""
 import os, re
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 idx = open(os.path.join(ROOT, 'index.html')).read()
 core = ['./', 'index.html', 'manifest.json'] + re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^"]+\.(?:js|css|woff2))"', idx)
-core += ['engine/stockfish-19-lite-single.js', 'engine/stockfish-19-lite-single.wasm', 'js/vbot-worker.js', 'js/vbot.js']
+core += ['data/courses.js', 'engine/stockfish-19-lite-single.js', 'engine/stockfish-19-lite-single.wasm', 'js/vbot-worker.js', 'js/vbot.js']
 core += ['img/icons/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'img/icons'))) if f.endswith('.png')]
 core += ['img/pieces/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'img/pieces'))) if f.endswith('.svg')]
 core += ['fonts/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'fonts'))) if f.endswith('.woff2')]
