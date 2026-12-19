@@ -10,7 +10,7 @@ Learn chess with courses, puzzles and endgames: every move explained.
 ChessLearner is a complete chess training app that explains the why behind every move.
 
 OPENING COURSES THAT EXPLAIN EVERYTHING
-• Build your own repertoire with White and Black: 36 courses and 143 lines, including the Italian, Ruy Lopez, Scotch, Catalan, Queen's Gambit with the Semi-Slav, London, the Rossolimo, Moscow and Open Sicilian, a fianchetto system against the Indian defences, the Najdorf with every 6th move and the anti-Sicilians, Caro-Kann, French, Slav, Nimzo-Indian, Queen's Indian, King's Indian, Scandinavian, Vienna, English, Petrov, Grünfeld, Dutch and Benko.
+• Build your own repertoire with White and Black: 39 courses and 161 lines, including the Italian, Ruy Lopez, Scotch, Catalan, Queen's Gambit with the Semi-Slav, London, the Rossolimo, Moscow and Open Sicilian, a fianchetto system against the Indian defences, the Najdorf with every 6th move and the anti-Sicilians, Caro-Kann, French, Slav, Nimzo-Indian, Queen's Indian, King's Indian, Scandinavian, Vienna, English, Petrov, Grünfeld, Dutch and Benko.
 • Every line goes to the end of master theory, then gives the ideas to play from there, with real master statistics and model games.
 • Every move comes with the idea behind it, what to do if your opponent plays something else, and the plan that follows.
 • Study mode, Drill mode and a repertoire tree: recall every branch from memory with spaced repetition.

@@ -1,6 +1,6 @@
 import json
 c=json.load(open('courses.checked.json'))
-order=['italian', 'ruy', 'scotch', 'vienna', 'alapin', 'sicilian_w', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'indian_w', 'london_w', 'tromp', 'english', 'e5_b', 'petrov', 'najdorf', 'najdorf2', 'antisic_b', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'kid2', 'grunfeld', 'nimzo', 'nimzo2', 'qgd', 'slav', 'dutch', 'benko', 'english_b']
+order=['italian', 'ruy', 'scotch', 'vienna', 'alapin', 'sicilian_w', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'indian_w', 'd4_rest', 'london_w', 'tromp', 'english', 'e5_b', 'e5_gambits', 'petrov', 'najdorf', 'najdorf2', 'antisic_b', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'kid2', 'grunfeld', 'nimzo', 'nimzo2', 'qgd', 'slav', 'dutch', 'benko', 'english_b', 'flank_b']
 c.sort(key=lambda x: order.index(x['id']))
 for co in c:
     for l in co['lines']:

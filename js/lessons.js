@@ -273,17 +273,17 @@ const LessonMoves = {
 
 /* ---------- the curriculum ---------- */
 const CURRICULUM_UNITS = [
-  { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them.' },
+  { id: 'principles', n: 1, title: 'Opening principles', desc: 'Centre, development, king safety, and how to punish opponents who ignore them, ending with Morphy\'s Opera Game.' },
   { id: 'tactics', n: 2, title: 'Tactical motifs', desc: '30 motifs, from forks and pins to zugzwang, interference, x-rays and the classic mating patterns: each explained, then shown in real puzzles you solve.' },
   { id: 'traps', n: 3, title: 'Opening traps', desc: 'Ten famous traps that still win games: spring them yourself, then see how to avoid them from the other side.' },
   { id: 'strategy', n: 4, title: 'Strategy: the key ideas', desc: 'Outposts, open files and the 7th rank, passed pawns, majorities, the bishop pair, good knight against bad bishop, pawn breaks, prophylaxis and trades.' },
   { id: 'structures', n: 5, title: 'Pawn structures', desc: 'The structures that decide most middlegames, and the plans that go with each.' },
   { id: 'endgames', n: 6, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces and queens, chapter by chapter.' },
   { id: 'openings', n: 7, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' },
-  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; then train it with the calculation tools.' },
-  { id: 'mates', n: 9, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette and Damiano mates: learn the shapes and you will spot them in your games.' },
-  { id: 'defence', n: 11, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks and the desperado rook: how to hold a draw when you are losing.' },
-  { id: 'attack', n: 10, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, and opening the h-file against a fianchetto.' }
+  { id: 'calc', n: 8, title: 'Calculation and thinking', desc: 'Checks, captures and threats; the blunder check; counting attackers and defenders; looking for a better move; then train it with the calculation tools.' },
+  { id: 'mates', n: 9, title: 'Checkmate patterns', desc: 'Back-rank, smothered, Anastasia, Arabian, Boden, epaulette, Damiano and Lolli mates: learn the shapes and you will spot them in your games.' },
+  { id: 'defence', n: 11, title: 'Defence: saving worse positions', desc: 'Perpetual check, fortresses, stalemate tricks, the desperado rook and opposite-coloured bishops: how to hold a draw when you are losing.' },
+  { id: 'attack', n: 10, title: 'Attacking the king', desc: 'The Greek gift, the queen and bishop battery, opening the h-file, Lasker\'s double bishop sacrifice and the exchange sacrifice on c3.' }
 ];
 const Curriculum = {
   lessonsOf(unit) {
