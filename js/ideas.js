@@ -57,7 +57,7 @@ const BoardIdeas = {
   parse(fen, text, opts = {}) {
     const arrows = [], marks = {}, seen = new Set(), me = opts.me || 'w', max = opts.max || 5;
     if (!text || !fen) return { arrows, marks };
-    const re = new RegExp(this.RE.source, 'g'); let m;
+    const re = new RegExp(this.RE.source, 'g'); let m, lastMove = -99;
     while ((m = re.exec(text)) && arrows.length < max) {
       const tok = m[2], dots = !!m[1];
       const after = text.slice(re.lastIndex, re.lastIndex + 12), before = text.slice(Math.max(0, m.index - 14), m.index).toLowerCase();
@@ -66,18 +66,29 @@ const BoardIdeas = {
       if (opts.skip && tok.replace(/[+#]/g, '') === opts.skip.replace(/[+#]/g, '')) continue;
       const bare = /^[a-h][1-8]$/.test(tok);
       // a lone square in prose ("controls d5") is a square, unless the words around it make it a pawn move
-      if (bare && !dots && !/(prepare|play|push|then|and|with|next|break|after|meet|threat|wants?|aim[s]? for|go for|or)\s*$/.test(before) && !/^\s*(break|push|advance|thrust|lever|comes|next)/.test(after)) {
+      if (bare && !dots && !/(prepare|play|push|break|meet|threat|wants?|aim[s]? for|go for)\s*$/.test(before) && !/^\s*(break|push|advance|thrust|lever|comes)/.test(after) && !(m.index - lastMove <= 7 && /(and|or|then|,)\s*$/.test(before))) {
         if (/\b(on|to|square|controls?|hits?|attacks?|watch(es)?|covers?|guards?|eyes?|at)\s*(the\s*)?$/.test(before) && Object.keys(marks).length < 4) marks[tok] = 'idea';
         continue;
       }
       const color = dots ? 'b' : 'w';
       const segs = this.resolve(fen, tok, color); if (!segs) { if (bare && Object.keys(marks).length < 4) marks[tok] = 'idea'; continue; }
+      lastMove = re.lastIndex;
       for (const s of segs) {
         const k = s.from + s.to; if (seen.has(k)) continue; seen.add(k);
         arrows.push({ from: s.from, to: s.to, color: color === me ? this.COL.me : this.COL.them, dash: !s.legal, width: 13, title: (dots ? '…' : '') + tok });
       }
     }
     return { arrows, marks };
+  },
+  // the position after a plan move (the side to move is ignored: plans skip the opponent's replies)
+  place(fen, from, to, color) {
+    const c = this.withTurn(fen, color); if (!c) return null;
+    let nf = null;
+    try { const m = c.move({ from, to, promotion: 'q' }); if (m) nf = c.fen(); } catch (e) { }
+    if (!nf) { try { const p = c.get(from); if (!p) return null; c.remove(from); c.remove(to); c.put(p, to); nf = c.fen(); } catch (e) { return null; } }
+    const parts = nf.split(' '); parts[1] = color === 'w' ? 'b' : 'w'; parts[3] = '-';
+    try { new Chess(parts.join(' ')); } catch (e) { return null; }
+    return parts.join(' ');
   },
   // draw on a Board, keeping any arrows passed in `keep`
   show(board, text, opts = {}) {

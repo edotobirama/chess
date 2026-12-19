@@ -60,7 +60,7 @@ const Voice = {
     if (text && !onboundary && !onchunk) text = T(text);
     if (!text) { this._t = setTimeout(() => g === this.gen && onend && onend(), 350); return; }
     const est = t => Math.max(700, t.split(/\s+/).length / (2.6 * rate) * 1000);
-    if (!this.on || !this.supported) { if (onchunk) onchunk(0); this._t = setTimeout(() => g === this.gen && onend && onend(), est(text)); return; }
+    if (!this.on || !this.supported) { if (onchunk) onchunk(0, text.length); this._t = setTimeout(() => g === this.gen && onend && onend(), est(text)); return; }
     const parts = this.chunks(text);
     let i = 0;
     const next = () => {
@@ -240,31 +240,69 @@ const LessonLib = {
 
 /* ---------- moves inside narration: find them, tie them to a position, speak them as words ---------- */
 const LessonMoves = {
-  RE: /(\d{1,3})(\.\s*\.\s*\.|\.{1,3}|…)\s*|(\.\.\.|…)(?=[KQRBNOa-h])|(?<![\w-])([KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)(?![\w-])[!?]*/g,
-  parse(text, bases) {
+  RE: /(\d{1,3})(\.\s*\.\s*\.|\.{1,3}|…)\s*|(\.\.\.|…)(?=[KQRBNOa-h])|(?<![\w-])([KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)(?![\w])[!?]*/g,
+  /* Every move the text names is shown on the board as the voice reaches it:
+     - moves that can be played from the position (or follow each other: "after ...exd4 Nxd4") are played;
+     - plan moves that need time ("...Nc5 and ...Bd7", "Nd2-f1-g3", "the e4 break") are placed on a copy of the
+       position, one after another, so you see how the board will look, with an arrow for each;
+     - key squares ("the d5-square") are ringed.
+     opts.plans false: only real moves (used before a "find the move" question, so the answer is not given away). */
+  parse(text, bases, opts = {}) {
     const marks = []; let out = '', last = 0, chain = null, lastEnd = -99, black = null, numbered = false; let m;
+    let planFen = bases[0];
     const re = new RegExp(this.RE.source, 'g');
     while ((m = re.exec(text))) {
       if (m[1]) { black = /\.\s*\.|…/.test(m[2]) && m[2].length > 1; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
       if (m[3]) { black = true; numbered = true; out += text.slice(last, m.index); last = re.lastIndex; continue; }
-      const tok = m[4]; const bare = /^[a-h][1-8]/.test(tok) && !tok.includes('x');
+      const tok = m[4].replace(/[!?]+$/, ''); const bare = /^[a-h][1-8]$/.test(tok);
       const near = m.index - lastEnd <= 4;
-      if (bare && !numbered && !near) { black = null; continue; } // "controls d5" in prose is not a move
-      const tries = [];
-      if (chain && near) tries.push(chain);
-      for (const b of bases) if (b && !tries.includes(b)) tries.push(b);
-      let hit = null;
-      for (const f of tries) {
-        if (black != null && (f.split(' ')[1] === 'b') !== black) continue;
-        const r = BookImport.match(f, tok, false); if (r && !r.guess && tok.includes('x') === !!r.mv.captured) { hit = { f, mv: r.mv }; break; }
+      const before = text.slice(Math.max(0, m.index - 16), m.index).toLowerCase(), after = text.slice(re.lastIndex, re.lastIndex + 14);
+      // a square named as a square: ring it
+      if (opts.plans !== false && /^(-|\s)(square|hole|outpost|point)/.test(after) && /^[a-h][1-8]$/.test(tok.slice(0, 2))) {
+        out += text.slice(last, m.index); marks.push({ at: out.length, square: tok.slice(0, 2) }); out += text.slice(m.index, re.lastIndex); last = re.lastIndex; black = null; numbered = false; continue;
       }
+      if (/^-(pawn|file|rank|knight|bishop|rook|queen|king|diagonal)/.test(after)) { black = null; numbered = false; continue; }
+      // a lone square is a pawn move only when the words say so ("prepare d4", "the e4 break"), or right after another move ("...Nc5 and a4")
+      const moveWords = /(prepare|play|push|break|meet|threat|wants?|aim[s]? for|go for|plans?:?)\s*$/.test(before) || /^\s*(break|push|advance|thrust|lever|comes)/.test(after) || (m.index - lastEnd <= 7 && /(and|or|then|,)\s*$/.test(before));
+      if (bare && !numbered && !near && !moveWords) { black = null; continue; } // "controls d5" in prose is not a move
+      const route = tok.includes('-');
+      let hit = null;
+      if (!route) {
+        const tries = [];
+        if (chain && near) tries.push(chain);
+        for (const b of bases) if (b && !tries.includes(b)) tries.push(b);
+        for (const f of tries) {
+          if (black != null && (f.split(' ')[1] === 'b') !== black) continue;
+          const r = BookImport.match(f, tok, false); if (r && !r.guess && tok.includes('x') === !!r.mv.captured) { hit = { f, mv: r.mv }; break; }
+        }
+      }
+      const color = black === true ? 'b' : 'w';
       numbered = false; black = null;
-      if (!hit) continue;
-      const c = new Chess(hit.f); const mm = c.move(hit.mv.san);
+      // once a plan is being shown, a later move joins the plan picture instead of jumping back to the real position
+      if (hit && planFen !== bases[0] && hit.f !== chain && opts.plans !== false && window.BoardIdeas) {
+        const c0 = new Chess(hit.f); const mm = c0.move(hit.mv.san), col = hit.f.split(' ')[1];
+        const nf = BoardIdeas.place(planFen, mm.from, mm.to, col);
+        if (nf) { out += text.slice(last, m.index); const at = out.length; out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
+          marks.push({ at, plan: true, fen: planFen, after: nf, from: mm.from, to: mm.to, color: col, label: (col === 'b' ? '…' : '') + mm.san + ' ⇢' }); planFen = nf; continue; }
+      }
+      if (hit) {
+        const c = new Chess(hit.f); const mm = c.move(hit.mv.san);
+        out += text.slice(last, m.index); const at = out.length;
+        out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
+        marks.push({ at, fen: hit.f, san: mm.san, from: mm.from, to: mm.to, label: (hit.f.split(' ')[1] === 'b' ? '…' : '') + mm.san });
+        chain = c.fen();
+        continue;
+      }
+      // a plan move: place it on a copy of the position
+      if (opts.plans === false || !window.BoardIdeas || !planFen) continue;
+      const segs = BoardIdeas.resolve(planFen, tok, color); if (!segs) continue;
       out += text.slice(last, m.index); const at = out.length;
-      out += sanWords(mm.san); last = re.lastIndex; lastEnd = re.lastIndex;
-      marks.push({ at, fen: hit.f, san: mm.san, from: mm.from, to: mm.to, label: (hit.f.split(' ')[1] === 'b' ? '…' : '') + mm.san });
-      chain = c.fen();
+      out += route ? tok.split('-').map((x, i) => i ? x : sanWords(x)).join(' ' + T('to') + ' ') : sanWords(tok); last = re.lastIndex; lastEnd = re.lastIndex;
+      for (const [j, sg] of segs.entries()) {
+        const nf = BoardIdeas.place(planFen, sg.from, sg.to, color); if (!nf) break;
+        marks.push({ at, plan: true, fen: planFen, after: nf, from: sg.from, to: sg.to, color, label: j ? null : (color === 'b' ? '…' : '') + tok + ' ⇢' });
+        planFen = nf;
+      }
     }
     out += text.slice(last);
     return { spoken: out, marks };
@@ -495,19 +533,42 @@ const Lessons = {
     // moves mentioned in the explanation ("after ...exd4 Nxd4", "4.Nxe5? Qg5!") are played on the board as the voice reaches them
     const speakNow = () => {
       const after = this.board.fen();
-      const N = s.say ? LessonMoves.parse(T(s.say), [after, before]) : null;
-      const ideas = () => { if (s.ideas && this.lesson === L) BoardIdeas.show(this.board, T(s.say), { me: L.orientation, keep: this.board.arrows.length ? this.board.arrows : (s.arrows || []) }); };
+      // never show the answer to the coming "your move" question (unless the lesson's own arrows already do)
+      const ask = L.steps[this.i] && L.steps[this.i].ask ? L.steps[this.i] : null, avoid = new Set();
+      if (ask) for (const san of [ask.san, ...(ask.accept || [])]) { try { const mv = new Chess(after).move(san); if (mv) avoid.add(mv.from + mv.to); } catch (e) { } }
+      (s.arrows || []).forEach(a => avoid.delete(a.from + a.to));
+      const N0 = s.say ? LessonMoves.parse(T(s.say), [after, before], { plans: !s.ask }) : null;
+      const N = N0 && { ...N0, marks: N0.marks.filter(mk => mk.square || !avoid.has(mk.from + mk.to)) };
+      const ideas = () => { if (this.lesson !== L || !s.say) return; const r = BoardIdeas.show(this.board, T(s.say), { me: L.orientation, keep: s.arrows || [] }); if (avoid.size) this.board.setArrows(this.board.arrows.filter(a => !avoid.has(a.from + a.to))); };
       if (!N || !N.marks.length) { ideas(); if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go); this.allowExplore(); return; }
-      const spoken = (s.san && !s.say ? '' : (s.san ? '' : '')) + N.spoken;
       const lead = text.slice(0, Math.max(0, text.length - T(s.say).length)); // e.g. the move's own words before the explanation
-      const full = lead + spoken, off = lead.length;
-      let fired = 0; const timers = [];
-      const show = mk => { if (this.lesson !== L) return; if (this.board.fen() !== mk.fen) this.board.setFen(mk.fen); try { this.board.play(mk.san); } catch (e) { } this.board.setArrows([{ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)' }]); const c2 = $('#lCap .mvlist'); if (c2) { c2.querySelectorAll('b').forEach((b, i) => b.classList.toggle('on', i === fired - 1)); } };
+      const full = lead + N.spoken, off = lead.length;
+      let fired = 0; const timers = [], planArrows = [];
+      const hasPlan = N.marks.some(mk => mk.plan || mk.square);
+      const show = mk => {
+        if (this.lesson !== L) return;
+        if (mk.square) { this.board.marks = { ...this.board.marks, [mk.square]: 'idea' }; this.board.render(); this.board.setArrows(planArrows); }
+        else if (mk.plan) {
+          const rects = this.board.squareRects();
+          try { this.board.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
+          this.board.animate({ from: mk.from, to: mk.to, flags: '' }, rects, false);
+          Sound.play('move');
+          planArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 13 });
+          this.board.setArrows(planArrows);
+        } else {
+          if (this.board.fen() !== mk.fen) this.board.setFen(mk.fen);
+          try { this.board.play(mk.san); } catch (e) { }
+          this.board.setArrows([{ from: mk.from, to: mk.to, color: 'rgba(230,140,30,.9)' }]);
+        }
+        const c2 = $('#lCap .mvlist'); if (c2) { let cur = fired - 1; while (cur > 0 && !N.marks[cur].label) cur--; c2.querySelectorAll('b').forEach(b => b.classList.toggle('on', +b.dataset.i === cur)); }
+      };
       const fire = ci => { while (fired < N.marks.length && N.marks[fired].at + off <= ci + 2) { fired++; show(N.marks[fired - 1]); } };
       const restore = () => { if (this.lesson !== L) return; const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); if (s.arrows) this.board.setArrows(s.arrows); };
-      if (cap) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T('On the board')}: ${N.marks.map(m => '<b>' + esc(m.label) + '</b>').join(' ')}</p>`);
+      const labels = N.marks.map((m, i) => m.label ? `<b data-i="${i}">${esc(m.label)}</b>` : '').filter(Boolean);
+      if (cap && labels.length) cap.insertAdjacentHTML('beforeend', `<p class="small mvlist">${T(hasPlan ? 'On the board (the plan)' : 'On the board')}: ${labels.join(' ')}</p>`);
       const perChar = 1000 / (2.6 * this.rate * 5.6);
-      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); ideas(); if (this.playing) setTimeout(go, s.ideas ? 900 : 0); }, 700); };
+      // after the voice: keep the final picture a moment, then back to the real position with the ideas drawn as arrows
+      const end = () => { timers.forEach(clearTimeout); fire(1e9); setTimeout(() => { restore(); ideas(); if (this.playing) setTimeout(go, hasPlan ? 1200 : 0); }, hasPlan ? 1800 : 700); };
       Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); N.marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
       this.allowExplore();
     };
