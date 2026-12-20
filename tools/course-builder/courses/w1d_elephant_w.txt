@@ -17,7 +17,7 @@ d3 {Hit e4 again and open your c1-bishop.}
 Qxd5 {Black wins back the d5-pawn.}
 Nbd2 {Add a third attacker on e4: Black has only two defenders.}
 ^3
-Nc6 {Black develops, but e4 still has two defenders against your three.}
+Nc6 {Black develops, but e4 still has two defenders against your three.} [Be7: dxe4 {Take the pawn: you are a pawn up, and the new e4-pawn hits the queen.}] [Bf5: dxe4 {Take: the new e4-pawn hits both the queen and the f5-bishop.}] [Bb4: c3 {Hit the bishop: it has to move again, and then dxe4 wins the pawn.}] [Bg4: h3 {Black pins your knight to the queen. Ask the bishop at once: the e4-pawn will still fall.}]
 dxe4 {Take the pawn: you are a pawn up.}
 ^5
 Qe6 {Your e4-pawn hits the queen, so it steps back to e6.}
@@ -32,7 +32,7 @@ e5 {Push the pawn with gain of time on the f6-knight.}
 e4 e5 Nf3 d5 exd5
 Qxd5 {Black takes back at once and gives up the gambit idea.}
 Nc3 {Develop with gain of time: the queen has to move again.}
-Qe6 {The queen steps back to e6 and protects e5.} [Qd8: Bc4 {The queen goes home. Develop the bishop towards f7: you are ahead in development.}] [Qd6: d4 {Strike at e5 at once: Black's queen stands in the way of his own pieces.}] [Qc5: d4 {Hit the queen and the e5-pawn with one move.}] [2+ Qa5: Bc4 {Develop the bishop towards f7, and castle next.}]
+Qe6 {The queen steps back to e6 and protects e5.} [Qd8: Bc4 {The queen goes home. Develop the bishop towards f7: you are ahead in development.}] [Qd6: d4 {Strike at e5 at once: Black's queen stands in the way of his own pieces. See the 4...Qd6 lesson.}] [Qc5: d4 {Hit the queen and the e5-pawn with one move. See the 4...Qc5 lesson.}] [2+ Qa5: Bc4 {Develop the bishop towards f7, and castle next.}]
 Be2 {Develop the bishop and get ready to castle. Later Re1 and a bishop move put pressure on the queen on the e-file.}
 @lineplans w: O-O, Re1 and d4: develop with gain of time against Black's queen. || b: ...Nf6, ...Bd6 and ...O-O, but the queen on e6 is in the way.
 @idea Develop with tempo | Black's queen came out early. Every move that develops a piece and hits the queen (Nc3, d4, Re1) gains time.
@@ -42,7 +42,6 @@ Be2 {Develop the bishop and get ready to castle. Later Re1 and a bishop move put
 e4 e5 Nf3 d5 exd5
 Bd6 {Black protects e5 with the bishop and keeps the gambit going.}
 d4 {Strike at e5 at once.}
-^6
 e4 {Black pushes past and hits your knight.}
 Ne5 {The knight jumps to e5, where the d4-pawn protects it.}
 Nf6 {Black develops.} [Qe7: Bb5+ {Black's queen hits your e5-knight. Check first: Black has to block, and you keep the extra pawn.}]
@@ -57,9 +56,9 @@ Nxd7 {Take the bishop: you keep the bishop pair and the extra pawn.}
 e4 e5 Nf3 d5 exd5
 Nf6 {Black develops and leaves the d5-pawn alone for now.}
 Nxe5 {Take a second pawn: the e5-pawn had no defender.}
-Qxd5 {Black wins back one pawn.}
+Qxd5 {Black wins back one pawn.} [4+ Bd6: Bb5+ {Check first: if ...c6, dxc6 breaks up Black's queenside, and you stay at least two pawns up.}]
 Qe2 {Line up the queen behind your knight against Black's king: any knight move would give check.}
-Be7 {Black blocks the e-file.}
+Be7 {Black blocks the e-file.} [Be6: Nc3 {Black blocks the e-file with the bishop. Develop with gain of time: the knight hits the queen.}] [4+ Bc5: Nc3 {Black develops and hits f2. Develop with gain of time: the knight hits the queen.}] [5+ Nc6: Nxc6+ {Take the knight with discovered check from your queen: after ...Be6 your knight escapes, and you are a piece up.}]
 Nc3 {Develop with gain of time on the queen.}
 @lineplans w: Nc3, d4 and Bf4 or Be3: develop and keep the extra pawn. || b: ...O-O, ...Nc6 and quick development for the pawn.
 @idea Discovered check | With your queen on e2 and Black's king on e8, the e5-knight can move with check. Black has to block the e-file before he can do anything else.
@@ -68,8 +67,8 @@ Nc3 {Develop with gain of time on the queen.}
 e4 e5 Nf3 d5 exd5 e4 Qe2
 f5 {Black protects the e4-pawn with another pawn.}
 d3 {Hit e4 anyway and open your c1-bishop.}
-^3
-Nf6 {Black develops.}
+^2
+Nf6 {Black develops.} [4+ Qxd5: Nc3 {Black takes back on d5. Develop with gain of time: the knight hits the queen and the e4-pawn.}]
 dxe4 {Take: after ...fxe4 the new e4-pawn is pinned to Black's king too.}
 fxe4 {Black takes back.}
 Nc3 {Attack the pinned e4-pawn a second time: it will fall.}
@@ -80,7 +79,6 @@ Nc3 {Attack the pinned e4-pawn a second time: it will fall.}
 e4 e5 Nf3 d5 exd5 e4 Qe2
 Qxd5 {Black takes back on d5, and now his queen protects e4.}
 Nc3 {Develop with gain of time on the queen.}
-^2
 Qe6 {The queen steps to e6 and keeps e4 protected.} [Qc6: Nxe4 {The queen still protects e4, but take it anyway: your knight is protected by the queen, and ...Qxe4 would lose Black's queen to Qxe4+.}]
 Nxe4 {Take the pawn: the knight is protected by your queen, and ...Qxe4 runs into Qxe4+.}
 @lineplans w: d4, Nc3 or Neg5 with gain of time on the queen, and quick development. || b: ...Be7, ...Nf6 and ...O-O.
@@ -91,7 +89,7 @@ Nxe4 {Take the pawn: the knight is protected by your queen, and ...Qxe4 runs int
 e4 e5 Nf3 d5 exd5 e4 Qe2
 Qe7 {Black unpins the e4-pawn: now ...exf3 is a threat.}
 Nd4 {Move the knight to d4, where it is safe and central.}
-Nf6 {Black develops.} [3+ Qe5: Nb5 {Black's queen hits your d4-knight. Nb5 threatens Nxc7+, forking king and rook.}]
+Nf6 {Black develops.} [4+ a6: d3 {Black keeps your knight out of b5. d3 attacks the e4-pawn again.}] [5+ g6: Nc3 {Black prepares ...Bg7. Develop and attack the e4-pawn.}] [6+ f5: Nc3 {Black protects e4 with a pawn. Develop: the knight adds pressure on e4.}] [3+ Qe5: Nb5 {Black's queen hits your d4-knight. Nb5 threatens Nxc7+, forking king and rook.}]
 Nc3 {Develop and attack the e4-pawn.}
 @lineplans w: Nc3, d3 or Qb5+, and Nf5 against the queen. || b: ...Nxd5 or ...Qe5 to win back the pawn.
 @idea Watch the e4-pawn | When Black unpins the e4-pawn, it threatens your f3-knight. Move the knight first, then win the pawn.
@@ -127,3 +125,94 @@ O-O {Black castles.}
 Nc3 {Develop the knight; Bg5 or Bf4 come next.}
 @lineplans w: Bg5 or Bf4, O-O-O and h3. || b: ...Re8, ...Bb4 and ...Bg4 against your queen and king.
 @idea Two pawns up | You are two pawns up. Finish your development and trade pieces when you can.
+
+@line [elephant-qxd5-e4] Elephant Gambit: 3...Qxd5 4.Nc3 Qe6 5.Be2 e4
+e4 e5 Nf3 d5 exd5 Qxd5 Nc3 Qe6 Be2
+e4 {Black pushes the pawn and hits your knight.} [2+ Nc6: d4 {Black develops. Strike at e5: Black's queen and knight are in the way of his other pieces.}] [7+ Bd6: d4 {Black protects e5 with the bishop. Strike at e5 anyway.}] [7+ Bb4: O-O {Black pins your knight. Castle: the pin is harmless, and Re1 comes next against the queen.}]
+Ng5 {Hit the queen and the e4-pawn: the queen has to move, and the pawn falls.}
+@lineplans w: Ngxe4, d4 and O-O: you are a pawn up and ahead in development. || b: ...Nf6, ...Bd6 and quick development.
+@idea Hit the queen | Black's queen came out early. Every move that hits it gives you time: Nc3, Ng5 and later Re1.
+
+@line [elephant-qc5] Elephant Gambit: 3...Qxd5 4.Nc3 Qc5
+e4 e5 Nf3 d5 exd5 Qxd5 Nc3
+Qc5 {The queen steps to c5.}
+d4 {Hit the queen and the e5-pawn with one move.}
+exd4 {Black takes.}
+Nxd4 {Take back with the knight: your pieces come out fast, and Black's queen will be chased again.}
+@lineplans w: Be3, Qe2+ and O-O-O: develop with gain of time. || b: ...Nf6, ...Be7 and ...O-O.
+@idea An early queen | Black's queen on c5 is a target. Be3 and Nb5 or Nd5 can hit it again.
+
+@line [elephant-qd6] Elephant Gambit: 3...Qxd5 4.Nc3 Qd6
+e4 e5 Nf3 d5 exd5 Qxd5 Nc3
+Qd6 {The queen steps back to d6, where it blocks Black's bishop.}
+d4 {Strike at e5 at once.}
+exd4 {Black takes.}
+Nxd4 {Take back with the knight; Nb5 can hit the queen next.}
+@lineplans w: Nb5, Be3 and Qe2: develop with gain of time. || b: ...Nf6, ...Be7 and ...O-O.
+@idea An early queen | The queen on d6 blocks the f8-bishop and can be hit by Nb5. Develop with gain of time.
+
+@line [elephant-qa5] Elephant Gambit: 3...Qxd5 4.Nc3 Qa5
+@level 7
+e4 e5 Nf3 d5 exd5 Qxd5 Nc3
+Qa5 {The queen steps to a5, out of reach of your pieces for now.}
+Bc4 {Develop the bishop towards f7.}
+Nc6 {Black develops.}
+O-O {Castle: you are ahead in development, and d4 or Re1 comes next.}
+@lineplans w: d3 or Re1, Bd2 and Nd5 with gain of time on the queen. || b: ...Nf6, ...Be7 and ...O-O.
+@idea The queen on a5 | Black's queen on a5 can be hit by Bd2 or Nd5. Keep developing with threats.
+
+@line [elephant-qe7-bg4] Elephant Gambit: 4...Qe7 5.Nd4 Nf6 6.Nc3 Bg4
+@level 3
+e4 e5 Nf3 d5 exd5 e4 Qe2 Qe7 Nd4 Nf6 Nc3
+Bg4 {Black develops with gain of time on your queen.} [4+ Qe5: Nf3 {Black's queen hits the d4-knight. Hit the queen back: if ...exf3, Qxe5+ wins Black's queen, because the e-pawn was shielding it.}] [4+ Nbd7: Nf5 {Black develops. The knight hits the queen.}] [4+ c5: Ndb5 {Black hits the knight. Nb5 threatens Nc7+, forking king and rook.}] [4+ c6: dxc6 {Take: Black's queenside opens while his king is in the centre.}] [6+ a6: h3 {Black keeps your knight out of b5. h3 keeps ...Bg4 out.}] [7+ Qc5: Nxe4 {Black's queen hits the d4-knight. Take the e4-pawn with gain of time: the new knight hits the queen.}]
+Qb5+ {Check: the queen also eyes b7, and after ...c6 dxc6 Black's queenside falls apart.}
+@lineplans w: Qxb7 or dxc6, then d3 and Be2. || b: ...Bd7 or ...c6, giving pawns for development.
+@idea Checks first | With Black's king on e8, Qb5+ comes with gain of time. Look for checks that also hit a loose piece or pawn.
+
+@line [elephant-be7-c6] Elephant Gambit: 4...Be7 5.Qxe4 Nf6 6.Qa4+ c6
+@level 3
+e4 e5 Nf3 d5 exd5 e4 Qe2 Be7 Qxe4 Nf6 Qa4+
+c6 {Black blocks the check with a pawn and offers it.} [Bd7: Qb3 {Black blocks with the bishop. Step back to b3, where the queen hits b7.}] [Nbd7: c4 {Black blocks with the knight. Protect your d5-pawn with c4.}] [4+ Kf8: c4 {Black gives up castling. Protect your d5-pawn with c4.}]
+dxc6 {Take: you stay two pawns up.}
+^5
+Nxc6 {Black takes back and develops the knight.}
+c3 {Prepare d4: your centre grows, and you stay two pawns up.}
+@lineplans w: d4, Be2 and O-O. || b: ...O-O, ...Re8 and quick development.
+@idea Two pawns up | Develop, castle and trade pieces: two extra pawns win the endgame.
+
+@line [elephant-bc5b] Elephant Gambit: 5...Bc5 6.dxe4 O-O
+@level 4
+e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3
+Bc5 {Black develops the bishop towards f2.}
+dxe4 {Take on e4: you are two pawns up.}
+O-O {Black castles.}
+Nc3 {Develop the knight; Bg5 or Be3 come next.}
+@lineplans w: Be3 to trade the c5-bishop, O-O-O and h3. || b: ...Re8, ...Bg4 and pressure on the e-file.
+@idea Two pawns up | Develop, castle and trade the c5-bishop with Be3. Two extra pawns win the endgame.
+
+@line [elephant-bb4-bc5] Elephant Gambit: 5...Bb4+ 6.c3 O-O 7.dxe4 Bc5
+@level 5
+e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Bb4+ c3 O-O dxe4
+Bc5 {The bishop steps back to c5, towards f2.} [Bd6: Bg5 {The bishop steps back to d6. Pin the f6-knight.}] [Re8: cxb4 {Black brings the rook to the e-file, but his bishop is still attacked: take it.}] [Nxe4: cxb4 {Black grabs the e4-pawn, but his bishop is still attacked: take it.}]
+Bg5 {Pin the f6-knight; Nbd2 and O-O-O come next.}
+^6
+Re8 {Black brings the rook to the e-file.} [h6: Bxf6 {Take the knight: Black's kingside pawns or queen have to take back.}] [Bg4: h3 {Ask the bishop at once.}] [Nbd7: Nbd2 {Black develops. Protect e4 a second time; the pin stays.}]
+Nbd2 {Protect e4 a second time and get ready to castle long.}
+@lineplans w: O-O-O, h3 and Nb3 against the c5-bishop. || b: ...Bg4, ...Nbd7 and pressure on the e-file.
+@idea Two pawns up | Pin, develop and castle long. Two extra pawns win the endgame.
+
+@line [elephant-be7c-re8] Elephant Gambit: 5...Be7 6.dxe4 O-O 7.Nc3 Re8
+@level 5
+e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Be7 dxe4 O-O Nc3
+Re8 {Black brings the rook to the e-file.} [Bb4: Bg5 {Black pins your knight. Pin his f6-knight in return; O-O-O comes next.}] [c6: dxc6 {Take: if ...Nxc6 you are still two pawns up.}] [Bg4: h3 {Ask the bishop at once.}]
+a3 {Take b4 away from Black's bishop: ...Bb4 would pin your c3-knight.}
+@lineplans w: Bg5, O-O-O and h3. || b: ...Bd6, ...Bg4 and pressure on the e-file.
+@idea Two pawns up | Take away Black's active squares, develop and castle. Two extra pawns win the endgame.
+
+@line [elephant-f5-bb4] Elephant Gambit: 4...f5, 7...Bb4
+@level 5
+e4 e5 Nf3 d5 exd5 e4 Qe2 f5 d3 Nf6 dxe4 fxe4 Nc3
+Bb4 {Black pins your knight, the attacker of e4.} [Bd6: Nxe4 {Take the e4-pawn: you are two pawns up.}] [Bf5: Nd4 {The bishop protects e4. Hit it: it is one of the two defenders of the e4-pawn.}]
+Qb5+ {Check: the queen also hits the b4-bishop.}
+@lineplans w: Qxb4, Bg5 and O-O-O. || b: ...c6 or ...Nc6 to block, then ...O-O.
+@idea Double attack | A check that also hits a loose piece wins it. Look for such checks whenever Black's king is on e8.

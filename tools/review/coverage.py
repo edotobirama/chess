@@ -85,15 +85,19 @@ def run(cid, levels, root=None, quiet=False):
                 return (tot, b) if tot else None
             return masters_node(list(path))
         def pooled(path):
-            # too few games at this level: judge the position on the games of every level together (all bands and masters)
-            nd = bandtree.walk(t, list(path[len(R):]))
-            tot = sum(nd['n'][1:7]) if nd else 0
-            b = {m: sum(k['n'][1:7]) for m, k in nd['k'].items()} if nd else {}
-            ms = masters_node(list(path))
-            if ms:
-                tot += ms[0]
-                for m, v in ms[1].items(): b[m] = b.get(m, 0) + v
-            return (tot, b) if tot else None
+            # too few games at this level: widen to the neighbouring levels, one step at a time, until there are enough
+            # (depth 6 and 7 include the masters), so the judgement stays as close to the player's level as the data allows
+            nd = bandtree.walk(t, list(path[len(R):])); ms = masters_node(list(path)); best = None
+            for w in range(1, 6):
+                bands = [k for k in range(n - w, n + w + 1) if 1 <= k <= 6]
+                tot = sum(nd['n'][k] for k in bands) if nd else 0
+                b = {m: sum(kk['n'][k] for k in bands) for m, kk in nd['k'].items()} if nd else {}
+                if ms and n + w >= 6:
+                    tot += ms[0]
+                    for m, v in ms[1].items(): b[m] = b.get(m, 0) + v
+                best = (tot, b) if tot else best
+                if tot >= MIN_GAMES[n]: return best
+            return best
         st0 = stats(R)
         if not st0: print('no data'); continue
         N0 = st0[0]; gaps = []; seen = set()

@@ -24,8 +24,22 @@ def stats(path, n):
             if ms:
                 tot += ms[0]
                 for m, v in ms[1].items(): bs[m] = bs.get(m, 0) + v
-        return (tot, bs) if tot else None
-    return coverage.masters_node(list(path))
+        if tot >= coverage.MIN_GAMES[n]: return (tot, bs)
+    elif True:
+        ms = coverage.masters_node(list(path))
+        if ms and ms[0] >= coverage.MIN_GAMES[n]: return ms
+    # too few games at this level: widen to the neighbouring levels, as coverage.py does
+    nd = bandtree.walk(t, list(path[len(root):])); ms = coverage.masters_node(list(path)); best = None
+    for w in range(1, 6):
+        bands = [k for k in range(n - w, n + w + 1) if 1 <= k <= 6]
+        tot = sum(nd['n'][k] for k in bands) if nd else 0
+        bs = {m: sum(kk['n'][k] for k in bands) for m, kk in nd['k'].items()} if nd else {}
+        if ms and n + w >= 6:
+            tot += ms[0]
+            for m, v in ms[1].items(): bs[m] = bs.get(m, 0) + v
+        best = (tot, bs) if tot else best
+        if tot >= coverage.MIN_GAMES[n]: return best
+    return best
 def board(path):
     bd = chess.Board()
     for m in path: bd.push_san(m)
