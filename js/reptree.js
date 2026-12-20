@@ -72,6 +72,14 @@ const RepTree = {
           ...LESSON_DEPTHS.map(d => h('option', { value: d.n, selected: d.n === this.depth() }, Depth.label(d.n)))))),
       h('div', { class: 'train' },
         h('div', { class: 'boardcol' }, h('div', { id: 'rtBoard' }),
+          this.mode === 'revise' ? h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
+            // in revision the buttons under the board run the revision, so on a phone they are right under your thumb
+            h('button', { class: 'btn', 'aria-label': T('Previous branch'), onclick: () => this.rvBranch(-1) }, '⏪'),
+            h('button', { class: 'btn', 'aria-label': T('Back'), onclick: () => this.rvStep(-1) }, '◀'),
+            h('button', { class: 'btn primary', id: 'rvPlay2', onclick: () => this.rvToggle() }, '▶ ' + T('Play')),
+            h('button', { class: 'btn', 'aria-label': T('Forward'), onclick: () => this.rvStep(1) }, '▶'),
+            h('button', { class: 'btn', 'aria-label': T('Next branch'), onclick: () => this.rvBranch(1) }, '⏩'),
+            h('button', { class: 'btn', onclick: () => this.board.flip() }, '⇅')) :
           h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
             h('button', { class: 'btn', 'aria-label': T('Start'), onclick: () => this.go(T0.root) }, '⏮'),
             h('button', { class: 'btn', 'aria-label': T('Back'), onclick: () => this.cur.parent && this.go(this.cur.parent) }, '◀'),
@@ -221,8 +229,8 @@ const RepTree = {
     this.rvShow(R.i + 1, true);
     R.t = setTimeout(() => this.rvTick(), this.rvDelay());
   },
-  rvToggle() { const R = this.rv; if (!R) return; if (R.playing) return this.rvStop(); if (R.i >= R.F.length - 1) this.rvShow(-1); R.playing = true; const b = $('#rvPlay'); if (b) b.textContent = '⏸ ' + T('Pause'); clearTimeout(R.t); R.t = setTimeout(() => this.rvTick(), 250); },
-  rvStop() { const R = this.rv; if (!R) return; R.playing = false; clearTimeout(R.t); const b = $('#rvPlay'); if (b) b.textContent = '▶ ' + T('Play'); },
+  rvToggle() { const R = this.rv; if (!R) return; if (R.playing) return this.rvStop(); if (R.i >= R.F.length - 1) this.rvShow(-1); R.playing = true; ['#rvPlay', '#rvPlay2'].forEach(id => { const b = $(id); if (b) b.textContent = '⏸ ' + T('Pause'); }); clearTimeout(R.t); R.t = setTimeout(() => this.rvTick(), 250); },
+  rvStop() { const R = this.rv; if (!R) return; R.playing = false; clearTimeout(R.t); ['#rvPlay', '#rvPlay2'].forEach(id => { const b = $(id); if (b) b.textContent = '▶ ' + T('Play'); }); },
   rvStep(d) { const R = this.rv; if (!R) return; this.rvStop(); this.rvShow(R.i + d, d > 0); },
   rvBranch(d) {
     const R = this.rv; if (!R) return; this.rvStop();
