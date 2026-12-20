@@ -348,6 +348,17 @@ const LessonMoves = {
       }
       if (skipIt) { if (hidden) { out += text.slice(last, m.index - 1); last = re.lastIndex + 1; } skipped++; lastPrevented = false; if (!chain) { try { const c = new Chess(opts.skip.fen); c.move(opts.skip.san); chain = c.fen(); lastFrom = opts.skip.fen; lastColor = opts.skip.fen.split(' ')[1]; } catch (e) { } } if (!/^[a-h][1-8]$/.test(tok)) { out += text.slice(last, m.index) + sanWords(tok); last = re.lastIndex; } lastEnd = re.lastIndex; black = null; numbered = false; continue; }
       const say = () => { if (!hidden && !/^[a-h][1-8]$/.test(tok)) { out += text.slice(last, m.index) + sanWords(tok); last = re.lastIndex; } }; // read a move as words even when it cannot be shown
+      // a square the words talk about ("points at f7", "controls d5", "the e5-pawn"): ring it, and when the piece that just moved aims at it, draw that line too
+      const ring = (sq) => {
+        out += text.slice(last, m.index); const at = out.length; out += text.slice(m.index, re.lastIndex); last = re.lastIndex;
+        if (marks.some(x => x.square === sq)) return;
+        const mk = { at, square: sq };
+        const clause0 = text.slice(Math.max(0, text.lastIndexOf('. ', m.index) + 1, text.lastIndexOf('; ', m.index) + 1), m.index);
+        if (/\b(points?|pointing|aims?|aiming|eyes|eyeing|hits?|hitting|attacks?|attacking|targets?|targeting|pressures?|pressing|bites?|biting|x-rays?|looks?|watch(?:es)?)\b(?:\s+(?:at|on|against|towards?|the|its|your|black's|white's|weak|pawn|square|point))*\s*$/i.test(clause0) && opts.skip && bases[0]) {
+          try { const mv0 = new Chess(opts.skip.fen).move(opts.skip.san); const c0 = new Chess(bases[0]); if (mv0 && c0.attackers(sq, mv0.color).includes(mv0.to)) mk.from = mv0.to; } catch (e) { }
+        }
+        marks.push(mk);
+      };
       if (hidden && tok.startsWith('O-O') && ((opts.skip && /^O-O/.test(opts.skip.san)) || marks.some(x => x.san && x.san.startsWith(tok)))) { lastEnd = re.lastIndex; continue; } // "Castle." said about the castling just played
       if (hidden && opts.skip) { // "the g1-knight goes to f2 via h3" said right after Ng1-h3: the knight stands on h3 now
         const fm = /^([KQRBN])([a-h][1-8])-/.exec(tok); if (fm) { try { const mv0 = new Chess(opts.skip.fen).move(opts.skip.san); if (mv0 && mv0.from === fm[2]) tok = fm[1] + mv0.to + tok.slice(3); } catch (e) { } } }
@@ -359,9 +370,12 @@ const LessonMoves = {
       const before = text.slice(Math.max(0, m.index - 16), m.index).toLowerCase(), after = text.slice(re.lastIndex, re.lastIndex + 14);
       // a square named as a square: ring it
       if (opts.plans !== false && /^(-|\s)(square|hole|outpost|point)/.test(after) && /^[a-h][1-8]$/.test(tok.slice(0, 2))) {
-        out += text.slice(last, m.index); marks.push({ at: out.length, square: tok.slice(0, 2) }); out += text.slice(m.index, re.lastIndex); last = re.lastIndex; black = null; numbered = false; continue;
+        ring(tok.slice(0, 2)); black = null; numbered = false; continue;
       }
-      if (/^-(pawn|file|rank|knight|bishop|rook|queen|king|diagonal)/.test(after)) { black = null; numbered = false; continue; }
+      if (/^-(pawn|file|rank|knight|bishop|rook|queen|king|diagonal)/.test(after)) {
+        const pm = /^-(pawn|knight|bishop|rook|queen|king)/.exec(after), sq = tok.slice(0, 2);
+        if (pm && opts.plans !== false && /^[a-h][1-8]$/.test(sq) && bases[0]) { const pc = new Chess(bases[0]).get(sq); if (pc && pc.type === { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' }[pm[1]]) ring(sq); }
+        black = null; numbered = false; continue; }
       // a lone square is a pawn move only when the words say so ("prepare d4", "the e4 break"), or right after another move ("...Nc5 and a4")
       const moveWords = /(prepar\w*|play\w*|push\w*|break|meet\w*|threat\w*|wants?|aim[s]? for|go for|plans?:?|with|then|answer\w*|after|by|comes?|follow\w* by|continue\w*|start\w*|begin\w*|need\w*|try|tries|consider)\s*$/.test(before) || /^\s*(break|push|advance|thrust|lever|comes|next|first|later|at once|immediately|follows)/.test(after) || (m.index - lastEnd <= 7 && /(and|or|then|,)\s*$/.test(before));
       // a lone square: a pawn move, unless the words make it a square ("controls d5", "the squares d4 and e4", "on e5", "d5 is weak")
@@ -372,7 +386,7 @@ const LessonMoves = {
         const sqList = /(\band|\bor|,)\s*$/.test(before) && m.index - lastSq <= 9;
         const sqSentence = /\bsquares?\b/.test(sent) && !moveWords;
         const breakAfter = /^\s*(break|push|advance|thrust|lever)/.test(text.slice(re.lastIndex, re.lastIndex + 12));
-        if (!breakAfter && (sqWord || (sqAfter && !/\b(then|play\w*)\s*$/.test(before)) || sqList || sqSentence)) { lastSq = re.lastIndex; black = null; continue; }
+        if (!breakAfter && (sqWord || (sqAfter && !/\b(then|play\w*)\s*$/.test(before)) || sqList || sqSentence)) { lastSq = re.lastIndex; black = null; if (opts.plans !== false) ring(tok.slice(0, 2)); continue; }
         if (bases[0]) { const q0 = new Chess(bases[0]).get(tok); if (q0 && q0.type === 'p' && q0.color === (black === true ? 'b' : 'w')) { black = null; continue; } } // the pawn is there already ("With h3 played, g4 ...")
         // a square in a sentence about a piece ("the knight's journey: d2, then f1, then g3", "the bishop can go to f5 or g4"): that piece goes there
         if (opts.plans !== false && !/(push\w*|break|play\w*|prepar\w*|advanc\w*|with|by|after|before|stops?|prevents?|against|avoids?|not|without|allows?|allowing)\s*$/.test(before) && !breakAfter) {
@@ -605,6 +619,9 @@ const LessonMoves = {
       lastColor = pcol; chain = null;
     }
     out += text.slice(last);
+    // a ring on a square that a move of this text already lands on or leaves is noise: the move shows it
+    const moveSq = new Set(marks.filter(x => !x.square && !x.threat).flatMap(x => [x.from, x.to]));
+    for (let k = marks.length - 1; k >= 0; k--) if (marks[k].square && moveSq.has(marks[k].square) && !marks[k].from) marks.splice(k, 1);
     return { spoken: out, marks, skipped };
   }
 };
@@ -842,14 +859,21 @@ const Lessons = {
     for (const mk of N0.marks.filter(x => !x.threat)) { if (mk.square || mk.branch) cut = false; if (cut) continue; if (!mk.square && mk.prose && o.avoid && o.avoid.has(mk.from + mk.to)) { cut = true; continue; } marks.push(mk); }
     if (!marks.length) return false;
     const full = lead + N0.spoken, off = lead.length;
-    const hasPlan = marks.some(mk => mk.plan);
-    const IB = this.ideaOn(hasPlan ? T('The plan') : T('The line'), bases[0]) || this.board;
-    let fired = 0; const timers = [], ideaArrows = [];
+    const hasPlan = marks.some(mk => mk.plan), hasMoves = marks.some(mk => !mk.square);
+    // squares named before any move are about the real position: they are ringed on the main board, and the second board opens only for moves
+    if (!hasMoves) { this.ideaOff(); BoardIdeas.show(this.board, say, { me: L.orientation, keep: this.board.arrows || [], linesOnly: true }); if (o.avoid && o.avoid.size) this.board.setArrows(this.board.arrows.filter(a => !o.avoid.has(a.from + a.to))); }
+    const IB = hasMoves ? (this.ideaOn(hasPlan ? T('The plan') : T('The line'), bases[0]) || this.board) : this.board;
+    let fired = 0, movesShown = false; const timers = [], ideaArrows = [], mainArrows = [...(this.board.arrows || [])];
     const show = mk => {
       if (this.lesson !== L) return;
       if (mk.branch) { ideaArrows.length = 0; IB.marks = {}; } // a new line ("after ...") starts again from the lesson position
-      if (mk.square) { IB.marks = { ...IB.marks, [mk.square]: 'idea' }; IB.render(); IB.setArrows(ideaArrows); }
-      else if (mk.plan) {
+      if (mk.square) {
+        const B = movesShown ? IB : this.board, arr = B === this.board ? mainArrows : ideaArrows;
+        B.marks = { ...B.marks, [mk.square]: 'idea' };
+        if (mk.from && !(o.avoid && o.avoid.has(mk.from + mk.square))) arr.push({ from: mk.from, to: mk.square, color: 'rgba(80,140,230,.8)', width: 9 });
+        B.render(); B.setArrows(arr);
+      } else if (mk.plan) {
+        movesShown = true;
         if (IB.fen().split(' ')[0] !== mk.fen.split(' ')[0]) IB.setFen(mk.fen);
         const rects = IB.squareRects();
         try { IB.setFen(mk.after, { from: mk.from, to: mk.to }); } catch (e) { return; }
@@ -858,6 +882,7 @@ const Lessons = {
         ideaArrows.push({ from: mk.from, to: mk.to, color: mk.color === L.orientation ? 'rgba(46,160,67,.8)' : 'rgba(225,110,40,.85)', dash: true, width: 11 });
         IB.setArrows(ideaArrows);
       } else {
+        movesShown = true;
         if (IB.fen().split(' ')[0] !== mk.fen.split(' ')[0] || IB.fen().split(' ')[1] !== mk.fen.split(' ')[1]) IB.setFen(mk.fen);
         try { IB.play(mk.san); } catch (e) { }
         IB.setArrows(ideaArrows); // played moves are shown by the move itself (and its highlight), not by an arrow
