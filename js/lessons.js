@@ -123,7 +123,7 @@ const LessonLib = {
           // the question plays the other move at once (no arrow-only step)
           steps.push({ fen: before, san: v[0][0], say: v[0][1] ? T(v[0][1]) : `${T('What if')} ${sanWords(v[0][0])}?`, noLead: true, detour: true });
           v.forEach(([s2, c2], k) => { if (k) steps.push(c2 ? { san: s2, say: T(c2), detour: true } : { san: s2, words: true, detour: true }); });
-          steps.push({ fen: before, say: T('Main line.'), detour: true });
+          steps.push({ fen: before, say: T('Coming back.'), detour: true });
         }
       }
       steps.push(c ? { san, say: T(c) } : { san, words: true, auto: turn === hero }); turn = turn === 'w' ? 'b' : 'w';
@@ -177,7 +177,7 @@ const LessonLib = {
         const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(wn[0]); } catch (e) { continue; }
         steps.push({ fen: before, san: wn[0], say: `${T('Why not')} ${sanWords(wn[0])}? ${wn[1]}`, noLead: true, detour: true });
         (wn[2] || []).slice(0, 3).forEach(s => steps.push({ san: s, words: true, detour: true }));
-        steps.push({ fen: fenAt(i + 1), say: T('Main line.'), detour: true });
+        steps.push({ fen: fenAt(i + 1), say: T('Coming back.'), detour: true });
       }
       // the opponent's other options here: fewer for beginners, the engine's extra ones only for strong players
       if (!mine && i >= 1) {
@@ -189,7 +189,7 @@ const LessonLib = {
           try { if (ch.move(a.reply)) quiz.push({ before, alt: a.alt, reply: a.reply, why: a.why }); } catch (e) { }
           steps.push({ fen: before, san: a.alt, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${a.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(a.alt)} ${T('instead')}?`, noLead: true, detour: true });
           steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true, ideas: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
-          steps.push({ fen: fenAt(i + 1), say: T('Main line.'), detour: true });
+          steps.push({ fen: fenAt(i + 1), say: T('Coming back.'), detour: true });
         });
       }
     });
