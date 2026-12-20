@@ -9,8 +9,11 @@ const RepTree = {
     if (scope.course) { const c = Openings.courseById(scope.course); return c ? c.lines.map(l => Openings.shape(c, l)) : []; }
     return Openings.all().filter(l => l.side === scope.side);
   },
+  // the tree holds what the lessons teach at your depth: deeper lines and side lines come with a deeper level
+  depth() { return this.lv || Depth.get(); },
   build(scope) {
-    const lines = this.sourceLines(scope);
+    const n = this.depth();
+    const lines = this.sourceLines(scope).filter(l => l.custom || !l.level || l.level <= n);
     const side = scope.course ? (Openings.courseById(scope.course) || {}).side : scope.side;
     const root = { san: null, fen: new Chess().fen(), kids: [], ply: 0, lines: new Set(), parent: null };
     const child = (node, san, extra) => {
@@ -23,21 +26,24 @@ const RepTree = {
       return k;
     };
     for (const l of lines) {
-      let n = root; root.lines.add(l.id);
-      l.moves.forEach((san, i) => {
-        const nx = child(n, san, { kind: 'main' }); if (!nx) return;
-        nx.why = nx.why || (l.why || [])[i] || ''; nx.lines.add(l.id);
+      const c = l.custom ? null : Openings.courseById(l.course);
+      const L = c ? LessonLib.lineAt(c, l, n) : { moves: l.moves, why: i => (l.why || [])[i] || '', alts: {} };
+      let nd = root; root.lines.add(l.id);
+      L.moves.forEach((san, i) => {
+        const nx = child(nd, san, { kind: 'main' }); if (!nx) return;
+        nx.why = nx.why || L.why(i) || ''; nx.lines.add(l.id);
         if (!nx.lineName) { nx.lineName = l.name; nx.course = l.chapter; }
         // the opponent's other options here, with your answer
-        for (const a of ((l.alts || {})[i] || [])) {
-          const an = child(n, a[0], { kind: 'alt' }); if (!an) continue;
-          an.lines.add(l.id);
-          const rn = child(an, a[1], { kind: 'alt' }); if (rn) { rn.why = rn.why || a[2] || ''; rn.lines.add(l.id); rn.ev = a[3]; }
+        for (const a of (L.alts[i] || [])) {
+          const an = child(nd, a.alt, { kind: 'alt' }); if (!an) continue;
+          an.lines.add(l.id); an.altOf = an.altOf || l.name;
+          const rn = child(an, a.reply, { kind: 'alt' }); if (rn) { rn.why = rn.why || a.why || ''; rn.lines.add(l.id); rn.ev = a.ev; }
         }
-        n = nx;
+        nd = nx;
       });
-      n.endOf = (n.endOf || []).concat(l.name);
-      n.plans = l.plans || n.plans;
+      const n2 = nd;
+      n2.endOf = (n2.endOf || []).concat(l.name);
+      n2.plans = l.plans || n2.plans;
     }
     // main moves first, then authored sidelines
     const sort = n => { n.kids.sort((a, b) => (a.kind === 'main' ? 0 : 1) - (b.kind === 'main' ? 0 : 1) || a.ord - b.ord); n.kids.forEach(sort); };
@@ -59,7 +65,11 @@ const RepTree = {
       h('button', { class: 'btn', onclick: () => { Openings.view = this.scope.course ? 'course' : 'list'; if (this.scope.course) Openings.course = this.scope.course; App.go('openings'); } }, '← ' + T('back')),
       h('div', { class: 'seg', style: 'margin:0' },
         h('button', { class: this.mode === 'browse' ? 'on' : '', onclick: () => { this.mode = 'browse'; this.rec = null; App.go('openings'); } }, '🌳 ' + T('Browse the tree')),
-        h('button', { class: this.mode === 'recall' ? 'on' : '', onclick: () => { if (!Premium.gate('recall')) return; this.mode = 'recall'; this.rec = null; App.go('openings'); } }, '🧠 ' + T('Recall every branch') + Premium.lock('recall')))),
+        h('button', { class: this.mode === 'revise' ? 'on' : '', title: T('Every variation played through in order, one branch after another'), onclick: () => { this.mode = 'revise'; this.rec = null; this.rv = null; App.go('openings'); } }, '⚡ ' + T('Revise all lines')),
+        h('button', { class: this.mode === 'recall' ? 'on' : '', onclick: () => { if (!Premium.gate('recall')) return; this.mode = 'recall'; this.rec = null; App.go('openings'); } }, '🧠 ' + T('Recall every branch') + Premium.lock('recall'))),
+      h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' }, T('Depth'),
+        h('select', { 'aria-label': T('Lesson depth'), onchange: e => { this.lv = +e.target.value; this.rv = null; this.rec = null; App.go('openings'); } },
+          ...LESSON_DEPTHS.map(d => h('option', { value: d.n, selected: d.n === this.depth() }, Depth.label(d.n)))))),
       h('div', { class: 'train' },
         h('div', { class: 'boardcol' }, h('div', { id: 'rtBoard' }),
           h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
@@ -74,11 +84,14 @@ const RepTree = {
             h('div', { class: 'small muted' }, `${T0.side === 'w' ? T('You play White') : T('You play Black')} · ${T0.lines.length} ${T('lines')} · ${leaves} ${T('branches')}`),
             h('h2', {}, this.title(this.scope)),
             h('div', { id: 'rtInfo' })),
-          this.mode === 'recall' ? h('div', { class: 'card', id: 'rtRecall' }) : h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h3', {}, T('The tree')), h('span', { class: 'small muted' }, T('tap a move'))), h('div', { class: 'rtree mono', id: 'rtTree' })))));
-    this.board = new Board($('#rtBoard'), { orientation: T0.side, movable: this.mode === 'recall' ? T0.side : 'turn', onUserMove: mv => this.userMove(mv) });
-    if (this.mode === 'recall') this.startRecall(); else { this.drawTree(); this.go(this.cur); }
+          this.mode === 'recall' ? h('div', { class: 'card', id: 'rtRecall' }) : this.mode === 'revise' ? h('div', { class: 'card', id: 'rtRevise' }) : '',
+          this.mode !== 'recall' ? h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h3', {}, T('The tree')), h('span', { class: 'small muted' }, T('tap a move'))), h('div', { class: 'rtree mono', id: 'rtTree' })) : '')));
+    this.board = new Board($('#rtBoard'), { orientation: T0.side, movable: this.mode === 'recall' ? T0.side : this.mode === 'revise' ? 'none' : 'turn', onUserMove: mv => this.userMove(mv) });
+    if (this.mode === 'recall') this.startRecall(); else if (this.mode === 'revise') { this.drawTree(); this.startRevise(); } else { this.drawTree(); this.go(this.cur); }
     this._keys && document.removeEventListener('keydown', this._keys);
-    this._keys = e => { if (App.page !== 'openings' || Openings.view !== 'tree' || this.mode !== 'browse' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'ArrowLeft' && this.cur.parent) this.go(this.cur.parent); if (e.key === 'ArrowRight' && this.cur.kids[0]) this.go(this.cur.kids[0]); if (e.key === 'ArrowDown') { const p = this.cur.parent; if (p) { const i = p.kids.indexOf(this.cur); if (p.kids[i + 1]) this.go(p.kids[i + 1]); } } if (e.key === 'ArrowUp') { const p = this.cur.parent; if (p) { const i = p.kids.indexOf(this.cur); if (i > 0) this.go(p.kids[i - 1]); } } };
+    this._keys = e => { if (App.page !== 'openings' || Openings.view !== 'tree' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if (this.mode === 'revise') { const k = { ArrowRight: () => this.rvStep(1), ArrowLeft: () => this.rvStep(-1), ArrowDown: () => this.rvBranch(1), ArrowUp: () => this.rvBranch(-1), ' ': () => this.rvToggle() }[e.key]; if (k) { e.preventDefault(); k(); } return; }
+      if (this.mode !== 'browse') return; if (e.key === 'ArrowLeft' && this.cur.parent) this.go(this.cur.parent); if (e.key === 'ArrowRight' && this.cur.kids[0]) this.go(this.cur.kids[0]); if (e.key === 'ArrowDown') { const p = this.cur.parent; if (p) { const i = p.kids.indexOf(this.cur); if (p.kids[i + 1]) this.go(p.kids[i + 1]); } } if (e.key === 'ArrowUp') { const p = this.cur.parent; if (p) { const i = p.kids.indexOf(this.cur); if (i > 0) this.go(p.kids[i - 1]); } } };
     document.addEventListener('keydown', this._keys);
   },
   find(sans) { let n = this.tree.root; for (const s of sans) { n = n.kids.find(k => k.san === s); if (!n) return null; } return n; },
@@ -113,6 +126,7 @@ const RepTree = {
     for (const k of this.tree.root.kids) { const vr = h('div', { class: 'rtvar top' }); el.append(vr); line(k, vr); }
   },
   go(n) {
+    if (this.mode === 'revise' && this.rv) { this.rvStop(); const j = this.rv.F.findIndex(f => f.node === n); if (j >= 0 || !n.san) this.rvShow(n.san ? j : -1); return; }
     this.cur = n; const T0 = this.tree;
     this.board.setFen(n.fen, n.san ? { from: n.from, to: n.to } : null);
     this.board.setArrows(n.kids.map((k, i) => ({ from: k.from, to: k.to, color: i === 0 ? 'rgba(46,160,67,.85)' : k.kind === 'alt' ? 'rgba(230,140,30,.85)' : 'rgba(80,140,220,.85)' })));
@@ -134,6 +148,87 @@ const RepTree = {
       info.append(h('p', { class: 'small good' }, '■ ' + T('End of the line') + (n.endOf ? ': ' + n.endOf.join(' / ') : '')));
       if (n.plans && (n.plans.w || n.plans.b)) info.append(h('p', { class: 'small' }, h('b', {}, T('Plans') + ': '), T0.side === 'w' ? n.plans.w || '' : n.plans.b || ''));
     }
+  },
+  /* ---------- revise: every variation played through depth-first, automatically or step by step ---------- */
+  rvFrames() {
+    const F = [];
+    const walk = n => n.kids.forEach((k, i) => { if (i > 0) F.push({ back: n, next: k }); F.push({ node: k }); walk(k); });
+    walk(this.tree.root);
+    let b = 1; F.forEach(f => { if (f.back) b++; f.branch = b; });
+    return { F, branches: b };
+  },
+  startRevise() {
+    const { F, branches } = this.rvFrames();
+    const old = this.rv; const speed = (old && old.speed) || +(Store.data.settings.reviseSpeed || 1200);
+    this.rv = { F, branches, i: -1, playing: false, speed, notes: old ? old.notes : Store.data.settings.reviseNotes !== false };
+    this.rvPanel(); this.rvShow(-1);
+  },
+  rvPanel() {
+    const R = this.rv, box = $('#rtRevise'); if (!box) return;
+    box.innerHTML = '';
+    box.append(h('h3', {}, '⚡ ' + T('Revise all lines')),
+      h('p', { class: 'small muted' }, T('Every variation of the tree, played through in order: one line to its end, then back to the last branch point for the next one.')),
+      h('div', { class: 'row gap wrap', style: 'align-items:center' },
+        h('button', { class: 'btn', 'aria-label': T('Restart'), title: T('Restart'), onclick: () => { this.rvStop(); this.rvShow(-1); } }, '⏮'),
+        h('button', { class: 'btn', 'aria-label': T('Previous branch'), title: T('Previous branch (↑)'), onclick: () => this.rvBranch(-1) }, '⏪'),
+        h('button', { class: 'btn', 'aria-label': T('Back'), title: T('Back (←)'), onclick: () => this.rvStep(-1) }, '◀'),
+        h('button', { class: 'btn primary', id: 'rvPlay', onclick: () => this.rvToggle() }, R.playing ? '⏸ ' + T('Pause') : '▶ ' + T('Play')),
+        h('button', { class: 'btn', 'aria-label': T('Forward'), title: T('Forward (→)'), onclick: () => this.rvStep(1) }, '▶'),
+        h('button', { class: 'btn', 'aria-label': T('Next branch'), title: T('Next branch (↓)'), onclick: () => this.rvBranch(1) }, '⏩'),
+        h('select', { 'aria-label': T('Speed'), onchange: e => { R.speed = +e.target.value; Store.data.settings.reviseSpeed = R.speed; Store.save(); } },
+          ...[[500, T('Very fast')], [900, T('Fast')], [1500, T('Normal')], [2600, T('Slow')]].map(([v, t]) => h('option', { value: v, selected: v === R.speed }, t))),
+        h('label', { class: 'chk small', style: 'margin:0' }, h('input', { type: 'checkbox', checked: R.notes, onchange: e => { R.notes = e.target.checked; Store.data.settings.reviseNotes = R.notes; Store.save(); this.rvShow(R.i); } }), ' ' + T('Notes'))),
+      h('div', { id: 'rvStat', class: 'small muted', style: 'margin-top:8px' }),
+      bar0(0),
+      h('div', { id: 'rvPath', class: 'mono small', style: 'margin-top:8px;line-height:1.7' }),
+      h('div', { id: 'rvMsg', style: 'margin-top:6px' }));
+  },
+  rvShow(i, animate) {
+    const R = this.rv; if (!R) return;
+    R.i = Math.max(-1, Math.min(i, R.F.length - 1));
+    const f = R.F[R.i], side = this.tree.side;
+    const node = !f ? this.tree.root : f.node || f.back;
+    if (f && f.node && animate && this.board.fen() === f.node.parent.fen) this.board.play(f.node.san);
+    else this.board.setFen(node.fen, node.san ? { from: node.from, to: node.to } : null);
+    this.board.setArrows(f && f.back ? [{ from: f.next.from, to: f.next.to, color: f.next.kind === 'alt' ? 'rgba(230,140,30,.85)' : 'rgba(80,140,220,.85)' }] : []);
+    // the tree beside highlights where we are
+    $$('#rtTree .rtm.on').forEach(e => e.classList.remove('on'));
+    if (node._el) { node._el.classList.add('on'); const tr = $('#rtTree'); if (tr) { const r = node._el.getBoundingClientRect(), r2 = tr.getBoundingClientRect(); if (r.top < r2.top || r.bottom > r2.bottom) tr.scrollTop += r.top - r2.top - 60; } }
+    const st = $('#rvStat'), path = $('#rvPath'), msg = $('#rvMsg'); if (!st) return;
+    const b = f ? f.branch : 1;
+    st.textContent = `${T('Branch')} ${b} / ${R.branches} · ${T('step')} ${R.i + 1} / ${R.F.length}`;
+    const bar = st.nextElementSibling; if (bar && bar.firstChild) bar.firstChild.style.width = (100 * (R.i + 1) / R.F.length) + '%';
+    path.innerHTML = '';
+    const p = this.path(node);
+    p.forEach((x, k) => { if (k && x.ply % 2 === 1) path.append(' '); path.append(h('span', { class: (x.kind === 'alt' ? 'rvalt' : '') + (k === p.length - 1 ? ' rvcur' : ''), style: k === p.length - 1 ? 'font-weight:700;text-decoration:underline' : x.kind === 'alt' ? 'color:var(--warn,#c80)' : '' }, (x.ply % 2 === 1 || k === 0 ? this.num(x) + ' ' : '') + x.san + ' ')); });
+    msg.innerHTML = '';
+    if (!f) { msg.append(h('p', { class: 'muted small' }, T('Press Play to run through every line, or step with the arrows.'))); return; }
+    if (f.back) {
+      const lab = f.next.kind === 'alt' ? T('Side line') : (f.next.lineName || '');
+      msg.append(h('p', {}, h('b', {}, '↩ ' + T('Back to') + ' ' + (f.back.san ? this.num(f.back) + ' ' + f.back.san : T('the start')) + ': '), (f.next.kind === 'alt' ? '↯ ' : '') + this.num(f.next) + ' ' + f.next.san + (lab ? ' · ' + lab : '')));
+      return;
+    }
+    const n = f.node, mine = (n.ply % 2 === 1) === (side === 'w');
+    const label = n.kind === 'alt' ? '↯ ' + T('Side line') + (n.altOf ? ' · ' + n.altOf : '') : (n.lineName || '');
+    msg.append(h('div', { class: 'small muted' }, label));
+    msg.append(h('p', { style: 'margin:4px 0' }, h('span', { class: 'pill' + (mine ? ' ok' : '') }, mine ? T('You') : T('Opponent')), ' ', h('b', { class: 'mvbig' }, this.num(n) + ' ' + n.san), R.notes && n.why ? ' ' + n.why : ''));
+    if (!n.kids.length) msg.append(h('p', { class: 'small good' }, '■ ' + T('End of the line') + (n.endOf ? ': ' + n.endOf.join(' / ') : '')));
+  },
+  rvDelay() { const R = this.rv, f = R.F[R.i]; if (!f) return 400; const n = f.node; return f.back ? R.speed * 1.2 : (n && !n.kids.length ? R.speed * 1.8 : R.speed) + (R.notes && n && n.why ? Math.min(2500, n.why.length * 12) * (R.speed / 1500) : 0); },
+  rvTick() {
+    const R = this.rv; if (!R || !R.playing || this.mode !== 'revise' || !$('#rtRevise')) return;
+    if (R.i >= R.F.length - 1) { this.rvStop(); const m = $('#rvMsg'); if (m) m.append(h('p', { class: 'good' }, '🎉 ' + T('Every line revised.'))); Store.logActivity('openingLines'); return; }
+    this.rvShow(R.i + 1, true);
+    R.t = setTimeout(() => this.rvTick(), this.rvDelay());
+  },
+  rvToggle() { const R = this.rv; if (!R) return; if (R.playing) return this.rvStop(); if (R.i >= R.F.length - 1) this.rvShow(-1); R.playing = true; const b = $('#rvPlay'); if (b) b.textContent = '⏸ ' + T('Pause'); clearTimeout(R.t); R.t = setTimeout(() => this.rvTick(), 250); },
+  rvStop() { const R = this.rv; if (!R) return; R.playing = false; clearTimeout(R.t); const b = $('#rvPlay'); if (b) b.textContent = '▶ ' + T('Play'); },
+  rvStep(d) { const R = this.rv; if (!R) return; this.rvStop(); this.rvShow(R.i + d, d > 0); },
+  rvBranch(d) {
+    const R = this.rv; if (!R) return; this.rvStop();
+    const cur = R.i < 0 ? 0 : R.F[R.i].branch, want = cur + d;
+    if (want < 1) return this.rvShow(-1);
+    const j = R.F.findIndex(f => f.branch === want); if (j >= 0) this.rvShow(j);
   },
   /* ---------- recall: every branch in order, you play your side ---------- */
   startRecall() {

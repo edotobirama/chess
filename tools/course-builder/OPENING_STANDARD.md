@@ -30,6 +30,11 @@ Feedback log, in the order it was given (December 2026).
 15. **The practice never drops into the engine's general comments.** After the lesson, the board must never stand at the starting position without a question (the "your turn" and "side lines" announcements are spoken with the first question). Answering a question always continues the lesson, even if it was paused (a locked phone screen pauses it), and a move made between questions resumes it. The engine's "what does this move do" comments belong only to free exploration after pausing the lesson itself, never to the practice.
 16. **A side-line explanation stays readable**: the next question comes at once, and the last answer's explanation stays under it ("↩ 2...Nf6 3.Nxe5: ...").
 
+17. **Courses are split by the first three moves of each side.** A course is one position after 3 moves each (Italian = 1.e4 e5 2.Nf3 Nc6 3.Bc4). Everything deeper lives inside it as side lines. Earlier deviations get their own course (Petrov 2...Nf6 3.Nxe5, Philidor 2...d6 3.d4).
+18. **Lessons form a hierarchy.** The main line comes first; every side-line lesson sits under the lesson it branches from, labelled with the move where it leaves it (↳ 3...Nf6). Lessons for deeper levels are folded away behind one tap.
+19. **Side lines are complete for every level, measured, not guessed.** At each depth, every reply that players of that rating actually play (Lichess games in the matching rating band; the masters database for depths 6-7) must be answered, and each side line goes as deep as that level's main line. `tools/review/coverage.py` lists every gap; a course is done when it reports 0 gaps at every depth.
+20. **Revision mode.** "Revise all lines" plays every variation of the course depth-first (one line to its end, back to the last branch point, the next one), automatically at a chosen speed or step by step, with the notes on screen.
+
 ---
 
 ## 2. Writing rules for a course
@@ -87,7 +92,12 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 
 ## 3. Process for one course
 
-1. **Research**: walk the main line and each candidate side line with `tools/review/walk.py` (masters DB move counts and scores) and `res.py` (Stockfish multi-PV plus top games). Decide the lines, the cut points (`^N`) and the alternatives per level.
+0. **Data** (once): stream recent Lichess monthly dumps into `/home/claude/data` with `tools/review/extract.py` (see its header; three months gave 7.4 million games). `tools/review/bandtree.py "<first moves>" w` builds the move statistics per rating band:
+   depth 1: opponent < 1200 Lichess, 2: 1200-1600, 3: 1600-2000, 4: 2000-2200, 5: 2200-2400, 6: 2400+ plus masters, 7: masters.
+1. **Coverage**: `python3 tools/review/coverage.py <course> 1-7` lists MISSING replies and side lines that END EARLY, with their share and how often they happen. Thresholds (share of the position / share of all the course's games): depth 1: 10% / 3%, 2: 6% / 1.5%, 3: 5% / 0.8%, 4: 4% / 0.5%, 5: 3% / 0.3%, 6: 2% / 0.2%, 7: 1.5% / 0.1%. Transpositions into a taught position count as covered. Where the course teaches two moves for you (4.d3 or 4.Ng5), they share the reach.
+   `tools/review/explore.py` (band shares + masters + Stockfish for a position) and `tools/review/pick.py` (masters and Stockfish for your move) help choose the answers.
+   Small gaps become side lines ([N+ alt: reply {why}]); anything that needs more than one reply becomes its own lesson with an explicit id, placed right after the lesson it branches from.
+2. **Research**: walk the main line and each candidate side line with `tools/review/walk.py` (masters DB move counts and scores) and `res.py` (Stockfish multi-PV plus top games). Decide the lines, the cut points (`^N`) and the alternatives per level.
 2. **Write** the course file with the markup above.
 3. **Build**: `python3 parse_courses.py`, then `ONLY=<course id> python3 validate.py` (Stockfish), then `python3 ../review/merge_partial.py`, then `python3 emit_courses.py`.
 4. **Bundle**: `export PATH=/tmp/esb/node_modules/.bin:$PATH && python3 tools/release.py` (from the repo root), and serve the repo on port 8811 (`python3 -m http.server 8811`).
@@ -106,5 +116,6 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 
 | Course | Status |
 |---|---|
-| Italian Game (`italian`) | done: the template |
+| Italian Game (`italian`) | done for depths 1-5 (0 coverage gaps); depths 6-7 in progress |
+| Petrov (`petrov_w`), Philidor (`philidor_w`) as White | split off from the Italian; to do |
 | every other course | to do: generic depth rule only |

@@ -133,6 +133,21 @@ const LessonLib = {
     steps.push({ fen: L.fen, say: `${T('Your turn. Press Practice and play this position against perfect defence. Remember:')} ${T(L.hint || '')}`, practice: { page: 'endgames', args: { id: e.id } } });
     return { id: 'eg-' + e.id, title: L.title, course: L.chapter || 'Endgame course', steps, orientation: hero };
   },
+  // what a course line holds at depth n: its moves (cut for the level), its notes, and the opponent's side lines with your answers
+  lineAt(c, l, level) {
+    const n = Math.max(level || Depth.get(), l.level || 1), tagged = !!c.levels, inR = lv => !lv || (n >= lv[0] && n <= lv[1]);
+    let end = l.moves.length; for (const [ply, lv] of (l.depth || [])) if (n < lv) end = Math.min(end, ply);
+    const why = i => [(l.why || [])[i] || '', ...(((l.whyx || {})[i]) || []).filter(x => inR(x)).map(x => x[2])].filter(Boolean).join(' ');
+    const side = c.side, alts = {};
+    for (let i = 1; i < end; i++) {
+      if ((i % 2 === 0) === (side === 'w')) continue; // only the opponent's moves have side lines
+      let a = ((l.alts || {})[i] || []).filter(x => !tagged || inR(((l.altlv || {})[i] || {})[x[0]])).map(x => ({ alt: x[0], reply: x[1], why: x[2] || '', ev: x[3] }));
+      if (!tagged && !a.length && i >= 2 && n >= 4) { const x = ((l.auto || {})[i] || [])[0]; if (x) a.push({ alt: x[0], reply: x[1], why: '', ev: x[2] }); }
+      if (!tagged) a = a.slice(0, n <= 2 ? 1 : n === 3 ? 2 : 3);
+      if (a.length) alts[i] = a;
+    }
+    return { n, end, full: end === l.moves.length, moves: l.moves.slice(0, end), why, alts, show: n >= (l.level || 1) && (!l.level || (level || Depth.get()) >= l.level) };
+  },
   courseLine(c, l, level) {
     const side = c.side, me = side === 'w' ? 'White' : 'Black', them = side === 'w' ? 'Black' : 'White';
     // depth: the player's level (from the rating, or chosen on the lesson); a line written for a higher level is shown at its own level
@@ -168,7 +183,7 @@ const LessonLib = {
       if (!mine && i >= 1) {
         let alts = ((l.alts || {})[i] || []).filter(a => !tagged || inR(((l.altlv || {})[i] || {})[a[0]])).map(a => ({ alt: a[0], reply: a[1], why: a[2], ev: a[3] }));
         if (!tagged && !alts.length && i >= 2 && n >= 4) { const a = ((l.auto || {})[i] || [])[0]; if (a) alts.push({ alt: a[0], reply: a[1], why: '', ev: a[2] }); }
-        if (!tagged) alts = alts.slice(0, n <= 2 ? 1 : n === 3 ? 2 : 3); else alts = alts.slice(0, 4);
+        if (!tagged) alts = alts.slice(0, n <= 2 ? 1 : n === 3 ? 2 : 3); // a course written for levels shows every side line of the level
         alts.forEach((a, k) => {
           const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(a.alt); } catch (e) { return; }
           try { if (ch.move(a.reply)) quiz.push({ before, alt: a.alt, reply: a.reply, why: a.why }); } catch (e) { }
@@ -207,7 +222,7 @@ const LessonLib = {
     });
     // then the side lines this lesson showed: the opponent plays something else, and you find the answer
     if (quiz.length) {
-      const qs = quiz.slice(0, 12);
+      const qs = quiz; // every side line of the lesson is asked
       qs.forEach((q, k) => {
         const f = q.before.split(' '), num = f[5] + (f[1] === 'b' ? '...' : '.'), rnum = f[1] === 'b' ? (+f[5] + 1) + '.' : f[5] + '...';
         let afterAlt = q.before; try { const ch = new Chess(q.before); ch.move(q.alt); afterAlt = ch.fen(); } catch (e) { }
@@ -998,7 +1013,7 @@ const Lessons = {
       else if (!s.quiet) Voice.speak(T('Your move.'), this.rate, () => { }); // in a run of practice moves only the screen says it: the voice said it once
       this.askMove = m; return;
     }
-    const go = () => { if (this.playing && auto !== null) setTimeout(() => { if (this.playing && this.lesson === L) this.step(true); }, 250); };
+    const at = this.i, go = () => { if (this.playing && auto !== null) setTimeout(() => { if (this.playing && this.lesson === L && this.i === at) this.step(true); }, 250); }; // a timer only moves on from the step it was set for
     const before = this.board.fen();
     let text = s.say ? (s.san && !s.noLead ? sanWords(s.san) + '. ' : '') + T(s.say) : '';
     if (s.san && !s.say && s.auto) { const f = Explain.facts(before, s.san); text = sanWords(s.san) + '. ' + (f ? f.text : ''); }
@@ -1079,9 +1094,9 @@ const Lessons = {
       if ($('#lCap')) $('#lCap').innerHTML = `<p class="good">✓ ${T('Correct!')}</p>${txt ? '<p>' + esc(txt) + '</p>' : ''}`;
       // if the user found an accepted alternative, keep the lesson on its main move from here
       if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }
-      const cont = () => { if (this.playing) setTimeout(() => this.step(true), 450); else this.allowExplore(); };
+      const at = this.i, L0 = this.lesson, cont = () => { if (this.playing) setTimeout(() => { if (this.playing && this.lesson === L0 && this.i === at) this.step(true); }, 450); else this.allowExplore(); };
       // in the side-line quiz the explanation was heard in the lesson: it is shown, not read again, and the next question comes at once
-      if (s.quietThen || s.voice) { Voice.cancel(); if (s.quietThen) { this.lastExpl = txt ? `${s.lastLabel || ''}${m.san}: ${txt}` : null; if (this.playing) setTimeout(() => { if (this.waiting === false && this.lesson && this.playing) this.step(true); }, alt ? 2600 : 1200); else this.allowExplore(); return true; } }
+      if (s.quietThen || s.voice) { Voice.cancel(); if (s.quietThen) { this.lastExpl = txt ? `${s.lastLabel || ''}${m.san}: ${txt}` : null; if (this.playing) setTimeout(() => { if (this.waiting === false && this.lesson === L0 && this.playing && this.i === at) this.step(true); }, alt ? 2600 : 1200); else this.allowExplore(); return true; } }
       // the explanation's moves ("...Qxe7 loses to Rxc8+") are played on the idea board too
       const said = s.then ? T(s.then) : '', lead = txt.slice(0, Math.max(0, txt.length - said.length));
       let afterMain = null; try { const c2 = new Chess(before); c2.move(s.san); afterMain = c2.fen(); } catch (e) { }

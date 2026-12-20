@@ -9,7 +9,7 @@ const COURSE_GROUPS = [
 ];
 /* opening families: every course of one opening together, for both colours (all the Sicilians in one place) */
 const OPENING_FAMILIES = [
-  { id: 'open', title: 'Open games: 1.e4 e5', desc: 'Italian, Ruy Lopez, Scotch, Vienna, Petrov and the gambits.', w: ['italian', 'ruy', 'scotch', 'vienna'], b: ['e5_b', 'e5_gambits', 'petrov'] },
+  { id: 'open', title: 'Open games: 1.e4 e5', desc: 'Italian, Ruy Lopez, Scotch, Vienna, Petrov and the gambits.', w: ['italian', 'petrov_w', 'philidor_w', 'ruy', 'scotch', 'vienna'], b: ['e5_b', 'e5_gambits', 'petrov'] },
   { id: 'sicilian', title: 'Sicilian Defence: 1.e4 c5', desc: 'Every Sicilian course: the Alapin and 2.Nf3 for White; the Najdorf, the anti-Sicilians and the Accelerated Dragon for Black.', w: ['alapin', 'sicilian_w'], b: ['najdorf', 'najdorf2', 'antisic_b', 'accel'] },
   { id: 'french', title: 'French Defence: 1.e4 e6', desc: 'The Advance for White; the full French for Black.', w: ['french_adv'], b: ['french_b'] },
   { id: 'caro', title: 'Caro-Kann: 1.e4 c6', desc: 'The Advance for White; the full Caro-Kann for Black.', w: ['caro_adv_w'], b: ['caro'] },
@@ -23,7 +23,7 @@ const OPENING_FAMILIES = [
 const FAMILY_ORDER = OPENING_FAMILIES.flatMap(f => [...f.w, ...f.b]);
 const familyOf = id => OPENING_FAMILIES.find(f => f.w.includes(id) || f.b.includes(id));
 const PACKAGES = [
-  { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w'] },
+  { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'petrov_w', 'philidor_w', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w'] },
   { id: 'qg', side: 'w', title: '1.d4: Queen\'s Gambit', desc: 'The classical 1.d4 d5 2.c4, with the Declined, Accepted, Slav, Semi-Slav, Cambridge Springs, Albin, Tarrasch and Chigorin, plus the Dutch, Budapest and Englund.', courses: ['qg_w', 'd4_rest'] },
   { id: 'london', side: 'w', title: '1.d4: London System', desc: 'One set-up against everything: easy to learn and solid.', courses: ['london_w'] },
   { id: 'e5', side: 'b', vs: 'e4', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna, plus the Evans, Scotch Gambit, Ponziani, Bishop\'s Opening, Centre Game and Danish.', courses: ['e5_b', 'e5_gambits'] },
@@ -130,13 +130,26 @@ const Openings = {
         h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true)))));
     }
   },
-  lineRow(l, mine, showSide) {
+  // the lessons of a course as a hierarchy: each one sits under the lesson it branches from, labelled with the move where it leaves it
+  lessonTree(c) {
+    const ls = c.lines, common = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++; return k; };
+    const out = ls.map((l, j) => { let par = null, at = -1; for (let i = 0; i < j; i++) { const k = common(ls[i].moves, l.moves); if (k > at) { at = k; par = ls[i]; } } return { l, par, at, kids: [] }; });
+    const byId = new Map(out.map(x => [x.l.id, x]));
+    const roots = [];
+    for (const x of out) (x.par ? byId.get(x.par.id).kids : roots).push(x);
+    const sort = arr => { arr.sort((a, b) => a.at - b.at || ls.indexOf(a.l) - ls.indexOf(b.l)); arr.forEach(x => sort(x.kids)); };
+    roots.forEach(x => sort(x.kids));
+    return roots;
+  },
+  branchLabel(moves, at) { const san = moves[at]; if (!san) return ''; return (at % 2 === 0 ? (at / 2 + 1) + '.' : ((at - 1) / 2 + 1) + '...') + san; },
+  lineRow(l, mine, showSide, opt = {}) {
     const c = this.card(l.id);
     const st = !c ? 'new' : SRS.isDue(c) ? 'due' : 'ok';
     const lk = this.isFree(l) ? '' : Premium.lock('courses');
-    return h('div', { class: 'line' + (lk ? ' locked' : '') },
+    return h('div', { class: 'line' + (lk ? ' locked' : '') + (opt.depth ? ' sub' : ''), style: opt.depth ? `margin-left:${Math.min(4, opt.depth) * 18}px` : '' },
       mine ? h('span', { class: 'pill ' + (st === 'new' ? '' : st === 'due' ? 'warn' : 'ok') }, st === 'new' ? T('new') : st === 'due' ? T('due') : '✓ ' + SRS.days(c) + 'd') : '',
-      h('b', { class: 'lname' }, (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name + lk), l.level > 1 ? h('span', { class: 'pill', title: T('Written for this depth and deeper') }, T('Depth') + ' ' + l.level + '+') : '',
+      opt.branch ? h('span', { class: 'mono small branchlab', title: T('Where this lesson leaves the one above') }, '↳ ' + opt.branch) : '',
+      h('b', { class: 'lname' }, (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name + lk), opt.whatifs ? h('span', { class: 'small muted', title: T('Side lines inside this lesson at your depth') }, ' · ' + opt.whatifs + ' ' + T(opt.whatifs === 1 ? 'side line inside' : 'side lines inside')) : '', l.level > 1 ? h('span', { class: 'pill', title: T('Written for this depth and deeper') }, T('Depth') + ' ' + l.level + '+') : '',
       h('span', { class: 'muted small mono lmoves' }, ' ' + this.pgn(l.moves, 6)),
       h('span', { class: 'lbtns' },
         l.why ? h('button', { class: 'btn tiny', title: T('Narrated lesson: every move explained, with the other options'), onclick: () => this.watch(l) }, '▶ ' + T('Watch')) : '',
@@ -269,11 +282,29 @@ const Openings = {
         h('div', { class: 'row gap wrap' },
           h('button', { class: 'btn primary', onclick: () => this.watch(c.lines[0]) }, '▶ ' + T('Start with the first lesson')),
           h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill this opening')),
+          h('button', { class: 'btn', title: T('Every variation played through in order, automatically or step by step'), onclick: () => RepTree.open({ course: c.id }, 'revise') }, '⚡ ' + T('Revise all lines')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('All lines as one tree')),
           h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall the whole course')),
           st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add the whole course to my repertoire')))),
-      h('div', { class: 'card' }, h('h3', {}, T('Lines')), h('p', { class: 'small muted' }, T('Watch = narrated lesson with every alternative. Study = play through it with explanations; try your own moves and the app plays against you and explains its replies. Drill = find the moves yourself while the opponent varies its replies.')),
-        h('div', { class: 'lines' }, ...c.lines.map(l => this.lineRow(l, false)))));
+      h('div', { class: 'card' }, h('h3', {}, T('Lessons')), h('p', { class: 'small muted' }, T('The main line comes first; every side line sits under the lesson it branches from (↳ shows the move where it leaves it). Your depth decides which lessons and side lines you get:') + ' ' + Depth.label(Depth.get()) + '. ' + T('Watch = narrated lesson with every alternative. Study = play through it with explanations; try your own moves and the app plays against you and explains its replies. Drill = find the moves yourself while the opponent varies its replies.')),
+        h('div', { class: 'lines' }, ...this.courseRows(c))));
+  },
+  courseRows(c) {
+    const n = Depth.get(), rows = []; let deeper = 0;
+    const add = (x, d) => {
+      const hide = (x.l.level || 1) > n && !this.showDeep;
+      if (hide) deeper++;
+      else {
+        const L = LessonLib.lineAt(c, x.l, n), k = Object.values(L.alts).reduce((a, v) => a + v.length, 0);
+        rows.push(this.lineRow(x.l, false, false, { depth: d, branch: d ? this.branchLabel(x.l.moves, x.at) : '', whatifs: k }));
+      }
+      x.kids.forEach(y => add(y, d + 1));
+    };
+    this.lessonTree(c).forEach(x => add(x, 0));
+    // lessons written for deeper levels are folded away, one tap shows them
+    if (deeper || this.showDeep) rows.push(h('button', { class: 'link small', style: 'margin-top:8px', onclick: () => { this.showDeep = !this.showDeep; App.go(this.pg()); } },
+      this.showDeep ? T('Hide the lessons for deeper levels') : `${T('Show the lessons for deeper levels')} (${deeper})`));
+    return rows;
   },
   watch(l) { if (!this.isFree(l) && !Premium.gate('courses')) return; const c = this.courseById(l.course); Lessons.open(LessonLib.courseLine(c, l)); Lessons.playing = true; App.go('lessons', { view: 'player' }); },
   /* ---------- trainer: study (explanations shown) and drill (find the moves, opponent varies) ---------- */
