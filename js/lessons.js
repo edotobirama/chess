@@ -132,7 +132,7 @@ const LessonLib = {
     const full = end === l.moves.length;
     const moves = l.moves.slice(0, end);
     const why = i => [(l.why || [])[i] || '', ...(((l.whyx || {})[i]) || []).filter(x => inR(x)).map(x => x[2])].filter(Boolean).join(' ');
-    const steps = [];
+    const steps = [], quiz = [];
     const isFirst = c.lines[0] === l;
     const intro = [`${c.name}: ${l.name}. ${T('You play')} ${T(me)}.`];
     const ix = (c.introx || []).find(x => inR(x));
@@ -158,6 +158,7 @@ const LessonLib = {
         if (!tagged) alts = alts.slice(0, n <= 2 ? 1 : n === 3 ? 2 : 3); else alts = alts.slice(0, 4);
         alts.forEach((a, k) => {
           const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(a.alt); } catch (e) { return; }
+          try { if (ch.move(a.reply)) quiz.push({ before, alt: a.alt, reply: a.reply, why: a.why }); } catch (e) { }
           steps.push({ fen: before, san: a.alt, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${a.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(a.alt)} ${T('instead')}?`, noLead: true, detour: true });
           steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true, ideas: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
           steps.push({ fen: fenAt(i + 1), say: T('Back to the main line.'), detour: true });
@@ -183,7 +184,19 @@ const LessonLib = {
     if (!full) steps.push({ fen: fenAt(end), say: T('The theory goes deeper from here. When you are ready for more, choose a higher depth for this lesson.') });
     if (n >= 3 && l.master && l.master.games && l.master.games.length) { const g = l.master.games[0]; steps.push({ say: `${T('A model game to study')}: ${g[1]} – ${g[2]}${g[3] ? ', ' + g[3] : ''}.` }); }
     steps.push({ fen: new Chess().fen(), say: `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}` });
-    moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true } : { san }));
+    // the practice: said once, then only shown on the screen, with a counter
+    const mineN = moves.filter((_, i) => (i % 2 === 0) === (side === 'w')).length; let k0 = 0;
+    moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true, quiet: true, prompt: `${T('Your move')} (${++k0}/${mineN})` } : { san }));
+    // then the side lines this lesson showed: the opponent plays something else, and you find the answer
+    if (quiz.length) {
+      const qs = quiz.slice(0, 12);
+      steps.push({ fen: new Chess().fen(), say: `${T('Now the side lines from this lesson.')} ${T(them)} ${T('plays something else: find your answer.')}` });
+      qs.forEach((q, k) => {
+        const f = q.before.split(' '), num = f[5] + (f[1] === 'b' ? '...' : '.');
+        steps.push({ fen: q.before, san: q.alt, say: `${T('Side line')} ${k + 1} ${T('of')} ${qs.length}. ${T('What if')} ${T(them)} ${q.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(q.alt)}?`, noLead: true });
+        steps.push({ san: q.reply, ask: true, quiet: true, then: q.why || '', prompt: `${T('Side line')} ${k + 1}/${qs.length}: ${T('your answer to')} ${num}${q.alt}?` });
+      });
+    }
     steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! Add this line to your repertoire if you want to drill it.'), srs: Openings.inRep(l.id) ? l.id : null });
     return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged };
   },
@@ -950,8 +963,8 @@ const Lessons = {
       this.ideaOff();
       this.waiting = s; this.misses = 0; this.board.movable = this.board.chess.turn();
       const c = new Chess(this.board.fen()); const m = c.move(s.san);
-      cap.innerHTML = `<p class="ask">🎯 ${T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.')}</p>`;
-      Voice.speak(T('Your move.'), this.rate, () => { });
+      cap.innerHTML = `<p class="ask">🎯 ${esc(s.prompt || T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.'))}</p>`;
+      if (!s.quiet) Voice.speak(T('Your move.'), this.rate, () => { }); // in a run of practice moves only the screen says it: the voice said it once
       this.askMove = m; return;
     }
     const go = () => { if (this.playing && auto !== null) setTimeout(() => { if (this.playing && this.lesson === L) this.step(true); }, 250); };
