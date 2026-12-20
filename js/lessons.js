@@ -134,6 +134,10 @@ const LessonLib = {
     const why = i => [(l.why || [])[i] || '', ...(((l.whyx || {})[i]) || []).filter(x => inR(x)).map(x => x[2])].filter(Boolean).join(' ');
     const steps = [], quiz = [];
     const isFirst = c.lines[0] === l;
+    // the moves this opening teaches for you in a position, in any of its lines: all of them count as right answers
+    const taught = new Map(), key4 = f => f.split(' ').slice(0, 4).join(' ');
+    for (const ln of c.lines) { const ch = new Chess(); for (const mv of ln.moves) { const k = key4(ch.fen()), mine = ch.turn() === side; let r; try { r = ch.move(mv); } catch (e) { break; } if (!r) break; if (mine) { if (!taught.has(k)) taught.set(k, new Set()); taught.get(k).add(r.san); } } }
+    const acceptAt = (fen, san) => { const t = taught.get(key4(fen)); const a = t ? [...t] : []; if (!a.includes(san)) a.unshift(san); return a.length > 1 ? a : undefined; };
     const intro = [`${c.name}: ${l.name}. ${T('You play')} ${T(me)}.`];
     const ix = (c.introx || []).find(x => inR(x));
     if (isFirst && (ix || c.intro[0])) intro.push(ix ? ix[2] : c.intro[0]);
@@ -186,18 +190,20 @@ const LessonLib = {
     steps.push({ fen: new Chess().fen(), say: `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}` });
     // the practice: said once, then only shown on the screen, with a counter
     const mineN = moves.filter((_, i) => (i % 2 === 0) === (side === 'w')).length; let k0 = 0;
-    moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true, quiet: true, prompt: `${T('Your move')} (${++k0}/${mineN})` } : { san }));
+    moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true, quiet: true, accept: acceptAt(fenAt(i), san), prompt: `${T('Your move')} (${++k0}/${mineN})` } : { san }));
     // then the side lines this lesson showed: the opponent plays something else, and you find the answer
     if (quiz.length) {
       const qs = quiz.slice(0, 12);
       steps.push({ fen: new Chess().fen(), say: `${T('Now the side lines from this lesson.')} ${T(them)} ${T('plays something else: find your answer.')}` });
       qs.forEach((q, k) => {
         const f = q.before.split(' '), num = f[5] + (f[1] === 'b' ? '...' : '.');
-        steps.push({ fen: q.before, san: q.alt, say: `${T('Side line')} ${k + 1} ${T('of')} ${qs.length}. ${T('What if')} ${T(them)} ${q.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(q.alt)}?`, noLead: true });
-        steps.push({ san: q.reply, ask: true, quiet: true, then: q.why || '', prompt: `${T('Side line')} ${k + 1}/${qs.length}: ${T('your answer to')} ${num}${q.alt}?` });
+        let afterAlt = q.before; try { const ch = new Chess(q.before); ch.move(q.alt); afterAlt = ch.fen(); } catch (e) { }
+        steps.push({ fen: q.before, san: q.alt, quick: true });
+        steps.push({ san: q.reply, ask: true, quiet: true, voice: `${T('Side line')} ${k + 1} ${T('of')} ${qs.length}. ${T('What if')} ${T(them)} ${q.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(q.alt)}?`,
+          then: q.why || '', quietThen: true, accept: acceptAt(afterAlt, q.reply), prompt: `${T('Side line')} ${k + 1}/${qs.length}: ${T('your answer to')} ${num}${q.alt}?` });
       });
     }
-    steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! Add this line to your repertoire if you want to drill it.'), srs: Openings.inRep(l.id) ? l.id : null });
+    steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! You can add this line to your repertoire right here, or drill it now.'), srs: Openings.inRep(l.id) ? l.id : null, rep: l.id });
     return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged };
   },
   ideasText(name) {
@@ -964,7 +970,8 @@ const Lessons = {
       this.waiting = s; this.misses = 0; this.board.movable = this.board.chess.turn();
       const c = new Chess(this.board.fen()); const m = c.move(s.san);
       cap.innerHTML = `<p class="ask">🎯 ${esc(s.prompt || T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.'))}</p>`;
-      if (!s.quiet) Voice.speak(T('Your move.'), this.rate, () => { }); // in a run of practice moves only the screen says it: the voice said it once
+      if (s.voice) Voice.speak(s.voice, this.rate, () => { }); // the question is read while you may already answer
+      else if (!s.quiet) Voice.speak(T('Your move.'), this.rate, () => { }); // in a run of practice moves only the screen says it: the voice said it once
       this.askMove = m; return;
     }
     const go = () => { if (this.playing && auto !== null) setTimeout(() => { if (this.playing && this.lesson === L) this.step(true); }, 250); };
@@ -975,6 +982,7 @@ const Lessons = {
     const capText = s.say ? T(s.say) : (s.auto && s.san ? text.slice(sanWords(s.san).length + 2) : '');
     if (s.say || s.san) cap.innerHTML = `<p>${s.san ? '<b class="mvbig">' + esc(s.san) + '</b> ' : ''}${esc(capText)}</p>`;
     if (s.rules) cap.innerHTML = `<p><b>${T('Remember')}</b></p><ul>${s.rules.map(r => `<li>${esc(T(r))}</li>`).join('')}</ul>`;
+    if (s.rep) this.repButtons(cap, s.rep);
     if (s.practice) this.showPractice(s.practice);
     const playMove = () => { if (s.san) { try { this.board.play(s.san); } catch (e) { } } };
     // moves mentioned in the explanation ("after ...exd4 Nxd4", "4.Nxe5? Qg5!") are played on the board as the voice reaches them
@@ -1042,6 +1050,8 @@ const Lessons = {
       // if the user found an accepted alternative, keep the lesson on its main move from here
       if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }
       const cont = () => { if (this.playing) setTimeout(() => this.step(true), 450); else this.allowExplore(); };
+      // in the side-line quiz the explanation was heard in the lesson: it is shown, not read again, and the next question comes at once
+      if (s.quietThen || s.voice) { Voice.cancel(); if (s.quietThen) { if (this.playing) setTimeout(() => { if (this.waiting === false && this.lesson && this.playing) this.step(true); }, alt ? 2600 : 1200); else this.allowExplore(); return true; } }
       // the explanation's moves ("...Qxe7 loses to Rxc8+") are played on the idea board too
       const said = s.then ? T(s.then) : '', lead = txt.slice(0, Math.max(0, txt.length - said.length));
       let afterMain = null; try { const c2 = new Chess(before); c2.move(s.san); afterMain = c2.fen(); } catch (e) { }
@@ -1074,6 +1084,17 @@ const Lessons = {
   showPractice(p) {
     const cap = $('#lCap');
     setTimeout(() => cap && cap.append(h('button', { class: 'btn primary', onclick: () => { Voice.cancel(); if (p.page === 'tactics' && p.args && p.args.theme) { Tactics.mode = 'theme'; Tactics.theme = p.args.theme; } App.go(p.page, p.args); } }, '♟ ' + T('Practice now'))), 50);
+  },
+  // the last step of an opening lesson: add the line to the repertoire, or drill it, right here
+  repButtons(cap, id) {
+    const box = h('div', { class: 'row gap wrap', style: 'margin-top:8px' });
+    const draw = () => {
+      box.innerHTML = '';
+      const inRep = Openings.inRep(id), line = Openings.lineById(id);
+      box.append(inRep ? h('span', { class: 'pill ok' }, '✓ ' + T('In your repertoire')) : h('button', { class: 'btn primary', onclick: () => { Openings.addLines([id]); toast(T('Added to your repertoire')); draw(); } }, '➕ ' + T('Add to my repertoire')),
+        line ? h('button', { class: 'btn', onclick: () => { this.playing = false; Voice.cancel(); Openings.startQueue([line], 'drill'); } }, '🎯 ' + T('Drill it now')) : '');
+    };
+    draw(); cap.append(box);
   },
   finish() {
     this.playing = false; const b = $('#lPlay'); if (b) b.textContent = '▶ ' + T('Play');
