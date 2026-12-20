@@ -104,12 +104,12 @@ def run(cid, levels, root=None, quiet=False):
             taught = pos.get(f, set())
             if not theirs:
                 # where the course offers you two moves (4.d3 or 4.Ng5), you play one of them: they share the reach
-                for m in taught:
+                for m in sorted(taught):
                     b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach / len(taught))
                 return
             st = stats(path)
             if not st or st[0] < MIN_GAMES[n]:
-                for m in taught:
+                for m in sorted(taught):
                     b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach * 0.5)
                 return
             tot, bs = st
@@ -121,9 +121,11 @@ def run(cid, levels, root=None, quiet=False):
                 except Exception: continue
                 if m in taught or k4(b2) in pos:   # taught here, or a transposition into a taught position
                     continue
+                if k4(b2) in ends:   # a transposition into a lesson's end: check the replies there, with this reach
+                    visit(path + (m,), b2, reach * sh); continue
                 if not taught and ply >= limit: continue   # the line ends here at this depth, on purpose
                 gaps.append(('MISSING' if taught else 'ENDS EARLY', path, m, sh, reach * sh, k))
-            for m in taught:
+            for m in sorted(taught):
                 b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach * bs.get(m, 0) / tot)
         b = chess.Board()
         for m in R: b.push_san(m)

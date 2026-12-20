@@ -2,7 +2,7 @@
 
 Every opening course is brought up to this standard, one at a time. The **Italian Game** (`courses/w1_italian.txt`) is the finished template: when in doubt, copy what it does.
 
-Status: Italian Game done. All other courses still use the generic depth rule and need the same treatment.
+Status: Italian Game done, all 7 depths. All other courses still use the generic depth rule and need the same treatment.
 
 ---
 
@@ -97,6 +97,7 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 1. **Coverage**: `python3 tools/review/coverage.py <course> 1-7` lists MISSING replies and side lines that END EARLY, with their share and how often they happen. Thresholds (share of the position / share of all the course's games): depth 1: 10% / 3%, 2: 6% / 1.5%, 3: 5% / 0.8%, 4: 4% / 0.5%, 5: 3% / 0.3%, 6: 2% / 0.2%, 7: 1.5% / 0.1%. Transpositions into a taught position count as covered. Where the course teaches two moves for you (4.d3 or 4.Ng5), they share the reach.
    `tools/review/explore.py` (band shares + masters + Stockfish for a position) and `tools/review/pick.py` (masters and Stockfish for your move) help choose the answers.
    Small gaps become side lines ([N+ alt: reply {why}]); anything that needs more than one reply becomes its own lesson with an explicit id, placed right after the lesson it branches from.
+   For the deep levels, `tools/review/grow.py <course> 6-7` drafts everything a round still needs: below each gap, your answer (the masters' choice within 35 cp of Stockfish's best, preferring a move that transposes back into the course) and the opponent's frequent replies, down to the depth's main-line length. `tools/review/skel.py <course>` turns that draft into line skeletons in the course markup, in the move order of the lesson they branch from, with {?} where the notes go. Write the notes by hand, check them, and run coverage again until it reports 0 at every depth. A transposition into a lesson's last position counts as covered, and the walk goes on from there.
 2. **Research**: walk the main line and each candidate side line with `tools/review/walk.py` (masters DB move counts and scores) and `res.py` (Stockfish multi-PV plus top games). Decide the lines, the cut points (`^N`) and the alternatives per level.
 2. **Write** the course file with the markup above.
 3. **Build**: `python3 parse_courses.py`, then `ONLY=<course id> python3 validate.py` (Stockfish), then `python3 ../review/merge_partial.py`, then `python3 emit_courses.py`.
@@ -116,6 +117,6 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 
 | Course | Status |
 |---|---|
-| Italian Game (`italian`) | done for depths 1-5 (0 coverage gaps); depths 6-7 in progress |
+| Italian Game (`italian`) | done: 0 coverage gaps at all 7 depths (92 lessons, 208 side lines) |
 | Petrov (`petrov_w`), Philidor (`philidor_w`) as White | split off from the Italian; to do |
 | every other course | to do: generic depth rule only |
