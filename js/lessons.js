@@ -60,23 +60,29 @@ const Voice = {
     if (text && !onboundary && !onchunk) text = T(text);
     if (!text) { this._t = setTimeout(() => g === this.gen && onend && onend(), 350); return; }
     const est = t => Math.max(700, t.split(/\s+/).length / (2.6 * rate) * 1000);
-    if (!this.on || !this.supported) { if (onchunk) onchunk(0, text.length); this._t = setTimeout(() => g === this.gen && onend && onend(), est(text)); return; }
+    if (!this.on || !this.supported) { if (onchunk) onchunk(0, text.length, est(text) / Math.max(1, text.length)); this._t = setTimeout(() => g === this.gen && onend && onend(), est(text)); return; }
     const parts = this.chunks(text);
     let i = 0;
     const next = () => {
       if (g !== this.gen) return;
       if (i >= parts.length) { onend && onend(); return; }
       const p = parts[i++];
-      if (onchunk) onchunk(p.at, p.at + p.t.length);
+      // the drawings for this part start when the voice really starts (engines can take a second), and run at the speed this voice has shown so far
+      let started = false, t0 = 0;
+      const start = () => { if (started || g !== this.gen) return; started = true; t0 = performance.now(); if (onchunk) onchunk(p.at, p.at + p.t.length, this.msPerChar(rate)); };
+      const ws = setTimeout(start, 1500);
       const u = new SpeechSynthesisUtterance(p.t);
+      u.onstart = () => { clearTimeout(ws); start(); };
       const v = this.pick(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = (I18N.lang !== 'en' && I18N.voiceLang && I18N.voiceLang()) || 'en-GB';
       u.rate = rate;
-      let done = false; const fin = () => { if (done) return; done = true; clearTimeout(this._t); if (g === this.gen) setTimeout(next, 40); };
+      let done = false; const fin = ev => { if (done) return; done = true; clearTimeout(this._t); clearTimeout(ws);
+        if (started && !(ev && ev.error)) { const dt = performance.now() - t0; if (dt > 500 && p.t.length > 25) this.learn(dt * rate / p.t.length); }
+        if (g === this.gen) setTimeout(next, 40); };
       this._t = setTimeout(fin, est(p.t) * 2 + 3000); // watchdog: some voices never fire onend
       u.onend = fin;
       // a voice that fails (no audio device, voice not installed) should not race through the text: fall back to a timer
       u.onerror = ev => { if (!ev || ev.error === 'interrupted' || ev.error === 'canceled') return fin(); if (!this._warned) { this._warned = true; try { toast(T('The voice could not play here. Text will advance on a timer; you can pick another voice in Settings.'), 5000); } catch (e) { } } clearTimeout(this._t); this._t = setTimeout(fin, est(p.t)); };
-      if (onboundary) u.onboundary = ev => g === this.gen && onboundary(p.at + (ev.charIndex || 0));
+      if (onboundary) u.onboundary = ev => { if (g !== this.gen) return; start(); onboundary(p.at + (ev.charIndex || 0), ev.name); };
       this.u = u;
       try { speechSynthesis.resume(); } catch (e) { }
       speechSynthesis.speak(u);
@@ -84,6 +90,9 @@ const Voice = {
     // Android Chrome drops a speak() that comes right after cancel()
     this._t0 = setTimeout(next, this._justCancelled ? 120 : 0);
   },
+  // milliseconds per character at this rate: a guess at first, then what this voice really took
+  msPerChar(rate = 1) { return (this._mpc || 1000 / (2.6 * 5.6)) / rate; },
+  learn(mpc1) { if (mpc1 > 20 && mpc1 < 200) this._mpc = this._mpc ? this._mpc * 0.6 + mpc1 * 0.4 : mpc1; },
   cancel() {
     this.gen++; clearTimeout(this._t); clearTimeout(this._t0);
     if (this.supported) { const u = this.u; if (u) { u.onend = null; u.onerror = null; u.onboundary = null; } if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); this._justCancelled = true; setTimeout(() => this._justCancelled = false, 150); } }
@@ -872,19 +881,25 @@ const Lessons = {
     const N0 = LessonMoves.parse(say, bases, { plans: o.plans !== false, skip: o.skip, history: o.history, me: L.orientation });
     // a move the text names in notation is shown (the words already say it); a hint told only in words ("your queen can reach h6")
     // does not get played out before the question it hints at
-    const threats = N0.marks.filter(mk => mk.threat);
-    if (threats.length) this.board.setArrows([...(this.board.arrows || []), ...threats.map(t => ({ from: t.from, to: t.to, color: 'rgba(210,60,50,.85)', dash: true }))]);
     const marks = []; let cut = false;
-    for (const mk of N0.marks.filter(x => !x.threat)) { if (mk.square || mk.branch) cut = false; if (cut) continue; if (!mk.square && mk.prose && o.avoid && o.avoid.has(mk.from + mk.to)) { cut = true; continue; } marks.push(mk); }
-    if (!marks.length) return false;
+    for (const mk of N0.marks) { if (mk.threat) { marks.push(mk); continue; } if (mk.square || mk.branch) cut = false; if (cut) continue; if (!mk.square && mk.prose && o.avoid && o.avoid.has(mk.from + mk.to)) { cut = true; continue; } marks.push(mk); }
     const full = lead + N0.spoken, off = lead.length;
-    const hasPlan = marks.some(mk => mk.plan), hasMoves = marks.some(mk => !mk.square);
+    const hasPlan = marks.some(mk => mk.plan), hasMoves = marks.some(mk => !mk.square && !mk.threat);
+    // the drawings that are not moves: the step's own arrows, and lines and squares the words name; each appears when the voice gets there
+    const extra = (o.draw || []).map(a => ({ arrow: a }));
+    if (!hasMoves) { const r = BoardIdeas.parse(this.board.fen(), say, { me: L.orientation, linesOnly: true }); r.arrows.filter(a => a.color === BoardIdeas.COL.line).forEach(a => extra.push({ arrow: a })); Object.keys(r.marks || {}).forEach(sq => { if (!marks.some(mk => mk.square === sq)) extra.push({ square: sq }); }); }
+    const extraOk = extra.filter(it => !(it.arrow && o.avoid && o.avoid.has(it.arrow.from + it.arrow.to)));
+    if (!marks.length && !extraOk.length) return false;
+    this.drawTimes(full, extraOk).forEach(it => marks.push({ at: Math.max(0, it.at - off), draw: it }));
+    marks.sort((a, b) => a.at - b.at);
     // squares named before any move are about the real position: they are ringed on the main board, and the second board opens only for moves
-    if (!hasMoves) { this.ideaOff(); BoardIdeas.show(this.board, say, { me: L.orientation, keep: this.board.arrows || [], linesOnly: true }); if (o.avoid && o.avoid.size) this.board.setArrows(this.board.arrows.filter(a => !o.avoid.has(a.from + a.to))); }
+    if (!hasMoves) this.ideaOff();
     const IB = hasMoves ? (this.ideaOn(hasPlan ? T('The plan') : T('The line'), bases[0]) || this.board) : this.board;
-    let fired = 0, movesShown = false; const timers = [], ideaArrows = [], mainArrows = [...(this.board.arrows || [])];
+    let fired = 0, movesShown = false, words = false; const timers = [], ideaArrows = [], mainArrows = [...(this.board.arrows || [])];
     const show = mk => {
       if (this.lesson !== L) return;
+      if (mk.threat) { mainArrows.push({ from: mk.from, to: mk.to, color: 'rgba(210,60,50,.85)', dash: true }); this.board.setArrows(mainArrows); return; }
+      if (mk.draw) { const it = mk.draw; if (it.square) { this.board.marks = { ...this.board.marks, [it.square]: 'idea' }; this.board.render(); } else mainArrows.push(it.arrow); this.board.setArrows(mainArrows); return; }
       if (mk.branch) { ideaArrows.length = 0; IB.marks = {}; } // a new line ("after ...") starts again from the lesson position
       if (mk.square) {
         const B = movesShown ? IB : this.board, arr = B === this.board ? mainArrows : ideaArrows;
@@ -916,7 +931,9 @@ const Lessons = {
     const perChar = 1000 / (2.6 * this.rate * 5.6);
     // the idea board keeps its final picture until the next step; the main board never leaves the real position
     const end = () => { timers.forEach(clearTimeout); fire(1e9); if (o.onend) setTimeout(o.onend, 900); };
-    Voice.speak(full, this.rate, end, ci => fire(ci), (at, e2) => { fire(at - 1); marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * perChar)); }); });
+    Voice.speak(full, this.rate, end,
+      (ci, name) => { if (name === 'word' && !words) { words = true; timers.forEach(clearTimeout); } fire(ci); }, // a voice that reports each word drives the drawings itself
+      (at, e2, mpc) => { fire(at - 1); if (words) return; marks.forEach(mk => { const a = mk.at + off; if (a >= at && a < e2) timers.push(setTimeout(() => fire(a), (a - at) * (mpc || perChar))); }); });
     vg = Voice.gen;
     return true;
   },
@@ -961,7 +978,7 @@ const Lessons = {
       const nx = L.steps[this.i]; let hide = null;
       if (nx && nx.ask && L.unit && !['firststeps', 'basics', 'principles', 'mates'].includes(L.unit)) { hide = new Set(); const c0 = new Chess(this.board.fen()); if (s.san) { try { c0.move(s.san); } catch (e) { } } for (const san of [nx.san, ...(nx.accept || [])]) { try { const mv = new Chess(c0.fen()).move(san); if (mv) hide.add(mv.from + mv.to); } catch (e) { } } }
       s._arrows = hide ? s.arrows.filter(a => !hide.has(a.from + a.to)) : s.arrows;
-      this.board.setArrows(s._arrows);
+      if (!s.say) this.board.setArrows(s._arrows); // a step that speaks draws them as the voice names them
     }
     if (s.srs) { const S = Store.data.openings.srs; S[s.srs] = SRS.review(S[s.srs], true); Store.save(); }
     const cap = $('#lCap'); if (!cap) return;
@@ -994,14 +1011,17 @@ const Lessons = {
       (s._arrows || []).forEach(a => avoid.delete(a.from + a.to));
       const say = s.say ? T(s.say) : '';
       const lead = text.slice(0, Math.max(0, text.length - say.length)); // e.g. the move's own words before the explanation
-      this.board.setArrows(s._arrows || []); // the main board: the real position, the lesson's own arrows and threat arrows only
+      // the main board: the real position, the lesson's own arrows and threat arrows only; when the step speaks, they appear as the voice names them
+      const own = s._arrows || [];
+      this.board.setArrows(text ? [] : own);
       // a course's introduction names moves from far into the line; from the starting position they only make sense as a line from move 1
       const intro = s.intro || (this.i === 1 && s.fen && s.fen.startsWith('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'));
-      const used = !(intro && !/\b1\.\s*[a-hKQRBNO]/.test(say)) && this.narrate(L, lead, say, [after, before], { avoid, plans: !s.ask, skip: s.san ? { fen: before, san: s.san } : null, history: this.historyTo(this.i), onend: () => { if (this.playing) go(); } });
+      const used = !(intro && !/\b1\.\s*[a-hKQRBNO]/.test(say)) && this.narrate(L, lead, say, [after, before], { avoid, draw: text ? own : [], plans: !s.ask, skip: s.san ? { fen: before, san: s.san } : null, history: this.historyTo(this.i), onend: () => { if (this.playing) go(); } });
       if (!used) {
         this.ideaOff();
-        if (s.say) { BoardIdeas.show(this.board, say, { me: L.orientation, keep: this.board.arrows || [], linesOnly: true }); if (avoid.size) this.board.setArrows(this.board.arrows.filter(a => !avoid.has(a.from + a.to))); }
-        if (!this.playing) Voice.speak(text, this.rate, () => { }); else Voice.speak(text, this.rate, go);
+        const items = own.map(a => ({ arrow: a }));
+        if (s.say) { const r = BoardIdeas.parse(this.board.fen(), say, { me: L.orientation, linesOnly: true }); r.arrows.filter(a => a.color === BoardIdeas.COL.line && !avoid.has(a.from + a.to)).forEach(a => items.push({ arrow: a })); Object.keys(r.marks || {}).forEach(sq => items.push({ square: sq })); }
+        this.speakDrawn(L, text, items, this.playing ? go : () => { });
       }
       this.allowExplore();
     };
@@ -1084,6 +1104,37 @@ const Lessons = {
   showPractice(p) {
     const cap = $('#lCap');
     setTimeout(() => cap && cap.append(h('button', { class: 'btn primary', onclick: () => { Voice.cancel(); if (p.page === 'tactics' && p.args && p.args.theme) { Tactics.mode = 'theme'; Tactics.theme = p.args.theme; } App.go(p.page, p.args); } }, '♟ ' + T('Practice now'))), 50);
+  },
+  // when each drawing should appear: where the voice names its square, file or rank; drawings the words never name come one sentence at a time
+  drawTimes(text, items) {
+    const starts = [0]; const sre = /[.!?;:]\s+/g; let mm; while ((mm = sre.exec(text))) starts.push(mm.index + mm[0].length);
+    const find = pat => { const m = new RegExp(pat, 'i').exec(text); return m ? m.index : -1; };
+    const sqAt = sq => /^[a-h][1-8]$/.test(sq || '') ? find(`\\b${sq}\\b`) : -1;
+    const groups = new Map();
+    for (const it of items) {
+      let at = -1;
+      if (it.square) at = sqAt(it.square);
+      else if (it.arrow) {
+        const a = it.arrow, c = [sqAt(a.to), sqAt(a.from)].filter(x => x >= 0);
+        at = c.length ? Math.min(...c) : -1;
+        if (at < 0 && a.from && a.to && a.from[0] === a.to[0]) at = find(`\\b${a.from[0]}-file`);
+        if (at < 0 && a.from && a.to && a.from[1] === a.to[1]) at = find(`\\b${a.from[1]}(st|nd|rd|th)[- ]rank`);
+      }
+      if (at < 0) { const k = it.arrow ? it.arrow.from + (it.arrow.color || '') : 'sq'; if (!groups.has(k)) groups.set(k, groups.size); at = starts[Math.min(groups.get(k), starts.length - 1)]; }
+      it.at = at;
+    }
+    return items.sort((a, b) => a.at - b.at);
+  },
+  // speak a text and put its drawings on the main board as the voice reaches them
+  speakDrawn(L, text, items, onend) {
+    const B = this.board; items = this.drawTimes(text, items);
+    let fired = 0, vg = null, words = false; const timers = [], arrows = [...(B.arrows || [])];
+    const apply = it => { if (this.lesson !== L) return; if (it.square) { B.marks = { ...B.marks, [it.square]: 'idea' }; B.render(); B.setArrows(arrows); } else if (it.arrow) { arrows.push(it.arrow); B.setArrows(arrows); } };
+    const fire = ci => { if (vg !== null && Voice.gen !== vg) { timers.forEach(clearTimeout); return; } while (fired < items.length && items[fired].at <= ci + 2) apply(items[fired++]); };
+    Voice.speak(text, this.rate, () => { fire(1e9); onend && onend(); },
+      (ci, name) => { if (name === 'word') { if (!words) { words = true; timers.forEach(clearTimeout); } } fire(ci); },
+      (at, e2, mpc) => { fire(at - 1); if (words) return; items.forEach(it => { if (it.at >= at && it.at < e2) timers.push(setTimeout(() => fire(it.at), (it.at - at) * mpc)); }); });
+    vg = Voice.gen;
   },
   // the last step of an opening lesson: add the line to the repertoire, or drill it, right here
   repButtons(cap, id) {
