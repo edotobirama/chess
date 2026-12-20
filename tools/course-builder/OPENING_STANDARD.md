@@ -34,6 +34,7 @@ Feedback log, in the order it was given (December 2026).
 18. **Lessons form a hierarchy.** The main line comes first; every side-line lesson sits under the lesson it branches from, labelled with the move where it leaves it (↳ 3...Nf6). Lessons for deeper levels are folded away behind one tap.
 19. **Side lines are complete for every level, measured, not guessed.** At each depth, every reply that players of that rating actually play (Lichess games in the matching rating band; the masters database for depths 6-7) must be answered, and each side line goes as deep as that level's main line. `tools/review/coverage.py` lists every gap; a course is done when it reports 0 gaps at every depth.
 20. **Revision mode.** "Revise all lines" plays every variation of the course depth-first (one line to its end, back to the last branch point, the next one), automatically at a chosen speed or step by step, with the notes on screen.
+21. **Rarity tags.** Every lesson and every side line shows how often it comes up at the player's depth (Very common 15%+, Common 5%+, Occasional 1%+, Rare 0.2%+, Very rare below). Shown on the course page, under the lesson title and in the side line's caption and transcript; never read aloud. A lesson's rate is taken where it parts from every other lesson (its own sub-lessons aside); a side line's is how often the opponent plays it there. Computed by `tools/review/rarity.py`.
 
 ---
 
@@ -100,7 +101,7 @@ Higher levels include everything of the lower ones. A whole line can start at a 
    For the deep levels, `tools/review/grow.py <course> 6-7` drafts everything a round still needs: below each gap, your answer (the masters' choice within 35 cp of Stockfish's best, preferring a move that transposes back into the course) and the opponent's frequent replies, down to the depth's main-line length. `tools/review/skel.py <course>` turns that draft into line skeletons in the course markup, in the move order of the lesson they branch from, with {?} where the notes go. Write the notes by hand, check them, and run coverage again until it reports 0 at every depth. A transposition into a lesson's last position counts as covered, and the walk goes on from there.
 2. **Research**: walk the main line and each candidate side line with `tools/review/walk.py` (masters DB move counts and scores) and `res.py` (Stockfish multi-PV plus top games). Decide the lines, the cut points (`^N`) and the alternatives per level.
 2. **Write** the course file with the markup above.
-3. **Build**: `python3 parse_courses.py`, then `ONLY=<course id> python3 validate.py` (Stockfish), then `python3 ../review/merge_partial.py`, then `python3 emit_courses.py`.
+3. **Build**: `python3 parse_courses.py`, then `ONLY=<course id> python3 validate.py` (Stockfish), then `python3 ../review/merge_partial.py`, then `python3 ../review/rarity.py <course id>` (the rarity tags, kept in `rarity.json`), then `python3 emit_courses.py`.
 4. **Bundle**: `export PATH=/tmp/esb/node_modules/.bin:$PATH && python3 tools/release.py` (from the repo root), and serve the repo on port 8811 (`python3 -m http.server 8811`).
 5. **Review every narrated sentence at all 7 levels**:
    - `python3 tools/review/dumplv.py rep-<course>` → `/tmp/rv/inputs_it.json` and `/tmp/rv/base_it.txt` (what each sentence shows).

@@ -187,7 +187,7 @@ const LessonLib = {
         alts.forEach((a, k) => {
           const before = fenAt(i), ch = new Chess(before); let m; try { m = ch.move(a.alt); } catch (e) { return; }
           try { if (ch.move(a.reply)) quiz.push({ before, alt: a.alt, reply: a.reply, why: a.why }); } catch (e) { }
-          steps.push({ fen: before, san: a.alt, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${a.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(a.alt)} ${T('instead')}?`, noLead: true, detour: true });
+          steps.push({ fen: before, san: a.alt, say: `${k ? T('Or') + ', ' + T('what if') : T('What if')} ${T(them)} ${a.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(a.alt)} ${T('instead')}?`, noLead: true, detour: true, tag: Rarity.at(((l.altfreq || {})[i] || {})[a.alt], n) });
           steps.push(a.why ? { san: a.reply, say: a.why, detour: true, arrowFirst: true, ideas: true } : { san: a.reply, words: true, auto: true, detour: true, arrowFirst: true });
           steps.push({ fen: fenAt(i + 1), say: T('Coming back.'), detour: true });
         });
@@ -232,7 +232,7 @@ const LessonLib = {
       });
     }
     steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! You can add this line to your repertoire right here, or drill it now.'), srs: Openings.inRep(l.id) ? l.id : null, rep: l.id });
-    return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged, practiceAt };
+    return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged, practiceAt, freq: Rarity.at(l.freq, n), main: isFirst };
   },
   ideasText(name) {
     const ids = Explorer.ideasFor(name) || []; const out = [];
@@ -708,6 +708,16 @@ const LESSON_DEPTHS = [
   { n: 6, lo: 2200, hi: 2400, title: 'Master', range: '2200 – 2400' },
   { n: 7, lo: 2400, hi: 9999, title: 'Grandmaster', range: '2400+' }
 ];
+// how often a lesson or a side line comes up at a depth: a small tag on the screen, never read aloud
+const Rarity = {
+  KINDS: [[15, 'vcommon', 'Very common'], [5, 'common', 'Common'], [1, 'occ', 'Occasional'], [0.2, 'rare', 'Rare'], [-1, 'vrare', 'Very rare']],
+  kind(p) { return this.KINDS.find(k => p >= k[0]); },
+  pct(p) { return p < 0.1 ? '<0.1%' : p < 10 ? (+p.toFixed(1)) + '%' : Math.round(p) + '%'; },
+  at(arr, n) { return Array.isArray(arr) ? arr[Math.min(7, Math.max(1, n || 1)) - 1] : null; },
+  title() { return T('How often this comes up in games at your depth: Lichess games of your rating band, the masters database at depths 6 and 7.'); },
+  chip(p) { if (p == null) return ''; const k = this.kind(p); return h('span', { class: 'rtag r-' + k[1], title: this.title() }, T(k[2]) + ' · ' + this.pct(p)); },
+  html(p) { if (p == null) return ''; const k = this.kind(p); return `<span class="rtag r-${k[1]}" title="${esc(this.title())}">${esc(T(k[2]))} · ${this.pct(p)}</span>`; }
+};
 const Depth = {
   auto() { const r = +Store.data.profile.currentRating || 1200; return (LESSON_DEPTHS.find(d => r >= d.lo && r < d.hi) || LESSON_DEPTHS[0]).n; },
   chosen() { const s = +(Store.data.settings || {}).lessonDepth; return s >= 1 && s <= 7 ? s : null; },
@@ -845,7 +855,7 @@ const Lessons = {
         h('div', { class: 'progress' }, h('div', { id: 'lProg' }))),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
-          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title))), h('button', { class: 'link', onclick: () => this.backToList() }, '← ' + T('all lessons'))),
+          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title)), L.freq != null && !L.main ? Rarity.chip(L.freq) : ''), h('button', { class: 'link', onclick: () => this.backToList() }, '← ' + T('all lessons'))),
           h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
           h('div', { class: 'row gap wrap ctrl' },
             h('button', { class: 'btn', title: T('Restart'), 'aria-label': T('Restart'), onclick: () => this.seek(0) }, '⏮'),
@@ -865,7 +875,7 @@ const Lessons = {
     this.orients(L);
     this.board = new Board($('#lBoard'), { orientation: this.orientAt(0), movable: 'none', onUserMove: mv => this.userMove(mv) });
     const tr = $('#lTr');
-    L.steps.forEach((s, k) => { const t = s.ask ? (s.voice ? T(s.voice) + ' ' : '') + '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, t + ' ')); });
+    L.steps.forEach((s, k) => { const t = s.ask ? (s.voice ? T(s.voice) + ' ' : '') + '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, s.tag != null ? Rarity.chip(s.tag) : '', t + ' ')); });
     this.seek(this.i);
   },
   // for each new position in a lesson: the side that is asked to move there (the first "your move" before the next position)
@@ -1019,7 +1029,7 @@ const Lessons = {
     if (s.san && !s.say && s.auto) { const f = Explain.facts(before, s.san); text = sanWords(s.san) + '. ' + (f ? f.text : ''); }
     else if (s.san && s.words && !s.say) text = sanWords(s.san);
     const capText = s.say ? T(s.say) : (s.auto && s.san ? text.slice(sanWords(s.san).length + 2) : '');
-    if (s.say || s.san) cap.innerHTML = `<p>${s.san ? '<b class="mvbig">' + esc(s.san) + '</b> ' : ''}${esc(capText)}</p>`;
+    if (s.say || s.san) cap.innerHTML = `<p>${s.san ? '<b class="mvbig">' + esc(s.san) + '</b> ' : ''}${s.tag != null ? Rarity.html(s.tag) + ' ' : ''}${esc(capText)}</p>`;
     if (s.rules) cap.innerHTML = `<p><b>${T('Remember')}</b></p><ul>${s.rules.map(r => `<li>${esc(T(r))}</li>`).join('')}</ul>`;
     if (s.quick) this.showLast(cap, true); else if (s.rep) this.showLast(cap);
     if (s.rep) this.repButtons(cap, s.rep);

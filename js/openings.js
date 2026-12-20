@@ -127,7 +127,7 @@ const Openings = {
         h('div', { class: 'row between wrap' }, h('h3', {}, c ? (c.side === 'w' ? '♔ ' : '♚ ') + c.name : T('My own lines')),
           c ? h('div', { class: 'row gap wrap' }, h('button', { class: 'btn tiny primary', onclick: () => this.drillCourse(cid) }, '🎯 ' + T('Drill')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
             h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } } }, T('Remove'))) : ''),
-        h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true)))));
+        h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true, false, { freq: l.course && this.courseById(l.course) && this.courseById(l.course).lines[0] !== l ? Rarity.at(l.freq, Math.max(Depth.get(), l.level || 1)) : null })))));
     }
   },
   // the lessons of a course as a hierarchy: each one sits under the lesson it branches from, labelled with the move where it leaves it
@@ -150,6 +150,7 @@ const Openings = {
       mine ? h('span', { class: 'pill ' + (st === 'new' ? '' : st === 'due' ? 'warn' : 'ok') }, st === 'new' ? T('new') : st === 'due' ? T('due') : '✓ ' + SRS.days(c) + 'd') : '',
       opt.branch ? h('span', { class: 'mono small branchlab', title: T('Where this lesson leaves the one above') }, '↳ ' + opt.branch) : '',
       h('b', { class: 'lname' }, (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name + lk), opt.whatifs ? h('span', { class: 'small muted', title: T('Side lines inside this lesson at your depth') }, ' · ' + opt.whatifs + ' ' + T(opt.whatifs === 1 ? 'side line inside' : 'side lines inside')) : '', l.level > 1 ? h('span', { class: 'pill', title: T('Written for this depth and deeper') }, T('Depth') + ' ' + l.level + '+') : '',
+      opt.freq != null ? Rarity.chip(opt.freq) : '',
       h('span', { class: 'muted small mono lmoves' }, ' ' + this.pgn(l.moves, 6)),
       h('span', { class: 'lbtns' },
         l.why ? h('button', { class: 'btn tiny', title: T('Narrated lesson: every move explained, with the other options'), onclick: () => this.watch(l) }, '▶ ' + T('Watch')) : '',
@@ -296,7 +297,7 @@ const Openings = {
       if (hide) deeper++;
       else {
         const L = LessonLib.lineAt(c, x.l, n), k = Object.values(L.alts).reduce((a, v) => a + v.length, 0);
-        rows.push(this.lineRow(x.l, false, false, { depth: d, branch: d ? this.branchLabel(x.l.moves, x.at) : '', whatifs: k }));
+        rows.push(this.lineRow(x.l, false, false, { depth: d, branch: d ? this.branchLabel(x.l.moves, x.at) : '', whatifs: k, freq: d ? Rarity.at(x.l.freq, Math.max(n, x.l.level || 1)) : null }));
       }
       x.kids.forEach(y => add(y, d + 1));
     };

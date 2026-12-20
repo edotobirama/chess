@@ -731,3 +731,12 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .mvbtn:hover, .mvbtn:focus-visible { border-color: var(--brass); }
 .mvbtn b { font-size: 1.05rem; }
 .depthrow select { max-width: 100%; }
+
+/* rarity tags: how often a lesson or side line comes up at your depth (shown, never read aloud) */
+.rtag{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;border-radius:9px;margin:0 6px 0 2px;white-space:nowrap;vertical-align:middle;font-weight:600;border:1px solid transparent}
+.rtag.r-vcommon{background:#1f7a3a22;color:#1f7a3a;border-color:#1f7a3a55}
+.rtag.r-common{background:#2e7dd122;color:#2a6fb8;border-color:#2e7dd155}
+.rtag.r-occ{background:#c98a0022;color:#a06e00;border-color:#c98a0055}
+.rtag.r-rare{background:#b5482222;color:#a8431f;border-color:#b5482255}
+.rtag.r-vrare{background:#7a5aa522;color:#6c4f96;border-color:#7a5aa555}
+h2 + .rtag{margin:2px 0 0}

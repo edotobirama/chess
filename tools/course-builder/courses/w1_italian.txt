@@ -221,29 +221,6 @@ c3 {Now the position is the same as in the Giuoco Pianissimo after 3...Bc5 4.c3 
 @lineplans w: Re1, Nbd2-f1-g3, h3 and a4: the Giuoco Pianissimo plan. || b: ...d6, ...O-O and ...a6 with ...Ba7.
 @idea One position, two roads | 3...Nf6 4.d3 h6 5.O-O Bc5 6.c3 and 3...Bc5 4.c3 Nf6 5.d3 h6 6.O-O reach the same position. Learn the plans once and they work for both.
 
-@line [italian-friedliver] Two Knights: the Fried Liver Attack
-@level 3
-e4 e5 Nf3 Nc6 Bc4 Nf6
-Ng5 {Attacks f7 a second time, with the knight and the bishop. Only Black's king defends it.}
-d5 {The only good defence: Black blocks the bishop's diagonal.}
-exd5 {Take, and now f7 is under fire again.}
-Nxd5 {Natural, but a mistake: the knight on d5 is loose, and f7 is still weak.} {-3: The right move is 5...Na5, chasing your bishop; the next lesson explains it.}
-Nxf7 {The Fried Liver: you give the knight to drag Black's king into the open.} <3+ d4 {6.d4, the Lolli Attack, is just as strong and less risky: it opens the centre while Black's king is still on e8. The engine rates both moves about equally.}>
-Kxf7 {Black has to take.}
-Qf3+ {Check, and the queen hits the d5-knight.}
-Ke6 {The only move that keeps the knight: the king protects it himself.} [Kg8: Bxd5+ {The king hides on g8, but it blocks its own rook. After ...Qxd5 Qxd5+ Be6 Qxe6 is checkmate.}] [Ke8: Bxd5 {The king runs back, but the d5-knight falls: you have won back the piece, you are a pawn up, and Black's king has lost the right to castle. Bxc6+ and Qf7 mate are threats too.}] [Qf6: Bxd5+ {The queen blocks the f-file, but Bxd5+ takes the knight with check: you have the piece back and a pawn more.}]
-Nc3 {Attacks the d5-knight a third time. Black has to find a defence.}
-Nb4 {The only defence: the knight protects d5 from b4 and threatens ...Nxc2+, forking your king and rook.}
-O-O {Castle: your king gets away from the fork, and Black's king is still in the middle of the board.}
-^3
-c6 {Black protects d5 again with a pawn.}
-d4 {Open the centre towards Black's king. You have a strong attack for the piece, and the engine rates White as clearly better.}
-Qf6 {Black brings the queen to protect the king and the e5-pawn.}
-Qe2 {The queen steps back but keeps pressure on e5. dxe5 and Re1 come next, opening lines towards Black's king.}
-@lineplans w: Qe2 and dxe5, then Re1 and Bg5: open lines while Black's king is in the centre. || b: ...Ke7 to bring the king to safety, giving material back if needed.
-@idea 3-3 Keep attacking | Black is a piece up, so you must keep the initiative: every move should bring a new piece into the attack or open a line towards Black's king.
-@idea The king in the centre | Black is a piece up, but his king stands on e6. Open lines with dxe5, Re1 and Bg5 before it escapes; a pawn on e5 takes the f6- and d6-squares away from the king.
-
 @line [italian-ng5] Two Knights: 4.Ng5, the main line
 @level 3
 e4 e5 Nf3 Nc6 Bc4 Nf6
@@ -275,6 +252,29 @@ g5 {Black throws the g-pawn forward: the attack is the price of the two pawns. T
 @idea 3-3 Development first | You are a pawn up. Finish your development with O-O, Re1 and Nc3 before you grab anything else.
 @idea 4+ Trade pieces | Every trade weakens Black's attack and brings you closer to an endgame where the extra pawn wins. Offer trades with Nc3-e4 or Be4 whenever it is safe.
 @idea 4+ The bishop on d3 | Black's knight wants to trade it with ...Nf4 or ...Nb4. Keep the bishop while it helps defend your king; when it goes, recapture towards the centre.
+@line [italian-friedliver] Two Knights: the Fried Liver Attack
+@level 3
+e4 e5 Nf3 Nc6 Bc4 Nf6
+Ng5 {Attacks f7 a second time, with the knight and the bishop. Only Black's king defends it.}
+d5 {The only good defence: Black blocks the bishop's diagonal.}
+exd5 {Take, and now f7 is under fire again.}
+Nxd5 {Natural, but a mistake: the knight on d5 is loose, and f7 is still weak.} {-3: The right move is 5...Na5, chasing your bishop; the next lesson explains it.}
+Nxf7 {The Fried Liver: you give the knight to drag Black's king into the open.} <3+ d4 {6.d4, the Lolli Attack, is just as strong and less risky: it opens the centre while Black's king is still on e8. The engine rates both moves about equally.}>
+Kxf7 {Black has to take.}
+Qf3+ {Check, and the queen hits the d5-knight.}
+Ke6 {The only move that keeps the knight: the king protects it himself.} [Kg8: Bxd5+ {The king hides on g8, but it blocks its own rook. After ...Qxd5 Qxd5+ Be6 Qxe6 is checkmate.}] [Ke8: Bxd5 {The king runs back, but the d5-knight falls: you have won back the piece, you are a pawn up, and Black's king has lost the right to castle. Bxc6+ and Qf7 mate are threats too.}] [Qf6: Bxd5+ {The queen blocks the f-file, but Bxd5+ takes the knight with check: you have the piece back and a pawn more.}]
+Nc3 {Attacks the d5-knight a third time. Black has to find a defence.}
+Nb4 {The only defence: the knight protects d5 from b4 and threatens ...Nxc2+, forking your king and rook.}
+O-O {Castle: your king gets away from the fork, and Black's king is still in the middle of the board.}
+^3
+c6 {Black protects d5 again with a pawn.}
+d4 {Open the centre towards Black's king. You have a strong attack for the piece, and the engine rates White as clearly better.}
+Qf6 {Black brings the queen to protect the king and the e5-pawn.}
+Qe2 {The queen steps back but keeps pressure on e5. dxe5 and Re1 come next, opening lines towards Black's king.}
+@lineplans w: Qe2 and dxe5, then Re1 and Bg5: open lines while Black's king is in the centre. || b: ...Ke7 to bring the king to safety, giving material back if needed.
+@idea 3-3 Keep attacking | Black is a piece up, so you must keep the initiative: every move should bring a new piece into the attack or open a line towards Black's king.
+@idea The king in the centre | Black is a piece up, but his king stands on e6. Open lines with dxe5, Re1 and Bg5 before it escapes; a pawn on e5 takes the f6- and d6-squares away from the king.
+
 
 @line [italian-ng5-nxe4] Two Knights: 4.Ng5 Nxe4
 @level 3
