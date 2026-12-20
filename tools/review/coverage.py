@@ -84,6 +84,16 @@ def run(cid, levels, root=None, quiet=False):
                         for m, v in ms[1].items(): b[m] = b.get(m, 0) + v
                 return (tot, b) if tot else None
             return masters_node(list(path))
+        def pooled(path):
+            # too few games at this level: judge the position on the games of every level together (all bands and masters)
+            nd = bandtree.walk(t, list(path[len(R):]))
+            tot = sum(nd['n'][1:7]) if nd else 0
+            b = {m: sum(k['n'][1:7]) for m, k in nd['k'].items()} if nd else {}
+            ms = masters_node(list(path))
+            if ms:
+                tot += ms[0]
+                for m, v in ms[1].items(): b[m] = b.get(m, 0) + v
+            return (tot, b) if tot else None
         st0 = stats(R)
         if not st0: print('no data'); continue
         N0 = st0[0]; gaps = []; seen = set()
@@ -108,6 +118,7 @@ def run(cid, levels, root=None, quiet=False):
                     b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach / len(taught))
                 return
             st = stats(path)
+            if not st or st[0] < MIN_GAMES[n]: st = pooled(path)
             if not st or st[0] < MIN_GAMES[n]:
                 for m in sorted(taught):
                     b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach * 0.5)
