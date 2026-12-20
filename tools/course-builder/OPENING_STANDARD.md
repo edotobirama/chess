@@ -119,4 +119,6 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 |---|---|
 | Italian Game (`italian`) | done: 0 coverage gaps at all 7 depths (92 lessons, 208 side lines) |
 | Petrov (`petrov_w`), Philidor (`philidor_w`) as White | split off from the Italian; to do |
+| Elephant Gambit (`elephant_w`) as White | done: 0 coverage gaps at all 7 depths (10 lessons); the Italian's 2...d5 side line points to it |
+| Latvian (2...f5), Damiano (2...f6) as White | still side lines in the Italian's first lesson; to do as their own courses |
 | every other course | to do: generic depth rule only |
