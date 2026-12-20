@@ -1,6 +1,7 @@
 # Course builder
 
 Source files for the opening courses, the endgame course and the lesson curriculum, and the scripts that check them.
+**Opening courses follow [OPENING_STANDARD.md](OPENING_STANDARD.md)**: everything the owner asked for, the writing rules and the review process. The review scripts are in `tools/review/`.
 
 Needs: Python 3, `pip install python-chess`, and a Stockfish binary at `/usr/games/stockfish` (change the path in the scripts on Windows).
 

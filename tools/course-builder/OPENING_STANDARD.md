@@ -1,0 +1,107 @@
+# The opening-course standard
+
+Every opening course is brought up to this standard, one at a time. The **Italian Game** (`courses/w1_italian.txt`) is the finished template: when in doubt, copy what it does.
+
+Status: Italian Game done. All other courses still use the generic depth rule and need the same treatment.
+
+---
+
+## 1. What the owner asked for (keep every point)
+
+Feedback log, in the order it was given (December 2026).
+
+1. **The board shows everything the voice talks about.** Every move named is played on the board (the idea board for plans and side lines). The positions must make sense: no impossible moves, no move that is already on the board, no picture that jumps to a wrong position.
+2. **Every lesson is checked sentence by sentence**, not sampled. "Every lesson should be perfect."
+3. **One opening is made perfect first, then the same is done for all.** This file is how the same is done.
+4. **Depth by rating, switchable on every lesson.** Seven levels, matching the app's rating stages:
+   1 Beginner (under 1000), 2 Improver (1000–1400), 3 Club player (1400–1800), 4 Strong club player (1800–2000), 5 Expert (2000–2200), 6 Master (2200–2400), 7 Grandmaster (2400+).
+   The default comes from the player's rating; a Depth menu on every lesson changes it (remembered). Three levels were explicitly rejected as too few: "knowledge-wise there is a difference between players of different ratings".
+5. **Never dismiss a line with "it needs a lot of theory".** It is the app's job to teach. Sharp alternatives get their own lessons at the levels where they matter (Italian: 4.Ng5 main line, the Fried Liver, the Traxler, 5.d4).
+6. **Openings are browsed move by move**, level by level: 1.e4 (King's Pawn) → 1...e5 (Open Game) → 2.Nf3 → 2...Nc6 → 3.Bc4 (Italian), with names and the lessons at every step.
+7. **Squares the narration names are highlighted** (ringed) on the board, with a line from the piece that aims at them ("it points at f7").
+8. **Practice after the lesson: "Your move" is said once**, then only shown on screen with a counter. Repeating it is irritating.
+9. **The practice also quizzes the side lines taught in the lesson** (the opponent plays the alternative, you find the answer).
+10. **Every move the opening teaches in that position counts as right** (against 3...Nf6 both 4.d3 and 4.Ng5), with "X is also good, the lesson continues with Y".
+11. **No waiting for the voice in the side-line quiz.** You can move while the question is read; the explanation is shown, not read again.
+12. **The repertoire choice is right there** at the end of the lesson: "Add to my repertoire" and "Drill it now" buttons, not a sentence telling you to go elsewhere.
+13. **Arrows and drawings appear in time with the voice**, when it names their square, file or rank, not all at once.
+14. **Every claim must be true in the position on the board.** Example of a mistake that was caught: "your rook on e1 and bishop on c4 point straight at Black's king" when only the bishop did. Check every "attacks / eyes / points at / protects / a second time / with tempo / controls" against the actual position.
+
+---
+
+## 2. Writing rules for a course
+
+### Accuracy (rule 14 in practice)
+- For every sentence that says a piece attacks, eyes, aims at, protects, controls or pins something: check it in the position where the sentence is spoken (`tools/review/claims.js` lists, for every such square, which pieces really attack it).
+- Count defenders and attackers before writing "a second time", "twice", "a third time".
+- "With tempo" only when the move really attacks something that must react.
+- A retreat square must be safe (Bb5 is not a retreat when ...a6 has been played).
+- A blocked piece does not "aim at" anything yet: say what has to happen first ("once the centre opens").
+- A file is "open" only when no pawn stands on it.
+- Plans and ideas must fit the position where they are shown: nothing already played, nothing impossible.
+- Facts about practice (most played move, draw rates, model games) come from the Lichess masters database (`tools/review/res.py`, `walk.py`), never from memory.
+- Every move and every reply is engine-checked (`validate.py`, Stockfish). The only accepted exceptions are deliberate practical choices that the lesson explains (Italian: 5.Bxf7+ against the Traxler instead of the sharper 5.Nxf7).
+
+### Depth (rule 4)
+What each level gets, as a guide:
+
+| Level | Main line | Side moves | Notes and ideas |
+|---|---|---|---|
+| 1 | the set-up only (about 6 moves each) | the traps and the most natural beginner moves | opening principles in plain words, 1–2 simple ideas |
+| 2 | about 9 moves each | the common replies, with simple answers | one simple plan per side |
+| 3 | the full set-up | every authored alternative, "why not" moves | plans and ideas with demos |
+| 4 | a few more moves into the middlegame | move-order points, rarer replies | pawn-structure ideas, the sharp lines start (own lessons) |
+| 5 | deeper theory | what masters play most (from the database) | modern main lines, transpositions |
+| 6 | critical lines | sidelines of the sharp lines | concrete manoeuvres |
+| 7 | as deep as top-level practice | top-level move orders | model games, draw/score statistics |
+
+Higher levels include everything of the lower ones. A whole line can start at a level (`@level N`).
+
+### Markup (see `parse_courses.py` for the full list)
+```
+@levels                          the course is written for levels
+@line [explicit-id] Name         new lines get an explicit id so the ids of existing lines (and users' review data) never shift
+@level N                         the line starts at level N
+^N                               among the moves: the moves from here on need level N
+{text}                           note for every level
+{N+: text} {-N: text} {N-M: text}   note for those levels
+[N+ alt: reply {why}]            opponent's alternative, for those levels (attach it to the move it replaces)
+<N+ move {why}>                  "why not" our alternative, for those levels
+@lineplans N-M w: ... || b: ...   plans at the point where that level's line ends
+@idea N-M Title | text | demo    idea for those levels; the demo starts where the line ends at level N
+@intro N+ text                   course introduction for those levels
+```
+
+### Narration (what the board can show)
+- Name moves in notation (`...Nf5`, `Re1`), not in words, so they can be shown.
+- Write Black's moves with `...`.
+- Name squares the plain way ("f7", "the d5-square", "the e5-pawn"): they get ringed.
+- Avoid notation for moves that cannot happen in the position being shown; say what must happen first.
+- A move said as a future plan of the side that just moved needs a word like next / later / then / follows / after ("Castle; ...c5 follows").
+- "See the X line" references are fine; the move named in them is shown as the start of that line.
+
+---
+
+## 3. Process for one course
+
+1. **Research**: walk the main line and each candidate side line with `tools/review/walk.py` (masters DB move counts and scores) and `res.py` (Stockfish multi-PV plus top games). Decide the lines, the cut points (`^N`) and the alternatives per level.
+2. **Write** the course file with the markup above.
+3. **Build**: `python3 parse_courses.py`, then `ONLY=<course id> python3 validate.py` (Stockfish), then `python3 ../review/merge_partial.py`, then `python3 emit_courses.py`.
+4. **Bundle**: `export PATH=/tmp/esb/node_modules/.bin:$PATH && python3 tools/release.py` (from the repo root), and serve the repo on port 8811 (`python3 -m http.server 8811`).
+5. **Review every narrated sentence at all 7 levels**:
+   - `python3 tools/review/dumplv.py rep-<course>` → `/tmp/rv/inputs_it.json` and `/tmp/rv/base_it.txt` (what each sentence shows).
+   - `INP=/tmp/rv/inputs_it.json node tools/review/sq.js /tmp/rv/sq_it.txt` → the rings and lines.
+   - `INP=/tmp/rv/inputs_it.json node tools/review/claims.js` → every "attacks / protects / eyes" claim with the real attackers.
+   - Read every unique sentence and its picture. Fix the text (or the parser) until each picture is right.
+6. **Parser changes** must not break other courses: `node tools/review/redump.js "" /tmp/rv/newN.txt` and `python3 tools/review/dd.py old new 200` (diff over all lessons), plus `node tools/review/robust.js` and `node tools/review/harness.js`.
+7. **Play-through**: `python3 tools/review/play_all_levels.py` (every lesson at every level, every question answered) and `sideline_quiz_test.py`.
+8. **Release**: `tools/release.py`, commit, push, then pull in the owner's local folder.
+
+---
+
+## 4. Status per course
+
+| Course | Status |
+|---|---|
+| Italian Game (`italian`) | done: the template |
+| every other course | to do: generic depth rule only |
