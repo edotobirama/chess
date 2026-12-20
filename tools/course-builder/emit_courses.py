@@ -6,7 +6,7 @@ for co in c:
     for l in co['lines']:
         l['auto']={k:v for k,v in l.get('auto',{}).items() if int(k)>=2}
         for k in list(l.keys()):
-            if k not in ('id','name','moves','why','alts','whynot','auto','evals','plans','trap','ideas','master'): del l[k]
+            if k not in ('id','name','moves','why','alts','whynot','auto','evals','plans','trap','ideas','master','level','depth','whyx','altlv','wnlv','plansx','idealv'): del l[k]
         if not l.get('plans'): l.pop('plans',None)
 s='/* Opening courses: every move explained, the opponent\'s alternatives with the right answer, and plans. Checked with Stockfish 16 (depth 16); master statistics and model games from the Lichess masters database. */\nwindow.COURSES='+json.dumps(c,separators=(',',':'),ensure_ascii=False)+';\n'
 open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '..', 'data', 'courses.js'),'w').write(s); print(len(s))

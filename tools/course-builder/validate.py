@@ -63,7 +63,7 @@ for c in courses:
         b=chess.Board(); l['evals']=[]; l['auto']={}
         for i,san in enumerate(l['moves']):
             path=' '.join(l['moves'][:i+1])
-            if not l['why'][i]: l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
+            if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
             try: mv=b.parse_san(san)
             except Exception as e:
                 problems.append(f"ILLEGAL {l['id']} ply{i} {san} in {' '.join(l['moves'][:i])}"); break
@@ -121,9 +121,16 @@ for c in courses:
             if (fe< -60 and side==chess.WHITE) or (fe>60 and side==chess.BLACK): problems.append(f"ENDEVAL {fe} {l['id']}")
         # ideas after the theory: demo moves must be legal and sound (the mover's moves near the engine's best)
         if len(l['evals'])==len(l['moves']):
-            for idea in l.get('ideas',[]):
+            for k_i,idea in enumerate(l.get('ideas',[])):
                 demo=[re.sub(r'^\d+\.+','',x) for x in idea[2] if not re.match(r'^\d+\.+$',x)]; idea[2]=demo
-                bb=b.copy(); ok=True
+                lv=(l.get('idealv') or [None]*99)[k_i]
+                endp=len(l['moves'])
+                if lv:
+                    for ply_,lev_ in l.get('depth',[]):
+                        if lv[0] < lev_: endp=min(endp, ply_)
+                bb=chess.Board()
+                for mm in l['moves'][:endp]: bb.push_san(mm)
+                ok=True
                 for j,ds in enumerate(demo):
                     try: dm=bb.parse_san(ds)
                     except Exception: problems.append(f"ILLEGAL IDEA {l['id']} '{idea[0]}' {ds} at {bb.fen()}"); ok=False; break
@@ -137,7 +144,7 @@ for c in courses:
             ms=masters(ucis)
             if ms: l['master']=ms
             if not l.get('ideas'): problems.append(f"NOIDEAS {l['id']}")
-        missing=[i for i,w in enumerate(l['why']) if not w]
+        missing=[i for i,w in enumerate(l['why']) if not w and str(i) not in l.get('whyx',{})]
         if missing: problems.append(f"NOWHY {l['id']} plies {missing}")
 pickle.dump(cache, open(CACHE,'wb'))
 json.dump(courses, open('courses.checked.json' if not ONLY else '/tmp/courses.partial.json','w'))

@@ -723,3 +723,11 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .lessonp .boards.two .ideaslot .btitle { color: var(--brass); font-weight: 600; }
 .lessonp .boards.two #lBoard, .lessonp .boards.two #lIdeaBoard { width: 100%; max-width: none; margin: 0; }
 @media (max-width: 980px) { .lessonp .boards.two { gap: 6px; } .lessonp .boards.two + .progress { margin-top: 4px; } }
+/* openings library: browse by moves */
+.crumbs { align-items: center; font-size: .95rem; }
+.crumbs .link.on { font-weight: 700; }
+.mvgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.mvbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; border-radius: var(--radius-s); border: 1px solid var(--line-soft); background: var(--raised); color: var(--text); font: inherit; cursor: pointer; min-height: 64px; }
+.mvbtn:hover, .mvbtn:focus-visible { border-color: var(--brass); }
+.mvbtn b { font-size: 1.05rem; }
+.depthrow select { max-width: 100%; }

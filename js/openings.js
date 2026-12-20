@@ -130,13 +130,13 @@ const Openings = {
         h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true)))));
     }
   },
-  lineRow(l, mine) {
+  lineRow(l, mine, showSide) {
     const c = this.card(l.id);
     const st = !c ? 'new' : SRS.isDue(c) ? 'due' : 'ok';
     const lk = this.isFree(l) ? '' : Premium.lock('courses');
     return h('div', { class: 'line' + (lk ? ' locked' : '') },
       mine ? h('span', { class: 'pill ' + (st === 'new' ? '' : st === 'due' ? 'warn' : 'ok') }, st === 'new' ? T('new') : st === 'due' ? T('due') : '✓ ' + SRS.days(c) + 'd') : '',
-      h('b', { class: 'lname' }, l.name + lk),
+      h('b', { class: 'lname' }, (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name + lk), l.level > 1 ? h('span', { class: 'pill', title: T('Written for this depth and deeper') }, T('Depth') + ' ' + l.level + '+') : '',
       h('span', { class: 'muted small mono lmoves' }, ' ' + this.pgn(l.moves, 6)),
       h('span', { class: 'lbtns' },
         l.why ? h('button', { class: 'btn tiny', title: T('Narrated lesson: every move explained, with the other options'), onclick: () => this.watch(l) }, '▶ ' + T('Watch')) : '',
@@ -168,8 +168,10 @@ const Openings = {
   renderLibrary(root) {
     root.append(this.tabs('library'),
       h('p', { class: 'muted' }, T('Every course explains each move for both sides, shows what to do when the opponent plays something else, and ends with the plans. Open a course to watch or study it; add the lines you want to your repertoire.')));
-    const side = this.libSide || 'both';
-    root.append(h('div', { class: 'seg', style: 'margin:6px 0 12px' }, ...[['both', 'Both colours'], ['w', 'As White'], ['b', 'As Black']].map(([k, lab]) => h('button', { class: side === k ? 'on' : '', onclick: () => { this.libSide = k; App.go(this.pg()); } }, T(lab)))));
+    const side = this.libSide || 'both', by = this.libBy || 'moves';
+    root.append(h('div', { class: 'row gap wrap', style: 'margin:6px 0 12px' },
+      h('div', { class: 'seg' }, ...[['moves', 'By moves'], ['family', 'By family']].map(([k, lab]) => h('button', { class: by === k ? 'on' : '', onclick: () => { this.libBy = k; App.go(this.pg()); } }, T(lab)))),
+      h('div', { class: 'seg' }, ...[['both', 'Both colours'], ['w', 'As White'], ['b', 'As Black']].map(([k, lab]) => h('button', { class: side === k ? 'on' : '', onclick: () => { this.libSide = k; this._mt = null; App.go(this.pg()); } }, T(lab))))));
     const card = c => { const st = this.courseInRep(c);
       return h('div', { class: 'coursecard' },
         h('div', { class: 'mini', html: miniBoard(this.fenAfter(c.lines[0].moves.slice(0, Math.min(c.lines[0].moves.length, 6)))) }),
@@ -178,6 +180,7 @@ const Openings = {
           h('div', { class: 'row gap wrap' },
             h('button', { class: 'btn tiny primary', onclick: () => App.go('openings', { course: c.id }) }, T('Open course')),
             st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines'))))); };
+    if (by === 'moves') return this.renderBrowse(root, side, card);
     const nav = h('div', { class: 'famnav' });
     root.append(nav);
     for (const F of OPENING_FAMILIES) {
@@ -187,6 +190,67 @@ const Openings = {
       nav.append(h('a', { href: '#fam-' + F.id, onclick: e => { e.preventDefault(); const t = document.getElementById('fam-' + F.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, T(F.title.split(':')[0])));
       root.append(h('div', { class: 'card fam', id: 'fam-' + F.id }, h('h3', {}, T(F.title)), h('p', { class: 'small muted' }, `${T(F.desc)} ${n} ${T('lines')}.`),
         ...cols.map(([sd, list]) => h('div', { class: 'famside' }, h('div', { class: 'aplabel' }, T(sd === 'w' ? 'As White' : 'As Black')), h('div', { class: 'coursegrid' }, ...list.map(card))))));
+    }
+  },
+  /* the library as a tree of moves: 1.e4, then 1...e5, then 2.Nf3 ... down to the named openings, with the courses and lessons found at every step */
+  moveTree(side) {
+    if (this._mt && this._mt.side === side && this._mt.n === this.courses().length) return this._mt.root;
+    const root = { sans: [], kids: new Map(), lines: [] };
+    for (const c of this.courses()) {
+      if (side !== 'both' && c.side !== side) continue;
+      for (const l of c.lines) {
+        let nd = root; nd.lines.push([c, l]);
+        for (const m of l.moves) { if (!nd.kids.has(m)) nd.kids.set(m, { sans: [...nd.sans, m], kids: new Map(), lines: [] }); nd = nd.kids.get(m); nd.lines.push([c, l]); }
+      }
+    }
+    this._mt = { side, n: this.courses().length, root };
+    return root;
+  },
+  moveLabel(sans) { const i = sans.length - 1; return i < 0 ? '' : (i % 2 === 0 ? (i / 2 + 1) + '.' : ((i - 1) / 2 + 1) + '...') + sans[i]; },
+  nodeName(sans) {
+    const own = { 'e4 e5': 'Open Game', 'd4 d5': 'Closed Game', 'e4 e5 Nf3 Nc6': 'King\'s Knight Opening' }[sans.join(' ')];
+    if (own) return own;
+    const c = new Chess(); try { sans.forEach(m => c.move(m)); } catch (e) { return ''; }
+    const n = window.OPENINGS && OPENINGS[c.fen().split(' ').slice(0, 4).join(' ')];
+    return n ? n[1].replace(/Defense/g, 'Defence') : '';
+  },
+  renderBrowse(root, side, card) {
+    const tree = this.moveTree(side);
+    let nd = tree; const path = [];
+    for (const m of (this.libPath || [])) { const k = nd.kids.get(m); if (!k) break; nd = k; path.push(m); }
+    this.libPath = path;
+    const go = p => { this.libPath = p; Promise.resolve(App.go(this.pg())).then(() => { const b = $('#mvBrowse'); if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start' }); }); };
+    // the name of a step: its own, else the one inherited from the steps before it
+    let inherited = ''; for (let k = 1; k <= path.length; k++) { const n = this.nodeName(path.slice(0, k)); if (n) inherited = n; }
+    const crumbs = h('div', { class: 'crumbs row gap wrap' }, h('button', { class: 'link', onclick: () => go([]) }, T('All first moves')));
+    path.forEach((m, i) => crumbs.append(h('span', { class: 'muted' }, '›'), h('button', { class: 'link' + (i === path.length - 1 ? ' on' : ''), onclick: () => go(path.slice(0, i + 1)) }, this.moveLabel(path.slice(0, i + 1)))));
+    const fen = this.fenAfter(path);
+    const courses = [...new Set(nd.lines.map(([c]) => c))];
+    const head = h('div', { class: 'card', id: 'mvBrowse' }, crumbs,
+      h('div', { class: 'row gap', style: 'align-items:center;margin-top:8px' },
+        h('div', { class: 'mini', html: miniBoard(fen) }),
+        h('div', {}, h('h3', { style: 'margin:0' }, path.length ? (inherited || this.moveLabel(path)) : T('Choose the first move')),
+          h('div', { class: 'small muted' }, path.length ? `${nd.lines.length} ${T(nd.lines.length === 1 ? 'lesson' : 'lessons')} · ${courses.length} ${T(courses.length === 1 ? 'course' : 'courses')}` : T('Then the reply, then the next move: every step narrows the openings down.')))));
+    root.append(head);
+    // the next moves, each a smaller group of openings
+    const kids = [...nd.kids.values()].sort((a, b) => b.lines.length - a.lines.length);
+    if (kids.length) {
+      const toMove = path.length % 2 === 0 ? 'White' : 'Black';
+      root.append(h('div', { class: 'card' }, h('h3', {}, path.length ? `${T(toMove)}: ${T('the next move')}` : T('White\'s first move')),
+        h('div', { class: 'mvgrid' }, ...kids.map(k => {
+          const nm = this.nodeName(k.sans), cs = new Set(k.lines.map(([c]) => c.id)).size;
+          return h('button', { class: 'mvbtn', onclick: () => go(k.sans) },
+            h('b', { class: 'mono' }, this.moveLabel(k.sans)),
+            h('span', { class: 'small' }, nm && nm !== inherited ? nm : ''),
+            h('span', { class: 'small muted' }, `${k.lines.length} ${T(k.lines.length === 1 ? 'lesson' : 'lessons')} · ${cs} ${T(cs === 1 ? 'course' : 'courses')}`));
+        }))));
+    }
+    if (!path.length) return;
+    // the courses that pass through this position, and its lessons once there are few enough to list
+    root.append(h('div', { class: 'card' }, h('h3', {}, T('Courses from here')), h('div', { class: 'coursegrid' }, ...courses.map(card))));
+    if (nd.lines.length <= 16) {
+      nd.lines.forEach(([c, l]) => this.shape(c, l));
+      root.append(h('div', { class: 'card' }, h('h3', {}, T('Lessons from here')), h('div', { class: 'lines' }, ...nd.lines.map(([, l]) => this.lineRow(l, false, side === 'both')))));
     }
   },
   fenAfter(moves) { const c = new Chess(); moves.forEach(m => { try { c.move(m); } catch (e) { } }); return c.fen(); },
