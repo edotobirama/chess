@@ -27,6 +27,9 @@ Feedback log, in the order it was given (December 2026).
 13. **Arrows and drawings appear in time with the voice**, when it names their square, file or rank, not all at once.
 14. **Every claim must be true in the position on the board.** Example of a mistake that was caught: "your rook on e1 and bishop on c4 point straight at Black's king" when only the bishop did. Check every "attacks / eyes / points at / protects / a second time / with tempo / controls" against the actual position.
 
+15. **The practice never drops into the engine's general comments.** After the lesson, the board must never stand at the starting position without a question (the "your turn" and "side lines" announcements are spoken with the first question). Answering a question always continues the lesson, even if it was paused (a locked phone screen pauses it), and a move made between questions resumes it. The engine's "what does this move do" comments belong only to free exploration after pausing the lesson itself, never to the practice.
+16. **A side-line explanation stays readable**: the next question comes at once, and the last answer's explanation stays under it ("↩ 2...Nf6 3.Nxe5: ...").
+
 ---
 
 ## 2. Writing rules for a course

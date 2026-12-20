@@ -196,24 +196,28 @@ const LessonLib = {
     }
     if (!full) steps.push({ fen: fenAt(end), say: T('The theory goes deeper from here. When you are ready for more, choose a higher depth for this lesson.') });
     if (n >= 3 && l.master && l.master.games && l.master.games.length) { const g = l.master.games[0]; steps.push({ say: `${T('A model game to study')}: ${g[1]} – ${g[2]}${g[3] ? ', ' + g[3] : ''}.` }); }
-    steps.push({ fen: new Chess().fen(), say: `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}` });
-    // the practice: said once, then only shown on the screen, with a counter
+    // the practice: said once, with the first question (so the board never stands at the start without a question), then only shown on the screen, with a counter
+    const practiceAt = steps.length;
     const mineN = moves.filter((_, i) => (i % 2 === 0) === (side === 'w')).length; let k0 = 0;
-    moves.forEach((san, i) => steps.push((i % 2 === 0) === (side === 'w') ? { san, ask: true, quiet: true, accept: acceptAt(fenAt(i), san), prompt: `${T('Your move')} (${++k0}/${mineN})` } : { san }));
+    moves.forEach((san, i) => {
+      const st = (i % 2 === 0) === (side === 'w') ? { san, ask: true, quiet: true, accept: acceptAt(fenAt(i), san), prompt: `${T('Your move')} (${++k0}/${mineN})` } : { san };
+      if (i === 0) st.fen = new Chess().fen();
+      if (st.ask && k0 === 1) st.voice = `${T('Now it is your turn: play the')} ${T(me)} ${T('moves yourself.')}`;
+      steps.push(st);
+    });
     // then the side lines this lesson showed: the opponent plays something else, and you find the answer
     if (quiz.length) {
       const qs = quiz.slice(0, 12);
-      steps.push({ fen: new Chess().fen(), say: `${T('Now the side lines from this lesson.')} ${T(them)} ${T('plays something else: find your answer.')}` });
       qs.forEach((q, k) => {
-        const f = q.before.split(' '), num = f[5] + (f[1] === 'b' ? '...' : '.');
+        const f = q.before.split(' '), num = f[5] + (f[1] === 'b' ? '...' : '.'), rnum = f[1] === 'b' ? (+f[5] + 1) + '.' : f[5] + '...';
         let afterAlt = q.before; try { const ch = new Chess(q.before); ch.move(q.alt); afterAlt = ch.fen(); } catch (e) { }
         steps.push({ fen: q.before, san: q.alt, quick: true });
-        steps.push({ san: q.reply, ask: true, quiet: true, voice: `${T('Side line')} ${k + 1} ${T('of')} ${qs.length}. ${T('What if')} ${T(them)} ${q.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(q.alt)}?`,
-          then: q.why || '', quietThen: true, accept: acceptAt(afterAlt, q.reply), prompt: `${T('Side line')} ${k + 1}/${qs.length}: ${T('your answer to')} ${num}${q.alt}?` });
+        steps.push({ san: q.reply, ask: true, quiet: true, voice: `${k ? '' : T('Now the side lines from this lesson.') + ' '}${T('Side line')} ${k + 1} ${T('of')} ${qs.length}. ${T('What if')} ${T(them)} ${q.alt.startsWith('O-O') ? '' : T('plays') + ' '}${sanWords(q.alt)}?`,
+          then: q.why || '', quietThen: true, lastLabel: `${num}${q.alt} ${rnum}`, accept: acceptAt(afterAlt, q.reply), prompt: `${T('Side line')} ${k + 1}/${qs.length}: ${T('your answer to')} ${num}${q.alt}?` });
       });
     }
     steps.push({ say: Openings.inRep(l.id) ? T('Well done! This line is in your spaced-repetition review.') : T('Well done! You can add this line to your repertoire right here, or drill it now.'), srs: Openings.inRep(l.id) ? l.id : null, rep: l.id });
-    return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged };
+    return { id: 'rep-' + l.id, title: l.name, course: c.name, steps, orientation: side, depth: n, deeper: !full || (l.depth || []).length > 0 || tagged, practiceAt };
   },
   ideasText(name) {
     const ids = Explorer.ideasFor(name) || []; const out = [];
@@ -742,7 +746,7 @@ const Lessons = {
     if (this.lesson && args.view !== 'list') return this.renderPlayer(root);
     this.renderCatalog(root);
   },
-  open(lesson) { Voice.cancel(); this.lesson = lesson; this.i = 0; this.playing = false; this.exploring = null; this.misses = 0; },
+  open(lesson) { Voice.cancel(); this.lesson = lesson; this.i = 0; this.playing = false; this.exploring = null; this.misses = 0; this.lastExpl = null; },
   play(entry) { if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return; if (App.page === 'lessons' && !$('#lBoard')) this.listY = window.scrollY; this.lastKey = entry.key; this.entry = entry; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; Promise.resolve(App.go('lessons', { view: 'player' })).then(() => this.toBoard()); },
   // another depth for this lesson: rebuild it and go on from the same move of the main line
   setDepth(n) {
@@ -846,7 +850,7 @@ const Lessons = {
     this.orients(L);
     this.board = new Board($('#lBoard'), { orientation: this.orientAt(0), movable: 'none', onUserMove: mv => this.userMove(mv) });
     const tr = $('#lTr');
-    L.steps.forEach((s, k) => { const t = s.ask ? '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, t + ' ')); });
+    L.steps.forEach((s, k) => { const t = s.ask ? (s.voice ? T(s.voice) + ' ' : '') + '(' + T('your move') + ')' : (s.san && s.say ? s.san + ' · ' + T(s.say) : (T(s.say || '') || s.san || '')); if (!t) return; tr.append(h('span', { class: 'ts ' + (s.san && !s.say ? 'mv' : '') + (s.detour ? ' detour' : ''), 'data-k': k, onclick: () => this.seek(k) }, t + ' ')); });
     this.seek(this.i);
   },
   // for each new position in a lesson: the side that is asked to move there (the first "your move" before the next position)
@@ -938,7 +942,7 @@ const Lessons = {
     return true;
   },
   seek(k) {
-    Voice.cancel(); this.waiting = false; this.exploring = null;
+    Voice.cancel(); this.waiting = false; this.exploring = null; this.lastExpl = null;
     const st = this.stateAt(k); this.turnBoard(Math.max(0, k - 1)); this.board.setFen(st.fen, st.last); this.ideaOff(); this.allowExplore();
     this.i = k; this.updUI();
     if (this.playing) this.step(true);
@@ -953,6 +957,8 @@ const Lessons = {
     return this.ideaBoard;
   },
   ideaOff() { const box = $('#lBoards'); if (box) box.classList.remove('two'); },
+  // the explanation of the side line you just answered stays readable under the next question
+  showLast(cap, keep) { if (!this.lastExpl) return; cap.insertAdjacentHTML('beforeend', `<p class="small muted lastexpl">↩ ${esc(this.lastExpl)}</p>`); if (!keep) this.lastExpl = null; },
   allowExplore() { if (!this.board) return; this.board.movable = this.playing || this.waiting ? (this.waiting ? this.board.chess.turn() : 'none') : 'turn'; },
   toggle() {
     Voice.unlock();
@@ -987,6 +993,7 @@ const Lessons = {
       this.waiting = s; this.misses = 0; this.board.movable = this.board.chess.turn();
       const c = new Chess(this.board.fen()); const m = c.move(s.san);
       cap.innerHTML = `<p class="ask">🎯 ${esc(s.prompt || T(s.solution ? 'Your move! Find the tactic.' : 'Your move! Find the best move.'))}</p>`;
+      this.showLast(cap);
       if (s.voice) Voice.speak(s.voice, this.rate, () => { }); // the question is read while you may already answer
       else if (!s.quiet) Voice.speak(T('Your move.'), this.rate, () => { }); // in a run of practice moves only the screen says it: the voice said it once
       this.askMove = m; return;
@@ -999,6 +1006,7 @@ const Lessons = {
     const capText = s.say ? T(s.say) : (s.auto && s.san ? text.slice(sanWords(s.san).length + 2) : '');
     if (s.say || s.san) cap.innerHTML = `<p>${s.san ? '<b class="mvbig">' + esc(s.san) + '</b> ' : ''}${esc(capText)}</p>`;
     if (s.rules) cap.innerHTML = `<p><b>${T('Remember')}</b></p><ul>${s.rules.map(r => `<li>${esc(T(r))}</li>`).join('')}</ul>`;
+    if (s.quick) this.showLast(cap, true); else if (s.rep) this.showLast(cap);
     if (s.rep) this.repButtons(cap, s.rep);
     if (s.practice) this.showPractice(s.practice);
     const playMove = () => { if (s.san) { try { this.board.play(s.san); } catch (e) { } } };
@@ -1034,6 +1042,7 @@ const Lessons = {
   userMove(mv) {
     if (this.waiting) return this.answer(mv);
     if (this.playing) return false;
+    const L = this.lesson; if (L && L.practiceAt != null && this.i > L.practiceAt && this.i < L.steps.length) { this.toggle(); return false; } // in the practice and the side-line questions a move means "go on"
     this.explore(mv); return false;
   },
   // paused: the user tries their own move; explain it with Stockfish
@@ -1061,6 +1070,7 @@ const Lessons = {
     const ok = (s.accept || [s.san]).includes(m.san) || (m.from === this.askMove.from && m.to === this.askMove.to) || (s.solution && c.isCheckmate());
     if (ok) {
       const before = this.board.fen();
+      if (!this.playing) { this.playing = true; const pb = $('#lPlay'); if (pb) pb.textContent = '⏸ ' + T('Pause'); } // your answer is the signal to go on, also when the lesson was paused (a locked screen pauses it)
       this.board.play(mv); this.waiting = false; this.board.movable = 'none'; Sound.good();
       let txt = s.then ? T(s.then) : '';
       if (!txt && s.auto) { const f = Explain.facts(before, m.san); txt = f ? f.text : ''; }
@@ -1071,7 +1081,7 @@ const Lessons = {
       if (m.san !== s.san && !(m.from === this.askMove.from && m.to === this.askMove.to)) { const st = this.stateAt(this.i); this.board.setFen(st.fen, st.last); }
       const cont = () => { if (this.playing) setTimeout(() => this.step(true), 450); else this.allowExplore(); };
       // in the side-line quiz the explanation was heard in the lesson: it is shown, not read again, and the next question comes at once
-      if (s.quietThen || s.voice) { Voice.cancel(); if (s.quietThen) { if (this.playing) setTimeout(() => { if (this.waiting === false && this.lesson && this.playing) this.step(true); }, alt ? 2600 : 1200); else this.allowExplore(); return true; } }
+      if (s.quietThen || s.voice) { Voice.cancel(); if (s.quietThen) { this.lastExpl = txt ? `${s.lastLabel || ''}${m.san}: ${txt}` : null; if (this.playing) setTimeout(() => { if (this.waiting === false && this.lesson && this.playing) this.step(true); }, alt ? 2600 : 1200); else this.allowExplore(); return true; } }
       // the explanation's moves ("...Qxe7 loses to Rxc8+") are played on the idea board too
       const said = s.then ? T(s.then) : '', lead = txt.slice(0, Math.max(0, txt.length - said.length));
       let afterMain = null; try { const c2 = new Chess(before); c2.move(s.san); afterMain = c2.fen(); } catch (e) { }
