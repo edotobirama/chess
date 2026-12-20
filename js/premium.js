@@ -62,8 +62,11 @@ const Premium = {
   },
   on() { const c = this.cfg(); if (this.inApp() && !c.app && !this.preview()) return false; return !!((c.enabled || this.preview()) && Cloud.configured()); },
   state() { return Store.data.premium || {}; },
+  // the owner's own accounts: everything is unlocked there, for testing (everyone else still sees Premium)
+  OWNERS: ['ganeshmaharaj444@gmail.com', 'ganeshmaharaj81@gmail.com'],
+  owner() { const e = ((window.Cloud && Cloud.user && Cloud.user.email) || '').toLowerCase(); return !!e && this.OWNERS.includes(e); },
   active() {
-    if (!this.on()) return true;
+    if (!this.on() || this.owner()) return true;
     const P = this.state();
     return !!(P.until && new Date(P.until) > new Date() && ['active', 'authenticated', 'cancel_scheduled', 'pending'].includes(P.status));
   },
@@ -73,6 +76,12 @@ const Premium = {
   lock(feature) { return this.locked(feature) ? ' 🔒' : ''; },
   async refresh() {
     if (!this.on() || !Cloud.user) return;
+    if (this.owner()) {
+      const was = this.state().provider === 'owner';
+      Store.data.premium = { status: 'active', until: '2100-01-01T00:00:00Z', provider: 'owner', checked: Date.now() }; Store.save(); if (window.Shell) Shell.update();
+      if (!was && window.App && ['openings', 'settings'].includes(App.page)) App.go(App.page); // redraw the page without the locks
+      return;
+    }
     try {
       const rows = await Cloud.api(`/rest/v1/subscriptions?select=status,current_end,provider&user_id=eq.${Cloud.user.id}`);
       let r = rows && rows[0];
@@ -155,10 +164,11 @@ const Premium = {
     if (!this.on()) return '';
     const P = this.state(), act = this.active();
     return h('section', { class: 'card' }, h('h3', {}, '⭐ ' + T('Premium')),
+      act && P.provider === 'owner' ? h('p', {}, T('Owner account: everything is unlocked.')) :
       act ? h('p', {}, P.provider === 'referral' ? `${T('Free days from invites, until')} ${new Date(P.until).toLocaleDateString()}.` : P.status === 'cancel_scheduled' ? `${T('Active until')} ${new Date(P.until).toLocaleDateString()} (${T('cancelled, no more charges')})` : `${T('Active. Renews on')} ${new Date(P.until).toLocaleDateString()}.`)
         : h('p', {}, `${T('Unlock everything for')} ${this.plans().yearly ? this.plans().yearly.price + ' / ' + T('year') + ' ' + T('or') + ' ' : ''}${(this.plans().monthly || this.cur()).price} / ${T('month')}.`),
       h('div', { class: 'row gap wrap' },
-        act ? (P.provider === 'referral' ? h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()) : P.provider === 'play' ? h('a', { class: 'btn', href: this.playManageUrl(), target: '_blank', rel: 'noopener' }, T('Manage in Google Play')) : P.status !== 'cancel_scheduled' ? h('button', { class: 'btn', onclick: () => this.cancel() }, T('Cancel subscription')) : '') : h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()),
+        act && P.provider === 'owner' ? '' : act ? (P.provider === 'referral' ? h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()) : P.provider === 'play' ? h('a', { class: 'btn', href: this.playManageUrl(), target: '_blank', rel: 'noopener' }, T('Manage in Google Play')) : P.status !== 'cancel_scheduled' ? h('button', { class: 'btn', onclick: () => this.cancel() }, T('Cancel subscription')) : '') : h('button', { class: 'btn primary', onclick: () => this.paywall() }, this.buyLabel()),
         Cloud.user ? h('button', { class: 'btn', onclick: async () => { await this.refresh(); App.go('settings'); } }, T('Refresh status')) : ''));
   }
 };

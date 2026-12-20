@@ -158,7 +158,7 @@ const Cloud = {
     const j = await this.api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, noAuth: true });
     this.setSession(j); await this.signedIn();
   },
-  signOut() { this.session = null; this.user = null; this.saveSession(); toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
+  signOut() { this.session = null; this.user = null; this.saveSession(); if ((Store.data.premium || {}).provider === 'owner') { delete Store.data.premium; Store.save(); } toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
   /* Sync without losing anything: the app keeps a copy of what it last agreed with the server (the "base").
      Changes made on this device since then and changes made on the other device are merged field by field
      (see Sync.merge), then written back with a check that nobody wrote in between. */
