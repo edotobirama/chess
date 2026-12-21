@@ -1,36 +1,10 @@
 @course e5_b | 1...e5: Open Games for Black | b | Black · 1.e4 e5
-@summary The classical answer to 1.e4. You meet the Italian, the Ruy Lopez (with the Berlin and the Closed main line), the Scotch, the Four Knights, the Vienna and the King's Gambit, each with a plan.
+@summary The classical answer to 1.e4. You meet the Ruy Lopez (with the Berlin and the Closed main line), the Scotch, the Four Knights, the Vienna and the King's Gambit, each with a plan. The Italian (3.Bc4) has its own course: Italian Game (as Black).
 @intro After 1.e4 e5 you fight for the centre with a pawn of your own. The ideas are classical: develop knights before bishops, castle early, and break with ...d5 when it is safe. Most White tries aim at e5 or f7; you keep both protected.
 @intro The Ruy Lopez (3.Bb5) is the biggest test. The Berlin (3...Nf6 and 4...Nxe4) is the most solid answer; the Closed Ruy (3...a6 and 5...Be7) leads to rich middlegames where Black plays ...b5, ...d6, ...Na5 and ...c5.
 @plans w: Pressure on e5 and f7, and the d4 break. || b: Hold e5, develop, castle, then ...d5, or queenside space with ...a6, ...b5 and ...c5.
 
-@line Against the Italian: Giuoco Pianissimo
-e4 {White takes the centre.}
-e5 {Take your full share of the centre and free your bishop and queen.}
-Nf3 {White attacks e5.}
-Nc6 {Develop and protect e5.}
-Bc4 {The Italian: the bishop aims at f7.} [Bb5: a6 {See the Ruy Lopez lines.}] [d4: exd4 {See the Scotch line.}] [Nc3: Nf6 {See the Four Knights line.}]
-Bc5 {Develop the bishop actively, aiming at f2.} <Nf6 {The Two Knights is fine too, but after 4.Ng5 you must know sharp lines such as 4...d5 5.exd5 Na5.}>
-c3 {White prepares d4.} [O-O: Nf6 {Develop; after d3 you play ...d6 and ...O-O.}] [b4: Bxb4 {The Evans Gambit. Take the pawn; after c3 retreat with ...Ba5 and develop calmly. The full line is in "1...e5: gambits and sidelines".}]
-Nf6 {Develop and hit e4.}
-d3 {White protects e4.} [d4: exd4 {Take: after cxd4 Bb4+ you trade pieces and free your game.}]
-d6 {Protect e5 with a pawn and open the c8-bishop.}
-O-O {White castles.}
-a6 {Prepare ...Ba7 so your bishop is safe from d3-d4 and b2-b4.}
-a4 {White stops ...b5.}
-Ba7 {The bishop tucks away.}
-Re1 {White supports e4 and d4.}
-O-O {Castle.}
-h3 {White stops ...Bg4.}
-Be6 {Offer to trade White's strong Italian bishop.}
-@lineplans w: Bxe6, Nbd2-f1-g3, d4. || b: ...h6, ...Re8, ...Ne7-g6 and ...d5; trading the Italian bishop removes White's best attacker.
-@idea Answer Bxe6 with ...fxe6 | Take back towards the centre: the f-file opens for your rook, the e6-pawn guards d5 and f5, and ...d5 becomes easy. | Bxe6 fxe6 Be3 Nh5
-@idea ...Nh5 and ...Nf4 | The knight jumps to f4, where it eyes h3, g2 and d3. With ...Qf6 behind it, White's kingside is under pressure. | Nbd2 Nh5 Nf1 Bxc4 dxc4 Qf6
-@idea The ...d5 break | Once your pieces are ready (...Re8 or ...h6), ...d5 frees your game and opens lines for your bishops.
-@idea Keep or trade the a7-bishop | The a7-bishop is your best piece. If White plays Be3, you may trade with ...Bxe3 Rxe3: it removes White's good bishop and the e3-rook is clumsy.
-@idea Be patient | This is a slow manoeuvring game. ...h6 stops Ng5 and Bg5; ...Re8 and ...Bf8 can follow if White plays d4.
-
-@line Ruy Lopez: the Berlin Defence
+@line [e5_b-2] Ruy Lopez: the Berlin Defence
 e4 e5 Nf3 Nc6
 Bb5 {The Ruy Lopez: White attacks the knight that protects e5.}
 Nf6 {The Berlin: counter-attack e4.}
@@ -61,7 +35,7 @@ Rh6 {The rook defends e6 along the sixth rank and becomes active. This is the po
 @idea Stop White's e6 and f4-f5 | White's plan is the kingside majority: f4-f5 or e6. Keep a knight on f5 and your bishop on e6 to block it.
 @idea Why this is a good endgame for Black | White's extra kingside pawn cannot make a passed pawn easily while your knight sits on f5. Many top players hold this as Black for years.
 
-@line Ruy Lopez: the Closed main line
+@line [e5_b-3] Ruy Lopez: the Closed main line
 e4 e5 Nf3 Nc6 Bb5
 a6 {Ask the bishop at once (Morphy's Defence).}
 Ba4 {White keeps the pin.} [Bxc6: dxc6 {The Exchange: recapture towards the centre; you get the two bishops. Protect e5 with ...f6 or ...Bd6 if White takes on e5.}]
@@ -96,7 +70,7 @@ Bd7 {Develop and connect your rooks: ...Rfc8 and ...Qb7 come next.} <Nb4 {Nb4 is
 @idea ...exd4 and ...Bc6 | Trade in the centre with ...exd4 Nxd4 Nxd4 Bxd4, then ...Bc6 hits e4. Do it when White's d4 is overprotected and you need activity.
 @idea Watch d5 | If White plays d5, your knight must move. Have a square ready (b4 or a5) and switch to the ...f5 break on the kingside.
 
-@line Scotch Game
+@line [e5_b-4] Scotch Game
 e4 e5 Nf3 Nc6
 d4 {The Scotch: White opens the centre at once.}
 exd4 {Take: White's pawn is gone from the centre.}
@@ -120,7 +94,7 @@ d6 {Hit the e5-pawn at once. After exd6 your pieces become active, and ...Qh4+ c
 @idea Castle long | With pawns on g6 and d6, your king is often safest on the queenside after ...O-O-O, with the rook straight on the d-file.
 @idea The doubled c-pawns | Your c6 and c7-pawns are doubled, but they control d5 and b5. Avoid simple endgames where they are just weak.
 
-@line Four Knights
+@line [e5_b-5] Four Knights
 e4 e5 Nf3 Nc6
 Nc3 {The Four Knights after ...Nf6.}
 Nf6 {Develop.}
@@ -145,7 +119,7 @@ Bc1 {White keeps the bishop pair; the bishop goes back to safety.}
 @idea ...Nd7 and ...f6 | A solid set-up: ...Nd7 and ...f6 keep e5 strong, and the queen can come to f7. | Nd7 a4 a5
 @idea White's bishops | White has the bishop pair and doubled c-pawns. Keep the position closed and aim at the c3 and c4 pawns.
 
-@line King's Gambit Accepted
+@line [e5_b-6] King's Gambit Accepted
 e4 e5
 f4 {The King's Gambit: White gives a pawn to open the f-file.}
 exf4 {Take the pawn.}
@@ -163,7 +137,7 @@ Nxc6 {Develop with a fine game: lead in development, and the f4-pawn is still yo
 @idea ...Bg4 pin | The g4-bishop pins the f3-knight and adds pressure on d4 and e2.
 @idea The e-file | White's king is on e1 or g1 with the e-file open. ...Qe7+ or ...Re8+ often gains time.
 
-@line Vienna Game
+@line [e5_b-7] Vienna Game
 e4 e5
 Nc3 {The Vienna: White keeps f4 for later.}
 Nf6 {Develop.}
