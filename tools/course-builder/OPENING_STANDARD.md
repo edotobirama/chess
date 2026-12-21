@@ -123,5 +123,5 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | Elephant Gambit (`elephant_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...d5 side line points to it |
 | Latvian Gambit (`latvian_w`), Damiano Defence (`damiano_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...f5 and 2...f6 side lines point to them |
 | Scotch (`scotch`, 57 lessons) and Vienna (`vienna`, 50 lessons) as White | done: 0 coverage gaps at all 7 depths; main lines given level marks and extended for the top levels |
-| Ruy Lopez (`ruy`) | in progress |
+| Ruy Lopez (`ruy`, 167 lessons) as White | done: 0 coverage gaps at all 7 depths; Berlin answered with the Anti-Berlin (d3) and 7...O-O with the Anti-Marshall (a4), so each position has one move of yours |
 | every other course | to do: generic depth rule only |

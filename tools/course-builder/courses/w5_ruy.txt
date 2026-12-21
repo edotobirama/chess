@@ -20,7 +20,7 @@ Re1 {Now e4 is protected, and the threat is Bxc6 followed by Nxe5, because then 
 b5 {Black removes the threat by chasing the bishop.} [d6: c3 {Black protects e5 with a pawn; continue with c3, h3 and d4.}]
 Bb3 {The bishop retreats to its best diagonal, aiming at f7.}
 ^2
-d6 {Protects e5 and opens the c8-bishop.} [O-O: c3 {Black castles first. After 8.c3 d5 comes the Marshall Attack; see the Anti-Marshall line for 8.a4.}]
+d6 {Protects e5 and opens the c8-bishop.} [O-O: a4 {Black castles first: after 8.c3 d5 he gets the Marshall Attack. Avoid it with 8.a4. See the Anti-Marshall lesson.}]
 c3 {Prepares d4 and gives the bishop a retreat square on c2 for later.}
 O-O {Black castles.}
 h3 {A typical Spanish prophylactic move: it stops ...Bg4, which would pin the knight and hit the d4 square. Now d4 can follow.} <d4 {Too early: 9...Bg4 pins the knight and puts pressure on d4.}>
@@ -30,12 +30,12 @@ Bc2 {The bishop keeps its diagonal towards Black's king.}
 c5 {Black fights for d4.}
 d4 {White builds the classic Spanish centre with pawns on d4 and e4. Next comes Nbd2-f1-g3 and a kingside attack.}
 ^4
-Qc7 {The Chigorin Defence: the queen protects e5 and stands on the c-file, ready for ...cxd4.} [Nd7: Nbd2 {The Keres plan: Black wants ...cxd4 and ...Nc6. Develop and keep the tension; the knight goes to f1 later.}] [cxd4: cxd4 {Take back towards the centre; the c-file is open for both sides.}]
+Qc7 {The Chigorin Defence: the queen protects the d6-pawn and stands on the c-file, ready for ...cxd4.} [Nd7: Nbd2 {The Keres plan: Black wants ...cxd4 and ...Nc6. Develop and keep the tension; the knight goes to f1 later.}] [cxd4: cxd4 {Take back towards the centre; the c-file is open for both sides.}]
 Nbd2 {Bring the last minor piece out. It goes to f1 and g3 for the kingside, or to b3 to watch the queenside.} <d5 {d5 is a serious alternative that closes the centre, but Nbd2 keeps the tension and more options.}>
 cxd4 {Black opens the c-file for the queen and rooks.} [Bd7: Nf1 {Continue the knight tour; keep the tension in the centre.}] [Nc6: d5 {Gain space with tempo: the knight must go back to d8 or a5.}]
 cxd4 {Take back with the pawn: you keep two pawns in the centre.}
 ^5
-Nc6 {The knight returns from a5 to press on d4.} [Bb7: d5 {Close the centre: the b7-bishop now bites on granite, and you have space.}] [Bd7: Nf1 {Bring the knight to g3; Black has no pressure on d4 yet.}]
+Nc6 {The knight returns from a5 to press on d4.} [Bb7: d5 {Close the centre: the b7-bishop now bites on granite, and you have space.}] [Bd7: Nf1 {Continue the knight tour to g3: d4 is well protected.}]
 Nb3 {The knight protects d4 and keeps the c-file closed to tricks.} <d5 {d5 is also main theory: after ...Nb4 Bb1 a5 a3 Na6 the knight returns via c5. Nb3 keeps the centre flexible.}>
 a5 {Black threatens ...a4 to push the knight away from d4.}
 Be3 {Develop and add a guard to d4 before the knight is chased.}
@@ -45,7 +45,7 @@ Nbd2 {The knight goes back; later it can go to f1 and g3.} <Nc5 {Nc5 is met by .
 Bd7 {Black develops and connects the rooks.} [Nb4: Bb1 {Keep the bishop: it comes back to d3 or c2 later.}] [Be6: a3 {Stop ...Nb4 for good, then Rc1.}]
 Rc1 {Oppose Black's queen on the c-file.}
 ^7
-Qb7 {The queen leaves the c-file and eyes b5 and e4.} [Rfc8: Bb1 {The bishop steps off the c-file; the pin on c2 is gone.}]
+Qb7 {The queen leaves the c-file and protects b5.} [Rfc8: Bb1 {The bishop steps off the c-file before it opens.}]
 @lineplans 1-1 w: c3, h3 and d4: build the big Spanish centre, with Re1 behind e4. || b: ...d6, ...O-O and ...Na5 to chase your bishop.
 @lineplans 2-2 w: d4 next, then Nbd2-f1-g3 towards the kingside. || b: ...Na5 and ...c5 (Chigorin), ...Bb7 (Zaitsev) or ...Nb8-d7 (Breyer).
 @lineplans 3-4 w: Nbd2-f1-g3, or d5 to close the centre and attack on the kingside. || b: ...Qc7, ...cxd4 and ...Nc6 against d4.
@@ -53,7 +53,8 @@ Qb7 {The queen leaves the c-file and eyes b5 and e4.} [Rfc8: Bb1 {The bishop ste
 @lineplans 6-7 w: Qe2 and Bd3 against b5, the knight tour Nf1-g3, and the d4-d5 push or dxe5 at the right moment. || b: ...Rfc8, ...Nb4 and pressure on the c-file, then ...exd4 and ...Bc6 against e4.
 @idea 1-2 The Spanish bishop | The bishop goes b5, a4 and b3. It keeps pressure on the knight that protects e5, and after ...b5 it aims straight at f7 from b3.
 @idea 1-2 c3, h3 and d4 | The classic Spanish plan: c3 prepares d4 and gives the bishop a way back to c2, h3 stops ...Bg4, and then d4 builds a big centre.
-@idea 6-7 Qe2 and Bd3: hit b5 | With the queen on e2 and the bishop on d3, the b5-pawn is attacked twice. Black must spend a move on it, and ...b4 gives you the c4-square. | Qe2 Rfc8 Bd3
+@idea 6-6 Qe2 and Bd3: hit b5 | With the queen on e2 and the bishop on d3, the b5-pawn is attacked twice. Black must spend a move on it, and ...b4 gives you the c4-square. | Qb7 Qe2 Rfc8 Bd3
+@idea 7-7 Qe2 and Bd3: hit b5 | With the queen on e2 and the bishop on d3, the b5-pawn is attacked twice. Black must spend a move on it, and ...b4 gives you the c4-square. | Qe2 Rfc8 Bd3
 @idea 6-7 The knight tour to g3 | The d2-knight still dreams of f5. Nf1 and Ng3 add a piece to the kingside, where your space is.
 @idea 3-7 Close the centre with d5 | If Black's pieces gather on the c-file, d5 changes the game: the c6-knight must move, the c-file matters less, and you play on the kingside with Nh2, f4 or Ng3-f5.
 @idea 3-7 Open the d-file with dxe5 | Trading on e5 opens the d-file and gives your knight the d5-square via f1-e3. Do this when your pieces are better placed than Black's on the d-file.
@@ -98,3 +99,2609 @@ Nbd2 {Develop; the knight goes to c4, a square Black's b-pawn can no longer cove
 @idea Meet ...d5 calmly | The doubled e-pawns help Black play ...d5. Answer with Qe2 or exd5 exd5 and pressure on e5; do not let Black build a big centre for free.
 @idea Watch the f-file | After ...fxe6 Black's rook is on the half-open f-file. Keep a knight on f3 and do not weaken f2. Black's attack with ...Qe8-g6 is slow if you are careful.
 @idea The endgame is yours | In the long run Black's doubled e-pawns and the a6-pawn are targets. If queens come off, you can aim for Nc4-b6 and pressure on a6.
+
+@line [ruy-cozio] Ruy Lopez: 3...Nge7
+@level 2
+e4 e5 Nf3 Nc6 Bb5
+Nge7 {The Cozio Defence: the knight goes to e7, ready to take back on c6.}
+O-O {Castle.}
+a6 {Black asks the bishop.} [3+ g6: c3 {Prepare d4.}] [4+ Ng6: d4 {Take the centre.}] [3+ d6: c3 {Prepare d4.}]
+Ba4 {Keep the bishop on the diagonal.}
+b5 {Black chases it again.} [5+ g6: c3 {Prepare d4.}]
+Bb3 {The bishop steps back to b3, where it aims at f7.}
+@lineplans w: c3 and d4: the classic Spanish centre. || b: ...Ng6, ...Bc5 or ...Be7, and castling.
+@idea The Spanish bishop | After ...a6 and ...b5 the bishop ends on b3, aiming straight at f7.
+
+@line [ruy-schliemann] Ruy Lopez: 3...f5
+@level 4
+e4 e5 Nf3 Nc6 Bb5
+f5 {The Schliemann Gambit: Black hits e4 at once.}
+Nc3 {Develop and protect e4.}
+fxe4 {Black takes.} [Nf6: exf5 {Take the pawn.}] [7+ Nd4: exf5 {Take the pawn.}]
+Nxe4 {Take back: the knight is strong in the centre.}
+Nf6 {Black challenges the knight.} [d5: Nxe5 {Take on e5: if ...dxe4, Nxc6 hits the queen.}]
+Nxf6+ {Trade knights with check.}
+Qxf6 {Black takes back with the queen.}
+Qe2 {Put the queen on the open e-file: e5 is attacked twice.}
+Be7 {Black develops.}
+Bxc6 {Take the knight that protects e5.}
+bxc6 {Black takes back.} [dxc6: Nxe5 {Take the pawn: you are a pawn up.}]
+Nxe5 {Take the pawn: you are a pawn up.}
+Qe6 {Black's queen lines up against your knight and queen on the e-file.} [7+ O-O: O-O {Castle.}]
+d4 {Protect the knight with a pawn.}
+Bf6 {Black adds a second attacker on e5.}
+c3 {Protect d4: the knight stays protected.}
+@lineplans w: O-O, Bf4 and Rfe1. || b: ...O-O and ...d6 to chase the knight.
+@idea The Schliemann | Black's ...f5 gives up a pawn. Develop with Nc3, trade on f6 and take on e5.
+
+@line [ruy-g6] Ruy Lopez: 3...g6
+@level 6
+e4 e5 Nf3 Nc6 Bb5
+g6 {Black prepares ...Bg7.}
+c3 {Prepare d4.}
+a6 {Black asks the bishop.} [Bg7: d4 {Take the centre.}] [d6: d4 {Take the centre.}] [Nge7: d4 {Take the centre.}]
+Ba4 {Keep the bishop.}
+d6 {Black protects e5.} [Bg7: d4 {Take the centre.}]
+d4 {Take the centre.}
+Bd7 {Black develops.}
+O-O {Castle.}
+Bg7 {The bishop comes to g7.}
+Re1 {Protect e4.}
+Nge7 {Black develops.} [Nf6: h3 {Keep ...Ng4 out.}] [b5: Bb3 {Step back: the bishop aims at f7.}]
+Be3 {Develop.}
+O-O {Black castles.}
+Nbd2 {Develop the last knight.}
+h6 {Black stops Bg5 and Ng5.}
+dxe5 {Take on e5: the d-file opens.}
+@lineplans w: Bb3, Qe2 and Rad1. || b: ...dxe5, ...Kh7 and ...f5.
+@idea The big centre | Against ...g6, c3 and d4 build a big centre before Black's bishop on g7 can hit it.
+
+@line [ruy-classical-nf6] Ruy Lopez: 4...Nf6
+e4 e5 Nf3 Nc6 Bb5
+Bc5 {The Classical Defence: the bishop aims at f2.}
+c3 {Prepare d4, which will hit the bishop.}
+Nf6 {Black develops and hits e4.} [5+ Bb6: O-O {Castle.}]
+d4 {Hit the bishop and take the centre.}
+exd4 {Black takes.} [4+ Bb6: O-O {Castle.}]
+e5 {Kick the knight.}
+^3
+Nd5 {The knight jumps to d5.} [Ng4: cxd4 {Take back: the pawn hits the bishop.}] [4+ Ne4: O-O {Castle.}] [4+ Qe7: O-O {Castle.}]
+O-O {Castle.}
+^4
+Be7 {The bishop steps back.}
+cxd4 {Take back: two pawns in the centre.}
+@lineplans w: Bxc6 and Nc3, or Qb3. || b: ...O-O and ...d6.
+@idea Pawns with tempo | d4 hits the c5-bishop and e5 hits the f6-knight. You gain the centre and time together.
+
+@line [ruy-classical-d6] Ruy Lopez: 4...d6
+@level 2
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3
+d6 {Black protects e5 with a pawn.}
+d4 {Hit the bishop and take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+Bb4+ {Black checks.}
+Kf1 {Step aside: now the b4-bishop is loose, and Qa4 can hit it.}
+^3
+Bd7 {Black protects the c6-knight.} [a6: Bxc6+ {Take with check: Black's pawns are broken.}]
+Qa4 {Hit the b4-bishop.}
+^4
+a5 {Black protects the bishop.}
+a3 {Hit the bishop again: it has nowhere to go.}
+@lineplans w: axb4, Nc3 and d5. || b: ...Nf6 and ...O-O.
+@idea The loose bishop | After Kf1 the bishop on b4 has no protector. Qa4 and a3 hit it.
+
+@line [ruy-classical-nge7] Ruy Lopez: 4...Nge7
+@level 3
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3
+Nge7 {Black develops the knight to e7.}
+O-O {Castle.}
+O-O {Black castles.} [5+ Bb6: d4 {Take the centre.}] [4+ a6: Bxc6 {Take the knight: then d4 hits the c5-bishop.}]
+d4 {Hit the bishop and take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+Bb6 {The bishop steps back.}
+d5 {Push past: the knight must move.}
+Nb8 {The knight goes home.}
+d6 {Fork: the pawn hits c7 and the e7-knight.}
+@lineplans w: dxe7 or dxc7, then Nc3. || b: ...cxd6 and ...Ng6.
+@idea Pawns with tempo | d4, d5 and d6 each hit a black piece. You gain space with every move.
+
+@line [ruy-classical-a6] Ruy Lopez: 4...a6
+@level 2
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3
+a6 {Black asks the bishop.}
+Bxc6 {Take the knight that protects e5.}
+dxc6 {Black takes back.}
+Nxe5 {Take the pawn: you are a pawn up.}
+@lineplans w: d4 with tempo on the bishop, O-O and Re1. || b: ...Qd4 is not possible, because c3 covers d4.
+@idea c3 covers d4 | In many Spanish lines Black wins e5 back with ...Qd4. After c3 that square is covered.
+
+@line [ruy-classical-f5] Ruy Lopez: 4...f5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3
+f5 {Black hits e4.}
+d4 {Hit the bishop and take the centre.}
+fxe4 {Black takes.}
+Bxc6 {Take the knight that protects e5.}
+dxc6 {Black takes back.}
+Nxe5 {Take the pawn: the d4-pawn still hits the c5-bishop.}
+Bd6 {The bishop steps back and hits your knight.}
+Qh5+ {Check: Black has to block with ...g6.}
+g6 {Black blocks.}
+Qe2 {Step back: the queen hits e4.}
+Bf5 {Black protects e4.}
+Bf4 {Develop and protect the e5-knight.}
+@lineplans w: Nd2, O-O-O and g4. || b: ...Nf6, ...Qe7 and ...O-O-O.
+@idea Hit e4 | Black's e4-pawn is far from home. Qe2, Nd2 and g4 hit it.
+
+@line [ruy-classical-qf6] Ruy Lopez: 4...Qf6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3
+Qf6 {Black's queen protects e5.}
+d4 {Hit the bishop and take the centre.}
+exd4 {Black takes.}
+e5 {Hit the queen with the pawn.}
+@lineplans w: cxd4, O-O and Nc3. || b: ...Qg6 and ...Nge7.
+@idea Pawns with tempo | d4 and e5 hit the bishop and the queen. You gain time and space together.
+
+@line [ruy-bird] Ruy Lopez: 3...Nd4
+e4 e5 Nf3 Nc6 Bb5
+Nd4 {Bird's Defence: the knight jumps to d4 and offers a trade.}
+Nxd4 {Take it.}
+exd4 {Black takes back: his pawn on d4 cramps you a little.}
+O-O {Castle.}
+^2
+c6 {Black kicks the bishop.} [3+ Bc5: d3 {Protect e4 and open your c1-bishop.}] [3+ Qg5: Bc4 {Step back to c4. Next d3 opens your c1-bishop against the queen.}]
+Bc4 {Step back to c4: the bishop aims at f7.}
+^5
+Nf6 {Black develops and hits e4.} [d5: exd5 {Take the pawn.}]
+Re1 {Protect e4.}
+d6 {Black opens the c8-bishop.}
+c3 {Hit the d4-pawn.}
+Ng4 {The knight jumps to g4, eyeing f2 and h2.}
+h3 {Kick the knight.}
+@lineplans w: cxd4, d3 and Nd2. || b: ...Ne5 and ...Be7.
+@idea The weak d4-pawn | After ...exd4 Black's pawn on d4 is far from home. c3 hits it and opens the c-file.
+
+@line [ruy-ab-a6] Ruy Lopez: 4...a6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3
+a6 {Black asks the bishop.}
+Bxc6 {Take the knight that protects e5.}
+dxc6 {Black takes back.}
+Nxe5 {Take the pawn: you are a pawn up, and d3 still protects e4.}
+@lineplans w: Nf3 or Nc4, O-O and Re1. || b: ...Bc5 and ...Qe7 for development.
+@idea Take on e5 | After 4.d3 your e4-pawn is protected. If Black plays ...a6, Bxc6 and Nxe5 win a clean pawn.
+
+@line [ruy-ab-ne7] Ruy Lopez: 4...Ne7
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3
+Ne7 {The knight heads for g6.}
+O-O {Castle.}
+c6 {Black kicks the bishop.}
+Ba4 {Keep the bishop on the diagonal.}
+Ng6 {The knight reaches g6.}
+Re1 {Bring the rook to the centre.}
+@lineplans w: c3, Nbd2-f1-g3 and d4. || b: ...d6, ...Be7 and ...O-O.
+@idea The slow Spanish | With d3 and c3 you play a slow Italian-style game: the knight tour Nbd2-f1-g3 and d4 at the right moment.
+
+@line [ruy-ab-bd6] Ruy Lopez: 4...Bd6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3
+Bd6 {Black protects e5 with the bishop.}
+c3 {Prepare d4.}
+O-O {Black castles.}
+O-O {Castle.}
+@lineplans w: Re1, Nbd2 and d4. || b: ...Re8 and ...Bf8.
+@idea Hit the blocked bishop | The d6-bishop blocks Black's d-pawn. d4 hits e5 and makes the bishop look bad.
+
+@line [ruy-morphy-bc5] Ruy Lopez: 4...Bc5
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4
+Bc5 {Black develops the bishop to c5.}
+c3 {Prepare d4.}
+^4
+Nge7 {Black develops the knight to e7.} [b5: Bb3 {The bishop steps back to b3, where it aims at f7.}]
+O-O {Castle.}
+^5
+Ng6 {The knight comes to g6.} [Ba7: d4 {Take the centre.}]
+d4 {Hit the bishop and take the centre.}
+Ba7 {The bishop steps back to a7.}
+Bg5 {Develop with a threat: the bishop hits the queen.}
+f6 {Black blocks with the pawn.}
+Be3 {Step back: the bishop faces the a7-bishop.}
+O-O {Black castles.}
+Nbd2 {Develop the last knight.}
+d6 {Black protects e5.}
+Re1 {Protect e4.}
+Kh8 {Black's king steps off the a2-g8 diagonal.}
+h3 {Keep ...Bg4 out.}
+@lineplans w: Bc2, Nf1-g3 and d5. || b: ...Bd7, ...Qe8 and ...f5.
+@idea Trade the a7-bishop | The a7-bishop is Black's best piece. Be3 offers a trade.
+
+@line [ruy-morphy-nge7] Ruy Lopez: 4...Nge7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4
+Nge7 {Black develops the knight to e7.}
+c3 {Prepare d4.}
+g6 {Black prepares ...Bg7.} [Ng6: d4 {Take the centre.}] [d6: d4 {Take the centre.}]
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+b5 {Black chases the bishop.} [Bg7: d5 {Push past: the knight must move.}]
+Bb3 {The bishop steps back to b3.}
+Bg7 {The bishop hits d4.}
+O-O {Castle.}
+O-O {Black castles.} [d6: h3 {Keep ...Bg4 out.}]
+Nc3 {Develop and protect e4.}
+d6 {Black opens the c8-bishop.} [Na5: Re1 {Protect e4.}]
+h3 {Keep ...Bg4 out.}
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+c5 {Black hits d4.}
+Bg5 {Develop with pressure on the e7-knight.}
+h6 {Black asks the bishop.}
+Bh4 {Keep the pressure on the e7-knight.}
+@lineplans w: Rc1, d5 and Qd2. || b: ...cxd4, ...Nac6 and ...g5.
+@idea The big centre | With pawns on d4 and e4 you have more space. Keep them and develop.
+
+@line [ruy-steinitz] Ruy Lopez: 3...d6
+e4 e5 Nf3 Nc6 Bb5
+d6 {The Steinitz Defence: Black protects e5 with a pawn.}
+c3 {Prepare d4.}
+Bd7 {Black develops and protects the c6-knight.} [a6: Ba4 {Keep the bishop on the diagonal.}]
+d4 {Take the centre.}
+^2
+exd4 {Black takes.} [a6: Bc4 {Step back to c4: the bishop aims at f7.}] [3+ Nf6: Nbd2 {Develop and protect e4.}]
+cxd4 {Take back: two pawns in the centre.}
+a6 {Black asks the bishop.} [Nf6: Nc3 {Develop and protect e4.}] [3+ Be7: Nc3 {Develop and protect e4.}]
+Bc4 {Step back to c4: the bishop aims at f7.}
+@lineplans w: Nc3, O-O and Re1. || b: ...Nf6, ...Be7 and ...O-O.
+@idea The big centre | The Steinitz is solid but passive. c3 and d4 give you two pawns in the centre.
+
+@line [ruy-steinitz-nf6] Ruy Lopez: 4...Nf6
+@level 2
+e4 e5 Nf3 Nc6 Bb5 d6 c3
+Nf6 {Black develops and hits e4.}
+d3 {Protect e4.}
+^3
+Be7 {Black develops.} [Bd7: O-O {Castle.}]
+O-O {Castle.}
+O-O {Black castles.}
+Re1 {Bring the rook behind e4.}
+a6 {Black asks the bishop.}
+Ba4 {Keep the bishop on the diagonal.}
+@lineplans w: Nbd2-f1-g3, h3 and d4. || b: ...b5, ...Na5 and ...c5.
+@idea The slow Spanish | With c3 and d3 you play a slow, Italian-style game. d4 comes when your pieces are ready.
+
+@line [ruy-steinitz-bg4] Ruy Lopez: 4...Bg4
+@level 2
+e4 e5 Nf3 Nc6 Bb5 d6 c3
+Bg4 {Black pins your knight.}
+h3 {Ask the bishop.}
+Bh5 {The bishop keeps the pin.}
+d4 {Take the centre.}
+@lineplans w: O-O, Nbd2 and g4 if needed. || b: ...exd4 and ...Nf6.
+@idea Ask the bishop | h3 asks the pinning bishop to decide. If it stays on h5, g4 can break the pin later.
+
+@line [ruy-ab-d5] Ruy Lopez: 5...d5
+@level 2
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3
+d5 {Black strikes in the centre.} [a6: Bxc6 {Take the knight that protects e5.}] [4+ Bb6: Bxc6 {Take the knight that protects e5.}] [5+ Qe7: O-O {Castle.}]
+Nbd2 {Develop and protect e4.}
+^5
+dxe4 {Black takes.} [6+ O-O: O-O {Castle.}]
+dxe4 {Take back: the d-file opens.}
+O-O {Castle.}
+O-O {Black castles.}
+Qe7 {Black connects his rooks.} [a5: Qc2 {Protect e4.}]
+Qc2 {Protect e4.}
+a5 {Black gains space.}
+a4 {Stop ...a4.}
+Nb8 {The knight heads for d7 or a6.}
+Re1 {Bring the rook behind e4.}
+^6
+h6 {Black stops Ng5 and Bg5.} [Rd8: h3 {Keep ...Ng4 out.}]
+h3 {Keep ...Ng4 out.}
+Rd8 {Black takes the d-file.}
+Nf1 {The knight heads for e3 or g3.}
+c6 {Black kicks the bishop.}
+Bc4 {Step back to c4: the bishop aims at f7.}
+Na6 {The knight heads for c5.}
+Ne3 {The knight eyes d5 and f5.}
+Bb6 {The bishop steps back.}
+Nf1 {Step back: the knight heads for g3.}
+@lineplans w: Ng3, Be3 and Rad1. || b: ...Nc5 and ...Be6.
+@idea The knight tour | The d2-knight goes to f1, then e3 or g3. From there it eyes d5 and f5.
+
+@line [ruy-ab-be7] Ruy Lopez: 5...Be7
+@level 2
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3
+d6 {Black protects e5 solidly.}
+O-O {Castle.}
+Be7 {Black develops.} [3+ Bg4: c3 {Prepare d4 and give the bishop a way back to c2.}]
+c3 {Prepare d4 and give the bishop a way back to c2.}
+^3
+O-O {Black castles.}
+Re1 {Bring the rook to the centre.}
+a6 {Black asks the bishop.} [6+ Bd7: Nbd2 {Develop the last knight.}]
+Ba4 {Keep the bishop: it can drop back to c2.}
+^4
+b5 {Black chases it again.} [6+ Re8: Nbd2 {Develop the last knight.}]
+Bc2 {Step back to c2: the bishop still aims at Black's king.}
+^7
+d5 {Black strikes in the centre.} [Re8: Nbd2 {Develop the last knight.}]
+Nbd2 {Develop and protect e4.}
+dxe4 {Black takes.}
+dxe4 {Take back.}
+@lineplans w: h3, Nf1-g3 and a4. || b: ...Re8, ...Bc5 and ...Qd6.
+@idea The slow Spanish | With d3 and c3 you play a slow Italian-style game. The bishop drops back to c2 and keeps aiming at Black's king.
+
+@line [ruy-ab-bd7] Ruy Lopez: 5...Bd7
+@level 2
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O
+Bd7 {Black develops the bishop to d7.}
+c3 {Give the bishop a way back to c2, and prepare d4.}
+^3
+g6 {Black prepares ...Bg7.} [7+ Be7: Re1 {Bring the rook to the centre.}] [7+ a6: Ba4 {Keep the bishop on the diagonal.}]
+Re1 {Bring the rook to the centre.}
+Bg7 {The bishop comes to g7.}
+Nbd2 {Develop the last knight.}
+O-O {Black castles.}
+Nf1 {The knight heads for g3 or e3.}
+^6
+Nh5 {The knight heads for f4.} [Qe8: Ng3 {The knight comes to g3.}] [7+ Re8: Ba4 {Keep the bishop on the diagonal.}]
+Ba4 {Step back to a4: the bishop stays on the diagonal.}
+^7
+Kh8 {Black's king steps into the corner.} [Qe8: Bb3 {Step back: the bishop aims at f7.}]
+h3 {Take g4 away from Black's pieces.}
+@lineplans w: Ng3, d4 and Bc2. || b: ...f5 and ...Nf4.
+@idea The knight tour | The d2-knight goes to f1, then g3 or e3. From there it eyes f5 and d5.
+
+@line [ruy-ab-g6] Ruy Lopez: 5...g6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O
+g6 {Black prepares ...Bg7.}
+d4 {Take the centre while the bishop is not yet on g7.}
+Bd7 {Black protects the c6-knight.}
+d5 {Push past: the knight must move.}
+Ne7 {The knight steps back to e7.} [7+ Nb8: Bxd7+ {Trade bishops with check.}]
+Bxd7+ {Trade bishops with check.}
+^6
+Qxd7 {Black takes back with the queen.} [7+ Nxd7: c4 {Gain space on the queenside.}]
+Re1 {Bring the rook to the centre.}
+@lineplans w: c4, Nc3 and b4. || b: ...Bg7, ...O-O and ...f5.
+@idea Space | After d5 your pawns take space, and Black's pieces have fewer squares.
+
+@line [ruy-ab-d6-a6] Ruy Lopez: 5...a6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O
+a6 {Black asks the bishop.}
+Bxc6+ {Take with check: Black's pawns are broken.}
+bxc6 {Black takes back.}
+d4 {Strike in the centre.}
+exd4 {Black takes.}
+Nxd4 {Take back: the knight hits c6.}
+^6
+c5 {Black kicks the knight.}
+Nc6 {Jump to c6: the knight hits the queen.}
+Qd7 {The queen steps away and hits your knight.}
+Na5 {The knight goes to a5.}
+Qa4 {Black's queen hits the a5-knight.}
+Bd2 {Protect the knight with the bishop.}
+^7
+Be7 {Black develops.}
+Re1 {Bring the rook to the centre.}
+@lineplans w: Nc4, Nc3 and Bg5. || b: ...O-O and ...Be6.
+@idea Broken pawns | After Bxc6+ bxc6 Black has weak pawns on the queenside. Aim your pieces at them.
+
+@line [ruy-mor-d6] Ruy Lopez: 5...d6
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O
+d6 {Black protects e5 with a pawn.}
+Re1 {Protect e4.}
+^5
+Bd7 {Black protects the c6-knight.} [b5: Bb3 {Step back to b3: the bishop aims at f7.}]
+c3 {Prepare d4.}
+g6 {Black prepares ...Bg7.}
+d4 {Take the centre.}
+Bg7 {The bishop comes to g7.}
+h3 {Keep ...Bg4 and ...Ng4 out.}
+O-O {Black castles.}
+Bc2 {Keep the bishop on its diagonal, safe from ...b5.}
+Nh5 {The knight heads for f4.} [Re8: Nbd2 {Develop the last knight.}]
+a4 {Gain space on the queenside.}
+Qe8 {Black's queen comes to e8.}
+Na3 {Develop the knight towards c4 and b5.}
+@lineplans w: Nb5, Be3 and b4. || b: ...f5 and ...Nf4.
+@idea Space on both wings | With the big centre, a4 and Na3-b5 add play on the queenside too.
+
+@line [ruy-moller] Ruy Lopez: 5...Bc5
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O
+Bc5 {The bishop aims at f2.}
+c3 {Prepare d4.}
+
+b5 {Black chases the bishop.} [5+ O-O: d4 {Take the centre.}]
+Bb3 {Step back to b3: the bishop aims at f7.}
+d6 {Black protects e5.}
+d4 {Hit the bishop and take the centre.}
+Bb6 {The bishop steps back.}
+a4 {Hit b5.}
+
+Rb8 {Black moves the rook off the a-file before it opens.} [6+ Bg4: h3 {Ask the bishop.}] [6+ Bb7: Re1 {Protect e4.}]
+a5 {Gain space: the b6-bishop is pushed back.}
+Ba7 {The bishop goes to a7.}
+h3 {Keep ...Bg4 out.}
+O-O {Black castles.} [6+ Bb7: Be3 {Offer a trade of the a7-bishop.}]
+Be3 {Offer a trade of the a7-bishop.}
+^7
+Ra8 {Black's rook goes back to a8: after ...Bxe3 it will hit your a5-pawn.} [exd4: cxd4 {Take back.}]
+Nbd2 {Develop the last knight.}
+h6 {Black stops Bg5 and Ng5.}
+Re1 {Bring the rook to the centre.}
+Re8 {Black's rook protects e5.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, Bc2 and d5. || b: ...exd4 and ...Bb7.
+@idea Trade the a7-bishop | The a7-bishop is Black's best piece. Be3 offers a trade.
+
+@line [ruy-b5-nf6] Ruy Lopez: 4...b5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4
+b5 {Black chases the bishop at once.}
+Bb3 {Step back to b3: the bishop aims at f7.}
+Nf6 {Black develops.} [3+ d6: c3 {Prepare d4.}]
+O-O {Castle: you are back in the main Spanish set-up.}
+@lineplans w: Re1, c3, h3 and d4. || b: ...Be7, ...O-O and ...d6.
+@idea The Spanish bishop | After ...b5 the bishop goes to b3 and aims straight at f7.
+
+@line [ruy-b5-bc5] Ruy Lopez: 5...Bc5
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3
+Bc5 {Black develops the bishop to c5.}
+c3 {Prepare d4.}
+^4
+d6 {Black protects e5.}
+d4 {Hit the bishop and take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+^5
+Bb6 {The bishop steps back.}
+h3 {Keep ...Bg4 out.}
+@lineplans w: Nc3, O-O and Be3. || b: ...Nf6, ...O-O and ...Na5.
+@idea The big centre | c3 and d4 hit the c5-bishop and give you two pawns in the centre.
+
+@line [ruy-b5-be7] Ruy Lopez: 5...Be7
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3
+Be7 {Black develops.}
+O-O {Castle.}
+Nf6 {Black develops.}
+Re1 {Protect e4: this is the main line.}
+@lineplans w: c3, h3 and d4. || b: ...d6 and ...O-O.
+@idea Same plan, any order | The main Spanish set-up works against every move order: O-O, Re1, c3, h3 and d4.
+
+@line [ruy-b5-na5] Ruy Lopez: 5...Na5
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3
+Na5 {The knight hits your bishop.}
+O-O {Castle: if ...Nxb3, axb3 opens the a-file.}
+^5
+d6 {Black opens the c8-bishop.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+Nxd4 {Take back: the knight is strong in the centre.}
+Bb7 {The bishop eyes e4.}
+Bd2 {Develop and hit the a5-knight.}
+Nxb3 {Black takes the bishop.}
+Nxb3 {Take back with the knight.}
+^7
+Nf6 {Black develops.}
+Na5 {The knight jumps to a5 and hits the b7-bishop.}
+@lineplans w: Nc3, Re1 and Bg5. || b: ...Be7 and ...O-O.
+@idea Lead in development | Black spent moves on ...b5 and ...Na5. Use the time to develop and open the centre.
+
+@line [ruy-msteinitz] Ruy Lopez: 4...d6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4
+d6 {The Modern Steinitz: Black protects e5 with a pawn.}
+c3 {Prepare d4.}
+Bd7 {Black protects the c6-knight.} [5+ g5: h3 {Stop ...g4.}]
+d4 {Take the centre.}
+g6 {Black prepares ...Bg7.} [5+ Nge7: Be3 {Develop and protect d4.}] [6+ Nf6: O-O {Castle.}]
+O-O {Castle.}
+Bg7 {The bishop hits d4.}
+Re1 {Protect e4.}
+^6
+Nge7 {Black develops.} [Nf6: h3 {Keep ...Ng4 out.}] [b5: Bb3 {Step back: the bishop aims at f7.}]
+Be3 {Develop and protect d4.}
+O-O {Black castles.}
+Nbd2 {Develop the last knight.}
+^7
+h6 {Black stops Bg5 and Ng5.} [Qe8: Bb3 {Step back: the bishop aims at f7.}]
+dxe5 {Take on e5: the d-file opens.}
+@lineplans w: Bb3, Qe2 and Rad1. || b: ...dxe5 and ...Kh7.
+@idea The big centre | Against the Modern Steinitz, c3 and d4 give you two pawns in the centre.
+
+@line [ruy-siesta] Ruy Lopez: 5...f5
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3
+f5 {The Siesta Variation: Black hits e4.}
+exf5 {Take the pawn.}
+Bxf5 {Black takes back.}
+O-O {Castle.}
+Bd3 {The bishop jumps to d3 and hits your rook.}
+Re1 {Step aside: the rook takes the e-file.}
+Be7 {Black develops.}
+Bc2 {Offer a trade: the d3-bishop is annoying.}
+Bxc2 {Black trades.}
+Qxc2 {Take back.}
+Nf6 {Black develops.}
+d4 {Take the centre.}
+^5
+e4 {Black pushes past and hits your knight.}
+Ng5 {Jump to g5: the knight hits e4.}
+d5 {Black protects e4 with a pawn.}
+f3 {Hit e4 again.}
+h6 {Black kicks the knight.}
+Nh3 {Step back: the knight heads for f4.}
+O-O {Black castles.}
+Nd2 {Develop the last knight: it hits e4 too.}
+^6
+exf3 {Black takes.}
+Nxf3 {Take back.}
+Rf7 {Black's rook protects the seventh rank.}
+Qg6 {The queen jumps to g6, next to Black's king.}
+@lineplans w: Nf4, Bf4 and Re2. || b: ...Qf8 and ...Bd6.
+@idea Hit the e4-pawn | After ...e4 Black's pawn is far from home. f3, Ng5 and Nd2 attack it.
+
+@line [ruy-msteinitz-bg4] Ruy Lopez: 5...Bg4
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3
+Bg4 {Black pins your knight.}
+h3 {Ask the bishop.}
+^5
+Bh5 {The bishop keeps the pin.}
+d3 {Protect e4 calmly.}
+@lineplans w: Nbd2, O-O and g4 if needed. || b: ...Nf6 and ...Be7.
+@idea Ask the bishop | h3 asks the pinning bishop to decide. If it stays on h5, g4 can break the pin later.
+
+@line [ruy-msteinitz-nf6] Ruy Lopez: 5...Nf6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3
+Nf6 {Black develops.}
+d4 {Take the centre.}
+^5
+Bd7 {Black protects the c6-knight.}
+O-O {Castle.}
+^6
+g6 {Black prepares ...Bg7.}
+Re1 {Protect e4.}
+@lineplans w: Nbd2, h3 and Bc2. || b: ...Bg7 and ...O-O.
+@idea The big centre | c3 and d4 give you two pawns in the centre.
+
+@line [ruy-msteinitz-g6] Ruy Lopez: 5...g6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3
+g6 {Black prepares ...Bg7.}
+d4 {Take the centre.}
+Bd7 {Black protects the c6-knight.}
+O-O {Castle.}
+Bg7 {The bishop hits d4.}
+Re1 {Protect e4.}
+@lineplans w: Be3, Nbd2 and dxe5. || b: ...Nge7 and ...O-O.
+@idea The big centre | c3 and d4 give you two pawns in the centre.
+
+@line [ruy-ab-d5-6] Ruy Lopez: 6...d5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O
+d5 {Black strikes in the centre.}
+Nbd2 {Develop and protect e4.}
+dxe4 {Black takes.} [6+ Re8: exd5 {Take the pawn.}]
+dxe4 {Take back: the d-file opens.}
+Qe7 {Black connects his rooks.} [a5: Qc2 {Protect e4.}]
+b4 {Hit the bishop with gain of time.}
+Bd6 {The bishop steps back to d6.} [7+ Bb6: Be2 {Step back: the bishop guards your kingside.}]
+a3 {Protect b4.}
+a5 {Black hits b4.}
+Bb2 {Develop the last bishop.}
+^6
+Rd8 {Black takes the d-file.} [Be6: Qe2 {Step off the d-file.}]
+Qc2 {Step off the d-file: the queen protects e4.}
+Nh5 {The knight heads for f4.}
+g3 {Take f4 away from the knight.}
+@lineplans w: Rfd1, Nc4 and Bf1. || b: ...Bg4 and ...Qf6.
+@idea Queenside space | b4 and a3 gain space and push Black's bishop back.
+
+@line [ruy-ab-re8] Ruy Lopez: 6...Re8
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O
+Re8 {Black puts a rook behind e5.}
+Bg5 {Pin the f6-knight to the queen.}
+^6
+a6 {Black asks the bishop.} [h6: Bh4 {Keep the pin.}]
+Ba4 {Keep the bishop on the diagonal.}
+h6 {Black asks the other bishop.} [7+ b5: Bb3 {Step back: the bishop aims at f7.}]
+Bh4 {Keep the pin.}
+b5 {Black chases the bishop again.} [7+ g5: Bg3 {Step back: the bishop stays on the diagonal.}]
+Bb3 {Step back: the bishop aims at f7.}
+^7
+Be7 {The bishop steps back and breaks the pin.}
+a4 {Hit b5.}
+@lineplans w: Nbd2, Re1 and Bg3. || b: ...d6, ...Bb7 and ...Na5.
+@idea The pin | Bg5 pins the f6-knight to Black's queen. Keep it until Black spends a move to break it.
+
+@line [ruy-ab-d6-a6-6] Ruy Lopez: 6...a6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3
+d6 {Black protects e5.}
+O-O {Castle.}
+a6 {Black asks the bishop.}
+Ba4 {Keep the bishop: it can drop back to c2.}
+@lineplans w: Nbd2, h3 and Re1. || b: ...Ba7, ...O-O and ...b5.
+@idea The slow Spanish | With d3 and c3 you play a slow, Italian-style game. The bishop drops back to c2 when needed.
+
+@line [ruy-open] Ruy Lopez: 5...Nxe4
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O
+Nxe4 {The Open Spanish: Black takes the pawn.}
+d4 {Strike in the centre: Black's knight on e4 is exposed, and you win the pawn back.}
+b5 {Black chases the bishop first.}
+Bb3 {Step back to b3: the bishop aims at f7 and d5.}
+d5 {Black protects the e4-knight with a pawn.}
+dxe5 {Take the pawn: material is level.}
+Be6 {Black protects d5.}
+Nbd2 {Develop and challenge the e4-knight.}
+Nc5 {The knight steps back to c5.} [5+ Be7: c3 {Give the bishop a way back to c2.}] [5+ Bc5: Nxe4 {Take the knight: after ...dxe4, Bxe6 breaks Black's pawns.}]
+c3 {Give the bishop a way back to c2.}
+Be7 {Black develops.} [d4: Bxe6 {Take the bishop: Black's pawns are broken.}] [5+ Bg4: Bc2 {Step back: the bishop aims at Black's king.}] [6+ Nxb3: Nxb3 {Take back with the knight.}]
+Bc2 {Step back to c2: the bishop aims at Black's king.}
+d4 {Black pushes on and hits c3.} [5+ Bg4: Re1 {Protect e5.}]
+Nb3 {Hit the c5-knight.}
+d3 {Black pushes again and hits your bishop.}
+Bb1 {Step back: the bishop stays on its diagonal towards h7.}
+^5
+Nxb3 {Black takes the knight.}
+axb3 {Take back: the a-file opens for your rook.}
+Bf5 {Black protects d3.}
+Be3 {Develop.}
+^6
+O-O {Black castles.}
+Bd4 {The bishop takes a strong square in the centre.}
+Qd5 {Black's queen comes to the centre.}
+Re1 {Protect e5.}
+^7
+Rfd8 {Black protects d3 with the rook.} [d2: Re2 {Block the pawn and hit it.}]
+Bxd3 {Take the d3-pawn.}
+@lineplans w: Bxd3, Re3 or h4, and pressure on the d3-pawn. || b: ...d2 ideas and ...Bg6.
+@idea Win the pawn back | In the Open Spanish, d4 and dxe5 win the pawn back. Then the d3-pawn becomes a target.
+
+@line [ruy-riga] Ruy Lopez: 6...exd4
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4
+exd4 {The Riga Variation: Black takes in the centre.}
+Re1 {Pin the e4-knight to the king.}
+d5 {Black protects the knight with a pawn.}
+Nxd4 {Take back.}
+Bd6 {Black develops and sets a trap on h2.}
+Nxc6 {Take the knight: this is the main line.}
+Bxh2+ {Black gives the bishop with check.}
+Kh1 {Step aside to h1.}
+Qh4 {Black's queen threatens mate.}
+Rxe4+ {Take the knight with check.}
+dxe4 {Black takes the rook.}
+Qd8+ {Check: the queen offers a trade on d8.}
+Qxd8 {Black takes.}
+Nxd8+ {Take back with check.}
+Kxd8 {Black takes the knight.}
+Kxh2 {Take the bishop: the endgame is better for you.}
+Be6 {Black develops.}
+Be3 {Develop.}
+@lineplans w: Nd2, Nxe4 and Rd1+. || b: ...Ke7 and ...Rhd8.
+@idea A forced endgame | The Riga is a forced line. After the trades, your pieces are more active.
+
+@line [ruy-open-be7] Ruy Lopez: 6...Be7
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4
+Be7 {Black develops and gives back the pawn.}
+Re1 {Hit the e4-knight.}
+b5 {Black chases the bishop first.}
+Rxe4 {Take the knight.}
+d5 {Black hits your rook.}
+Nxe5 {Take e5: the rook can now take back on e5.}
+Nxe5 {Black takes the knight.}
+Rxe5 {Take back: the rook stands on the open e-file.}
+bxa4 {Black takes your bishop.}
+Qe2 {Line up the queen behind the rook: the e7-bishop is pinned to the king.}
+^7
+Be6 {Black blocks the e-file.}
+f4 {Bring the f-pawn: f5 will hit the e6-bishop.}
+Kf8 {Black's king steps off the e-file.}
+f5 {Hit the bishop.}
+@lineplans w: fxe6, Qf3 and Nc3. || b: ...Bc8 and ...Bf6.
+@idea Pressure on the e-file | With your rook and queen on the e-file, Black's king and bishop are under pressure.
+
+@line [ruy-b5-be7-6] Ruy Lopez: 5...b5
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O
+b5 {Black chases the bishop before developing.}
+Bb3 {Step back to b3: the bishop aims at f7.}
+Be7 {Black develops.} [4+ d6: Re1 {Protect e4.}]
+Re1 {Protect e4: this is the main line.}
+@lineplans w: c3, h3 and d4. || b: ...d6 and ...O-O.
+@idea Same plan, any order | The main Spanish set-up works against every move order.
+
+@line [ruy-arkhangelsk] Ruy Lopez: 6...Bc5
+@level 3
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3
+Bc5 {The Arkhangelsk: the bishop aims at f2.}
+a4 {Hit b5 at once.}
+Rb8 {Black protects b5 with the rook.} [4+ Bb7: d3 {Protect e4.}]
+c3 {Prepare d4.}
+d6 {Black protects e5.} [7+ O-O: d4 {Hit the bishop and take the centre.}]
+d4 {Hit the bishop and take the centre.}
+Bb6 {The bishop steps back.}
+a5 {Gain space: the b6-bishop is pushed back. This is the same position as in the 5...Bc5 lesson.}
+@lineplans w: Ba7 is answered by h3, Be3 and Nbd2. || b: ...Ba7, ...O-O and ...h6.
+@idea Trade the a7-bishop | The a7-bishop is Black's best piece. Be3 offers a trade.
+
+@line [ruy-b5-bb7] Ruy Lopez: 6...Bb7
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3
+Bb7 {Black develops the bishop. Once the c6-knight moves, it hits e4.}
+d3 {Protect e4.}
+^5
+Be7 {Black develops.} [6+ Bc5: Nc3 {Develop.}] [6+ Bd6: a4 {Hit b5.}]
+Nc3 {Develop.}
+O-O {Black castles.} [6+ d6: a4 {Hit b5.}]
+Bd2 {Develop.}
+d6 {Black protects e5.}
+Nd5 {Jump to d5: the knight is strong in the centre.}
+^6
+Nxd5 {Black takes.}
+Bxd5 {Take back: the bishop faces Black's b7-bishop.}
+Qc8 {Black's queen steps off the d-file.} [Rb8: c3 {Prepare d4.}] [7+ Qd7: a4 {Hit b5.}]
+Re1 {Bring the rook to the centre.}
+Bf6 {The bishop comes to f6.} [7+ Nd8: d4 {Take the centre.}] [7+ Nb8: d4 {Take the centre.}]
+c3 {Prepare d4.}
+@lineplans w: d4, a4 and Nbd2. || b: ...Ne7 and ...c6.
+@idea The d5-square | From d5 your knight or bishop faces Black's b7-bishop and controls the centre.
+
+@line [ruy-ab-ne7-7] Ruy Lopez: 7...Ne7
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3
+Ne7 {The knight heads for g6.} [6+ Bd7: Re1 {Bring the rook to the centre.}]
+d4 {Hit the bishop and take the centre.}
+Bb6 {The bishop steps back.}
+Re1 {Protect e4.}
+^5
+Ng6 {The knight reaches g6.} [d5: Nxe5 {Take on e5: the d-pawn no longer protects it.}] [6+ c6: Bd3 {Step back to d3.}]
+Nbd2 {Develop the last knight.}
+c6 {Black kicks the bishop.}
+Bf1 {Step back to f1: the bishop protects your king.}
+^6
+Re8 {Black puts a rook behind e5.} [exd4: cxd4 {Take back.}] [7+ Be6: a4 {Gain space: a5 can hit the b6-bishop.}]
+Qc2 {Protect e4.}
+@lineplans w: a4, Nc4 and b4. || b: ...h6, ...Be6 and ...d5.
+@idea The slow Spanish | With d3, c3 and d4 at the right moment you play a slow, Italian-style game.
+
+@line [ruy-ab-bb6-7] Ruy Lopez: 7...Bb6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3
+Bb6 {The bishop steps back in advance.}
+Re1 {Bring the rook to the centre.}
+Ne7 {The knight heads for g6.}
+d4 {Take the centre: this is the same position as after 7...Ne7 8.d4 Bb6 9.Re1.}
+@lineplans w: Nbd2, Bf1 and Qc2. || b: ...Ng6, ...c6 and ...Re8.
+@idea Same plan, any order | Against every move order, the plan is the same: Re1, d4, Nbd2 and the bishop back to f1.
+
+@line [ruy-ab-h6-7] Ruy Lopez: 7...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3
+h6 {Black stops Bg5 and Ng5.}
+Re1 {Bring the rook to the centre.}
+a6 {Black asks the bishop.} [7+ Bb6: Nbd2 {Develop the last knight.}]
+Ba4 {Keep the bishop: it can drop back to c2.}
+^7
+b5 {Black chases it again.}
+Bc2 {Step back to c2: the bishop still aims at Black's king.}
+Re8 {Black puts a rook behind e5.}
+a4 {Hit b5.}
+@lineplans w: Nbd2-f1-g3 and d4. || b: ...Bb7 and ...Bb6.
+@idea The slow Spanish | The bishop drops back to c2 and keeps aiming at Black's king. a4 adds pressure on b5.
+
+@line [ruy-closed-bg4] Ruy Lopez: 6...d6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1
+d6 {Black protects e5 with a pawn.}
+c3 {Prepare d4 and give the bishop a way back to c2.}
+Bg4 {Black pins your knight.} [7+ O-O: h3 {Keep ...Bg4 out.}]
+d3 {Protect e4.}
+Nd7 {The knight heads for c5 and e6.} [7+ O-O: Nbd2 {Develop the last knight.}]
+Nbd2 {Develop the last knight.}
+Nc5 {The knight hits your bishop.}
+Bc2 {Step back to c2.}
+Ne6 {The knight comes to e6.}
+h3 {Ask the bishop.}
+Bh5 {The bishop keeps the pin.}
+Nf1 {The knight heads for g3.}
+^7
+Ng5 {Black's knight jumps to g5 and hits f3.}
+Bxg5 {Take the knight.}
+Bxg5 {Black takes back.}
+N1h2 {Bring the other knight to h2: it protects f3 and can go to g4.}
+@lineplans w: Nxg5, Qxh5 tricks and Ng4. || b: ...Bxf3 and ...Qf6.
+@idea Break the pin | A pin on the f3-knight is annoying. h3, Nf1-h2 and g4 break it.
+
+@line [ruy-ab-a6-h6] Ruy Lopez: 8...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4
+h6 {Black stops Bg5 and Ng5.} [7+ Re8: Re1 {Bring the rook to the centre.}] [7+ Ne7: d4 {Hit the bishop and take the centre.}]
+Re1 {Bring the rook to the centre.}
+b5 {Black chases the bishop.} [7+ Re8: d4 {Hit the bishop and take the centre.}]
+Bc2 {Step back to c2: the bishop still aims at Black's king.}
+Re8 {Black puts a rook behind e5.}
+a4 {Hit b5.}
+@lineplans w: Nbd2-f1-g3 and d4. || b: ...Bb7 and ...Bb6.
+@idea The slow Spanish | The bishop drops back to c2 and keeps aiming at Black's king. a4 adds pressure on b5.
+
+@line [ruy-ab-a6-b5] Ruy Lopez: 8...b5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4
+b5 {Black chases the bishop.}
+Bc2 {Step back to c2: the bishop still aims at Black's king.}
+Bb6 {The bishop steps back.} [7+ h6: d4 {Hit the bishop and take the centre.}]
+a4 {Hit b5.}
+@lineplans w: Nbd2, Re1 and d4. || b: ...Bb7 and ...h6.
+@idea Hit b5 | Once Black has played ...b5, a4 hits the pawn and opens the a-file.
+
+@line [ruy-na5-8] Ruy Lopez: 8...Na5
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3
+Na5 {The knight hits your bishop at once.} [5+ Bg4: d3 {Protect e4.}]
+Bc2 {Step back to c2: the bishop keeps its diagonal.}
+c5 {Black gains space.}
+h3 {Keep ...Bg4 out: d4 comes next.}
+@lineplans w: d4, Nbd2 and O-O. || b: ...O-O and ...Qc7.
+@idea Same plan, any order | Against every move order, the Spanish plan is c3, h3 and d4.
+
+@line [ruy-ab-ne7-9] Ruy Lopez: 9...Ne7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4 Ba7 Re1
+Ne7 {The knight heads for g6.} [7+ h6: Nbd2 {Develop the last knight.}]
+Nbd2 {Develop the last knight.}
+Ng6 {The knight reaches g6.}
+Nf1 {The knight heads for g3.}
+c6 {Black prepares ...d5.} [7+ d5: exd5 {Take the pawn.}] [7+ Nh5: d4 {Take the centre.}] [7+ h6: Ng3 {The knight reaches g3.}]
+Ng3 {The knight reaches g3.}
+d5 {Black strikes in the centre.}
+Bb3 {Step back: the bishop hits d5.}
+dxe4 {Black takes.}
+dxe4 {Take back.}
+@lineplans w: Be3, Qc2 and Rad1. || b: ...Qc7 and ...Be6.
+@idea The knight tour | The d2-knight goes to f1 and g3. From there it eyes f5.
+
+@line [ruy-am-d6] Ruy Lopez: 9...d6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4
+Bb7 {Black develops the bishop.}
+d3 {Protect e4.}
+d6 {Black protects e5.}
+Nbd2 {Develop the last knight.}
+Na5 {The knight hits your bishop.} [Nd7: c3 {Prepare d4.}] [6+ Qd7: Nf1 {The knight heads for e3 or g3.}] [6+ Re8: Nf1 {The knight heads for e3 or g3.}] [7+ Nb8: axb5 {Take the pawn.}] [7+ h6: Nf1 {The knight heads for e3 or g3.}]
+Ba2 {Step back to a2: the bishop keeps its diagonal.}
+c5 {Black gains space.}
+Nf1 {The knight heads for e3 or g3.}
+b4 {Black pushes past.} [6+ bxa4: Ne3 {The knight eyes d5 and f5.}] [6+ Bc8: axb5 {Take: the a-file opens.}]
+c3 {Hit b4: open the b-file.}
+^5
+bxc3 {Black takes.} [Rb8: cxb4 {Take the pawn.}]
+bxc3 {Take back.}
+c4 {Black hits d3.} [7+ Rb8: Ne3 {The knight eyes d5 and f5.}]
+Ng3 {The knight reaches g3.}
+^6
+cxd3 {Black takes.} [7+ g6: Rb1 {Take the b-file.}]
+Qxd3 {Take back with the queen.}
+Bc8 {The bishop heads for e6.}
+Ba3 {Develop the last bishop: it hits d6.}
+@lineplans w: Rad1, Nf5 and Nh4. || b: ...Be6 and ...Qc7.
+@idea Open lines on the queenside | c3 hits b4 and opens the b-file for your rooks.
+
+@line [ruy-am-re8] Ruy Lopez: 9...Re8
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3
+Re8 {Black puts a rook behind e5.}
+Nc3 {Develop and hit b5.}
+^6
+b4 {Black kicks the knight.} [7+ Nd4: Nxd4 {Take the knight.}]
+Nd5 {Jump to d5.}
+Na5 {The knight hits your bishop.}
+Nxe7+ {Take the bishop with check.}
+Qxe7 {Black takes back.}
+Ba2 {Keep the bishop on its diagonal.}
+d5 {Black strikes in the centre.}
+Bg5 {Pin the f6-knight to the queen.}
+@lineplans w: Nd2, exd5 and Qe2. || b: ...dxe4 and ...Rad8.
+@idea The d5-square | Your knight on d5 is strong. If Black takes it, you get the bishop pair.
+
+@line [ruy-am-d5] Ruy Lopez: 9...d5
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3
+d5 {Black strikes in the centre.}
+exd5 {Take the pawn.}
+Nxd5 {Black takes back.}
+axb5 {Take: the a-file opens.}
+@lineplans w: Nxe5 and Rxa8. || b: ...axb5 and ...Nd4.
+@idea Open the a-file | axb5 opens the a-file for your rook on a1.
+
+@line [ruy-am-rb8] Ruy Lopez: 8...Rb8
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4
+Rb8 {Black protects b5 with the rook.}
+axb5 {Take: the a-file opens.}
+axb5 {Black takes back.}
+c3 {Prepare d4.}
+d6 {Black protects e5.} [d5: exd5 {Take the pawn.}]
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+d5 {Black strikes back.} [Bg4: Nc3 {Develop and protect e4.}]
+e5 {Push past: the knight must move.}
+@lineplans w: Nc3, h3 and Bf4. || b: ...Ne4 and ...Bf5.
+@idea The big centre | After axb5 and c3-d4 you have two pawns in the centre, and e5 gains more space.
+
+@line [ruy-am-bc5] Ruy Lopez: 9...Bc5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3
+Bc5 {The bishop aims at f2.} [6+ Rb8: a5 {Gain space and fix b4.}]
+c3 {Hit b4: open the b-file.}
+^6
+d6 {Black protects e5.} [Ba7: Nbd2 {Develop.}] [bxc3: bxc3 {Take back.}]
+d4 {Hit the bishop and take the centre.}
+@lineplans w: cxb4, Be3 and Nbd2. || b: ...Bb6 and ...Bg4.
+@idea Open lines on the queenside | c3 hits b4 and opens the b-file for your rooks.
+
+@line [ruy-main-re8] Ruy Lopez: 9...Re8
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+Re8 {Black puts a rook behind e5.}
+d4 {Take the centre.}
+Bb7 {Black develops the bishop. Once the c6-knight moves, it hits e4.} [7+ Bf8: Nbd2 {Develop and protect e4.}]
+Nbd2 {Develop and protect e4.}
+Bf8 {The bishop steps back to f8.}
+a4 {Hit b5.}
+h6 {Black stops Ng5.} [7+ exd4: cxd4 {Take back.}] [7+ Na5: Bc2 {Keep the bishop: it protects e4.}]
+Bc2 {Keep the bishop: it protects e4.}
+^6
+exd4 {Black takes.}
+cxd4 {Take back.}
+Nb4 {The knight hits your bishop.}
+Bb1 {Step back to b1: the bishop keeps protecting e4.}
+c5 {Black hits d4.}
+d5 {Push past: close the centre.}
+Nd7 {The knight heads for e5.}
+Ra3 {The rook can swing to the kingside along the third rank.}
+^7
+c4 {Black gains space.} [f5: g4 {Hit the f5-pawn.}]
+axb5 {Take: the a-file opens.}
+@lineplans w: Nd4, Nf1 and Rg3. || b: ...Nd3 and ...f5.
+@idea The rook lift | Ra3 brings the rook to the kingside along the third rank, ready for Rg3 against Black's king.
+
+@line [ruy-main-nd7] Ruy Lopez: 9...Nd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+Nd7 {The knight heads for b6 and lets the bishop come to f6.}
+d4 {Take the centre.}
+Bf6 {The bishop hits d4.} [7+ Nb6: Nbd2 {Develop and protect e4.}]
+a4 {Hit b5.}
+Bb7 {Black develops.}
+Na3 {Develop: the knight hits b5.}
+exd4 {Black takes.} [7+ Nb6: d5 {Push past: the knight must move.}]
+cxd4 {Take back.}
+^7
+Re8 {Black hits e4.}
+axb5 {Take: the a-file opens.}
+axb5 {Black takes back.}
+Bf4 {Develop.}
+@lineplans w: Nxb5, Qd2 and Rad1. || b: ...Nb6 and ...Na5.
+@idea Hit b5 | a4 and Na3 put pressure on b5. Black has to give something up.
+
+@line [ruy-zaitsev] Ruy Lopez: 9...Bb7
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+Bb7 {The Zaitsev: Black develops the bishop. Once the c6-knight moves, it hits e4.}
+d4 {Take the centre.}
+Re8 {Black adds a second attacker on e4.}
+Nbd2 {Develop and protect e4.}
+Bf8 {The bishop steps back to f8.} [6+ exd4: cxd4 {Take back.}]
+a4 {Hit b5.}
+h6 {Black stops Ng5.} [6+ exd4: cxd4 {Take back.}] [6+ Na5: Bc2 {Keep the bishop: it protects e4.}] [7+ Qd7: d5 {Push past: close the centre.}]
+Bc2 {Keep the bishop: it protects e4.}
+exd4 {Black takes.} [7+ Nb8: Bd3 {Hit b5 again.}] [7+ Qd7: d5 {Push past: close the centre.}]
+cxd4 {Take back.}
+Nb4 {The knight hits your bishop.}
+Bb1 {Step back to b1: the bishop keeps protecting e4.}
+^6
+c5 {Black hits d4.}
+d5 {Push past: close the centre.}
+Nd7 {The knight heads for e5.} [g6: Nf1 {The knight heads for g3.}]
+Ra3 {The rook can swing to the kingside along the third rank.}
+^7
+c4 {Black gains space.} [f5: g4 {Hit the f5-pawn.}] [g6: Nf1 {The knight heads for g3.}]
+axb5 {Take: the a-file opens.}
+@lineplans w: Nd4, Nf1 and Rg3. || b: ...Nd3 and ...f5.
+@idea The rook lift | Ra3 brings the rook to the kingside along the third rank, ready for Rg3 against Black's king.
+
+@line [ruy-zaitsev-nd7] Ruy Lopez: 10...Nd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4
+Nd7 {The knight heads for b6 or f6.}
+Nbd2 {Develop and protect e4.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+^7
+Bf6 {The bishop hits d4.}
+Nf1 {The knight heads for g3.}
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+Re8 {Black hits e4.}
+Ng3 {Protect e4.}
+g6 {Black covers f5 and h5.}
+Bh6 {Develop: the bishop takes g7 away from Black's bishop.}
+@lineplans w: Qd2, Rad1 and e5. || b: ...Bg7 and ...c5.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it protects e4 and eyes f5.
+
+@line [ruy-zaitsev-h6] Ruy Lopez: 10...h6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4
+h6 {Black stops Ng5.}
+Nbd2 {Develop the last knight.}
+Re8 {Black hits e4.}
+Nf1 {The knight heads for g3.}
+Bf8 {The bishop steps back.}
+Ng3 {The knight reaches g3 and protects e4.}
+@lineplans w: Bc2, a4 and Nh2. || b: ...Na5 and ...c5.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it protects e4 and eyes f5.
+
+@line [ruy-chig-d5] Ruy Lopez: 10...d5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2
+d5 {Black strikes in the centre at once.}
+d4 {Take the centre too: e5 is hit.}
+^7
+dxe4 {Black takes.}
+Nxe5 {Take the pawn.}
+c5 {Black hits d4.}
+Be3 {Protect d4.}
+@lineplans w: Nd2, Nxe4 and Qe2. || b: ...Bb7 and ...Qc7.
+@idea Win the pawn back | After ...dxe4, Nxe5 wins the pawn back with a strong knight in the centre.
+
+@line [ruy-breyer] Ruy Lopez: 9...Nb8
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+Nb8 {The Breyer: the knight goes back to re-route to d7.}
+d4 {Take the centre.}
+Nbd7 {The knight reaches d7 and protects e5.}
+Nbd2 {Develop and protect e4.}
+Bb7 {Black's bishop eyes e4.} [6+ c5: Nf1 {The knight heads for g3.}]
+Bc2 {Keep the bishop on its diagonal.}
+Re8 {Black puts a rook on the e-file.} [6+ c5: d5 {Push past: close the centre.}]
+Nf1 {The knight heads for g3.}
+^5
+Bf8 {The bishop steps back to f8.}
+Ng3 {The knight reaches g3.}
+g6 {Black prepares ...Bg7.} [7+ a5: Bd2 {Develop.}]
+a4 {Hit b5.}
+^6
+c5 {Black hits d4.} [Bg7: Bd3 {Keep the bishop: it hits b5.}] [c6: Bg5 {Pin the f6-knight to the queen.}] [7+ Nb6: a5 {Kick the knight.}]
+d5 {Push past: close the centre.}
+c4 {Black gains space on the queenside.}
+Bg5 {Pin the f6-knight to the queen.}
+^7
+h6 {Black asks the bishop.} [Nc5: Qd2 {Connect the rooks.}] [Be7: Qd2 {Connect the rooks.}] [Bg7: Qd2 {Connect the rooks.}]
+Be3 {Step back to e3.}
+@lineplans w: Qd2, Ra3 and Nh2. || b: ...Nc5, ...Bg7 and ...Rc8.
+@idea Close the centre | When Black plays ...c5, d5 closes the centre. Then you attack on the kingside, and Black on the queenside.
+
+@line [ruy-h6-9] Ruy Lopez: 9...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+h6 {Black stops Ng5 and Bg5.}
+d4 {Take the centre.}
+Re8 {Black puts a rook on the e-file.}
+Nbd2 {Develop and protect e4.}
+Bf8 {The bishop steps back.}
+Nf1 {The knight heads for g3.}
+Bd7 {Black develops.} [7+ Bb7: Ng3 {The knight reaches g3.}]
+Ng3 {The knight reaches g3.}
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+c5 {Black hits d4.}
+b3 {Take c4 away from the knight.}
+^7
+Nc6 {The knight comes back to c6.}
+d5 {Push past: close the centre.}
+Ne7 {The knight steps back.}
+Be3 {Develop.}
+Ng6 {The knight comes to g6.}
+Qd2 {Connect the rooks.}
+@lineplans w: Nh2, f4 and Rf1. || b: ...Nh7 and ...f5.
+@idea Close the centre | When Black plays ...c5, d5 closes the centre. Then you attack on the kingside.
+
+@line [ruy-am-rb8-10] Ruy Lopez: 10...Rb8
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5
+Rb8 {Black's rook comes to b8.}
+c3 {Hit b4: open the b-file.}
+Be6 {Black offers a bishop trade.}
+Bxe6 {Take.}
+fxe6 {Black takes back towards the centre.}
+Nbd2 {Develop.}
+^6
+Rb5 {The rook hits your a5-pawn.}
+d4 {Take the centre.}
+bxc3 {Black takes.}
+bxc3 {Take back.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+Nxa5 {Black takes the a5-pawn.} [7+ Nb4: Ra3 {The rook comes to a3.}] [7+ h6: Ba3 {Develop: the bishop hits d6.}]
+h3 {Keep ...Ng4 out.}
+^7
+c5 {Black hits d4.}
+d5 {Push past: close the centre.}
+@lineplans w: Qe2, Ba3 and e5. || b: ...exd5 and ...Qe8.
+@idea The big centre | After c3, d4 and cxd4 your pawns on d4 and e4 control the centre.
+
+@line [ruy-chig-bb7] Ruy Lopez: 11...Bb7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4
+Bb7 {Black's bishop eyes e4.}
+d5 {Push past: the b7-bishop hits a wall.}
+^7
+Nc4 {The knight jumps to c4.}
+b3 {Kick the knight.}
+Nb6 {The knight steps back.}
+a4 {Hit b5.}
+Bc8 {The bishop comes back to c8.}
+Qe2 {Develop the queen and protect e4.}
+@lineplans w: Nbd2-f1-g3 and axb5. || b: ...Bd7 and ...Qc7.
+@idea Close the centre | After d5 the b7-bishop bites on granite. Black must reroute it.
+
+@line [ruy-chig-nc6] Ruy Lopez: 11...Nc6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4
+Nc6 {The knight comes back to c6.}
+d5 {Push past: the knight must move again.}
+Na5 {The knight goes back to a5.}
+Nbd2 {Develop.}
+@lineplans w: b3, Nf1-g3 and a4. || b: ...Bd7 and ...Qc7.
+@idea Gain time on the knight | Each time the knight comes to c6, d5 sends it away again.
+
+@line [ruy-am-rb8-12] Ruy Lopez: 12...Rb8
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6 Bxe6 fxe6 Nbd2
+Rb8 {Black's rook comes to b8.} [5+ d5: Nb3 {Develop the knight to b3.}] [6+ h6: c3 {Hit b4: open the b-file.}] [7+ Nd7: c3 {Hit b4: open the b-file.}]
+c3 {Hit b4: open the b-file.}
+^5
+Rb5 {The rook hits your a5-pawn.} [6+ Qe8: d4 {Take the centre.}] [6+ bxc3: bxc3 {Take back.}] [6+ h6: d4 {Take the centre.}] [7+ Nd7: d4 {Take the centre.}]
+d4 {Take the centre.}
+bxc3 {Black takes.}
+bxc3 {Take back.}
+^6
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+Nxa5 {Black takes the a5-pawn.} [Nb4: Ra3 {The rook comes to a3.}] [h6: Ba3 {Develop: the bishop hits d6.}]
+h3 {Keep ...Ng4 out.}
+^7
+c5 {Black hits d4.} [h6: Nb1 {The knight heads for c3.}] [Qd7: Nb1 {The knight heads for c3.}]
+d5 {Push past: close the centre.}
+@lineplans w: Qe2, Ba3 and e5. || b: ...exd5 and ...Qe8.
+@idea The big centre | After c3, d4 and cxd4 your pawns on d4 and e4 control the centre.
+
+@line [ruy-am-qe8] Ruy Lopez: 12...Qe8
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6 Bxe6 fxe6 Nbd2
+Qe8 {Black's queen heads for g6.}
+c3 {Hit b4: open the b-file.}
+^5
+Rb8 {Black's rook comes to b8.} [7+ Qg6: d4 {Take the centre.}]
+d4 {Take the centre.}
+Rb5 {The rook hits your a5-pawn.} [6+ bxc3: bxc3 {Take back.}] [6+ h6: Qe2 {Develop the queen.}]
+dxe5 {Take on e5.}
+^6
+dxe5 {Black takes back.}
+Nc4 {The knight jumps to c4.}
+Bc5 {Black develops.} [7+ h6: Qe2 {Develop the queen.}]
+Qe2 {Develop the queen.}
+@lineplans w: Be3 and Rad1. || b: ...Qg6 and ...Nd7.
+@idea The c4-square | After dxe5 your knight lands on c4, where Black's b-pawn can no longer chase it.
+
+@line [ruy-keres] Ruy Lopez: 11...Nd7
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4
+Nd7 {The Keres plan: Black wants ...cxd4 and ...Nc6.}
+Nbd2 {Develop and keep the tension.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+^6
+Nc6 {The knight comes back to c6.}
+d5 {Push past: the knight must move.}
+Nce5 {The knight jumps to e5.}
+a4 {Hit b5.}
+Rb8 {Black protects b5.} [Bb7: Nxe5 {Trade the knight.}]
+axb5 {Take: the a-file opens.}
+axb5 {Black takes back.}
+Nxe5 {Trade the knight.}
+^7
+Nxe5 {Black takes back.}
+f4 {Kick the knight.}
+@lineplans w: Nf3 and e5. || b: ...Ng6 and ...Bf6.
+@idea Gain time on the knight | f4 kicks the e5-knight and gains space on the kingside.
+
+@line [ruy-keres-cxd4] Ruy Lopez: 12...cxd4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Nd7 Nbd2
+cxd4 {Black takes on d4.}
+cxd4 {Take back.}
+Nc6 {The knight comes back to c6.}
+Nb3 {Protect d4.}
+a5 {Black prepares ...a4.}
+Be3 {Protect d4.}
+a4 {Black chases the knight.}
+Nbd2 {The knight goes back.}
+^7
+exd4 {Black takes.} [Bf6: Nf1 {The knight heads for g3.}]
+Nxd4 {Take back.}
+@lineplans w: Nxc6, Bd4 and Qh5. || b: ...Nde5 and ...Bf6.
+@idea Hold d4 | Black's pieces press on d4. Nb3, Be3 and Nbd2 keep it protected.
+
+@line [ruy-chig-rd8] Ruy Lopez: 12...Rd8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2
+Rd8 {Black's rook comes to the d-file.} [7+ Re8: Nf1 {The knight heads for g3.}]
+b3 {Take c4 away from the a5-knight.}
+^7
+Bd7 {Black develops.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, d5 and Nh2. || b: ...Nc6 and ...cxd4.
+@idea Take c4 | b3 takes c4 away from the a5-knight. It has to go back to c6.
+
+@line [ruy-chig-be6] Ruy Lopez: 12...Be6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2
+Be6 {Black develops.}
+d5 {Push past with gain of time: the bishop must move.}
+Bd7 {The bishop steps back.}
+b3 {Take c4 away from the a5-knight.}
+@lineplans w: Nf1-g3 and a4. || b: ...Nb7 and ...c4.
+@idea Close the centre | After d5 the bishop on e6 has to step back, and Black's queenside pieces have fewer squares.
+
+@line [ruy-chig-bb7-12] Ruy Lopez: 11...cxd4
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4
+cxd4 {Black takes on d4 at once.}
+cxd4 {Take back.}
+Bb7 {Black's bishop eyes e4.} [Qc7: Nbd2 {Develop.}]
+d5 {Push past: the b7-bishop hits a wall.}
+@lineplans w: Nbd2-f1-g3 and b3. || b: ...Rc8 and ...Nc4.
+@idea Close the centre | After d5 the b7-bishop bites on granite.
+
+@line [ruy-chig-nc4] Ruy Lopez: 12...Bd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2
+Bd7 {Black develops.}
+Nf1 {The knight heads for e3 or g3.}
+Nc4 {The knight jumps to c4.} [cxd4: cxd4 {Take back.}]
+b3 {Kick the knight.}
+Nb6 {The knight steps back.}
+Ne3 {The knight eyes d5 and f5.}
+c4 {Black gains space.}
+bxc4 {Take.}
+Nxc4 {Black takes back.}
+Nxc4 {Trade the knight.}
+^7
+bxc4 {Black takes back.}
+Ba3 {Develop the last bishop.}
+@lineplans w: Rb1, Qe2 and Bxc4 ideas. || b: ...Rfb8 and ...Rb5.
+@idea Open the b-file | After the trades on c4 the b-file is open for your rooks.
+
+@line [ruy-chig-nd8] Ruy Lopez: 12...Nc6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2
+Nc6 {Black's knight comes back to c6 to hit d4.}
+d5 {Push past: the knight must move again.}
+Nd8 {The knight steps back to d8.}
+a4 {Hit b5.}
+Rb8 {Black protects b5.}
+axb5 {Take: the a-file opens.}
+axb5 {Black takes back.}
+b4 {Hit c5.}
+^7
+c4 {Black pushes past.} [Bd7: bxc5 {Take the pawn.}]
+Nf1 {The knight heads for g3.}
+Ne8 {Black's knight steps back to prepare ...f5.}
+N3h2 {The knight heads for g4.}
+@lineplans w: Ng3, f4 and Ng4. || b: ...f5 and ...g6.
+@idea Close the centre | After d5 the centre is locked. Your plan is on the kingside: Ng3, Nh2-g4 and f4.
+
+@line [ruy-chig-na5-13] Ruy Lopez: 13...Na5
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 Nc6 d5
+Na5 {The knight goes back to a5.}
+b3 {Take c4 away from the knight.}
+Bd7 {Black develops.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, Nh2 and f4. || b: ...c4 and ...Nb7.
+@idea Take c4 | b3 takes c4 away from the a5-knight.
+
+@line [ruy-chig-rd8-13] Ruy Lopez: 13...Rd8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4
+Rd8 {Black's rook comes to the d-file.}
+b3 {Take c4 away from the a5-knight.}
+Nc6 {The knight comes back to c6.}
+Bb2 {Develop: the bishop protects d4.}
+^7
+Bb7 {Black develops.}
+Rc1 {Take the c-file.}
+Qb6 {The queen steps off the c-file.}
+d5 {Push past: the knight must move.}
+Nb4 {The knight jumps to b4.}
+Bb1 {Keep the bishop.}
+@lineplans w: a3, Nf1-g3 and Qe2. || b: ...a5 and ...Na6.
+@idea Kick the knight | Each time the knight comes to c6, d5 sends it away.
+
+@line [ruy-chig-bb7-14] Ruy Lopez: 13...Bb7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4
+Bb7 {Black develops.}
+d5 {Push past: the b7-bishop hits a wall.}
+Rac8 {Black takes the c-file.}
+Bd3 {Keep the bishop.}
+Nd7 {The knight heads for c5.}
+Nf1 {The knight heads for g3.}
+f5 {Black hits e4.}
+Ng3 {Protect e4.}
+^7
+f4 {Black kicks the knight.}
+Nf5 {Jump to f5: a great square.}
+@lineplans w: Bd2, Rc1 and Nh2-g4. || b: ...Bf6 and ...Nc5.
+@idea The f5-square | After ...f4 the knight jumps to f5, where no black pawn can chase it.
+
+@line [ruy-chig-bc8] Ruy Lopez: 14...Bc8
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Bb7 d5
+Bc8 {The bishop comes back to c8.}
+Nf1 {The knight heads for g3.}
+Bd7 {Black develops.}
+Bd3 {Keep the bishop.}
+@lineplans w: Ng3, Be3 and Rc1. || b: ...Rfc8 and ...Nb7.
+@idea Close the centre | After d5 the bishop must find a new diagonal.
+
+@line [ruy-chig-bd7-14] Ruy Lopez: 13...Bd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4
+Bd7 {Black develops.}
+Nf1 {The knight heads for e3 or g3.}
+Rac8 {Black takes the c-file.}
+Ne3 {The knight eyes d5 and f5.}
+Nc6 {The knight hits d4.}
+d5 {Push past.}
+Nb4 {The knight jumps to b4.}
+Bb1 {Keep the bishop.}
+^7
+a5 {Black protects the knight.}
+a3 {Kick the knight.}
+@lineplans w: Bd2, Bd3 and Nf5. || b: ...Na6 and ...Nc5.
+@idea Kick the knight | Each time the knight jumps forward, a pawn move sends it away.
+
+@line [ruy-main-rac8] Ruy Lopez: 17...Rac8
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 a5 Be3 a4 Nbd2 Bd7 Rc1
+Rac8 {Black puts a rook against your rook on the c-file.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, Bd3 and Qe2. || b: ...Qb7 and ...Rfe8.
+@idea The knight tour | The d2-knight goes to f1 and g3, close to Black's king.
+
+@line [ruy-main-nb4] Ruy Lopez: 16...Nb4
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 a5 Be3 a4 Nbd2
+Nb4 {The knight jumps to b4.}
+Bb1 {Keep the bishop: it comes back to d3 or c2 later.}
+Bd7 {Black develops.}
+a3 {Kick the knight.}
+@lineplans w: Bd3, Qe2 and Rc1. || b: ...Nc6 and ...Rfc8.
+@idea Keep the bishop | Your c2-bishop is valuable. Bb1 keeps it, and a3 chases the knight away.
+
+@line [ruy-cozio-ng6] Ruy Lopez: 4...Ng6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 Nge7 O-O
+Ng6 {The knight comes to g6.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+Nxd4 {Take back: the knight is strong in the centre.}
+Bc5 {Black hits your knight.}
+Nf5 {Jump to f5: the knight hits g7 and d6.}
+O-O {Black castles.}
+Be3 {Offer a bishop trade.}
+@lineplans w: Qg4, Nc3 and f4. || b: ...d5 and ...Bxe3.
+@idea The f5-square | A knight on f5 is close to Black's king and hits g7 and d6.
+
+@line [ruy-cozio-d6] Ruy Lopez: 4...d6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nge7 O-O
+d6 {Black protects e5 with a pawn.}
+c3 {Prepare d4.}
+Bd7 {Black protects the c6-knight.}
+d4 {Take the centre.}
+Ng6 {The knight comes to g6.}
+d5 {Push past: the knight must move.}
+Nb8 {The knight goes home.}
+Bxd7+ {Trade bishops with check.}
+@lineplans w: c4, Nc3 and Be3. || b: ...Nxd7 and ...Be7.
+@idea Space | After d5 your pawns take space, and Black's pieces have fewer squares.
+
+@line [ruy-cozio-g6] Ruy Lopez: 4...g6
+@level 3
+e4 e5 Nf3 Nc6 Bb5 Nge7 O-O
+g6 {Black prepares ...Bg7.}
+c3 {Prepare d4.}
+Bg7 {The bishop comes to g7.} [5+ a6: Ba4 {Keep the bishop.}]
+d4 {Take the centre.}
+^4
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+^5
+d5 {Black strikes back.} [a6: Ba4 {Keep the bishop.}]
+exd5 {Take the pawn.}
+Nxd5 {Black takes back.}
+Re1+ {Check: Black's king is still in the centre.}
+Be6 {Black blocks.}
+Bg5 {Hit the queen.}
+Qd6 {The queen steps away.}
+Nbd2 {Develop.}
+O-O {Black castles.}
+Ne4 {The knight hits the queen.}
+Qb4 {The queen hits your bishop and b2.}
+Bxc6 {Take the knight.}
+bxc6 {Black takes back.}
+Qc1 {Protect b2 and the g5-bishop.}
+Rfe8 {Black's rook comes to the e-file.}
+Bd2 {Hit the queen.}
+^7
+Qb6 {The queen steps back.}
+Nc5 {Jump to c5: the knight hits e6.}
+Bf5 {The bishop steps away.}
+Ne5 {The other knight jumps in.}
+@lineplans w: Ncd3, Bc3 and Qf4. || b: ...Bxe5 and ...Rad8.
+@idea Active pieces | After the centre opens, your knights jump to e4, c5 and e5 with gain of time.
+
+@line [ruy-schl-bc5] Ruy Lopez: 4...Nf6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 f5 Nc3
+Nf6 {Black develops.}
+exf5 {Take the pawn.}
+Bc5 {Black develops and aims at f2.} [e4: Ng5 {Jump to g5: the knight hits e4 and e6.}]
+O-O {Castle.}
+O-O {Black castles.}
+Nxe5 {Take the pawn: you are two pawns up.}
+Nd4 {The knight jumps to d4.}
+Nf3 {Step back: trade the strong knight.}
+@lineplans w: Nxd4, d3 and Ne4. || b: ...d5 and ...Bxf5.
+@idea Two pawns up | Against the Schliemann, take the pawns and develop calmly.
+
+@line [ruy-g6-bg7] Ruy Lopez: 4...Bg7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 g6 c3
+Bg7 {The bishop comes to g7.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+a6 {Black asks the bishop.}
+Ba4 {Keep the bishop.}
+b5 {Black chases it again.}
+Bb3 {Step back: the bishop aims at f7.}
+@lineplans w: O-O, Nc3 and d5. || b: ...Nge7 and ...O-O.
+@idea The big centre | Against ...g6, c3 and d4 build a big centre before Black's bishop on g7 can hit it.
+
+@line [ruy-g6-nge7] Ruy Lopez: 4...Nge7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 g6 c3
+Nge7 {Black develops the knight to e7.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+d5 {Black strikes back.}
+exd5 {Take the pawn.}
+Nxd5 {Black takes back.}
+O-O {Castle.}
+Bg7 {The bishop comes to g7.}
+Re1+ {Check: Black's king is still in the centre.}
+Be6 {Black blocks.}
+Bg5 {Hit the queen.}
+Qd6 {The queen steps away.}
+Nbd2 {Develop.}
+@lineplans w: Ne4, Nc5 and Qa4. || b: ...O-O and ...h6.
+@idea Active pieces | After the centre opens, your pieces come out with gain of time.
+
+@line [ruy-g6-d6] Ruy Lopez: 4...d6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 g6 c3
+d6 {Black protects e5.}
+d4 {Take the centre.}
+Bd7 {Black protects the c6-knight.}
+O-O {Castle.}
+Bg7 {The bishop comes to g7.}
+Re1 {Protect e4.}
+Nge7 {Black develops.}
+d5 {Push past: the knight must move.}
+@lineplans w: Bxd7+, c4 and Nc3. || b: ...Nb8 and ...O-O.
+@idea Space | After d5 your pawns take space, and Black's pieces have fewer squares.
+
+@line [ruy-cl-bb6] Ruy Lopez: 5...Bb6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 d4
+Bb6 {The bishop steps back.}
+O-O {Castle.}
+O-O {Black castles.}
+Bg5 {Pin the f6-knight to the queen.}
+h6 {Black asks the bishop.}
+Bh4 {Keep the pin.}
+d6 {Black protects e5.}
+a4 {Gain space: a5 would hit the bishop.}
+a5 {Black stops a5.}
+Re1 {Protect e4.}
+@lineplans w: Na3-c4, h3 and Bd3. || b: ...exd4 and ...g5.
+@idea The pin | Bg5 pins the f6-knight to Black's queen. Keep it until Black spends moves to break it.
+
+@line [ruy-cl-nge7-bb6] Ruy Lopez: 5...Bb6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nge7 O-O
+Bb6 {The bishop steps back in advance.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+d5 {Black strikes back.}
+exd5 {Take the pawn.}
+Nxd5 {Black takes back.}
+Re1+ {Check: Black's king is still in the centre.}
+Be6 {Black blocks.}
+Bg5 {Hit the queen.}
+Qd6 {The queen steps away.}
+Nbd2 {Develop.}
+O-O {Black castles.}
+Nc4 {Hit the queen.}
+@lineplans w: Nxb6, Qd2 and Rac1. || b: ...Qd7 and ...Rad8.
+@idea Active pieces | After the centre opens, your pieces come out with gain of time.
+
+@line [ruy-bird-bc5] Ruy Lopez: 5...Bc5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O
+Bc5 {Black develops the bishop.}
+d3 {Protect e4 and open your bishop.}
+c6 {Black kicks the bishop.}
+Ba4 {Keep the bishop on the diagonal.}
+Ne7 {Black develops.} [d6: Nd2 {Develop.}]
+f4 {Gain space on the kingside: your rook on f1 stands behind the pawn.}
+@lineplans w: Nd2, Kh1 and f5. || b: ...d5 and ...O-O.
+@idea Kingside space | f4 and f5 gain space on the kingside, where your rook on f1 helps.
+
+@line [ruy-cozio-a6-g6] Ruy Lopez: 5...g6
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nge7 O-O a6 Ba4
+g6 {Black prepares ...Bg7.}
+c3 {Prepare d4.}
+Bg7 {The bishop comes to g7.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+b5 {Black chases the bishop.}
+Bb3 {Step back: the bishop aims at f7.}
+@lineplans w: Nc3, Be3 and d5. || b: ...O-O and ...d6.
+@idea The big centre | Against ...g6, c3 and d4 build a big centre before Black's bishop on g7 can hit it.
+
+@line [ruy-mor-nge7-ng6] Ruy Lopez: 5...Ng6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nge7 c3
+Ng6 {The knight comes to g6.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+Bb4+ {Black checks.}
+Nc3 {Block with the knight.}
+d5 {Black strikes back.}
+exd5 {Take the pawn.}
+Bxc3+ {Black takes the knight with check.}
+bxc3 {Take back.}
+Qxd5 {Black takes the pawn.}
+O-O {Castle.}
+O-O {Black castles.}
+Bb3 {Hit the queen.}
+Qh5 {The queen goes to the kingside.}
+Ng5 {Jump to g5: the knight and the bishop aim at f7.}
+@lineplans w: Qf3, Re1 and Ba3. || b: ...h6 and ...Bf5.
+@idea Bishops against knights | After the trades you have two bishops. Open lines for them.
+
+@line [ruy-schl-d5] Ruy Lopez: 5...d5
+@level 4
+e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4
+d5 {Black hits your knight.}
+Nxe5 {Take on e5: if ...dxe4, Nxc6 hits the queen.}
+dxe4 {Black takes the knight.}
+Nxc6 {Take on c6: the knight hits the queen, and ...bxc6 is met by Bxc6+.}
+Qg5 {Black's queen escapes and hits g2.} [7+ Qd5: c4 {Hit the queen.}]
+Qe2 {Bring the queen into play: she hits e4.}
+Nf6 {Black develops and protects e4.}
+f4 {Hit the queen.}
+Qxf4 {Black takes the pawn.}
+Ne5+ {Discovered check: your bishop now checks the king.}
+c6 {Black blocks.}
+d4 {Hit the queen.}
+Qh4+ {Black checks.}
+g3 {Block.}
+Qh3 {The queen steps to h3.}
+Bc4 {Keep Black's king in the centre: the bishop covers g8.}
+^5
+Be6 {Black blocks the bishop.}
+Bg5 {Develop with pressure on f6.}
+O-O-O {Black castles long.} [Bd6: O-O-O {Castle long too.}]
+O-O-O {Castle long too.}
+^6
+Bd6 {Black develops.}
+Bxe6+ {Take with check.}
+Qxe6 {Black takes back.}
+Qc4 {Offer a queen trade: the endgame is good for you.}
+^7
+Rhe8 {Black brings the rook.}
+Qxe6+ {Trade queens with check.}
+@lineplans w: Nc4, Rhf1 and Bxf6. || b: ...Rxe6 and ...Bxe5.
+@idea Trade into an endgame | In the sharp Schliemann lines, a queen trade takes the sting out of Black's attack.
+
+@line [ruy-g6-a6-bg7] Ruy Lopez: 5...Bg7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 g6 c3 a6 Ba4
+Bg7 {The bishop comes to g7.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+b5 {Black chases the bishop.}
+Bb3 {Step back: the bishop aims at f7.}
+@lineplans w: O-O, Nc3 and d5. || b: ...Nge7 and ...O-O.
+@idea The big centre | Against ...g6, c3 and d4 build a big centre before Black's bishop on g7 can hit it.
+
+@line [ruy-cl-ne4] Ruy Lopez: 6...Ne4
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 d4 exd4 e5
+Ne4 {The knight jumps forward to e4.}
+O-O {Castle.}
+d5 {Black protects the knight.}
+cxd4 {Hit the bishop: it has to move.}
+@lineplans w: Nc3, Bxc6 and Qc2. || b: ...Bb6 and ...O-O.
+@idea Pawns with tempo | cxd4 hits the c5-bishop and gives you two pawns in the centre.
+
+@line [ruy-bird-d5] Ruy Lopez: 6...d5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4
+d5 {Black hits your bishop.}
+exd5 {Take the pawn.}
+cxd5 {Black takes back.}
+Bb5+ {Check: the bishop steps out with gain of time.}
+Bd7 {Black blocks.}
+Re1+ {Check again: Black's king is still in the centre.}
+@lineplans w: Bxd7+, Qe2 and d3. || b: ...Be7 and ...Nf6.
+@idea Checks with tempo | Black's king is still in the centre. Every check gains time.
+
+@line [ruy-moller-ba7] Ruy Lopez: 6...O-O
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3
+O-O {Black castles.}
+d4 {Hit the bishop and take the centre.}
+Ba7 {The bishop goes to a7.}
+Bg5 {Pin the f6-knight to the queen.}
+h6 {Black asks the bishop.} [7+ exd4: e5 {Kick the knight.}]
+Bh4 {Keep the pin.}
+^7
+exd4 {Black takes.}
+cxd4 {Take back.}
+d6 {Black opens the c8-bishop.}
+Bxc6 {Take the knight: Black's pawns are broken.}
+@lineplans w: Nc3, Qd3 and e5. || b: ...bxc6 and ...g5.
+@idea The pin | Bg5 pins the f6-knight to Black's queen. Keep it until Black spends moves to break it.
+
+@line [ruy-ms-be7] Ruy Lopez: 6...Nf6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4
+Nf6 {Black develops.}
+O-O {Castle.}
+Be7 {Black develops.}
+Re1 {Protect e4.}
+O-O {Black castles.}
+Nbd2 {Develop the last knight.}
+@lineplans w: Nf1-g3, h3 and Bc2. || b: ...Re8 and ...Bf8.
+@idea The big centre | c3 and d4 give you two pawns in the centre.
+
+@line [ruy-ms-nge7] Ruy Lopez: 6...Nge7
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4
+Nge7 {Black develops the knight to e7.}
+Be3 {Develop and protect d4.}
+Ng6 {The knight comes to g6.} [7+ h6: d5 {Push past: the knight must move.}]
+h4 {Kick the knight with the h-pawn: h5 comes next.}
+Be7 {Black develops.}
+g3 {Protect the h4-pawn.}
+^6
+h6 {Black stops Bg5.} [7+ Bf6: d5 {Push past: the knight must move.}]
+d5 {Push past: the c6-knight must move.}
+@lineplans w: h5, Nbd2 and Bc2. || b: ...Nb8 and ...c6.
+@idea Chase the knight | h4-h5 chases the g6-knight, and d5 chases the c6-knight.
+
+@line [ruy-st-be7] Ruy Lopez: 6...Nf6
+@level 3
+e4 e5 Nf3 Nc6 Bb5 d6 c3 Bd7 d4 exd4 cxd4
+Nf6 {Black develops and hits e4.}
+Nc3 {Develop and protect e4.}
+Be7 {Black develops.}
+e5 {Push past: the knight must move.}
+@lineplans w: O-O, d5 and Re1. || b: ...dxe5 and ...Ng4.
+@idea Pawns with tempo | e5 hits the f6-knight and gains space.
+
+@line [ruy-ab-re8-a6] Ruy Lopez: 7...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O Re8 Bg5
+h6 {Black asks the bishop.}
+Bh4 {Keep the pin.}
+a6 {Black asks the other bishop.} [Be7: Nbd2 {Develop.}] [7+ Bf8: Nbd2 {Develop.}]
+Ba4 {Keep the bishop: this is the same position as after 7...a6 8.Ba4 h6 9.Bh4.}
+@lineplans w: Nbd2, Re1 and Bb3. || b: ...b5 and ...Be7.
+@idea Same plan, any order | Against every move order, keep the pin and the bishop on its diagonal.
+
+@line [ruy-ab-d5-re8] Ruy Lopez: 7...Re8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d5 Nbd2
+Re8 {Black protects e5 with the rook.}
+exd5 {Take the pawn.}
+a6 {Black asks the bishop.}
+Bxc6 {Take the knight.}
+@lineplans w: Nb3, c4 and d4. || b: ...bxc6 and ...Qxd5.
+@idea Trade on c6 | Bxc6 breaks Black's pawns. Black wins the d5-pawn back, but his queenside pawns stay weak.
+
+@line [ruy-ab-be7-bd7] Ruy Lopez: 7...Bd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O Be7 c3 O-O Re1
+Bd7 {Black develops.}
+Nbd2 {Develop the last knight.}
+Re8 {Black puts a rook on the e-file.}
+Nf1 {The knight heads for g3.}
+^7
+Bf8 {The bishop steps back.}
+Ng3 {The knight reaches g3.}
+@lineplans w: h3, Ba4-c2 and d4. || b: ...g6 and ...Bg7.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it eyes f5.
+
+@line [ruy-bb7-bc5-oo] Ruy Lopez: 7...Bc5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3
+Bc5 {Black develops the bishop to c5.}
+Nc3 {Develop.}
+O-O {Black castles.}
+a4 {Hit b5.}
+Na5 {The knight hits your bishop.} [7+ b4: Nd5 {Jump to d5.}]
+axb5 {Take on b5: the a-file opens.}
+Nxb3 {Black takes the bishop.}
+cxb3 {Take back towards the centre.}
+axb5 {Black takes back.}
+Rxa8 {Trade rooks.}
+^7
+Bxa8 {Black takes back.}
+Nxe5 {Take the e5-pawn: you are a pawn up.}
+d5 {Black strikes in the centre.}
+Bg5 {Pin the f6-knight.}
+@lineplans w: d4, Re1 and Nf3. || b: ...dxe4 and ...Qd6.
+@idea A clean pawn | After the trades, Nxe5 wins a pawn. Keep your pieces active.
+
+@line [ruy-bb7-bc5-d6] Ruy Lopez: 8...d6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3 Bc5 Nc3
+d6 {Black protects e5.}
+a4 {Hit b5.}
+b4 {Black kicks the knight.}
+Nd5 {Jump to d5.}
+^7
+Na5 {The knight hits your bishop.}
+Nxf6+ {Trade the knight with check.}
+Qxf6 {Black takes back.}
+Ba2 {Keep the bishop on its diagonal.}
+@lineplans w: c3, Nd2 and Nc4. || b: ...O-O and ...Qg6.
+@idea Keep the bishop | The Spanish bishop is your best attacker. When a knight hits it, find a safe square on the same diagonal.
+
+@line [ruy-bb7-bd6] Ruy Lopez: 7...Bd6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3
+Bd6 {Black protects e5 with the bishop.}
+a4 {Hit b5.}
+O-O {Black castles.}
+Nc3 {Develop and hit b5 again.}
+b4 {Black kicks the knight.}
+Ne2 {The knight heads for g3.}
+@lineplans w: Ng3, c3 and Nh4. || b: ...Na5 and ...c5.
+@idea Hit b5 | a4 and Nc3 hit b5. Black's ...b4 gains space but weakens c4.
+
+@line [ruy-ark-bb7] Ruy Lopez: 8...O-O
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4
+Bb7 {Black develops the bishop.}
+d3 {Protect e4 and open your c1-bishop.}
+O-O {Black castles.}
+Bg5 {Pin the f6-knight to the queen.}
+h6 {Black asks the bishop.}
+Bh4 {Keep the pin.}
+Be7 {Black breaks the pin.} [7+ g5: Bg3 {Step back: ...g5 weakened Black's king.}]
+axb5 {Take on b5: the a-file opens.}
+axb5 {Black takes back.}
+Rxa8 {Trade rooks.}
+Bxa8 {Black takes back.}
+Nc3 {Develop and hit b5.}
+@lineplans w: Qe2, Re1 and Nd5. || b: ...b4 and ...d6.
+@idea Hit b5 | After the trade on a8, the b5-pawn has no pawn to protect it. Nc3 hits it at once.
+
+@line [ruy-ark-bb7-d6] Ruy Lopez: 8...d6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4
+Bb7 {Black develops the bishop.}
+d3 {Protect e4.}
+d6 {Black protects e5 and the c5-bishop.}
+Nc3 {Develop and hit b5.}
+b4 {Black kicks the knight.}
+Nd5 {Jump to d5: a strong square in the centre.}
+@lineplans w: Be3, c3 and Nxf6+. || b: ...Na5 and ...Nxd5.
+@idea The d5-square | After ...b4 the knight jumps to d5, a strong square in the centre.
+
+@line [ruy-mor-nge7-bg7] Ruy Lopez: 8...b5
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nge7 c3 g6 d4 exd4 cxd4
+Bg7 {The bishop hits d4.}
+d5 {Push past: the c6-knight must move.}
+b5 {Black hits your bishop first.}
+Bc2 {Save the bishop: the c6-knight is still attacked.}
+@lineplans w: dxc6 if the knight stays, then O-O and Nc3. || b: ...Na5 or ...Nb4.
+@idea Push past | d5 hits the c6-knight. Black's ...b5 is a counter-attack, so save your bishop first.
+
+@line [ruy-ab-h6-bb6] Ruy Lopez: 9...Ne7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 h6 Re1
+Bb6 {Black drops the bishop back before d4 can hit it.}
+Nbd2 {Develop.}
+Ne7 {The knight heads for g6.}
+d4 {Take the centre.}
+@lineplans w: Nf1-g3 and Bd3. || b: ...Ng6 and ...c6.
+@idea The knight tour | The d2-knight goes to f1 and g3, just like in the Italian.
+
+@line [ruy-ab-be7-a6] Ruy Lopez: 9...Bf8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O Be7 c3 O-O Re1 a6 Ba4
+Re8 {Black puts a rook on the e-file.}
+Nbd2 {Develop the last knight.}
+Bf8 {The bishop steps back to protect the king.}
+Nf1 {The knight heads for g3.}
+^7
+h6 {Black stops Bg5.}
+Ng3 {The knight reaches g3.}
+b5 {Black chases the bishop.}
+Bc2 {Step back to c2: the bishop is safe there.}
+@lineplans 6-6 w: Ng3, h3 and d4. || b: ...h6 and ...b5.
+@lineplans 7-7 w: h3, d4 and Nf5. || b: ...g6 and ...Bg7.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it eyes f5.
+
+@line [ruy-bb7-be7-b4] Ruy Lopez: 9...b4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3 Be7 Nc3
+d6 {Black protects e5.}
+a4 {Hit b5.}
+b4 {Black kicks the knight.}
+Nd5 {Jump to d5.}
+^7
+Na5 {The knight hits your bishop.}
+Nxe7 {Trade the knight for the bishop.}
+@lineplans 6-6 w: Nxe7, Ba2 and c3. || b: ...Na5 and ...Nxd5.
+@lineplans 7-7 w: Ba2, c3 and Ng5. || b: ...Qxe7 and ...O-O.
+@idea The d5-square | After ...b4 the knight jumps to d5, a strong square in the centre.
+
+@line [ruy-bb7-be7-na5] Ruy Lopez: 9...Na5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3 Be7 Nc3
+d6 {Black protects e5.}
+a4 {Hit b5.}
+Na5 {The knight hits your bishop.}
+Ba2 {Keep the bishop on its diagonal.}
+b4 {Black kicks the knight.}
+Ne2 {The knight heads for g3.}
+@lineplans w: Ng3, c3 and Nh4. || b: ...c5 and ...O-O.
+@idea Keep the bishop | The Spanish bishop is your best attacker. When a knight hits it, find a safe square on the same diagonal.
+
+@line [ruy-ark-rb8-oo] Ruy Lopez: 9...Bb6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4 Rb8 c3
+O-O {Black castles.}
+d4 {Take the centre and hit the bishop.}
+Bb6 {The bishop steps back.}
+axb5 {Take on b5: the a-file opens for your rook.}
+axb5 {Black takes back.}
+dxe5 {Take the pawn: the f6-knight must move.}
+Ng4 {The knight jumps to g4 and hits e5.}
+Bf4 {Protect the e5-pawn.}
+Qe8 {Black's queen joins the attack on e5.}
+Na3 {Develop and hit b5.}
+@lineplans w: Nxb5, Qd5 and Bg3. || b: ...Ncxe5 and ...d6.
+@idea Hit b5 | With the a-file open, Na3 hits b5. Black has to protect it while he is busy with e5.
+
+@line [ruy-schl-bf5] Ruy Lopez: 9...Bf5
+@level 4
+e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Nxf6+ Qxf6 Qe2 Be7 Bxc6
+dxc6 {Black takes back towards the centre.}
+Nxe5 {Take the pawn: you are a pawn up.}
+Bf5 {Black develops and eyes c2.} [5+ O-O: O-O {Castle.}]
+O-O {Castle.}
+O-O {Black castles too.} [5+ O-O-O: d3 {Block the bishop and open your c1-bishop.}]
+d4 {Take the centre and open your c1-bishop.}
+^5
+Bd6 {Black hits the e5-knight.}
+f4 {Protect the knight with a pawn.}
+^7
+Bxe5 {Black takes the knight.}
+dxe5 {Take back: the pawn hits Black's queen.}
+@lineplans 4-4 w: c3, Be3 and Nd3. || b: ...Bd6 and ...Rae8.
+@lineplans 5-6 w: c3, Be3 and Qc4+. || b: ...Bxe5 and ...Rae8.
+@lineplans 7-7 w: Be3, c3 and Rad1. || b: ...Qe7 and ...Rad8.
+@idea A pawn up | In the Schliemann, take e5 and castle. Your extra pawn and safe king count.
+
+@line [ruy-g6-a6-b5] Ruy Lopez: 9...Nf6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 g6 c3 a6 Ba4 d6 d4 Bd7 O-O Bg7 Re1
+b5 {Black chases the bishop.}
+Bb3 {Step back: the bishop aims at f7.}
+Nf6 {Black develops and hits e4.}
+Nbd2 {Develop and protect e4.}
+O-O {Black castles.}
+h3 {Stop ...Bg4 and ...Ng4.}
+^7
+Re8 {Black's rook comes to the e-file.}
+a3 {Control b4 and give the bishop the a2-square.}
+@lineplans 6-6 w: Nf1-g3, a3 and Bc2. || b: ...Re8 and ...h6.
+@lineplans 7-7 w: Ba2, Nf1 and Bg5. || b: ...h6 and ...Na5.
+@idea The big centre | Against ...g6, c3 and d4 build a big centre before Black's bishop on g7 can hit it.
+
+@line [ruy-ab-ne7-d5] Ruy Lopez: 10...Nxe4
+@level 5
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 Ne7 d4 Bb6 Re1
+d5 {Black strikes in the centre.}
+Nxe5 {Take the e5-pawn.}
+Nxe4 {Black takes your e4-pawn.}
+Nd2 {Hit the e4-knight.}
+Nd6 {The knight steps back and hits your bishop.}
+Bd3 {Step back: the bishop aims at h7.}
+^6
+f6 {Black kicks the e5-knight.}
+Nef3 {The knight steps back.}
+Bf5 {Black offers a bishop trade.}
+Nb3 {The knight protects d4 and eyes c5.}
+Bxd3 {Black trades bishops.}
+Qxd3 {Take back.}
+^7
+Ng6 {The knight comes to g6.}
+h4 {Push the h-pawn: h5 will chase the knight.}
+@lineplans 5-5 w: Nef3, Nf1 and Bf4. || b: ...f6 and ...Bf5.
+@lineplans 6-6 w: Bf4, Re2 and Rae1. || b: ...Ng6 and ...Qd7.
+@lineplans 7-7 w: h5, Bf4 and Re2. || b: ...Qd7 and ...Rae8.
+@idea Use the e-file | There are no e-pawns left, so your rook on e1 works along the open e-file.
+
+@line [ruy-ab-d5-nd8] Ruy Lopez: 10...Nd8
+@level 7
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 d5 Nbd2 dxe4 dxe4 O-O O-O Qe7 Qc2 a5 a4
+Nd8 {The knight heads for e6.} [Na7: Be2 {Step back: keep the bishop.}]
+Be2 {Step back before ...c6 hits the bishop.}
+@lineplans w: Nc4, Re1 and Nf1-e3. || b: ...Ne6 and ...Rd8.
+@idea The c4-square | Your knight can go d2-c4, where it hits a5 and e5.
+
+@line [ruy-ab-be7-b5] Ruy Lopez: 10...Bf8
+@level 7
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O Be7 c3 O-O Re1 a6 Ba4 b5 Bc2
+Re8 {Black puts a rook on the e-file.}
+Nbd2 {Develop the last knight.}
+Bf8 {The bishop steps back to protect the king.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, h3 and d4. || b: ...h6 and ...g6.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it eyes f5.
+
+@line [ruy-moller-bb7] Ruy Lopez: 10...O-O
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 b5 Bb3 d6 d4 Bb6 a4
+Bb7 {Black develops the bishop.}
+Re1 {Protect e4.}
+O-O {Black castles.} [h6: Be3 {Develop: ...h6 stopped Bg5.}]
+Bg5 {Pin the f6-knight to the queen.}
+h6 {Black asks the bishop.}
+Bh4 {Keep the pin.}
+@lineplans w: Na3, axb5 and d5. || b: ...exd4 and ...g5.
+@idea The pin | Bg5 pins the f6-knight to Black's queen. Keep it until Black spends moves to break it.
+
+@line [ruy-moller-bg4] Ruy Lopez: 10...Bh5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 b5 Bb3 d6 d4 Bb6 a4
+Bg4 {Black pins the f3-knight.}
+h3 {Ask the bishop.}
+Bh5 {Black keeps the pin.}
+Bg5 {Pin the f6-knight in return.}
+Rb8 {Black moves the rook off the a-file before it opens.}
+d5 {Push past: the c6-knight must move.}
+@lineplans w: axb5, Na3 and g4. || b: ...Ne7 and ...h6.
+@idea Push past | d5 hits the c6-knight and gains space.
+
+@line [ruy-open-bc5] Ruy Lopez: 10...dxe4
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2
+Bc5 {Black develops the bishop to c5.}
+Nxe4 {Take the e4-knight.}
+dxe4 {Black takes back: the d-file opens.}
+Bxe6 {Take the bishop.}
+^6
+Qxd1 {Black trades queens first.} [7+ fxe6: Ng5 {Jump to g5: the knight hits e4 and e6.}]
+Rxd1 {Take back: your rook owns the d-file.}
+fxe6 {Black takes the bishop.}
+Ng5 {Jump to g5: the knight hits e4 and e6.}
+O-O {Black castles, and his rook hits f2.}
+Nxe4 {Take the pawn: the knight protects f2 and hits the c5-bishop.}
+Bb6 {The bishop steps back but still aims at f2.}
+Kf1 {The king protects f2.}
+^7
+Nxe5 {Black takes the e5-pawn.}
+Ke2 {The king comes to the centre: in the endgame it is a strong piece.}
+@lineplans 5-5 w: Ng5 against e4 and e6. || b: ...Qxd1 and ...fxe6.
+@lineplans 6-6 w: Ke2, Be3 and Rd2. || b: ...Nxe5 and ...Nc4.
+@lineplans 7-7 w: Be3, b3 and c4. || b: ...Nc4 and ...Rf5.
+@idea Trade into an endgame | After the trades, your rook owns the d-file and Black's e-pawns are weak.
+
+@line [ruy-open-be7-9] Ruy Lopez: 10...O-O
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2
+Be7 {Black develops.}
+c3 {Give the bishop a way back to c2.}
+O-O {Black castles.}
+Bc2 {Step back to c2: the bishop hits the e4-knight.}
+f5 {Black protects the knight with the f-pawn.}
+Nb3 {The knight heads for d4.}
+Qd7 {Black's queen steps up.}
+Nbd4 {The knight jumps to d4: it hits c6 and e6.}
+^6
+Nxd4 {Black trades knights.}
+Nxd4 {Take back with the other knight.}
+c5 {Black kicks the knight.}
+Nxe6 {Take the bishop.}
+Qxe6 {Black takes back.}
+f3 {Kick the e4-knight.}
+Ng5 {The knight steps back.}
+a4 {Hit b5.}
+^7
+Rad8 {Black's rook comes to d8.}
+axb5 {Take on b5.}
+@lineplans 5-5 w: Nxc6 or Nxe6, then f3 against the e4-knight. || b: ...Nxd4 and ...c5.
+@lineplans 6-7 w: axb5, Be3 and f4. || b: ...axb5 and ...d4.
+@idea Kick the knight | The e4-knight is Black's best piece. f3 sends it back.
+
+@line [ruy-mor-nge7-d6] Ruy Lopez: 10...O-O
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nge7 c3 g6 d4 exd4 cxd4 b5 Bb3 Bg7 O-O
+d6 {Black opens the c8-bishop.}
+h3 {Keep ...Bg4 out.}
+O-O {Black castles.}
+Nc3 {Develop: this is the same position as after 9...O-O 10.Nc3 d6 11.h3.}
+@idea Same position, other order | 9...d6 10.h3 O-O 11.Nc3 and 9...O-O 10.Nc3 d6 11.h3 reach the same position. The plans are those of the main line.
+
+@line [ruy-am-nd7] Ruy Lopez: 11...Nc5
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2
+Nd7 {The knight heads for c5 to trade your bishop.}
+c3 {Give the bishop the c2-square.}
+Nc5 {The knight hits your bishop.}
+axb5 {Take on b5 first: the a-file opens.}
+axb5 {Black takes back.}
+Rxa8 {Trade rooks.}
+Qxa8 {Black takes back with the queen.} [6+ Bxa8: Bc2 {Step back to c2: the bishop is safe there.}]
+Bc2 {Step back to c2: the bishop is safe there.}
+b4 {Black attacks c3.} [7+ Bf6: Nf1 {The knight heads for e3 or g3.}] [7+ Ne6: Nf1 {The knight heads for e3 or g3.}]
+d4 {Hit the c5-knight and take the centre.}
+^6
+bxc3 {Black opens the b-file.} [7+ Nd7: Nf1 {The knight heads for e3.}]
+bxc3 {Take back.}
+Nd7 {The knight steps back.}
+Nf1 {The knight heads for e3 or g3.}
+^7
+Qa1 {Black's queen comes to a1 and hits c3.} [Bf6: d5 {Push past: the c6-knight must move.}]
+Ne3 {The knight comes to e3: it can go to d5 or f5.}
+@lineplans 5-5 w: cxb4, Nf1 and Ne3. || b: ...bxc3 and ...Nd7.
+@lineplans 6-6 w: Ne3, Bd3 and d5. || b: ...Qa1 and ...Bf6.
+@lineplans 7-7 w: Nd5 or Nf5, and Bd3. || b: ...Bf6 and ...Rb8.
+@idea Take first, then retreat | Before you move the bishop, trade on b5 and a8. Then Bc2 and d4 build the centre.
+
+@line [ruy-am-qd7] Ruy Lopez: 11...Nd8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2
+Qd7 {Black's queen steps up.}
+Nf1 {The knight heads for g3 or e3.}
+Nd8 {The knight heads for e6.}
+axb5 {Take on b5: the a-file opens.}
+@lineplans w: Rxa8, c3 and Ng3. || b: ...axb5 and ...Ne6.
+@idea Open the a-file | axb5 opens the a-file. Trading rooks there helps you, because the b5-pawn loses a defender.
+
+@line [ruy-am-d6-re8] Ruy Lopez: 11...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2
+Re8 {Black puts a rook on the e-file.}
+Nf1 {The knight heads for g3.}
+h6 {Black stops Bg5.} [7+ Bf8: Bg5 {Pin the f6-knight to the queen.}]
+Bd2 {Develop the bishop to d2.}
+@lineplans w: Ng3, c3 and axb5. || b: ...Bf8 and ...Na5.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it eyes f5.
+
+@line [ruy-am-rb8-d5] Ruy Lopez: 11...Nxd5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Rb8 axb5 axb5 c3
+d5 {Black gives a pawn: the Marshall idea.}
+exd5 {Take the pawn.}
+Nxd5 {Black takes back.}
+Nxe5 {Take e5 too: you are a pawn up.}
+@lineplans w: d4, Nd2 and Nf3. || b: ...Nxe5, ...Bd6 and an attack on your king.
+@idea Take the pawns | Black gives pawns for an attack. Take them, then bring your pieces back to defend.
+
+@line [ruy-open-bg4] Ruy Lopez: 11...Qd7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3
+Bg4 {Black pins the f3-knight.}
+Bc2 {Keep the bishop: it aims at h7.}
+Qd7 {Black's queen protects the g4-bishop.} [Ne6: Re1 {Protect the e5-pawn.}]
+Re1 {Protect the e5-pawn.}
+@lineplans w: Nf1, Ne3 and h3. || b: ...Rd8 and ...Ne6.
+@idea Protect e5 | In the Open Spanish your e5-pawn is the key. Re1 protects it; then the d2-knight heads for e3.
+
+@line [ruy-open-nxb3] Ruy Lopez: 11...Be7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3
+Nxb3 {Black takes your bishop.}
+Nxb3 {Take back with the knight: it eyes d4 and c5.}
+Be7 {Black develops.}
+Nfd4 {The knight jumps to d4: it hits c6 and e6.}
+^7
+Nxd4 {Black trades knights.}
+cxd4 {Take back: you have pawns on d4 and e5.}
+a5 {Black wants ...a4 to chase the b3-knight.}
+Qc2 {The queen hits c7 and aims at h7.}
+Qd7 {Black protects c7.}
+Bd2 {Develop: the bishop eyes a5.}
+Bf5 {Black hits your queen.}
+Qc1 {The queen steps aside and keeps the c-file.}
+@lineplans 6-6 w: Nxe6, f4 and Be3. || b: ...Nxd4 and ...Bd7.
+@lineplans 7-7 w: Be3, Nc5 and Rd1. || b: ...a4 and ...c5.
+@idea Pawns on d4 and e5 | After the knight trade, your pawns on d4 and e5 take space, and Black's c7-pawn is a target.
+
+@line [ruy-open-d4] Ruy Lopez: 11...Nxe6
+@level 4
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3
+d4 {Black pushes past and hits c3.}
+Bxe6 {Take the bishop.}
+Nxe6 {Black takes back with the knight.}
+cxd4 {Take the pawn.}
+Ncxd4 {Black takes back.}
+a4 {Attack b5: open the a-file for your rook.}
+^5
+Bb4 {Black develops and hits the d2-knight.} [7+ Be7: Nxd4 {Trade knights.}] [7+ Bc5: Ne4 {Hit the bishop.}]
+axb5 {Take on b5.}
+Nxb5 {Black takes back with the knight.}
+Qa4 {The queen hits the b4-bishop and the b5-knight.}
+^6
+c5 {Black protects the bishop with a pawn.} [7+ Bxd2: Bxd2 {Take back.}]
+Nc4 {The knight jumps to c4: Nd6+ is now a threat.}
+O-O {Black castles.}
+Be3 {Develop.}
+^7
+Rb8 {Black's rook comes to the b-file.}
+Qd1 {The queen steps back to the centre.}
+@lineplans 4-4 w: axb5, Nxd4 and Ne4. || b: ...Bb4 and ...O-O.
+@lineplans 5-5 w: Nc4 and Be3. || b: ...c5 and ...O-O.
+@lineplans 6-6 w: Rd1 and Nd6. || b: ...Rb8 and ...Qd5.
+@lineplans 7-7 w: Re1, Nd6 and Qe2. || b: ...Qd5 and ...Nbd4.
+@idea Open the a-file | a4 hits b5 and opens the a-file. Black's queenside pawns become targets.
+
+@line [ruy-ab-d5-rd8] Ruy Lopez: 12...Nbd7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 d5 Nbd2 dxe4 dxe4 O-O O-O Qe7 Qc2 a5 a4 Nb8 Re1
+Rd8 {Black's rook takes the d-file.}
+h3 {Stop ...Bg4 and ...Ng4.}
+Nbd7 {The knight comes back to d7.}
+Nf1 {The knight heads for e3 or g3.}
+@lineplans w: Ne3, Nh4 and Bc4. || b: ...c6 and ...Nf8.
+@idea The knight tour | The d2-knight goes to f1 and then e3 or g3.
+
+@line [ruy-moller-bb7-12] Ruy Lopez: 12...Nxe4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 b5 Bb3 d6 d4 Bb6 a4 Rb8 a5 Ba7 h3
+Bb7 {Black develops the bishop.}
+Be3 {Develop and protect d4.}
+Nxe4 {Black takes the e4-pawn.}
+Re1 {Bring the rook to the e-file, where Black's knight and king stand.}
+^7
+Ne7 {The knight leaves c6.} [exd4: cxd4 {Take back.}]
+Nbd2 {Hit the e4-knight.}
+Nxd2 {Black trades.}
+Bxd2 {Take back.}
+O-O {Black castles.}
+dxe5 {Open the d-file.}
+dxe5 {Black takes back.}
+Nxe5 {Take the e5-pawn: material is level again.}
+Ng6 {The knight hits e5.}
+Be3 {Offer a bishop trade: Black's a7-bishop is strong.}
+@lineplans 6-6 w: Nbd2 and Bc2. || b: ...Ne7 and ...O-O.
+@lineplans 7-7 w: Nxg6 or Bxa7. || b: ...Bxe3 and ...Nxe5.
+@idea Win the pawn back | Black took e4, but your pieces come out with gain of time and you win the pawn back.
+
+@line [ruy-zaitsev-11] Ruy Lopez: 12...Nd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2
+exd4 {Black takes.}
+cxd4 {Take back: two pawns in the centre.}
+Nd7 {The knight makes room for ...Bf6.}
+Nf1 {The knight heads for g3.}
+^7
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+@lineplans 6-6 w: Ng3, Be3 and a3. || b: ...Bf6 and ...Na5.
+@lineplans 7-7 w: Ng3, b3 and Bb2. || b: ...c5 and ...Bf6.
+@idea The big centre | With pawns on d4 and e4 you have more space. Keep them protected.
+
+@line [ruy-breyer-c5] Ruy Lopez: 12...Re8
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2
+c5 {Black hits d4.}
+Nf1 {The knight heads for g3.}
+Re8 {Black puts a rook on the e-file.}
+Ng3 {The knight reaches g3: it eyes f5.}
+^7
+Bf8 {The bishop protects the king.}
+a4 {Hit b5.}
+Bb7 {Black develops.}
+Bc2 {Step back to c2 before ...c4 hits the bishop.}
+@lineplans 6-6 w: a4, Bc2 and d5. || b: ...Bf8 and ...Bb7.
+@lineplans 7-7 w: d5, b3 and Be3. || b: ...c4 and ...g6.
+@idea The knight tour | The d2-knight goes to f1 and g3, where it eyes f5.
+
+@line [ruy-open-be7-bg4] Ruy Lopez: 12...Qd7
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 Be7 Bc2
+Bg4 {Black pins the f3-knight.}
+Re1 {Protect e5.}
+Qd7 {Black's queen protects the bishop.} [7+ O-O: Nb3 {The knight hits the c5-knight.}]
+Nf1 {The knight heads for e3 or g3.}
+^7
+Rd8 {Black's rook comes to d8.}
+Ne3 {Hit the g4-bishop.}
+Bh5 {The bishop steps back.}
+b4 {Kick the c5-knight.}
+Ne6 {The knight jumps to e6.}
+g4 {Chase the bishop with the pawn.}
+Bg6 {The bishop steps back.}
+Nf5 {The knight jumps to f5: it hits e7 and g7.}
+@lineplans 6-6 w: Ne3, b4 and h3. || b: ...Rd8 and ...d4.
+@lineplans 7-7 w: Bxg6, Qe2 and a4. || b: ...O-O and ...d4.
+@idea Protect e5 | In the Open Spanish your e5-pawn is the key. Re1 protects it; then the d2-knight heads for e3.
+
+@line [ruy-am-bc8] Ruy Lopez: 13...axb5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2 Na5 Ba2 c5 Nf1
+Bc8 {The bishop returns to c8, ready for ...Be6 or ...Bg4.}
+axb5 {Take on b5: the a-file opens.}
+axb5 {Black takes back.}
+Bg5 {Develop: the bishop hits the f6-knight.}
+@lineplans w: Ne3, c3 and h3. || b: ...Be6 and ...h6.
+@idea Keep the bishop | Your bishop on a2 still aims at f7. Keep it safe from Black's knight.
+
+@line [ruy-am-bxa4] Ruy Lopez: 13...Bc6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2 Na5 Ba2 c5 Nf1
+bxa4 {Black takes on a4.}
+Ne3 {The knight comes to e3: it can jump to d5 or f5.}
+Bc6 {The bishop protects a4.} [Bc8: Nh4 {The knight heads for f5.}]
+Nh4 {The knight heads for f5.}
+Bd7 {Black's bishop watches f5.}
+Nhf5 {Jump in anyway: the knight hits e7 and d6.}
+@lineplans w: Qf3, Nd5 and Bd2. || b: ...Bxf5 and ...Nc6.
+@idea Knights on f5 and d5 | From e3, the knight can jump to d5 or f5. Both squares are close to Black's king.
+
+@line [ruy-zaitsev-qd7] Ruy Lopez: 13...Ne7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4
+Qd7 {Black's queen steps up.}
+d5 {Push past: the c6-knight must move.}
+Ne7 {The knight steps back.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, c4 and Bc2. || b: ...c6 and ...g6.
+@idea Close the centre | After d5 the centre is closed. Play on the kingside with Ng3 and Nh2, or on the queenside with c4.
+
+@line [ruy-breyer-bc2] Ruy Lopez: 13...c4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2
+c5 {Black hits d4.}
+d5 {Close the centre: Black's b7-bishop is blocked by the d5-pawn.}
+c4 {Black gains space on the queenside.}
+Nf1 {The knight heads for g3.}
+Qc7 {Black's queen steps up.}
+Ng3 {The knight reaches g3: it eyes f5.}
+g6 {Black takes f5 away from the knight.}
+Bh6 {Develop and hit the f8-rook.}
+Rfb8 {The rook steps away.}
+Qd2 {The queen joins the bishop on the c1-h6 diagonal.}
+^7
+a5 {Black wants ...b4.}
+a3 {Control b4.}
+@lineplans 6-6 w: Nh2, f4 and a4. || b: ...a5 and ...b4.
+@lineplans 7-7 w: Nh2, f4 and Rf1. || b: ...b4 and ...Nc5.
+@idea Close the centre | After d5 the centre is closed. Play on the kingside, where you have more space.
+
+@line [ruy-main-re8-na5] Ruy Lopez: 13...exd4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Re8 d4 Bb7 Nbd2 Bf8 a4
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+b4 {Black gains space.}
+b3 {Stop the a5-knight from coming to c4.}
+g6 {Black prepares ...Bg7.}
+Bb2 {Develop: the bishop protects d4.}
+^7
+Bg7 {The bishop comes to g7, behind the f6-knight.}
+Rb1 {The rook steps off the long diagonal and protects the b2-bishop.}
+Rc8 {Black's rook comes to the c-file.}
+Bd3 {Step the bishop off the c-file before ...c5 opens it.}
+@lineplans 6-6 w: Rb1, Bd3 and Qc2. || b: ...Bg7 and ...c5.
+@lineplans 7-7 w: Qc2, Nf1 and Ng3. || b: ...c5 and ...Nd7.
+@idea Stop the knight | b3 takes c4 away from the a5-knight.
+
+@line [ruy-main-re8-b4] Ruy Lopez: 13...b4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Re8 d4 Bb7 Nbd2 Bf8 a4
+Na5 {The knight hits your bishop.}
+Bc2 {Keep the bishop.}
+b4 {Black attacks c3.}
+d5 {Close the centre: the b7-bishop is blocked.}
+bxc3 {Black takes on c3.}
+bxc3 {Take back.}
+c6 {Black attacks d5.}
+c4 {Protect d5 with a pawn.}
+@lineplans w: Nf1-g3, Bd3 and Bd2. || b: ...cxd5 and ...Nd7.
+@idea Close the centre | After d5 the centre is closed. Protect d5 with c4 and play on the kingside.
+
+@line [ruy-main-re8-exd4] Ruy Lopez: 13...h6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Re8 d4 Bb7 Nbd2 Bf8 a4
+exd4 {Black takes.}
+cxd4 {Take back.}
+h6 {Black stops Ng5 and Bg5.}
+Bc2 {Keep the bishop: this is the same position as after 12...h6 13.Bc2 exd4 14.cxd4.}
+@idea Same position, other order | 12...exd4 13.cxd4 h6 14.Bc2 and 12...h6 13.Bc2 exd4 14.cxd4 reach the same position. The plans are those of the main line.
+
+@line [ruy-main-re8-qd7] Ruy Lopez: 13...Qd7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Re8 d4 Bb7 Nbd2 Bf8 a4
+exd4 {Black takes.}
+cxd4 {Take back.}
+Qd7 {Black's queen steps up.}
+axb5 {Take on b5: the a-file opens.}
+axb5 {Black takes back.}
+Rxa8 {Trade rooks.}
+Bxa8 {Black takes back.}
+Ng5 {Jump to g5: the knight and the b3-bishop both hit f7.}
+Nd8 {The knight protects f7.}
+e5 {Push: the f6-knight must move.}
+Nd5 {The knight jumps to d5.}
+Ndf3 {The d2-knight comes to f3 to support e5.}
+@lineplans w: Ne4, Bd2 and e6. || b: ...h6 and ...Ne6.
+@idea Hit f7 | Ng5 and the b3-bishop both aim at f7. Black's pieces must run back to defend.
+
+@line [ruy-am-rb8-14] Ruy Lopez: 14...cxb4
+@level 5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Nbd2 Na5 Ba2 c5 Nf1 b4 c3
+Rb8 {Black moves the rook to the b-file.}
+cxb4 {Take the pawn.}
+cxb4 {Black takes back.}
+Bd2 {Hit b4.}
+^6
+Ba8 {The bishop clears the b-file: now the rook protects b4.} [Bc6: Ng3 {The knight heads for f5.}] [7+ Bc8: Ne3 {The knight comes to e3.}]
+Ne3 {The knight comes to e3: it eyes d5 and f5.}
+@lineplans 5-5 w: Ne3, Ng3 and Nh4. || b: ...Ba8 and ...Nc6.
+@lineplans 6-7 w: Nd5, Nh4 and Nhf5. || b: ...Nc6 and ...Nd4.
+@idea Hit b4 | After the trade on b4, Bd2 hits the b4-pawn. Black has to protect it.
+
+@line [ruy-zaitsev-nb8] Ruy Lopez: 14...c6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2
+Nb8 {The knight heads for d7.}
+Bd3 {The bishop hits b5.}
+c6 {Black protects b5.}
+Nf1 {The knight heads for g3.}
+@lineplans w: Ng3, Bd2 and d5. || b: ...Nbd7 and ...g6.
+@idea Hit b5 | a4 and Bd3 hit b5. Black's ...c6 holds it, but blocks his b7-bishop.
+
+@line [ruy-zaitsev-qd7-14] Ruy Lopez: 14...Ne7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2
+Qd7 {Black's queen steps up.}
+d5 {Push past: the c6-knight must move.}
+Ne7 {The knight steps back.}
+b3 {Protect the a4-pawn.}
+@lineplans w: c4, Nf1 and Bb2. || b: ...c6 and ...g6.
+@idea Close the centre | After d5 the centre is closed. c4 grabs space on the queenside.
+
+@line [ruy-ab-d5-bd6] Ruy Lopez: 15...Bd6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 d5 Nbd2 dxe4 dxe4 O-O O-O Qe7 Qc2 a5 a4 Nb8 Re1 h6 h3 Rd8 Nf1 c6 Bc4 Na6 Ne3
+Bd6 {The bishop drops back to protect e5.}
+Nh4 {The knight heads for f5.}
+@lineplans w: Nef5, Nf5 and Bd2. || b: ...Bxf5 and ...Nc5.
+@idea The f5-square | Your knights head for f5, close to Black's king.
+
+@line [ruy-am-qe8-bxc3] Ruy Lopez: 15...exd4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6 Bxe6 fxe6 Nbd2 Qe8 c3 Rb8 d4
+bxc3 {Black takes on c3.}
+bxc3 {Take back.}
+exd4 {Black takes on d4.}
+cxd4 {Take back: you have two pawns in the centre.}
+@lineplans w: Qa4, Nc4 and e5. || b: ...Qg6 and ...Nb4.
+@idea The big centre | With pawns on d4 and e4 you have more space.
+
+@line [ruy-keres-bb7] Ruy Lopez: 16...Nxe5
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Nd7 Nbd2 exd4 cxd4 Nc6 d5 Nce5 a4
+Bb7 {Black develops.}
+Nxe5 {Trade the knights.}
+Nxe5 {Black takes back with the other knight.}
+f4 {Kick the knight with the f-pawn.}
+^7
+Ng6 {The knight steps back.}
+Nf3 {The last knight comes to f3.}
+@lineplans 6-6 w: Nf3, Bd3 and e5. || b: ...Ng6 and ...Bf6.
+@lineplans 7-7 w: e5, Bd3 and Be3. || b: ...Bh4 and ...c4.
+@idea Pawns forward | With d5 and f4 your pawns take space. e5 can follow.
+
+@line [ruy-breyer-bg7] Ruy Lopez: 16...c6
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4
+Bg7 {The bishop comes to g7.}
+Bd3 {The bishop hits b5.}
+c6 {Black protects b5.} [7+ d5: Bg5 {Pin the f6-knight to the queen.}]
+Bg5 {Pin the f6-knight to the queen.}
+^7
+Nf8 {The knight comes to f8 to protect the king.} [h6: Bd2 {Step back: keep the bishop.}] [Qc7: Qd2 {Bring the queen.}]
+Qd2 {Bring the queen: Bh6 can follow.}
+@lineplans 6-6 w: Qd2, Rad1 and Bh6. || b: ...Qc7 and ...h6.
+@lineplans 7-7 w: Bh6, Rad1 and b4. || b: ...Ne6 and ...Qc7.
+@idea Hit b5 | a4 and Bd3 hit b5. Black's ...c6 holds it, but blocks his b7-bishop.
+
+@line [ruy-breyer-bg7-exd4] Ruy Lopez: 16...exd4
+@level 6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4
+Bg7 {The bishop comes to g7.}
+Bd3 {The bishop hits b5.}
+exd4 {Black takes.}
+cxd4 {Take back.}
+^7
+c5 {Black hits d4.}
+axb5 {Take on b5: the a-file opens.}
+@lineplans 6-6 w: Bg5, Qd2 and Rad1. || b: ...c5 and ...Qb6.
+@lineplans 7-7 w: d5, Bf4 and Rxa8. || b: ...axb5 and ...c4.
+@idea Hit b5 | a4 and Bd3 hit b5. Black must spend a move on it.
+
+@line [ruy-breyer-nb6] Ruy Lopez: 16...Nbd7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4
+Nb6 {The knight hits a4.}
+a5 {Kick the knight.}
+Nbd7 {The knight goes back.}
+b3 {Take c4 away from Black's pieces.}
+@lineplans w: Bb2, Bd3 and Qd2. || b: ...Bg7 and ...c5.
+@idea Kick the knight | a5 sends the knight back. Your a5-pawn also fixes Black's a6-pawn.
+
+@line [ruy-breyer-c6] Ruy Lopez: 16...h6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4
+c6 {Black protects b5.}
+Bg5 {Pin the f6-knight to the queen.}
+h6 {Black asks the bishop.}
+Be3 {Step back to e3.}
+@lineplans w: Qd2, Bd3 and Rad1. || b: ...Bg7 and ...Qc7.
+@idea The pin | Bg5 pins the f6-knight to Black's queen and makes Black spend a move on ...h6.
+
+@line [ruy-zaitsev-g6] Ruy Lopez: 17...Bg7
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5
+g6 {Black prepares ...Bg7.}
+Nf1 {The knight heads for g3.}
+Bg7 {The bishop comes to g7.}
+Ra3 {The rook can swing to the kingside along the third rank.}
+@lineplans w: Ng3, Bf4 and the rook along the third rank. || b: ...Nd7 and ...c4.
+@idea The rook lift | After d5 the centre is closed. Ra3 brings the rook towards the kingside, where your attack will be.
+
+@line [ruy-schl-qd5] Ruy Lopez: 8...Qd6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 d5 Nxe5 dxe4 Nxc6
+Qd5 {Black's queen escapes and hits the b5-bishop.}
+c4 {Hit the queen and protect the bishop.}
+Qd6 {The queen steps back and hits the c6-knight.}
+Nxa7+ {Take a7 with discovered check: your bishop now checks the king.}
+Bd7 {Black blocks.}
+Bxd7+ {Trade bishops with check.}
+Qxd7 {Black takes back.}
+Qh5+ {Check: Black has no f-pawn to shield his king.}
+g6 {Black blocks.}
+Qe5+ {Check again.}
+Kf7 {The king steps aside.}
+Nb5 {Save the knight: the a8-rook was attacking it.}
+c6 {Black kicks the knight.}
+Qd4 {The queen offers a trade and hits the h8-rook: you are two pawns up.}
+@lineplans w: Qxd7+, Nc3 and Nxe4. || b: ...Qxd4 and ...cxb5.
+@idea Trade when ahead | Two pawns up, a queen trade makes your win simpler.
+
+@line [ruy-moller-h6] Ruy Lopez: 9...h6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Bc5 c3 O-O d4 Ba7 Bg5
+exd4 {Black takes.}
+e5 {Kick the knight: it is pinned to the queen.}
+h6 {Black hits the bishop.}
+Bxf6 {Take the knight.}
+gxf6 {Black takes back: the pawns around his king are broken.}
+cxd4 {Take back: two pawns in the centre.}
+@lineplans w: Nc3, Qd2 and Qxh6. || b: ...fxe5 and ...d5.
+@idea Broken pawns | After ...gxf6 Black's king has lost its pawn shield. Your queen and knights head for the kingside.
+
+@line [ruy-ark-g5] Ruy Lopez: 11...d6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 a4 Bb7 d3 O-O Bg5 h6 Bh4
+g5 {Black chases the bishop with the g-pawn.}
+Bg3 {Step back: ...g5 weakened Black's king.}
+d6 {Black protects e5.}
+Nbd2 {Develop.}
+@lineplans w: c3, h4 and Nh2. || b: ...Kg7 and ...Ne7.
+@idea Weak king | ...g5 leaves holes around Black's king. h4 later attacks the g5-pawn.
+
+@line [ruy-open-bc5-14] Ruy Lopez: 14...Bb6
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 d4 Bxe6 Nxe6 cxd4 Ncxd4 a4
+Bc5 {Black develops the bishop.}
+Ne4 {Hit the bishop.}
+Bb6 {The bishop steps back.}
+Nfg5 {The other knight jumps to g5 and hits the e6-knight.}
+@lineplans w: Nxe6, Qg4 and axb5. || b: ...Nxg5 and ...O-O.
+@idea Active knights | Your knights jump to e4 and g5, close to Black's king.
+
+@line [ruy-open-be7-14] Ruy Lopez: 14...Nxd4
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 d4 Bxe6 Nxe6 cxd4 Ncxd4 a4
+Be7 {Black develops.}
+Nxd4 {Trade knights.}
+Nxd4 {Black takes back.}
+Ne4 {The knight takes a strong square in the centre.}
+O-O {Black castles.}
+axb5 {Take on b5.}
+Nxb5 {Black takes back with the knight.}
+Be3 {Develop.}
+Qc8 {Black's queen steps up.}
+Qc2 {Bring the queen to the c-file.}
+@lineplans w: Rfd1, Nc5 and Rxa6. || b: ...Qe6 and ...Rd8.
+@idea Open the a-file | a4 and axb5 open the a-file. Black's a6-pawn becomes a target.
+
+@line [ruy-open-bb4-oo] Ruy Lopez: 16...O-O
+@level 7
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 d4 Bxe6 Nxe6 cxd4 Ncxd4 a4 Bb4 axb5 Nxb5 Qa4
+Bxd2 {Black takes the knight.}
+Bxd2 {Take back with the bishop.}
+O-O {Black castles.}
+Rfd1 {Bring the rook to the d-file.}
+@lineplans w: Be3, Rd5 and Qxa6. || b: ...Qe7 and ...Nbd4.
+@idea Open files | With the a-file and the d-file open, your rooks come into play first.
