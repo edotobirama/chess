@@ -1,4 +1,5 @@
 @course vienna | Vienna Game | w | White · 1.e4 e5
+@root e4 e5 Nc3
 @summary 2.Nc3 instead of 2.Nf3: keep the f-pawn free for an early f4, the old attacking weapon of Spielmann and a modern favourite of club players and grandmasters like Nakamura.
 @intro After 1.e4 e5 2.Nc3 you develop a knight and protect e4, but you leave the f-pawn free. Your main idea is f2-f4: open the f-file for the rook and attack e5 before Black is ready.
 @intro The Vienna avoids the huge theory of the Ruy Lopez and the Petrov. Black's best answers (2...Nf6 and 2...Nc6) lead to lively positions where you know the plans and Black often does not.
@@ -18,21 +19,29 @@ Be7 {Black develops and gets ready to castle.} [Bc5: d4 {Gain space with tempo: 
 Qe2 {Attack the e4-knight. It has no good retreat, so Black usually trades it.} <d4 {d4 is also good: after ...O-O Bd3 f5 the game is balanced.}>
 Nxc3 {Black trades.} [Ng5: d4 {The knight on g5 is offside: build the centre and develop.}] [f5: d3 {Push the knight away; Black's e6 and g6 squares will be weak.}]
 dxc3 {Take back towards the centre: the c1-bishop's diagonal opens and the queen can come to d1-d3 later.}
+^3
 c5 {Black gains space and stops d4.}
 Qf2 {The queen steps off the e-file and gets ready for Qg3, hitting g7. From f2 it also eyes the c5-pawn along the diagonal.} <Bf4 {Bf4 Nc6 O-O-O is the old main line, but after ...Be6 and ...Qa5 Black's queenside attack is faster: Stockfish prefers Black there.}>
+^4
 O-O {Black castles before Qg3 makes it awkward.} [Nc6: Qg3 {Hit g7: after ...g6 Bh6 Black can no longer castle short, and Bb5 follows.}] [Qb6: Be2 {Develop and castle; the queen on b6 does not hurt you.}]
 Be3 {Develop and aim at c5, Black's loose pawn. Qg3 and O-O-O or Be2 and O-O come next.} <Qg3 {Qg3 at once is also fine, but Be3 first develops a piece.}>
+^6
+Qa5 {Black's queen pins your c3-pawn to the king.}
+Qg3 {Hit g7: Bh6 next would threaten mate.}
+^7
+Kh8 {Black's king steps into the corner, away from g7.}
+Be2 {Develop and get ready to castle.}
 @lineplans w: Qg3 against g7, Be2 or Bd3, castling, and c4 to undermine d5; the e5-pawn cramps Black's kingside. || b: ...Qa5, ...Nc6 and ...Bf5, and the ...d4 push against your c3-pawn.
-@idea Qg3 against g7 | The queen goes to g3, hitting g7. Black must answer with ...Kh8 or ...g6, and then Bh6 or Bg5 brings another attacker. | Qa5 Qg3 Kh8 Be2 Bf5 O-O
+@idea 4-5 Qg3 against g7 | The queen goes to g3, hitting g7. Black must answer with ...Kh8 or ...g6, and then Bh6 or Bg5 brings another attacker. | Qa5 Qg3 Kh8 Be2 Bf5 O-O
 @idea The e5-pawn cramps Black | The pawn takes f6 and d6 away from Black's pieces. Keep it protected with the f3-knight and the e3-bishop; Black's kingside lacks defenders.
 @idea c4 against d5 | Black's d5-pawn is the centre of Black's position. c4 attacks it; after ...d4 the e4-square is yours, and after ...dxc4 Bxc4 your bishop hits f7.
 @idea Choose your king's home | With Be2 you can castle short; with Qg3, O-O-O and the rook on d1 you go long and aim at d5. Decide after Black shows where the queen goes.
-@idea Black's ...d4 | Black's main try is ...d4, opening the c5-pawn's diagonal to your king. Be ready to answer cxd4 cxd4 Bxd4 or Bd2 with a solid position.
+@idea 3-7 Black's ...d4 | Black's main try is ...d4, opening the c5-pawn's diagonal to your king. Be ready to answer cxd4 cxd4 Bxd4 or Bd2 with a solid position.
 
 @line 2...Nc6 3.Bc4
 e4 e5 Nc3 Nc6 {Black develops and protects e5.}
 Bc4 {The bishop aims at f7, Black's weak spot.} <f4 {f4 at once is the Vienna Gambit (3...exf4 4.Nf3 g5!), very sharp and theoretical.}>
-Nf6 {Black develops and hits e4.} [Bc5: Qg4 {Hit g7 and keep an eye on c8: Black must play ...Qf6 or ...Kf8.}] [Na5: Bxf7+ {Punish it at once: ...Kxf7 Qh5+ and Qxe5 or d4 wins back the piece with a big attack.}]
+Nf6 {Black develops and hits e4.} [Bc5: Qg4 {Hit g7: Black must protect it with ...g6, ...Qf6 or ...Kf8. See the 3...Bc5 lessons.}] [Na5: Bxf7+ {Punish it at once: ...Kxf7 Qh5+ and Qxe5 or d4 wins back the piece with a big attack.}]
 d3 {Protect e4 for good, and open the c1-bishop's diagonal.} <Nf3 {Nf3 is the Four Knights Game: fine, but no longer the Vienna.}>
 Bc5 {The bishop takes the active diagonal.} [Na5: Nge2 {Let the trade happen: after ...Nxc4 dxc4 you have the d-file and quick development.}] [Bb4: Bg5 {Pin the f6-knight; later Ne2 and f4.}]
 f4 {Now the Vienna plan: attack e5 and open the f-file.}
@@ -66,3 +75,584 @@ O-O {You castle too. Your space in the centre gives you an easy game.}
 @idea f4 and the kingside | With the knight on d4 and pawns on e4 and f4, you have a broad centre. f5 or e5 breaks later depending on where Black's pieces stand.
 @idea Black's pressure on e4 | Black's ...Re8 and ...Nc6 hit e4. Bf3 or f3 keeps it solid; do not let the e4-pawn become a target.
 @idea Do not rush | This is an Italian-style position with more space for you. Improve every piece before you open the game.
+
+@line [vienna-d6] Vienna: 2...d6
+@level 2
+e4 e5 Nc3
+d6 {Black protects e5 with a pawn.}
+Bc4 {Develop and aim at f7.}
+Nf6 {Black develops and hits e4.} [3+ Be7: d3 {Protect e4.}] [3+ Nc6: d3 {Protect e4.}] [3+ c6: d4 {Take the centre.}] [3+ Be6: d3 {Protect e4: if ...Bxc4, dxc4.}]
+d3 {Protect e4.}
+^3
+Be7 {Black develops.} [5+ c6: f4 {The Vienna plan: hit e5 and open the f-file.}]
+f4 {The Vienna plan: hit e5 and open the f-file.}
+exf4 {Black takes.}
+Bxf4 {Take back: your bishop comes out, and the f-file is half-open for your rook.}
+@lineplans w: Nf3, Qd2 and O-O-O, or O-O and Qe1-g3. || b: ...O-O, ...c6 and ...d5.
+@idea The f-file | After f4 and ...exf4 Bxf4, the f-file is half-open. A rook on f1 aims straight at f7.
+
+@line [vienna-bc5-nf6] Vienna: 3...Nf6
+@level 3
+e4 e5 Nc3 Bc5 Nf3
+Nf6 {Black develops and leaves e5 unprotected.}
+Nxe5 {Take the pawn: Black has not protected it.}
+@lineplans w: d4 with tempo on the bishop, Bd3 and O-O. || b: ...Bxf2+ tricks and ...d6.
+@idea A free pawn | When Black does not protect e5, take it. Then d4 hits the c5-bishop with gain of time.
+
+@line [vienna-nc6-d6] Vienna: 3...d6
+@level 2
+e4 e5 Nc3 Nc6 Bc4
+d6 {Black protects e5 with a pawn.} [Bb4: Qg4 {Hit g7: Black's king has not castled.}]
+d3 {Protect e4 and open your c1-bishop.}
+^3
+Nf6 {Black develops.} [Be6: Nge2 {Develop: if ...Bxc4, dxc4.}] [5+ Na5: f4 {The Vienna plan: hit e5.}]
+f4 {The Vienna plan: hit e5 and open the f-file.}
+@lineplans w: Nf3, O-O and Qe1. || b: ...Be7, ...O-O and ...Na5.
+@idea The f-file | f4 hits e5 and prepares to open the f-file towards Black's king.
+
+@line [vienna-f4-nc6] Vienna Gambit: 3...Nc6
+e4 e5 Nc3 Nf6 f4
+Nc6 {Black develops and protects e5.}
+fxe5 {Take on e5.}
+Nxe5 {Black takes back with the knight.}
+d4 {Hit the knight with a pawn and take the centre.}
+^2
+Nc6 {The knight goes back.} [Ng6: e5 {Kick the f6-knight.}]
+e5 {Kick the other knight: it has no good square.}
+Ng8 {The knight goes home.}
+Nf3 {Develop: you have a big centre and a lead in development.}
+@lineplans w: Bc4, O-O and d5. || b: ...d6 to break up the centre.
+@idea Pawns with tempo | d4 and e5 hit Black's knights one after the other: you gain the centre and time together.
+
+@line [vienna-bc5-nxe5] Vienna: 3...Nc6 4.Nxe5
+@level 2
+e4 e5 Nc3 Bc5 Nf3
+Nc6 {Black develops and protects e5.}
+Nxe5 {Take on e5: the fork trick.}
+Nxe5 {Black takes back.} [3+ Bxf2+: Kxf2 {Take the bishop: after ...Nxe5, d4 kicks the knight and your centre is huge.}]
+d4 {Fork: the pawn hits the bishop and the knight.}
+^3
+Bd6 {The bishop steps back and protects the knight.} [Bxd4: Qxd4 {Take the bishop: the queen now hits the e5-knight.}]
+dxe5 {Take the knight.}
+Bxe5 {Black takes back: material is level.}
+Bd3 {Develop: you have the centre and quick development.}
+^7
+Nf6 {Black develops.} [Ne7: Bd2 {Develop.}] [d6: O-O {Castle.}] [Qh4: Bd2 {Develop.}]
+O-O {Castle.}
+@lineplans w: f4 and Nf3 or Ne2, Kh1 and Qf3. || b: ...d6 and ...O-O.
+@idea The fork trick | Nxe5 and d4 win the piece back with a fork. You come out with a big centre.
+
+@line [vienna-qg4-g6] Vienna: 4...g6
+@level 2
+e4 e5 Nc3 Nc6 Bc4
+Bc5 {Black develops the bishop.}
+Qg4 {Hit g7: Black's king has not castled.}
+g6 {Black blocks the g-file with a pawn.} [4+ Nd4: Qxg7 {Take g7: the queen hits the h8-rook.}] [4+ Bf8: Qg3 {Keep the queen on the g-file.}] [5+ d6: Qxg7 {Take g7: the queen hits the h8-rook.}] [5+ d5: Qxg7 {Take g7: the queen hits the h8-rook.}] [5+ Nf6: Qxg7 {Take g7: the queen hits the h8-rook.}]
+Qf3 {Threaten Qxf7 mate: the queen and the bishop both hit f7.}
+^3
+Nf6 {Black stops the mate: the knight blocks the f-file.} [Qf6: Nd5 {Hit the queen and c7.}] [4+ f6: Nge2 {Develop.}]
+Nge2 {Develop: the knight stays out of the way of the f-pawn.}
+d6 {Black opens the c8-bishop.} [O-O: d3 {Protect e4 and open your c1-bishop.}]
+d3 {Protect e4 and open your c1-bishop.}
+^4
+Bg4 {Black hits your queen.} [5+ h6: h3 {Keep ...Bg4 out.}]
+Qg3 {Step aside: the queen stays active and hits e5.}
+^5
+Qd7 {Black's queen protects the g4-bishop and gets ready to castle long.} [Bxe2: Nxe2 {Take back.}]
+Qh4 {Hit the f6-knight: Bg5 next adds a second attacker.}
+@lineplans w: Bg5, f3 and O-O-O. || b: ...Ng8 and ...O-O-O.
+@idea Qg4 and Qf3 | Before Black castles, Qg4 hits g7. After ...g6, Qf3 hits f7 together with the c4-bishop.
+
+@line [vienna-qg4-qf6] Vienna: 4...Qf6
+@level 2
+e4 e5 Nc3 Nc6 Bc4
+Bc5 {Black develops the bishop.}
+Qg4 {Hit g7: Black's king has not castled.}
+Qf6 {Black protects g7 and hits f2.}
+Nd5 {Hit the queen and c7.}
+Qxf2+ {Black takes with check.}
+Kd1 {Step aside: the king is safe enough, and Black's queen is far from home.}
+^3
+d6 {Black opens the c8-bishop.} [Nf6: Qxg7 {Take g7: the queen hits the h8-rook.}] [5+ Kf8: Nh3 {Hit the queen.}]
+Qxg7 {Take g7: the queen hits the h8-rook, and Nxc7+ is coming.}
+@lineplans w: Nxc7+ and Qxh8. || b: ...Qd4 and ...Be6.
+@idea Two threats | After Nd5 and Qxg7 you threaten both the h8-rook and Nxc7+. Black cannot meet them all.
+
+@line [vienna-qg4-kf8] Vienna: 4...Kf8
+@level 4
+e4 e5 Nc3 Nc6 Bc4
+Bc5 {Black develops the bishop.}
+Qg4 {Hit g7: Black's king has not castled.}
+Kf8 {Black protects g7 with the king, but gives up castling.}
+Qf3 {Step back: the queen hits f7.}
+Nf6 {Black develops.}
+Nge2 {Develop.}
+d6 {Black opens the c8-bishop.} [5+ Nd4: Nxd4 {Take the knight.}]
+d3 {Protect e4.}
+@lineplans w: Bg5, h3 and O-O-O. || b: ...Bg4 and ...Kg7.
+@idea The king without castling | Black's king on f8 blocks his h8-rook. Keep it there.
+
+@line [vienna-d3-h6] Vienna: 4...h6
+@level 2
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3
+h6 {Black stops Bg5.}
+f4 {The Vienna plan: hit e5 and open the f-file.}
+^3
+exf4 {Black takes.}
+Bxf4 {Take back: the f-file is half-open for your rook.}
+@lineplans w: Nf3, Qd2 and O-O-O. || b: ...d6 and ...Be7.
+@idea The f-file | After f4 and ...exf4 Bxf4, the f-file is half-open towards Black's king.
+
+@line [vienna-d3-be7] Vienna: 4...Be7
+@level 3
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3
+Be7 {Black develops.}
+f4 {The Vienna plan: hit e5 and open the f-file.}
+
+d6 {Black protects e5 with a pawn.} [exf4: Bxf4 {Take back: the f-file is half-open.}]
+Nf3 {Develop and hit e5 again.}
+^5
+O-O {Black castles.} [Bg4: h3 {Ask the bishop at once.}]
+O-O {Castle.}
+@lineplans w: Qe1, Kh1 and f5. || b: ...Na5 and ...exf4.
+@idea Hit e5 | f4 and Nf3 hit e5 twice. Black has to defend it or let you open the f-file.
+
+@line [vienna-d3-d6] Vienna: 4...d6
+@level 2
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3
+d6 {Black protects e5 with a pawn.}
+f4 {The Vienna plan: hit e5 and open the f-file.}
+^7
+Bg4 {Black hits your queen.}
+Nge2 {Block with the knight: it was going to e2 anyway.}
+@lineplans w: O-O, h3 and Ng3. || b: ...Be7 and ...O-O.
+@idea The f-file | f4 hits e5 and prepares to open the f-file towards Black's king.
+
+@line [vienna-f4-d6] Vienna Gambit: 3...d6
+@level 2
+e4 e5 Nc3 Nf6 f4
+d6 {Black protects e5 with a pawn.}
+Nf3 {Develop and hit e5 again.}
+Nc6 {Black protects e5 again.} [7+ Be7: d4 {Take the centre.}]
+Bb5 {Pin the knight: it protects e5.}
+^3
+Bd7 {Black breaks the pin.} [Bg4: h3 {Ask the bishop at once.}] [4+ exf4: d4 {Take the centre: you win f4 back later.}]
+d3 {Protect e4.}
+@lineplans w: O-O, Qe1 and fxe5. || b: ...Be7 and ...O-O.
+@idea Pin the defender | The c6-knight protects e5. Pin it with Bb5, and e5 becomes weaker.
+
+@line [vienna-f4-bg4] Vienna Gambit: 4...Bg4
+@level 2
+e4 e5 Nc3 Nf6 f4 d6 Nf3
+Bg4 {Black pins your knight.}
+h3 {Ask the bishop.}
+^3
+Bxf3 {Black takes.}
+Qxf3 {Take back with the queen.}
+Nc6 {Black develops.}
+Bb5 {Pin the knight.}
+^4
+Be7 {Black develops.}
+Bxc6+ {Take with check: Black's pawns are broken.}
+@lineplans w: d3, O-O and fxe5. || b: ...bxc6 and ...O-O.
+@idea The bishop pair | After ...Bxf3 you have two bishops. Use one to break Black's pawns with Bxc6+.
+
+@line [vienna-f4-d6-exf4] Vienna Gambit: 4...exf4
+@level 3
+e4 e5 Nc3 Nf6 f4 d6 Nf3
+exf4 {Black takes.}
+d4 {Take the centre: you win f4 back later.}
+^5
+Nh5 {The knight protects f4.}
+Bc4 {Develop and aim at f7.}
+@lineplans w: O-O and Ne2 to win f4 back. || b: ...g5 to keep the pawn.
+@idea The centre for a pawn | After ...exf4, d4 gives you the centre. You will win the f4-pawn back later.
+
+@line [vienna-f4-nbd7] Vienna Gambit: 4...Nbd7
+@level 4
+e4 e5 Nc3 Nf6 f4 d6 Nf3
+Nbd7 {Black protects e5 with the knight.}
+d4 {Take the centre.}
+exd4 {Black takes.}
+Qxd4 {Take back with the queen: she dominates the centre.}
+^5
+c6 {Black prepares ...d5.}
+Be3 {Develop.}
+d5 {Black strikes in the centre.}
+e5 {Push past: the knight must move.}
+Ng4 {The knight jumps to g4 and hits your bishop.} [7+ Bc5: Qd2 {Step back: the queen stays close to your king.}]
+Bg1 {Step back to g1: the bishop is safe there and still covers d4.}
+^7
+Nh6 {The knight steps back.} [Bc5: Qd2 {Step back: the queen stays close to your king.}]
+O-O-O {Castle long.}
+@lineplans w: Bd3, h3 and g4. || b: ...Nf5 and ...Be7.
+@idea Space | Pawns on e5 and f4 give you space on the kingside. Black's knights have few squares.
+
+@line [vienna-exf4-ng8] Vienna Gambit: 3...exf4
+e4 e5 Nc3 Nf6 f4
+exf4 {Black takes the pawn.}
+e5 {Chase the knight.}
+Ng8 {The knight goes home.}
+Nf3 {Develop: you will win f4 back later.}
+^2
+d6 {Black hits e5.}
+d4 {Protect e5 and take the centre.}
+dxe5 {Black takes.}
+Bb5+ {Check first: after ...c6 the bishop goes to c4 and aims at f7.}
+@lineplans w: Bc4, O-O and Bxf4. || b: ...c6, ...exd4 and ...Bd6.
+@idea The centre for a pawn | After ...exf4 e5 Black's knight has to go home. You get the centre and win f4 back later.
+
+@line [vienna-exf4-qe7] Vienna Gambit: 4...Qe7
+@level 2
+e4 e5 Nc3 Nf6 f4 exf4 e5
+Qe7 {Black's queen hits your e5-pawn.}
+Qe2 {Protect e5: the f6-knight is still attacked.}
+Ng8 {The knight goes back.}
+d4 {Take the centre: you win f4 back later.}
+@lineplans w: Nf3, Bxf4 and O-O-O. || b: ...d6 and ...g5.
+@idea Block the e-file | Qe2 protects e5 and keeps Black's queen from doing damage on the e-file.
+
+@line [vienna-bc5-qf6] Vienna: 5...Qf6
+@level 3
+e4 e5 Nc3 Bc5 Nf3 d6 d4 exd4 Nxd4
+Qf6 {Black's queen hits your d4-knight and f2.} [5+ Nc6: Be3 {Protect the knight and offer a bishop trade.}] [6+ Ne7: Be3 {Protect the knight and offer a bishop trade.}]
+Be3 {Protect the knight and offer a bishop trade.}
+@lineplans w: Nd5, Be2 and O-O. || b: ...Ne7 and ...O-O.
+@idea Protect the centre knight | Your knight on d4 is strong. Protect it with Be3, and Black's pressure on f2 stops too.
+
+@line [vienna-bb4-h6] Vienna: 5...h6
+@level 3
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3
+Bb4 {Black pins your c3-knight.}
+Bg5 {Pin the f6-knight in return.}
+h6 {Black asks the bishop.} [Bxc3+: bxc3 {Take back.}] [O-O: Ne2 {Develop: the knight can come to g3.}] [7+ d6: Ne2 {Develop: the knight can come to g3.}]
+Bxf6 {Take the knight.}
+^4
+Bxc3+ {Black takes first, with check.} [Qxf6: Ne2 {Develop: the knight can come to g3.}]
+bxc3 {Take back.}
+Qxf6 {Black takes back.}
+Ne2 {Develop: the knight can come to g3.}
+d6 {Black opens the c8-bishop.} [5+ Na5: Bb3 {Keep the bishop: if ...Nxb3, axb3 opens the a-file.}] [5+ Ne7: O-O {Castle.}] [7+ O-O: O-O {Castle.}]
+O-O {Castle.}
+^6
+g5 {Black stops f4.} [Be6: Bb3 {Keep the bishop on its diagonal.}] [O-O: Qd2 {Develop the queen.}] [7+ Na5: Bb3 {Keep the bishop: if ...Nxb3, axb3 opens the a-file.}]
+Bb5 {Pin the c6-knight: Black's king is still on e8.}
+@lineplans w: Ng3-f5, d4 and f4. || b: ...Bd7 and ...O-O-O.
+@idea Knight against bishop | After the trades on f6 and c3, your knight can find a great square on f5.
+
+@line [vienna-bc5-exf4] Vienna: 5...exf4
+@level 2
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4
+exf4 {Black takes.}
+Bxf4 {Take back: the f-file is half-open for your rook.}
+^3
+d6 {Black opens the c8-bishop.}
+Nf3 {Develop.}
+@lineplans w: Qd2, O-O-O or O-O and Na4. || b: ...O-O, ...Bg4 and ...Na5.
+@idea The f-file | After f4 and ...exf4 Bxf4, the f-file is half-open towards Black's king.
+
+@line [vienna-bc5-oo] Vienna: 5...O-O
+@level 6
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4
+O-O {Black castles.}
+Nf3 {Develop and hit e5 again.}
+^7
+exf4 {Black takes.}
+Bxf4 {Take back: the f-file is half-open.}
+d6 {Black opens the c8-bishop.}
+Qd2 {Connect the rooks.}
+@lineplans w: O-O-O or O-O, and Na4. || b: ...Bg4 and ...Na5.
+@idea The f-file | After f4 and ...exf4 Bxf4, the f-file is half-open towards Black's king.
+
+@line [vienna-na5-nxc4] Vienna: 5...Nxc4
+@level 4
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3
+Na5 {The knight hits your bishop.}
+Nge2 {Let the trade happen: after ...Nxc4 dxc4 you have the d-file and quick development.}
+Nxc4 {Black takes the bishop.}
+dxc4 {Take back: the d-file opens.}
+^5
+Bc5 {Black develops.} [d6: O-O {Castle.}] [6+ Be7: O-O {Castle.}]
+Qd3 {Develop the queen: she protects c4 and eyes the d-file.}
+@lineplans w: Bg5, O-O-O and f4. || b: ...d6 and ...O-O.
+@idea The open d-file | After dxc4 the d-file is open. Your queen and rooks use it.
+
+@line [vienna-na5-c6] Vienna: 5...c6
+@level 4
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2
+c6 {Black prepares ...d5.}
+O-O {Castle.}
+^5
+b5 {Black hits your bishop again.} [Be7: a4 {Make room for Ba2: the bishop can keep its diagonal.}] [6+ Bc5: a3 {Prepare b4, which would kick the a5-knight.}] [6+ Nxc4: dxc4 {Take back: the d-file opens.}]
+Bb3 {Step back to b3: if ...Nxb3, axb3 opens the a-file.}
+@lineplans w: Ng3, f4 and Kh1. || b: ...Nxb3, ...d6 and ...Be7.
+@idea Keep the bishop | The Vienna bishop on c4 is your best attacker. Keep it with a4-Ba2 or Bb3 if you can.
+
+@line [vienna-na5-be7] Vienna: 5...Be7
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2
+Be7 {Black develops.}
+O-O {Castle.}
+O-O {Black castles.} [6+ d6: a4 {Make room for Ba2: the bishop can keep its diagonal.}] [7+ Nxc4: dxc4 {Take back: the d-file opens.}]
+a4 {Make room for Ba2: the bishop can keep its diagonal.}
+Nxc4 {Black takes the bishop.}
+dxc4 {Take back: the d-file opens.}
+d6 {Black opens the c8-bishop.}
+b3 {Protect c4.}
+@lineplans w: Ng3, f4 and Kh1. || b: ...Be6 and ...Qd7.
+@idea The open d-file | After dxc4 the d-file is open. Your queen and rooks use it.
+
+@line [vienna-na5-bc5] Vienna: 5...Bc5
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2
+Bc5 {Black develops.}
+O-O {Castle.}
+^6
+O-O {Black castles.} [Nxc4: dxc4 {Take back: the d-file opens.}] [d6: Bg5 {Pin the f6-knight.}] [7+ c6: a3 {Prepare b4.}]
+Ng3 {The knight heads for f5.}
+@lineplans w: Nf5, Bg5 and Qf3. || b: ...d6, ...Nxc4 and ...Be6.
+@idea The f5-square | From g3 the knight jumps to f5, close to Black's king.
+
+@line [vienna-na5-d6] Vienna: 5...d6
+@level 6
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2
+d6 {Black opens the c8-bishop.}
+O-O {Castle.}
+Be7 {Black develops.} [7+ Nxc4: dxc4 {Take back: the d-file opens.}]
+a4 {Make room for Ba2: the bishop can keep its diagonal.}
+@lineplans w: Ba2, Ng3 and f4. || b: ...O-O and ...c6.
+@idea Keep the bishop | The Vienna bishop on c4 is your best attacker. Keep it with a4-Ba2 if you can.
+
+@line [vienna-f4-nxc3-b] Vienna Gambit: 5...Nxc3
+@level 3
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3
+Nxc3 {Black trades knights at once.} [4+ c5: Bb5+ {Check: Black has to block.}] [7+ Bb4: Qe2 {Hit the e4-knight.}] [4+ f5: d3 {Kick the knight.}]
+bxc3 {Take back towards the centre: d4 comes next.}
+^4
+c5 {Black stops d4.} [Be7: d4 {Take the centre.}] [Bg4: Bb5+ {Check first: Black has to block.}] [5+ Nc6: d4 {Take the centre.}] [5+ Be6: Rb1 {Put the rook on the open b-file: it hits b7.}]
+Be2 {Develop and get ready to castle.}
+@lineplans w: O-O, d4 and Rb1. || b: ...Nc6 and ...Be7.
+@idea The open b-file | After bxc3 the b-file is half-open. A rook on b1 hits b7.
+
+@line [vienna-bc5-bg4] Vienna: 6...Bg4
+@level 3
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3
+Bg4 {Black pins your knight.} [5+ Na5: Bb3 {Keep the bishop.}] [5+ exf4: Bxf4 {Take back: the f-file is half-open.}]
+Na4 {Hit the c5-bishop: you can win the bishop pair.}
+Bb6 {The bishop steps back.} [4+ Nd4: Nxc5 {Take the bishop.}] [5+ O-O: Nxc5 {Take the bishop: you have the bishop pair.}] [5+ Bxf3: Qxf3 {Take back: the queen joins the attack.}]
+Nxb6 {Take it.}
+^4
+axb6 {Black takes back: the a-file opens for his rook.}
+O-O {Castle.}
+^7
+Nd4 {The knight jumps to d4.} [O-O: c3 {Take d4 away from Black's knight.}]
+fxe5 {Take on e5: the f-file opens.}
+@lineplans w: c3, Be3 and Qe1. || b: ...dxe5 and ...Nxf3+.
+@idea The bishop pair | Na4 and Nxb6 take Black's good bishop. Your bishops will be strong when the position opens.
+
+@line [vienna-bc5-bb4] Vienna Gambit: 5...Bc5
+@level 3
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3
+Bc5 {Black develops the bishop to c5.}
+d4 {Gain space with tempo: the bishop must move again.}
+Bb4 {The bishop pins your c3-knight.}
+Bd2 {Unpin: if ...Nxd2, Qxd2.}
+^4
+c5 {Black hits d4.} [5+ Bg4: Nxe4 {Take the knight: after ...dxe4, Bxb4.}] [Bxc3: bxc3 {Take back.}] [Nxd2: Qxd2 {Take back.}]
+Bd3 {Develop and hit the e4-knight.}
+^6
+Nxd2 {Black takes the bishop.}
+Qxd2 {Take back.}
+cxd4 {Black takes on d4.} [Nc6: a3 {Ask the bishop.}] [c4: Be2 {Step back: the bishop stays safe.}]
+Nxd4 {Take back: your knight is strong in the centre.}
+@lineplans w: O-O, Kh1 and Rf2-af1. || b: ...Nc6 and ...O-O.
+@idea Space | Your pawns on d4 and e5 give you space. Black's pieces have fewer good squares.
+
+@line [vienna-be7-nc5] Vienna Gambit: 6...Nc5
+@level 6
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 Qe2
+Nc5 {The knight steps back to c5.}
+d4 {Kick the knight: you take the centre with gain of time.}
+@lineplans w: Be3, O-O-O and Qf2. || b: ...Ne6 and ...c5.
+@idea Pawns with tempo | d4 hits the knight and takes the centre in one move.
+
+@line [vienna-bg4-nxc3] Vienna Gambit: 5...Bg4
+@level 4
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3
+Bg4 {Black pins your knight.}
+Qe2 {Hit the e4-knight.}
+Nxc3 {Black trades knights.} [6+ Ng5: d4 {Take the centre.}] [6+ Nc6: Nxe4 {Take the knight: after ...dxe4, Qxe4.}] [6+ Nc5: d4 {Kick the knight with a pawn.}]
+dxc3 {Take back: your c1-bishop's diagonal opens.}
+@lineplans w: Bf4, O-O-O and h3. || b: ...Nc6 and ...Qd7.
+@idea Open lines | dxc3 opens the c1-bishop's diagonal and the d-file for your rook.
+
+@line [vienna-nc6-be7] Vienna Gambit: 5...Nc6
+@level 4
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3
+Nc6 {Black develops.}
+Bb5 {Pin the knight.}
+Be7 {Black develops.} [Bg4: Qe2 {Hit the e4-knight.}] [Bc5: Qe2 {Hit the e4-knight.}] [a6: Bxc6+ {Take with check: Black's pawns are broken.}] [5+ Bb4: Qe2 {Hit the e4-knight.}] [5+ Nxc3: dxc3 {Take back: your c1-bishop's diagonal opens.}]
+Qe2 {Hit the e4-knight.}
+@lineplans w: Nxe4, d3 and Bxc6+. || b: ...Bc5, ...O-O and ...f6.
+@idea Hit the outpost | Black's knight on e4 is strong. Qe2 and Nxe4 challenge it.
+
+@line [vienna-a6-h6] Vienna: 7...h6
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3
+a6 {Black prepares ...b5.}
+f5 {Gain space and lock the c8-bishop.}
+h6 {Black stops Bg5 and Ng5.} [Na5: a3 {Make room for Ba2.}] [b5: Bb3 {Step back: the bishop stays on its diagonal.}]
+Qe2 {Develop the queen and prepare to castle long.}
+@lineplans w: Bd2, O-O-O and g4. || b: ...b5 and ...Na5.
+@idea The pawn storm | With f5 your kingside pawns are ready to run: g4-g5 next.
+
+@line [vienna-qe2-oo] Vienna Gambit: 7...O-O
+@level 4
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 Qe2 Nxc3 dxc3
+O-O {Black castles first.} [6+ c6: Bf4 {Develop: the bishop protects e5.}]
+Bf4 {Develop: the bishop protects e5.}
+^5
+c5 {Black gains space.} [c6: O-O-O {Castle long: the kings are on opposite wings.}] [6+ Be6: Qf2 {Step off the e-file and get ready for Qg3.}] [6+ Bf5: O-O-O {Castle long: the kings are on opposite wings.}] [7+ Nd7: O-O-O {Castle long: the kings are on opposite wings.}] [7+ f6: O-O-O {Castle long: the kings are on opposite wings.}]
+O-O-O {Castle long: the kings are on opposite wings.}
+@lineplans w: Qe3, h4 and g4. || b: ...Nc6, ...Qa5 and ...b5.
+@idea Opposite castling | With the kings on opposite wings, the side that opens lines first usually wins.
+
+@line [vienna-f5-nxc3] Vienna Gambit: 6...f5
+@level 6
+e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 Qe2
+f5 {Black protects the knight with a pawn.}
+d3 {Kick the knight.}
+Nxc3 {Black trades knights.} [Nc5: Be3 {Develop.}]
+bxc3 {Take back towards the centre.}
+@lineplans w: d4, g3 and Bg2. || b: ...c5 and ...Nc6.
+@idea Kick the outpost | Black's knight on e4 is strong. d3 chases it away.
+
+@line [vienna-d6-bxc4] Vienna: 4...Bxc4
+@level 3
+e4 e5 Nc3 d6 Bc4
+Be6 {Black offers a bishop trade.}
+d3 {Protect e4: if ...Bxc4, dxc4.}
+Bxc4 {Black trades.}
+dxc4 {Take back: the d-file opens, and your c4-pawn controls d5.}
+@lineplans w: Nf3, O-O and Nd5. || b: ...Nf6, ...Be7 and ...O-O.
+@idea The d5-square | After dxc4 your pawn controls d5. A knight there is very strong.
+
+@line [vienna-c6-exf4] Vienna: 4...c6
+@level 7
+e4 e5 Nc3 d6 Bc4 Nf6 d3
+c6 {Black prepares ...d5.}
+f4 {The Vienna plan: hit e5 and open the f-file.}
+exf4 {Black takes.}
+Bxf4 {Take back: the f-file is half-open.}
+@lineplans w: Nf3, Qd2 and O-O. || b: ...d5 and ...Be7.
+@idea The f-file | After f4 and ...exf4 Bxf4, the f-file is half-open towards Black's king.
+
+@line [vienna-qf6-nd5] Vienna: 5...Qf6
+@level 3
+e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 g6 Qf3
+Qf6 {Black's queen covers f7.}
+Nd5 {Hit the queen and c7.}
+Qxf3 {Black trades queens.}
+Nxf3 {Take back with the other knight: the d5-knight still eyes c7.}
+Bb6 {Black covers c7 with the bishop.} [5+ Bd6: O-O {Castle.}]
+a4 {Hit the bishop: a5 comes next.}
+@lineplans w: a5, d3 and O-O. || b: ...a6 and ...Nge7.
+@idea The d5-knight | Your knight on d5 hits c7 and f6. Black has to spend moves keeping it out.
+
+@line [vienna-f6-d6] Vienna: 5...f6
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 g6 Qf3
+f6 {Black blocks the f-file with a pawn.}
+Nge2 {Develop.}
+d6 {Black opens the c8-bishop.}
+d3 {Protect e4.}
+@lineplans w: Na4, Be3 and O-O-O. || b: ...Na5 and ...Be6.
+@idea Weak squares | After ...g6 and ...f6 Black's kingside is full of holes. Your pieces can use them later.
+
+@line [vienna-ng6-ng8] Vienna Gambit: 5...Ng6
+@level 3
+e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4
+Ng6 {The knight goes to g6.}
+e5 {Kick the other knight.}
+Ng8 {The knight goes home.}
+Nf3 {Develop: you have a big centre.}
+@lineplans w: Bc4, O-O and Ne4. || b: ...d6 to break up the centre.
+@idea Pawns with tempo | d4 and e5 hit Black's knights one after the other: you gain the centre and time together.
+
+@line [vienna-bg4-bxf3] Vienna Gambit: 5...Bg4
+@level 5
+e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5
+Bg4 {Black pins your knight.}
+h3 {Ask the bishop.}
+Bxf3 {Black takes.}
+Qxf3 {Take back with the queen.}
+@lineplans w: d3, Bxc6+ and fxe5. || b: ...Be7 and ...O-O.
+@idea The bishop pair | After ...Bxf3 you have two bishops. Use one to break Black's pawns with Bxc6+.
+
+@line [vienna-exf4-bd7] Vienna Gambit: 5...exf4
+@level 4
+e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5
+exf4 {Black takes.}
+d4 {Take the centre: you win f4 back later.}
+Bd7 {Black breaks the pin.}
+Bxf4 {Take back the pawn: the f-file is half-open.}
+@lineplans w: O-O, Qd2 and Rae1. || b: ...Be7 and ...O-O.
+@idea The centre for a pawn | After ...exf4, d4 gives you the centre. Win the f4-pawn back with your bishop.
+
+@line [vienna-qxf6-na5] Vienna: 6...Qxf6
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bb4 Bg5 h6 Bxf6
+Qxf6 {Black takes back with the queen.}
+Ne2 {Develop: the knight protects c3.}
+Na5 {The knight hits your bishop.} [d6: O-O {Castle.}] [Nd4: O-O {Castle.}] [7+ Bxc3+: Nxc3 {Take back.}] [7+ Ne7: O-O {Castle.}]
+O-O {Castle: if ...Nxc4, dxc4.}
+@lineplans w: Bb3, a3 and f4. || b: ...Nxc4 and ...d6.
+@idea Knight against bishop | After Bxf6 you have given up a bishop. Keep the position closed, where knights are good.
+
+@line [vienna-be7-bxf3] Vienna: 6...Bg4
+@level 7
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Be7 f4 d6 Nf3
+Bg4 {Black pins your knight.}
+h3 {Ask the bishop.}
+Bxf3 {Black takes.}
+Qxf3 {Take back with the queen.}
+@lineplans w: Be3, O-O-O and g4. || b: ...Nd4 and ...O-O.
+@idea The bishop pair | After ...Bxf3 you have two bishops and an open f-file.
+
+@line [vienna-nxc4-d6] Vienna: 7...Nxc4
+@level 6
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2 Bc5 O-O
+Nxc4 {Black takes the bishop.}
+dxc4 {Take back: the d-file opens.}
+d6 {Black opens the c8-bishop.}
+Qd3 {Develop the queen: she protects c4.}
+Be6 {Black hits c4.}
+b3 {Protect c4 with a pawn.}
+^7
+O-O {Black castles.}
+Be3 {Develop and offer a bishop trade.}
+@lineplans w: Rad1, Ng3 and f4. || b: ...Qd7 and ...a6.
+@idea The open d-file | After dxc4 the d-file is open. Your queen and rooks use it.
+
+@line [vienna-nxc4-be7] Vienna: 6...d6
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2 Nxc4 dxc4
+d6 {Black opens the c8-bishop.}
+O-O {Castle.}
+Be7 {Black develops.} [6+ Be6: b3 {Protect c4.}]
+a4 {Gain space on the queenside.}
+@lineplans w: b3, Ng3 and f4. || b: ...O-O and ...Be6.
+@idea The open d-file | After dxc4 the d-file is open. Your queen and rooks use it.
+
+@line [vienna-bg4-dxc5] Vienna: 7...O-O
+@level 5
+e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3 Bg4 Na4
+O-O {Black castles.}
+Nxc5 {Take the bishop: you have the bishop pair.}
+dxc5 {Black takes back.}
+O-O {Castle.}
+^7
+Qd6 {Black's queen comes to d6.}
+Qd2 {Connect the rooks.}
+@lineplans w: c3, Qf2 and f5. || b: ...Rad8 and ...Bxf3.
+@idea The bishop pair | Na4 and Nxc5 take Black's good bishop. Your bishops will be strong when the position opens.

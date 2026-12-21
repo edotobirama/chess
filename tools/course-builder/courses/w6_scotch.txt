@@ -1,4 +1,5 @@
 @course scotch | Scotch Game | w | White · 1.e4 e5
+@root e4 e5 Nf3 Nc6 d4
 @summary Open the centre on move three: d4 at once, quick development and clear plans. Kasparov's favourite answer to 1...e5.
 @intro After 1.e4 e5 2.Nf3 Nc6 3.d4 you open the centre right away. After 3...exd4 4.Nxd4 your knight stands in the middle of the board and Black has no pawn on e5 any more, so your e-pawn can advance.
 @intro The two main replies are 4...Nf6, attacking e4, and 4...Bc5, attacking your knight. In both cases you trade on c6 and then use your extra space in the centre.
@@ -18,16 +19,34 @@ bxc6 {Black takes towards the centre.} [dxc6: Qxd8+ {Trade queens: Black's pawns
 e5 {Gain space with tempo: the knight on f6 must move.}
 Qe7 {Black pins your e5-pawn to the king, so it cannot be protected by d4.} [Nd5: c4 {Chase the knight further with tempo.}] [Ne4: Nd2 {Challenge the knight at once: after ...Nxd2 Bxd2 you are ahead in development.}]
 Qe2 {Defend e5 and block the pin. The queen is a little awkward on e2, but e5 holds.}
+^2
 Nd5 {The knight jumps to the centre.}
 c4 {Chase it again with tempo and grab space on the queenside.}
 Nb6 {The knight retreats.} [Ba6: b3 {Protect c4 calmly; later Bb2 and g3.}]
 Nd2 {Develop and protect c4 without blocking the c1-bishop's route.}
-@lineplans w: b3, Bb2, g3 and Bg2, then castle; the e5-pawn gives you space. || b: ...a5-a4, ...Qe6 and ...d6 to break the e5-pawn.
-@idea Hold e5 with Nf3 and b3-Bb2 | The e5-pawn is your trump: it takes d6 and f6 away from Black. Nf3, b3 and Bb2 support it, and g3 with Bg2 completes the set-up. | a5 b3 a4 Bb2
+^4
+a5 {Black gains space on the queenside and prepares ...a4.}
+g3 {Prepare Bg2: the bishop will aim at the c6-pawn along the long diagonal.}
+Qe6 {Black's queen hits your e5-pawn and c4.}
+b3 {Protect c4 with a pawn.}
+^5
+a4 {Black presses on your queenside.}
+Bb2 {Develop the bishop: it protects e5 along the long diagonal.}
+Bb4 {Black pins your d2-knight to the king.}
+Bg2 {Develop the other bishop: it aims at c6 along the long diagonal.}
+^6
+O-O {Black castles.}
+O-O {Castle: the knight on d2 is no longer pinned.}
+^7
+d5 {Black strikes in the centre.}
+Rfc1 {Put a rook on the c-file, which will open after cxd5.}
+@lineplans 1-1 w: c4 to chase the knight after ...Nd5, then Nd2, b3 and Bb2. || b: ...Nd5 and ...Nb6, ...a5 and ...Qe6.
+@lineplans 2-7 w: b3, Bb2, g3 and Bg2, then castle; the e5-pawn gives you space. || b: ...a5-a4, ...Qe6 and ...d6 to break the e5-pawn.
+@idea 2-3 Hold e5 with Nf3 and b3-Bb2 | The e5-pawn is your trump: it takes d6 and f6 away from Black. Nf3, b3 and Bb2 support it, and g3 with Bg2 completes the set-up. | a5 b3 a4 Bb2
 @idea Do not fear the queen trade | Black's c-pawns are doubled and the a7-pawn is isolated. In an endgame these are long-term weaknesses, so a queen trade on e6 or e7 is welcome when your pawns stay healthy.
 @idea Meet ...d6 correctly | Black's freeing break is ...d6. After exd6 cxd6 Black's structure improves, but you get a clean position with pressure on d6. Often Nf3 and Qe4 or Bd3 keep the edge.
-@idea Watch c4 | Black's pieces aim at your c4-pawn: ...Qe6, ...Ba6 and ...Nb6. Keep it protected with b3 or Qe2, or push c5 to chase the knight when it works.
-@idea Black's ...a5-a4 | Black uses the a-pawn to grab space and to aim at b3 and a3. Decide early: b3 fixes the pawns, or leave it and use the squares Black left behind.
+@idea 2-7 Watch c4 | Black's pieces aim at your c4-pawn: ...Qe6, ...Ba6 and ...Nb6. Keep it protected with b3 or Qe2, or push c5 to chase the knight when it works.
+@idea 2-7 Black's ...a5-a4 | Black uses the a-pawn to grab space and to aim at b3 and a3. Decide early: b3 fixes the pawns, or leave it and use the squares Black left behind.
 
 @line Classical: 4...Bc5
 e4 e5 Nf3 Nc6 d4 exd4 Nxd4
@@ -47,3 +66,679 @@ Bd3 {Develop the bishop and block the d-file at the same time, so your queen is 
 @idea The bishop pair | Once the a4-knight is traded for Black's dark-squared bishop, your two bishops grow stronger every time the position opens. Keep pawns on both wings.
 @idea Black's ...Bd4 and ...Qd4 | Black wants active pieces in the centre. After ...Bd4, c3 kicks the bishop; meet ...Qd4 with Qe2 or O-O. Black's queenside majority is crippled by the doubled c-pawns.
 @idea Endgames are good for you | With queens off, your healthy 4 v 3 kingside majority can make a passed pawn, while Black's extra queenside pawn is doubled and cannot.
+
+@line [scotch-nxd4-3] Scotch: 3...Nxd4
+e4 e5 Nf3 Nc6 d4
+Nxd4 {Black takes on d4 with the knight.}
+Nxd4 {Take back.}
+exd4 {Black takes again.}
+Qxd4 {Take back with the queen: she dominates the centre, and Black has no knight on c6 to chase her.}
+@lineplans w: Nc3, Bf4 and O-O-O. || b: ...Nf6, ...Be7 and ...O-O.
+@idea The queen in the centre | With no black knight on c6, your queen on d4 cannot be chased away quickly.
+
+@line [scotch-d6] Scotch: 3...d6
+e4 e5 Nf3 Nc6 d4
+d6 {Black protects e5 with a pawn.}
+d5 {Gain space with tempo: the knight must leave c6.}
+Nce7 {The knight steps back to e7.} [5+ Nb8: c4 {Gain more space: the knight went all the way home.}]
+c4 {Gain more space: Black's pieces are cramped.}
+^3
+Nf6 {Black develops and hits e4.} [Ng6: Nc3 {Develop and protect e4.}]
+Nc3 {Protect e4 and develop.}
+@lineplans w: Be2, O-O and c5. || b: ...g6, ...Bg7 and ...f5.
+@idea More space | With pawns on c4, d5 and e4 you have more room, and Black's knights have few good squares.
+
+@line [scotch-d6-nd4] Scotch: 4...Nd4
+e4 e5 Nf3 Nc6 d4 d6 d5
+Nd4 {The knight jumps to d4.}
+Nxd4 {Take it.}
+exd4 {Black takes back.}
+Qxd4 {Take the pawn: you are a pawn up.}
+@lineplans w: Nc3, Bf4 and O-O-O. || b: ...Nf6 and ...Be7.
+@idea Push past the knight | d4-d5 kicks the c6-knight. If it jumps to d4, trade it and take the pawn.
+
+@line [scotch-4nxd4] Scotch: 4...Nxd4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+Nxd4 {Black trades knights.}
+Qxd4 {Take back with the queen: she dominates the centre.}
+d6 {Black opens his c8-bishop.} [Nf6: e5 {Kick the knight: your queen protects e5.}] [c5: Qe5+ {Check: the queen steps away with gain of time.}] [2+ Qf6: e5 {Hit the queen: she has to move again.}] [2+ b6: Nc3 {Develop and protect e4.}] [4+ Ne7: Nc3 {Develop and protect e4.}]
+Nc3 {Develop and protect e4.}
+Nf6 {Black develops.} [2+ Be6: Bf4 {Develop: the bishop eyes d6.}]
+Bf4 {Develop: the bishop eyes d6, and castling long comes next.}
+^2
+Be7 {Black develops.}
+O-O-O {Castle long: your rook is on the d-file at once.}
+O-O {Black castles.} [3+ Be6: e5 {Kick the knight: it has to go back.}]
+f3 {Protect e4 and prepare g4.}
+^4
+Be6 {Black develops.} [a6: g4 {Start the pawn storm.}]
+Be2 {Develop the last piece before the pawn storm.}
+@lineplans w: g4, h4 and g5. || b: ...c5, ...Qa5 and ...b5.
+@idea The queen in the centre | After ...Nxd4 Qxd4 your queen stands well on d4. Black has no minor piece to chase her away quickly.
+
+@line [scotch-qf6] Scotch: 4...Qf6
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+Qf6 {Black's queen hits your d4-knight and f2.}
+Nf3 {Step back to f3: the knight is safe and blocks the queen's way to f2.}
+Bc5 {Black develops and aims at f2.} [5+ Bb4+: c3 {Block the check and kick the bishop.}] [4+ h6: Nc3 {Develop: Nd5 can hit the queen and c7.}] [6+ Qg6: Nc3 {Develop: Nd5 can hit c7.}]
+Nc3 {Develop: Nd5 can hit the queen and c7.}
+Nge7 {Black develops.} [4+ d6: Nd5 {Jump in: the knight hits the queen and c7.}]
+Bg5 {Develop with a threat: the bishop hits the queen.}
+@lineplans w: Nd5, Qd2 and O-O-O. || b: ...Qg6 and ...O-O.
+@idea Develop with tempo | Black's queen came out early on f6. Bg5 and Nd5 hit it and gain time.
+
+@line [scotch-bb4] Scotch: 4...Bb4+
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+Bb4+ {Black checks first.}
+c3 {Block with a pawn: the bishop must move again.}
+Bc5 {The bishop goes back to c5.} [Be7: Nf5 {Jump to f5: the knight hits g7 and the e7-bishop.}]
+Be3 {Protect the knight.}
+Bb6 {The bishop steps back.}
+Qg4 {Hit g7: Black's king has not castled yet.}
+Qf6 {Black protects g7.} [Nf6: Qxg7 {Take g7: the queen now hits the h8-rook.}] [g6: Be2 {Develop: Black's dark squares on the kingside are weak.}]
+Qg3 {Step back to g3: the queen still hits g7 and also eyes c7.}
+Qg6 {Black offers a queen trade.} [d6: Nb5 {Jump to b5: the knight hits c7.}] [Nxd4: cxd4 {Take back: two pawns in the centre.}]
+Nb5 {Jump to b5: the knight hits c7.}
+@lineplans w: Nd2, Bd3 and O-O. || b: ...Bxe3 and ...Kd8.
+@idea Hit g7 | Before Black castles, Qg4 hits g7. It forces Black to spend a move on defence.
+
+@line [scotch-d6-4] Scotch: 4...d6
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+d6 {Black opens his c8-bishop.}
+Nc3 {Develop and protect e4.}
+Nf6 {Black develops.} [Be7: Bb5 {Pin the c6-knight: Black's king is still on e8.}] [Bd7: Be3 {Develop: same plan, Qd2 and castling long.}]
+Bf4 {Develop: the bishop eyes d6.}
+Be7 {Black develops.}
+Qd2 {Connect the rooks and get ready to castle long.}
+O-O {Black castles.} [4+ Nxd4: Qxd4 {Take back: the queen is strong in the centre.}]
+O-O-O {Castle long: the kings are on opposite wings.}
+Nxd4 {Black trades knights.}
+Qxd4 {Take back: the queen is strong in the centre.}
+^4
+Be6 {Black develops.}
+f3 {Protect e4 and prepare g4.}
+a6 {Black prepares ...b5.} [Nd7: Kb1 {Step off the c-file before Black attacks.}]
+g4 {Start the pawn storm.}
+^5
+b5 {Black starts his own attack.}
+h4 {Keep going: g5 and h5 come next.}
+@lineplans w: g5, h5 and Bh3. || b: ...b4, ...c5 and ...Qa5.
+@idea The race | With the kings on opposite wings, both sides storm. Protect e4 with f3 first, then push your pawns.
+
+@line [scotch-qh4] Scotch: 4...Qh4
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+Qh4 {Steinitz's move: the queen hits e4 and f2.}
+Nc3 {Develop and protect e4.}
+Bb4 {Black pins your knight: now e4 is attacked twice.}
+Be2 {Develop and get ready to castle: if ...Qxe4, Nb5 hits c7.}
+Qxe4 {Black takes the pawn.} [5+ Nf6: O-O {Castle: your development is far ahead.}] [5+ Bxc3+: bxc3 {Take back: the b-file opens for your rook.}] [5+ Nge7: O-O {Castle: your development is far ahead.}]
+Nb5 {Jump to b5: from c7 the knight would fork the king and the a8-rook.}
+^4
+Bxc3+ {Black gives up the bishop with check.} [Kd8: O-O {Castle: you are far ahead in development.}]
+bxc3 {Take back.}
+Kd8 {Black protects c7 with the king.}
+O-O {Castle: you are a pawn down, but far ahead in development.}
+Nf6 {Black develops.} [5+ a6: Nd4 {Step back to d4: the knight is strong in the centre.}] [7+ Nge7: Re1 {Put the rook behind your bishop: when the bishop moves, the rook hits the queen.}]
+Rb1 {Bring the rook to the open b-file.}
+@lineplans w: Re1, Bd3 and Rb1-b3: attack the king in the centre. || b: ...a6, ...Re8 and ...Kc8-b8.
+@idea Development for a pawn | After ...Qxe4 Black's king is stuck in the centre and his queen is exposed. Every move you make with gain of time counts.
+
+@line [scotch-bc5-qxc6] Scotch: 6...Qxc6
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2
+Qxc6 {Black takes back with the queen.}
+Bd3 {Develop and protect e4.}
+^4
+Nf6 {Black develops.} [Ne7: O-O {Castle.}]
+O-O {Castle.}
+O-O {Black castles.} [7+ d6: b4 {Hit the bishop with gain of time.}]
+b4 {Hit the bishop with gain of time.}
+^6
+Bd4 {The bishop jumps to d4.} [7+ Bb6: c4 {Gain space: c5 next would hit the bishop again.}]
+c3 {Kick it again.}
+@lineplans w: Bb2, c4 and Nc3. || b: ...Bb6 and ...d6.
+@idea Pawns with tempo | b4 and c3 hit the bishop and gain space on the queenside at the same time.
+
+@line [scotch-bc5-bxc6] Scotch: 5...bxc6
+@level 2
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6
+bxc6 {Black takes back with the b-pawn.}
+Bd3 {Develop and get ready to castle.}
+d6 {Black opens the c8-bishop.} [4+ Bb7: e5 {Gain space: Black's knight can no longer come to f6.}]
+O-O {Castle.}
+^3
+Nf6 {Black develops.} [4+ Ne7: Nc3 {Develop and protect e4.}] [h6: Nc3 {Develop and protect e4.}]
+Nc3 {Develop and protect e4.}
+Ng4 {The knight jumps in: with the c5-bishop it hits f2.} [4+ O-O: Na4 {Hit the c5-bishop: you win the bishop pair.}] [7+ Nd7: Na4 {Hit the c5-bishop: you win the bishop pair.}]
+h3 {Kick the knight: f2 is safe.}
+@lineplans w: Na4, Qf3 and Bf4. || b: ...Ne5 and ...O-O.
+@idea Broken pawns | After Nxc6 bxc6 Black's pawns on c6 and c7 are weak. Trade pieces and aim at them.
+
+@line [scotch-bc5-qh4] Scotch: 6...Qh4
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3
+Qh4 {Black's queen hits e4 and f2.}
+Qe2 {Protect e4 and f2.}
+Nf6 {Black develops.} [7+ d6: Be3 {Develop and offer a bishop trade.}]
+h3 {Keep ...Ng4 out.}
+^5
+O-O {Black castles.} [d5: g3 {Kick the queen first.}] [7+ d6: e5 {Push e5: the pawn hits the f6-knight, and exd6 will come with check.}]
+g3 {Kick the queen.}
+@lineplans w: Be3, Nd2 and O-O-O. || b: ...Qh5 and ...Re8.
+@idea Protect f2 | The c5-bishop and Black's queen aim at f2. Qe2 protects both f2 and e4.
+
+@line [scotch-bc5-d5] Scotch: 6...d5
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3
+d5 {Black strikes in the centre.}
+O-O {Castle: if ...dxe4, Bxe4 and your bishop is strong.}
+^4
+Ne7 {Black develops.} [dxe4: Bxe4 {Take back: the bishop is strong in the centre.}] [Nf6: Nc3 {Develop and hit d5.}]
+Nc3 {Develop and hit d5.}
+@lineplans w: Na4, exd5 and Re1. || b: ...O-O and ...Be6.
+@idea Broken pawns | After Nxc6 bxc6 Black's c-pawns are weak. Hit d5 and c6 with your pieces.
+
+@line [scotch-bc5-ne7] Scotch: 6...Ne7
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3
+Ne7 {Black develops the knight to e7.}
+O-O {Castle.}
+O-O {Black castles.}
+Nd2 {Develop: the knight can go to b3 to hit the c5-bishop.}
+@lineplans w: Nb3, Qh5 and Bd2. || b: ...d5 and ...Ng6.
+@idea Hit the bishop | The c5-bishop is Black's best piece. Nb3 or Na4 attacks it and wins the bishop pair.
+
+@line [scotch-bc5-nf6] Scotch: 6...Nf6
+@level 2
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3
+Nf6 {Black develops.}
+O-O {Castle.}
+^3
+O-O {Black castles.} [4+ d6: Nc3 {Develop and protect e4.}]
+e5 {Push e5: the knight must leave f6, the best defender of Black's king.}
+@lineplans w: Qf3 or Qe2, Bf4 and Nd2. || b: ...Nd5 and ...d6.
+@idea Kick the knight | The f6-knight defends Black's king. e4-e5 chases it away.
+
+@line [scotch-bc5-qf6-b] Scotch: 6...Qf6
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3
+Qf6 {Black's queen hits f2 with the c5-bishop.}
+O-O {Castle: f2 is safe.}
+Ne7 {Black develops.}
+Nd2 {Develop: the knight can go to b3 to hit the c5-bishop.}
+@lineplans w: Nb3, Qh5 and Bd2. || b: ...d6 and ...O-O.
+@idea Hit the bishop | The c5-bishop is Black's best piece. Nb3 attacks it and wins the bishop pair.
+
+@line [scotch-bc5-dxc6] Scotch: 5...dxc6
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6
+dxc6 {Black takes back towards the centre.}
+Qxd8+ {Trade queens: Black's king loses the right to castle.}
+Kxd8 {Black takes back.}
+Nc3 {Develop and protect e4.}
+^4
+Nf6 {Black develops.} [Be6: f4 {Gain space: f5 next will hit the bishop.}]
+Bd3 {Develop and keep e4 protected.}
+@lineplans w: Be3, O-O-O and f3. || b: ...Re8 and ...Be6.
+@idea The king without castling | After Qxd8+ Kxd8 Black's king stays in the centre. Castle long and your rook arrives on the d-file with check.
+
+@line [scotch-nf6-dxc6] Scotch: 5...dxc6
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6
+dxc6 {Black takes back towards the centre.}
+Qxd8+ {Trade queens: Black's king loses the right to castle.}
+Kxd8 {Black takes back.}
+f3 {Protect e4 with a pawn.}
+^4
+Bc5 {Black develops.} [5+ Be6: Be3 {Develop.}]
+Bc4 {Develop: the bishop aims at f7.}
+@lineplans w: Nc3, Be3 and O-O-O. || b: ...Re8 and ...Be6.
+@idea The king without castling | After Qxd8+ Kxd8 Black's king stays in the centre. Castle long and your rook arrives on the d-file with check.
+
+@line [scotch-qd2-bxc6] Scotch: 6...bxc6
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2
+bxc6 {Black takes back with the b-pawn.}
+Bd3 {Develop and castle next.}
+Ne7 {Black develops.} [6+ Nh6: O-O {Castle.}] [6+ d6: O-O {Castle.}]
+O-O {Castle.}
+O-O {Black castles.} [5+ Ng6: Kh1 {Step off the c5-bishop's diagonal: now f4 is possible.}] [6+ d5: Qf4 {Offer a queen trade: Black's pawns are weak in an endgame.}] [7+ d6: Nc3 {Develop.}]
+Nc3 {Develop.}
+^5
+Ng6 {The knight heads for f4 or e5.} [d5: Qf4 {Offer a queen trade: Black's pawns are weak in an endgame.}] [d6: e5 {Push: the pawn hits the queen.}] [6+ Bb4: a3 {Ask the bishop at once.}] [6+ Bd4: Kh1 {Step off the bishop's diagonal: now f4 is possible.}]
+Kh1 {Step off the c5-bishop's diagonal: now f4 is possible.}
+@lineplans w: f4, Na4 and Qf2. || b: ...d6, ...Be6 and ...Rab8.
+@idea Kh1 before f4 | With Black's bishop on the a7-g1 diagonal, f4 would open it to your king. Step to h1 first.
+
+@line [scotch-bd4] Scotch: 7...Bd4
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3
+Bd4 {The bishop jumps to d4 and eyes your c3-knight and f2.} [4+ Bd7: Na4 {Hit the c5-bishop: you win the bishop pair.}]
+Bd3 {Develop and get ready to castle.}
+Ne7 {Black develops.} [6+ Be6: O-O {Castle.}] [7+ Nh6: O-O {Castle.}]
+O-O {Castle.}
+^4
+Ng6 {The knight heads for e5.} [7+ Be6: Ne2 {Hit the d4-bishop.}]
+Kh1 {Step off the d4-bishop's diagonal: then f4 is possible.}
+Ne5 {The knight jumps in and hits your d3-bishop.}
+Be2 {Keep the bishop.}
+^5
+Ng4 {The knight jumps to g4: with the d4-bishop it hits f2.}
+Nd1 {Protect f2 with the knight.}
+Qd6 {Black's queen comes to d6.} [O-O: h3 {Kick the knight.}] [Be6: h3 {Kick the knight.}] [h5: h3 {Kick the knight.}] [7+ Qe6: Qxd4 {Take the bishop: the queen left it unprotected.}]
+f4 {Gain space and take e5 away from Black's pieces.}
+@lineplans w: c3, Bf3 and Qe2. || b: ...h5, ...Be6 and ...O-O-O.
+@idea Kh1 before f4 | With Black's bishop on the a7-g1 diagonal, f4 would open it to your king. Step to h1 first.
+
+@line [scotch-ne7-qf4] Scotch: 7...Ne7
+@level 3
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3
+Ne7 {Black develops.}
+Qf4 {Offer a queen trade, and hit c7.}
+^4
+Be6 {Black develops.} [Qe6: Qxc7 {Take the c7-pawn.}] [5+ Qd6: Be3 {Develop: you keep the queens if Black does not want to trade.}] [6+ Ng6: Qxf6 {Trade queens: Black's pawns are broken.}] [6+ Qxf4: Bxf4 {Take back: the bishop develops at the same time.}] [7+ Bd4: Qxf6 {Trade queens: Black's pawns are broken.}]
+Qxf6 {Trade queens: Black's pawns are broken.}
+gxf6 {Black takes back.}
+f4 {Gain space on the kingside.}
+@lineplans w: Bd2, O-O-O and Be2. || b: ...O-O-O and ...Rhg8.
+@idea Endgame with better pawns | After the queens come off, Black's doubled pawns on c6/c7 and f6/f7 are weak. Your pawns are healthy.
+
+@line [scotch-qe7-7] Scotch: 7...Qe7
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3
+Qe7 {Black's queen steps back.}
+Qg5 {Hit g7 and offer a queen trade.}
+^6
+Nf6 {Black develops and blocks the queen's diagonal to e7.} [f6: Qg3 {Step back: the queen stays active, and Black's kingside is weakened.}] [7+ Bd4: Qxe7+ {Trade queens with check.}]
+Be3 {Develop and offer a bishop trade.}
+@lineplans w: O-O-O and f3. || b: ...Bxe3 and ...Be6.
+@idea Hit g7 | Black's queen left the kingside. Qg5 hits g7 and offers a trade.
+
+@line [scotch-nd5-nb6] Scotch: 7...Nd5
+@level 2
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5
+Nd5 {The knight jumps to the centre.}
+c4 {Chase it with tempo and grab space.}
+Nb6 {The knight steps back.}
+Bd3 {Develop and get ready to castle.}
+^3
+Bc5 {Black develops and aims at f2.} [d5: exd6 {Take en passant: Black's pawns are broken.}] [Bb4+: Nc3 {Block the check and develop.}] [4+ Be7: O-O {Castle.}] [4+ d6: exd6 {Take: Black's pawns are broken.}] [5+ Ba6: Nd2 {Develop and protect c4.}]
+O-O {Castle: f2 is safe.}
+@lineplans w: Qe2, Nd2 and b3. || b: ...d6 and ...O-O.
+@idea Space | Pawns on c4 and e5 give you space, and Black's knight on b6 is far from his king.
+
+@line [scotch-nd5-bb4] Scotch: 8...Bb4+
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Nd5 c4
+Bb4+ {Black checks first.}
+Bd2 {Block with the bishop.}
+Bxd2+ {Black trades bishops.}
+Qxd2 {Take back.}
+Nb6 {The knight steps back.} [5+ Ne7: Nc3 {Develop.}]
+Nc3 {Develop.}
+@lineplans w: Be2, O-O and Rad1. || b: ...O-O and ...d6.
+@idea Space | Pawns on c4 and e5 give you space, and Black's knight on b6 is far from his king.
+
+@line [scotch-nd5-ne7] Scotch: 8...Ne7
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Nd5 c4
+Ne7 {The knight steps back to e7.}
+Bd3 {Develop: the bishop eyes g6 and h7.}
+Ng6 {The knight comes to g6, eyeing e5.}
+O-O {Castle.}
+^7
+d6 {Black hits e5.}
+exd6 {Take: Black's pawns are broken.}
+@lineplans w: Re1, Nc3 and Qf3. || b: ...Bxd6 and ...O-O.
+@idea Space | Pawns on c4 and e5 give you space, and Black's knights have few good squares.
+
+@line [scotch-ne4] Scotch: 7...Ne4
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5
+Ne4 {The knight jumps forward to e4.}
+Nd2 {Challenge the knight at once.}
+Nc5 {The knight steps back to c5.} [Nxd2: Bxd2 {Take back: you are ahead in development.}]
+Nf3 {Develop: the knight protects e5.}
+@lineplans w: Be2, O-O and Bg5. || b: ...Be7 and ...O-O.
+@idea Protect e5 | Your e5-pawn gives you space. Nf3 and Bf4 keep it safe.
+
+@line [scotch-bd6-9] Scotch: 9...Bd6
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4
+Bd6 {The bishop steps back to d6.} [6+ Be7: Qe3 {Keep the queen active and safe.}]
+Qe3 {Keep the queen active and safe.}
+^5
+Nh6 {Black develops the knight.} [7+ Qe5: Bd2 {Develop.}]
+h3 {Keep ...Ng4 out.}
+@lineplans w: Bd2, O-O-O and f4. || b: ...O-O-O and ...Rhe8.
+@idea The bishop pair | After Na4 you can take Black's dark-squared bishop whenever you want, or keep chasing it.
+
+@line [scotch-bd4-10] Scotch: 10...Bd4
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3
+Bd4 {The bishop jumps to d4.} [5+ Bd6: Qg5 {Hit g7 and offer a queen trade.}]
+O-O {Castle.}
+b5 {Black hits your a4-knight.} [a6: Qa5 {The queen comes to a5 and hits c7.}] [5+ Ne7: c3 {Kick the bishop.}] [5+ Qh4: Qf4 {Offer a queen trade.}] [6+ Nh6: c3 {Kick the bishop.}] [7+ Qe7: Qe2 {Protect e4.}]
+Nc3 {Step back: the knight hits b5.}
+^6
+Ne7 {Black develops.} [Nh6: a4 {Hit b5: open lines on the queenside.}]
+a4 {Hit b5: open lines on the queenside.}
+@lineplans w: axb5, Ne2 and c3. || b: ...b4 and ...O-O.
+@idea Open lines | Black's pawns on b5 and c6 are loose. a4 opens the a-file towards them.
+
+@line [scotch-ba6-g6] Scotch: 9...g6
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4
+Ba6 {The bishop pins your c4-pawn to the queen.}
+b3 {Protect c4 with a pawn.}
+g6 {Black prepares ...Bg7 to hit e5.} [Nb6: Bb2 {Develop: the bishop protects e5.}] [5+ f6: Bb2 {Develop: the bishop protects e5.}]
+f4 {Protect e5 with a pawn.}
+d6 {Black hits e5 again.} [Bg7: Qf2 {Step off the a6-bishop's diagonal: c4 is no longer pinned.}] [g5: fxg5 {Take the pawn.}] [Qb4+: Bd2 {Block with the bishop.}] [f6: exf6 {Take the pawn.}]
+Qf2 {Step off the a6-bishop's diagonal: c4 is no longer pinned.}
+^5
+Nf6 {The knight comes back to f6.} [Nb6: Be2 {Develop and get ready to castle.}]
+Be2 {Develop and get ready to castle.}
+dxe5 {Black takes on e5.}
+O-O {Castle.}
+^6
+Ne4 {The knight jumps to e4 and hits your queen.} [Qc5: Be3 {Hit the queen with the bishop.}]
+Qf3 {Step aside: the queen hits the e4-knight.}
+@lineplans w: Bb2, Nd2 and fxe5. || b: ...exf4 and ...O-O-O.
+@idea The pin on c4 | The a6-bishop pins your c4-pawn to the queen on e2. Protect c4 with b3, then move the queen off the diagonal.
+
+@line [scotch-ba6-ooo] Scotch: 9...O-O-O
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3
+O-O-O {Black castles long.}
+g3 {Prepare Bg2: the bishop will hit the d5-knight.}
+g5 {Black gains space on the kingside.} [6+ f6: Bg2 {Develop: the bishop hits the d5-knight.}] [6+ Re8: Bb2 {Develop: the bishop protects e5.}] [7+ g6: Bb2 {Develop: the bishop protects e5.}]
+Bb2 {Develop: the bishop protects e5.}
+^6
+Bg7 {The bishop hits e5 again.}
+Nd2 {Develop: the knight heads for f3 to protect e5.}
+Nb4 {The knight jumps towards d3 and c2.}
+Nf3 {Protect e5 again.}
+Rhe8 {Black's rook adds pressure on e5.} [c5: Bg2 {Develop the last bishop.}]
+a3 {Kick the knight.}
+@lineplans w: Bg2, O-O and Rd1. || b: ...Nc6 and ...d6.
+@idea Protect e5 | The e5-pawn gives you space. Bb2, Nf3 and Qe2 keep it safe.
+
+@line [scotch-ba6-qh4] Scotch: 9...Qh4
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3
+Qh4 {The queen heads for the kingside and hits f2.}
+Bb2 {Develop: the bishop protects e5.}
+^5
+Bb4+ {Black checks.}
+Nd2 {Block with the knight.}
+@lineplans w: g3, Bg2 and O-O. || b: ...Nf4 and ...O-O-O.
+@idea Develop with care | Black's pieces are active. Block checks with pieces that develop, and castle as soon as you can.
+
+@line [scotch-ba6-g5] Scotch: 9...g5
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3
+g5 {Black gains space on the kingside and prepares ...Bg7.}
+h4 {Hit the g5-pawn: open the h-file.}
+Bg7 {The bishop hits e5.}
+Bb2 {Protect e5.}
+O-O-O {Black castles long.} [Nf4: Qe3 {Step away from the knight and keep e5 protected.}] [7+ h6: Nd2 {Develop: the knight heads for f3.}]
+Nd2 {Develop: the knight heads for f3.}
+@lineplans w: hxg5, Nf3 and O-O-O. || b: ...Nf4 and ...Rhe8.
+@idea Open the h-file | When Black pushes ...g5, h4 hits the pawn and opens the h-file for your rook.
+
+@line [scotch-qe6] Scotch: 9...Qe6
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+Qe6 {Black's queen hits your e5-pawn and c4.}
+g3 {Prepare Bg2: the bishop will aim at c6.}
+@lineplans w: b3, Bb2 and Bg2. || b: ...a5 and ...Bb4.
+@idea Protect e5 and c4 | Your queen on e2 protects both. Bb2 and b3 free her later.
+
+@line [scotch-bb7] Scotch: 9...Bb7
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+Bb7 {Black develops the bishop.}
+b3 {Protect c4 with a pawn.}
+^5
+a5 {Black prepares ...a4.} [O-O-O: Bb2 {Develop: the bishop protects e5.}] [g6: Bb2 {Develop: the bishop protects e5.}] [7+ c5: Bb2 {Develop: the bishop protects e5.}]
+Bb2 {Develop: the bishop protects e5.}
+@lineplans w: g3, Bg2 and O-O. || b: ...a4 and ...O-O-O.
+@idea Protect e5 | The e5-pawn gives you space. Bb2 keeps it safe.
+
+@line [scotch-d5-9] Scotch: 9...d5
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+d5 {Black hits c4.}
+exd6 {Take en passant: Black's pawns are broken.}
+cxd6 {Black takes back.} [7+ Qxe2+: Bxe2 {Take back: the endgame is good for you.}]
+b3 {Protect c4.}
+Bg4 {Black hits your queen.} [7+ d5: Bb2 {Develop.}]
+f3 {Kick the bishop.}
+@lineplans w: Bb2, Kf2 and Qxe7+. || b: ...Be6 and ...O-O-O.
+@idea Broken pawns | After exd6 Black has isolated pawns on a7, c6 and d6. Trade queens and aim at them.
+
+@line [scotch-d6-9] Scotch: 9...d6
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+d6 {Black hits your e5-pawn.}
+exd6 {Take: Black's pawns are broken.}
+^6
+cxd6 {Black takes back.} [7+ Qxe2+: Bxe2 {Take back: the endgame is good for you.}]
+b3 {Protect c4.}
+Bg4 {Black hits your queen.}
+f3 {Kick the bishop.}
+@lineplans w: Bb2, Kf2 and Qxe7+. || b: ...Be6 and ...O-O-O.
+@idea Broken pawns | After exd6 Black has isolated pawns on a7, c6 and d6. Trade queens and aim at them.
+
+@line [scotch-g6-9] Scotch: 9...g6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+g6 {Black prepares ...Bg7.}
+Ne4 {The knight jumps to e4: it eyes f6 and d6.}
+Bg7 {The bishop hits e5.} [Qe6: Nf6+ {Check: the knight jumps in with gain of time.}]
+Bg5 {Develop with a threat: the bishop hits the queen.}
+@lineplans w: Nf6+, O-O-O and f4. || b: ...Qe6 and ...O-O.
+@idea The holes on f6 and d6 | After ...g6, the f6- and d6-squares are weak. Your knight on e4 eyes both.
+
+@line [scotch-ba6-9] Scotch: 9...Ba6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2
+Ba6 {The bishop pins your c4-pawn to the queen.}
+b3 {Protect c4 with a pawn.}
+^7
+O-O-O {Black castles long.}
+Bb2 {Develop: the bishop protects e5.}
+@lineplans w: g3, Bg2 and O-O. || b: ...Re8 and ...d6.
+@idea The pin on c4 | The a6-bishop pins your c4-pawn to the queen on e2. Protect c4 with b3.
+
+@line [scotch-a4-10] Scotch: 10...a4
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2 a5 g3
+a4 {Black pushes on at once.} [6+ Ba6: b3 {Protect c4 with a pawn.}] [6+ g6: Bg2 {Develop: the bishop aims at c6.}]
+Bg2 {Develop: the bishop aims at c6.}
+@lineplans w: O-O, Rb1 and b3. || b: ...a3 and ...Bb4.
+@idea The long diagonal | Your bishop on g2 aims at c6. Black's queenside pawns are a target.
+
+@line [scotch-bb4-11] Scotch: 11...Bb4
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2 a5 g3 Qe6 b3
+Bb4 {Black pins your d2-knight.} [7+ d5: exd6 {Take en passant.}]
+Bb2 {Develop: the bishop protects e5.}
+@lineplans w: Bg2 and O-O. || b: ...a4 and ...O-O.
+@idea Castle to break the pin | The b4-bishop pins your knight to the king. Castling ends the pin.
+
+@line [scotch-a3-13] Scotch: 13...a3
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2 a5 g3 Qe6 b3 a4 Bb2 Bb4 Bg2
+a3 {Black's pawn hits your b2-bishop.} [7+ axb3: axb3 {Take back: the a-file opens for your rook.}] [7+ Rb8: O-O {Castle.}]
+Bd4 {Step to d4: the bishop still protects e5.}
+@lineplans w: O-O and Rfd1. || b: ...O-O and ...d6.
+@idea Keep e5 protected | Wherever the bishop goes, it should keep protecting e5.
+
+@line [scotch-d6-g6] Scotch: 5...g6
+@level 7
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 d6 Nc3
+g6 {Black prepares ...Bg7.}
+Nd5 {Jump to d5: if ...Nxd4, Qxd4 hits the h8-rook along the long diagonal.}
+@lineplans w: Bg5, Qd2 and O-O-O. || b: ...Bg7 and ...Nge7.
+@idea The hole on g7 | After ...g6 and before ...Bg7, a queen on d4 hits h8 through g7.
+
+@line [scotch-bb4-bf6] Scotch: 6...Bf6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3
+Be7 {The bishop goes back to e7.}
+Nf5 {Jump to f5: the knight hits g7 and the e7-bishop.}
+Bf6 {The bishop protects g7.}
+Ne3 {Step back: the knight eyes d5 and f5.}
+@lineplans w: Bd3, O-O and f4. || b: ...Nge7 and ...O-O.
+@idea A strong knight | From e3 your knight can jump to d5 or f5, close to Black's king.
+
+@line [scotch-qf6-bb4] Scotch: 5...Bb4+
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qf6 Nf3
+Bb4+ {Black checks.}
+c3 {Block with a pawn: the bishop must move again.}
+Bc5 {The bishop goes back to c5.}
+Be2 {Develop and get ready to castle.}
+d6 {Black opens the c8-bishop.} [h6: O-O {Castle.}] [Nge7: O-O {Castle.}]
+O-O {Castle.}
+Nge7 {Black develops.} [h6: b4 {Hit the bishop with gain of time.}] [6+ a6: b4 {Hit the bishop with gain of time.}]
+Bg5 {Develop with a threat: the bishop hits the queen.}
+@lineplans w: Nbd2, b4 and Qa4. || b: ...Qg6 and ...O-O.
+@idea Develop with tempo | Black's queen came out early. Bg5 hits it with gain of time.
+
+@line [scotch-qxc6-ne7] Scotch: 7...Ne7
+@level 4
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 Qxc6 Bd3
+Ne7 {Black develops the knight to e7.}
+O-O {Castle.}
+O-O {Black castles.}
+b4 {Hit the bishop with gain of time.}
+@lineplans w: Bb2, c4 and Nc3. || b: ...Bb6 and ...d6.
+@idea Pawns with tempo | b4 hits the bishop and gains space on the queenside at the same time.
+
+@line [scotch-a6-qa5] Scotch: 11...a6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Na4 Rd8 Bd3 Bd4 O-O
+a6 {Black protects b5.}
+Qa5 {The queen comes to a5 and hits c7.}
+b5 {Black hits your a4-knight.} [b6: Qxa6 {Take the a6-pawn.}] [Qe5: Qxe5 {Trade queens.}] [7+ Qe7: Bf4 {Develop.}]
+Nc3 {Step back: the knight hits b5.}
+@lineplans w: Ne2, c3 and Be3. || b: ...Ne7 and ...O-O.
+@idea Hit c7 | Black's queenside pawns are weak. Your queen on a5 eyes c7 and a6.
+
+@line [scotch-ooo-f6] Scotch: 11...f6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 O-O-O g3
+Re8 {Black lines up the rook behind his queen against e5.}
+Bb2 {Develop: the bishop protects e5.}
+f6 {Black hits e5 again.} [7+ g5: Nd2 {Develop: the knight heads for f3.}]
+Bg2 {Develop the last bishop: it hits the d5-knight.}
+@lineplans w: O-O, Nd2 and Rad1. || b: ...fxe5 and ...Nb6.
+@idea Protect e5 | The e5-pawn gives you space. Bb2 and Bg2 make your pieces work together.
+
+@line [scotch-ooo-fxe5] Scotch: 11...fxe5
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 O-O-O g3
+f6 {Black hits e5.}
+Bg2 {Develop: the bishop hits the d5-knight.}
+fxe5 {Black takes.}
+O-O {Castle: your king is safe, and Black's pawns are weak.}
+e4 {Black pushes on and blocks your bishop.} [Nf6: Bb2 {Develop.}] [7+ Re8: Qd2 {The queen comes to the d-file, facing Black's rook and king.}]
+Qd2 {The queen comes to the d-file, facing Black's rook and king.}
+@lineplans w: Bb2, Nc3 and Bxe4. || b: ...Nf6 and ...d5.
+@idea Weak pawns | Black's pawns on c6, c7 and e4 are scattered. Aim your pieces at them.
+
+@line [scotch-g6-nb6] Scotch: 11...Nb6
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4
+Bg7 {The bishop hits e5.}
+Qf2 {Step off the a6-bishop's diagonal: c4 is no longer pinned.}
+Nb6 {The knight steps back.} [Nb4: a3 {Kick the knight.}]
+Ba3 {Develop with a threat: the bishop hits the queen.}
+Qe6 {The queen steps away.} [d6: Nc3 {Develop.}]
+Nd2 {Develop.}
+@lineplans w: Be2, O-O and Rad1. || b: ...d6 and ...O-O-O.
+@idea Develop with tempo | Ba3 hits Black's queen. Every move that gains time helps you finish your development.
+
+@line [scotch-g6-nf6] Scotch: 11...Nf6
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4
+Bg7 {The bishop hits e5.}
+Qf2 {Step off the a6-bishop's diagonal: c4 is no longer pinned.}
+Nf6 {The knight comes back to f6.}
+Be2 {Develop and get ready to castle.}
+^6
+Ne4 {The knight jumps to e4 and hits your queen.} [7+ O-O: Ba3 {Develop with a threat: the bishop hits the queen.}] [7+ d6: Ba3 {Develop with a threat: the bishop hits the queen.}]
+Qe3 {Step aside: the queen hits the e4-knight.}
+@lineplans w: Bb2, O-O and Nd2. || b: ...d6 and ...O-O.
+@idea Develop with tempo | Black's pieces are active. Develop with gain of time and castle.
+
+@line [scotch-g6-qb6] Scotch: 11...Qb6
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4
+Qb4+ {Black checks.}
+Bd2 {Block with the bishop.}
+Qb6 {The queen steps back.}
+Qe4 {Centralise the queen: she hits the d5-knight.}
+@lineplans w: Bd3, Nc3 and O-O. || b: ...Ne7 and ...Bg7.
+@idea Centralise | Your queen on e4 stands in the centre and hits the knight on d5.
+
+@line [scotch-g6-f6] Scotch: 11...f6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4
+f6 {Black hits e5.}
+exf6 {Take: the e-file opens.}
+Qxe2+ {Black trades queens with check.} [Nxf6: Bb2 {Develop.}]
+Bxe2 {Take back.}
+@lineplans w: Bb2, Kf2 and Nd2. || b: ...Nxf6 and ...Bc5.
+@idea Endgame with better pawns | Black's pawns on a7, c6 and c7 are weak in the endgame.
+
+@line [scotch-g6-g5] Scotch: 11...g5
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4
+g5 {Black hits f4.}
+fxg5 {Take the pawn.}
+O-O-O {Black castles long.} [6+ Bg7: Bb2 {Develop: the bishop protects e5.}]
+Nd2 {Develop: the knight heads for f3.}
+^6
+Qxg5 {Black wins the pawn back.}
+Nf3 {Develop with a threat: the knight hits the queen.}
+Qg4 {The queen steps away.} [Qg6: a3 {Take b4 away from Black's bishop.}]
+Bd2 {Develop.}
+@lineplans w: O-O-O and Bg2. || b: ...Bc5 and ...Rhe8.
+@idea Develop with tempo | Nf3 develops and hits the queen at once.
+
+@line [scotch-bb7-g6] Scotch: 11...g6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nd2 Bb7 b3
+O-O-O {Black castles long.}
+Bb2 {Develop: the bishop protects e5.}
+g6 {Black prepares ...Bg7.} [c5: O-O-O {Castle long.}]
+f4 {Protect e5 with a pawn.}
+@lineplans w: O-O-O and g3. || b: ...Bg7 and ...Rhe8.
+@idea Protect e5 | The e5-pawn gives you space. f4 and Bb2 keep it safe.
+
+@line [scotch-nb6-dxe5] Scotch: 12...Nb6
+@level 6
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 d6 Qf2
+Nb6 {The knight steps back.}
+Be2 {Develop and get ready to castle.}
+dxe5 {Black takes on e5.}
+O-O {Castle.}
+@lineplans w: fxe5, Bb2 and Nd2. || b: ...Bg7 and ...O-O-O.
+@idea Castle first | Black's pieces are active. Castle before you take back on e5.
+
+@line [scotch-qf6-h6] Scotch: 7...h6
+@level 5
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qf6 Nf3 Bb4+ c3 Bc5 Be2
+h6 {Black stops Bg5.}
+O-O {Castle.}
+Nge7 {Black develops.}
+Kh1 {Step off the c5-bishop's diagonal: your king is safer on h1.}
+@lineplans w: Nbd2, b4 and Bd3. || b: ...d6 and ...O-O.
+@idea Pawns with tempo | b4 hits the bishop and gains space on the queenside at the same time.

@@ -122,4 +122,6 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | Petrov (`petrov_w`, 30 lessons incl. the Stafford Gambit) and Philidor (`philidor_w`, 45 lessons incl. 3...Bg4 and the Hanham) as White | done: 0 coverage gaps at all 7 depths |
 | Elephant Gambit (`elephant_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...d5 side line points to it |
 | Latvian Gambit (`latvian_w`), Damiano Defence (`damiano_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...f5 and 2...f6 side lines point to them |
+| Scotch (`scotch`, 57 lessons) and Vienna (`vienna`, 50 lessons) as White | done: 0 coverage gaps at all 7 depths; main lines given level marks and extended for the top levels |
+| Ruy Lopez (`ruy`) | in progress |
 | every other course | to do: generic depth rule only |

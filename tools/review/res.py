@@ -1,6 +1,25 @@
 import json, sys, os, pickle, time, urllib.request, urllib.parse, chess, chess.engine
-MC='/tmp/res/masters.pkl'; mc=pickle.load(open(MC,'rb')) if os.path.exists(MC) else {}
-EC='/tmp/res/evals.pkl'; ec=pickle.load(open(EC,'rb')) if os.path.exists(EC) else {}
+def _load(p):
+    for _ in range(20):
+        try: return pickle.load(open(p,'rb')) if os.path.exists(p) else {}
+        except Exception: time.sleep(0.5)   # another process may be writing it
+    return {}
+import atexit
+_dirty = {}; _last = {}
+def _flush(obj, p):
+    disk = _load(p); disk.update(obj); obj.update(disk)   # keep what other processes added meanwhile
+    tmp = p + '.%d.tmp' % os.getpid(); pickle.dump(obj, open(tmp, 'wb')); os.replace(tmp, p)   # atomic: readers never see half a file
+    _dirty[p] = 0; _last[p] = time.time()
+def _save(obj, p):
+    # the caches are large: write them every 25 new entries or 60 s, and once more at exit
+    _dirty[p] = _dirty.get(p, 0) + 1
+    if _dirty[p] >= 25 or time.time() - _last.get(p, 0) > 60: _flush(obj, p)
+def _atexit():
+    for obj, p in ((mc, MC), (ec, EC)):
+        if _dirty.get(p): _flush(obj, p)
+atexit.register(_atexit)
+MC='/tmp/res/masters.pkl'; mc=_load(MC)
+EC='/tmp/res/evals.pkl'; ec=_load(EC)
 eng=None
 def engine():
     global eng
@@ -17,14 +36,14 @@ def masters(ucis, db='masters'):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'ChessLearner course research'}), timeout=25) as r: d=json.load(r); break
             except Exception as e: time.sleep(3)
-        mc[k]=d; pickle.dump(mc,open(MC,'wb')); time.sleep(0.5)
+        mc[k]=d; _save(mc,MC); time.sleep(0.5)
     return mc[k]
 def ev(board, depth=20, multipv=4):
     k=(board.fen(),depth,multipv)
     if k not in ec:
         r=engine().analyse(board, chess.engine.Limit(depth=depth), multipv=multipv)
         ec[k]=[(i['score'].white().score(mate_score=10000), [m.uci() for m in i.get('pv',[])]) for i in r]
-        pickle.dump(ec,open(EC,'wb'))
+        _save(ec,EC)
     return ec[k]
 def sanpv(board, ucis, n=8):
     b=board.copy(); out=[]
