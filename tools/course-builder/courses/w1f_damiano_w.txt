@@ -1,0 +1,134 @@
+@course damiano_w | Damiano Defence (as White) | w | White · 1.e4 e5
+@levels
+@root e4 e5 Nf3 f6
+@summary What to do when Black answers 2.Nf3 with 2...f6: take on e5 at once. If Black takes the knight, Qh5+ starts a winning attack; against 3...Qe7, step back with Nf3 and develop.
+@intro After 1.e4 e5 2.Nf3 f6 Black protects e5 with a pawn. The move weakens his king and takes the f6-square from his knight.
+@intro 3.Nxe5 punishes it. After 3...fxe5 4.Qh5+ Black's king is driven into the open, and you win back far more than the knight. Black's best is 3...Qe7, which wins the pawn back, but after 4.Nf3 Qxe4+ 5.Be2 you are far ahead in development.
+@plans w: Nxe5, Qh5+ and checks against the open king; against 3...Qe7: Nf3, Be2, O-O and Re1 against the queen on e4. || b: Win the pawn back with ...Qe7 and catch up in development.
+
+@line [damiano-1] Damiano Defence: 3...fxe5 4.Qh5+
+e4 e5 Nf3
+f6 {The Damiano Defence: the pawn protects e5, but it weakens Black's king and takes f6 from his knight.}
+Nxe5 {Take the pawn anyway: if Black takes your knight, his king comes under fire.}
+fxe5 {Black takes the knight.}
+Qh5+ {Check: the f-pawn has gone, so the king has no shelter.}
+Ke7 {The king steps forward.} [g6: Qxe5+ {Check, and the queen also hits the h8-rook: Black loses it.}]
+Qxe5+ {Take the pawn with check.}
+Kf7 {The king runs back towards g8.}
+Bc4+ {Check again: the bishop joins the attack.}
+^2
+d5 {Black blocks with the d-pawn.} [Kg6: Qf5+ {Check: the king has to go to h6, and d4+ comes next.}]
+Bxd5+ {Take with check: the queen protects the bishop.}
+Kg6 {The king steps out.}
+h4 {Bring the h-pawn: h5+ will chase the king even further.}
+^3
+h6 {Black makes room for his king on h7.}
+Bxb7 {Take the pawn: the bishop hits the a8-rook, and if ...Bxb7, Qf5 is mate.}
+Bd6 {Black hits your queen.}
+Qa5 {Step away along the fifth rank: if ...Bxb7, Qf5 is still mate.}
+^4
+Nf6 {Black brings out his knight.}
+Bxa8 {Take the rook: you have a rook and three pawns for the knight.}
+@lineplans w: d3, Nc3 and Bf4 or Bg5, keeping the queen near Black's king. || b: ...Re8 and ...Kh7: hide the king and hope for counterplay.
+@idea Checks against the open king | After 3...fxe5 4.Qh5+ Black's king is pulled into the middle of the board. Keep checking with queen and bishop: every check gains time, and loose pawns and rooks fall along the way.
+
+@line [damiano-qe7] Damiano Defence: 3...Qe7
+@level 2
+e4 e5 Nf3 f6 Nxe5
+Qe7 {Black's best: the queen hits your knight, and e4 behind it.} [7+ c6: Qh5+ {Check: if ...g6, Nxg6 hits the h8-rook.}]
+Nf3 {Step back: Black wins the pawn back, but his queen comes out early.}
+Qxe4+ {Black takes with check.} [3+ d5: d3 {Protect e4: you stay a pawn up.}] [6+ Nc6: Nc3 {Develop and protect e4: you stay a pawn up.}]
+Be2 {Block the check and get ready to castle.}
+^4
+d5 {Black builds a centre.} [d6: O-O {Castle: Black's queen and king are still in the centre.}] [Nc6: O-O {Castle: Black's queen and king are still in the centre.}] [Bc5: d4 {Hit the bishop and take the centre.}] [c6: O-O {Castle: Black's queen and king are still in the centre.}] [Bd6: d4 {Take the centre and open your c1-bishop.}] [Be7: d4 {Take the centre and open your c1-bishop.}]
+O-O {Castle: Black's queen and king are still in the centre.}
+@lineplans w: Re1 and a bishop move to hit the queen on the e-file, d4 and c4. || b: ...Bd6, ...Ne7 and castling, as quickly as possible.
+@idea Develop with tempo | Black's queen came out early to e4. Re1, Nc3 and d3 can hit it and gain time.
+
+@line [damiano-g6-qe7] Damiano Defence: 4...g6 5.Qxe5+ Qe7
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+g6 {Black blocks with the g-pawn.}
+Qxe5+ {Check, and the queen also hits the h8-rook.}
+Qe7 {Black blocks the check.}
+Qxh8 {Take the rook: you have a rook and two pawns for the knight.}
+^2
+Nf6 {Black develops and gets ready for ...Kf7 and ...Bg7, which would trap your queen.} [Qxe4+: Kd1 {Step aside: after Be2, ...Qxg2 would hit your rook.}] [Qg7: Qxg7 {Trade queens: you stay a rook and two pawns up for the knight.}] [4+ Bg7: Qxg8+ {Take the knight with check: your queen escapes.}]
+Nc3 {Develop: the knight protects e4.}
+^6
+d6 {Black opens the c8-bishop.} [c6: d4 {Take the centre and open your c1-bishop.}]
+d4 {Take the centre and open your c1-bishop.}
+@lineplans w: Bg5 or Bh6 and Qxh7: bring the queen back to safety. || b: ...Kf7 and ...Bg7 to trap the queen.
+@idea Rescue the queen | Your queen on h8 has won a rook, but ...Kf7 and ...Bg7 can trap it. Keep an eye on the way back through h7.
+
+@line [damiano-g6-ne7] Damiano Defence: 4...g6 5.Qxe5+ Ne7
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+g6 {Black blocks with the g-pawn.}
+Qxe5+ {Check, and the queen also hits the h8-rook.}
+Ne7 {Black blocks with the knight.}
+Qxh8 {Take the rook: you have a rook and two pawns for the knight.}
+^3
+d6 {Black opens the c8-bishop.}
+d4 {Take the centre and open your c1-bishop.}
+@lineplans w: Nc3, Bh6 and Qxh7. || b: ...Bf5 and ...Kf7 to trap the queen.
+@idea Rescue the queen | Your queen on h8 has won a rook, but Black will try to trap it. Keep an eye on the way back through h7.
+
+@line [damiano-g6-be7] Damiano Defence: 4...g6 5.Qxe5+ Be7
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+g6 {Black blocks with the g-pawn.}
+Qxe5+ {Check, and the queen also hits the h8-rook.}
+Be7 {Black blocks with the bishop.}
+Qxh8 {Take the rook: you have a rook and two pawns for the knight.}
+^3
+Bf6 {The bishop hits your queen.} [7+ Kf8: Bc4 {Develop with gain of time: the bishop hits g8.}]
+Qxg8+ {Take the knight with check: your queen escapes.}
+@lineplans w: Qd5 or Qc4 back to safety, then d4 and Nc3. || b: ...Ke7 and ...d6.
+@idea Rescue the queen | Your queen on h8 has won a rook. When it is hit, look for a capture with check to bring it back.
+
+@line [damiano-g6-kf7] Damiano Defence: 4...g6 5.Qxe5+ Kf7
+@level 3
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+g6 {Black blocks with the g-pawn.}
+Qxe5+ {Check, and the queen also hits the h8-rook.}
+Kf7 {The king steps up instead of blocking.}
+Bc4+ {Check with the bishop: the king has to move again.}
+^6
+d5 {Black blocks with the d-pawn.}
+Bxd5+ {Take with check: the queen protects the bishop.}
+@lineplans w: Bxb7 or Qxh8: collect the loose pieces. || b: ...Kg7 to hide the king.
+@idea Checks against the open king | Every check gains time. Bring the bishop to c4 and keep checking.
+
+@line [damiano-kg6] Damiano Defence: 6...Kg6
+@level 2
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+
+Kg6 {The king steps out to g6.}
+Qf5+ {Check: the king has to go to h6.}
+Kh6 {The king goes to h6.}
+h4 {Threaten d4+: the c1-bishop joins the attack, and Black's king is caught.}
+@lineplans w: d4+ and hxg5: mate is near. || b: ...g5 to block, but the king stays in danger.
+@idea The discovered check | Your d2-pawn blocks the c1-bishop's diagonal to h6. Push it with d4 or d3, and the bishop checks the king at once.
+
+@line [damiano-be6] Damiano Defence: 7...Be6
+@level 2
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 Bxd5+
+Be6 {Black blocks the check with the bishop.} [7+ Qxd5: Qxd5+ {Take the queen with check.}]
+Qxe6# {Checkmate: the bishop on d5 protects your queen, and the king has no square left.}
+@lineplans w: Look for mate whenever Black blocks a check with a loose piece. || b: Avoid ...Be6: ...Kg6 is the only way on.
+@idea Mate on e6 | After Bxd5+ the bishop protects e6. If Black blocks with ...Be6, Qxe6 is mate.
+
+@line [damiano-h5] Damiano Defence: 8...h5
+@level 3
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 Bxd5+ Kg6 h4
+h5 {Black stops h5+ by playing it himself.} [Qf6: Qe8+ {Check from e8: the king is driven to h6, and d4+ follows.}] [Bd6: h5+ {Push with check: the king is driven to h6, and d4+ follows.}]
+Bxb7 {Take the pawn: the bishop hits the a8-rook, and if ...Bxb7, Qf5+ starts a mating attack.}
+@lineplans w: Bxa8, then d4 and Nc3. || b: ...Bd6 and ...Nf6.
+@idea Checks against the open king | After 3...fxe5 4.Qh5+ Black's king is pulled into the middle of the board. Keep checking with queen and bishop, and grab loose pawns and rooks along the way.
+
+@line [damiano-qxe4] Damiano Defence: 6...Qxe4+
+@level 3
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 Qxh8
+Qxe4+ {Black takes with check.}
+Kd1 {Step aside: after Be2, ...Qxg2 would hit your rook.}
+Ne7 {Black develops the knight.} [Qg4+: f3 {Block the check with a pawn, which also hits the queen.}] [Nf6: Qxf6 {Take the knight: the queen escapes with a capture.}] [d6: Bb5+ {Check: develop with gain of time.}]
+Nc3 {Develop with gain of time: the knight hits the queen.}
+@lineplans w: Bd3, Re1 and Qxh7: bring the queen back. || b: ...Qe6 and ...Nf5.
+@idea Rescue the queen | Your queen on h8 has won a rook. Bring the other pieces out with gain of time, then bring the queen back.

@@ -119,7 +119,7 @@ def run(cid, levels, root=None, quiet=False):
             if not theirs:
                 # where the course offers you two moves (4.d3 or 4.Ng5), you play one of them: they share the reach
                 for m in sorted(taught):
-                    b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach / len(taught))
+                    b2 = b.copy(); b2.push_san(m); visit(path + (m,), b2, reach)   # each of your systems is covered as if you always played it
                 return
             st = stats(path)
             if not st or st[0] < MIN_GAMES[n]: st = pooled(path)

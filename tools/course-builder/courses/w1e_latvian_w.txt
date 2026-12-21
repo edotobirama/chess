@@ -1,0 +1,155 @@
+@course latvian_w | Latvian Gambit (as White) | w | White · 1.e4 e5
+@levels
+@root e4 e5 Nf3 f5
+@summary What to do when Black answers 2.Nf3 with 2...f5: take on e5 at once, use the open e8-h5 diagonal for Qh5+ tricks, and meet 3...Qf6 with d4, Nc4 and quick development.
+@intro After 1.e4 e5 2.Nf3 f5 Black attacks your e4-pawn and hopes to open the f-file. The price is a weak king: the e8-h5 diagonal is open, and f7 and g6 are no longer covered by pawns.
+@intro 3.Nxe5 is the engine's choice and by far the most played move at master level. Against most replies Qh5+ wins material at once; against the main line 3...Qf6 you protect the knight with d4, step back with Nc4 and develop quickly.
+@plans w: Nxe5, then Qh5+ whenever the e8-h5 diagonal is open; against ...Qf6: d4, Nc4, Nc3, Ne3 and castling. || b: ...Qf6 and ...d6 to chase your knight, ...fxe4 and quick development.
+
+@line [latvian-1] Latvian Gambit: 3.Nxe5 Qf6
+e4 e5 Nf3
+f5 {The Latvian Gambit: Black hits e4 at once, but the pawn move weakens his king.}
+Nxe5 {Take the pawn: the knight is strong in the centre.}
+Qf6 {Black's queen hits your knight.}
+d4 {Protect the knight with a pawn and take the centre.}
+d6 {Black kicks the knight.}
+Nc4 {Step back to c4: the knight is safe there.}
+fxe4 {Black takes on e4.}
+Nc3 {Develop and hit the e4-pawn.}
+^3
+Qg6 {The queen protects e4 and hits g2.}
+Ne3 {The knight protects g2 and eyes d5 and f5.}
+^5
+Nf6 {Black develops.}
+Be2 {Develop and get ready to castle.}
+^6
+c6 {Black takes d5 away from your knight.}
+O-O {Castle: Black's king is still in the centre, and f3 can open the f-file next.}
+@lineplans w: f3 to open the f-file, Bc4 or Bd3, and Qe1-h4. || b: ...Be7, ...O-O and ...d5 to hold the e4-pawn.
+@idea The open diagonal | After ...f5 the diagonal from e8 to h5 is open. Whenever Black's king is still on e8, look for Qh5+: it often wins a pawn or a rook.
+
+@line [latvian-nf6] Latvian Gambit: 3...Nf6
+e4 e5 Nf3 f5 Nxe5
+Nf6 {Black develops and hits e4.} [3+ Nc6: Qh5+ {Check: after ...g6, Nxg6 wins a pawn, and ...hxg6 is met by Qxh8.}] [d6: Qh5+ {Check: after ...g6, Nxg6 wins a pawn, and ...hxg6 is met by Qxh8.}]
+Bc4 {Develop with a threat: Nf7 would fork the queen and the rook, and the bishop protects the knight there.}
+d5 {Black blocks the bishop.} [2+ Qe7: d4 {Protect the knight with a pawn and take the centre.}] [2+ fxe4: Nf7 {Fork the queen and the rook: the bishop protects the knight.}] [2+ Bc5: d4 {Hit the bishop and protect the knight with one move.}]
+exd5 {Take the pawn: you are now two pawns up.}
+Bd6 {Black develops and hits your e5-knight.} [2+ Nxd5: Qh5+ {Check: if ...g6, Nxg6 and the h8-rook falls.}] [2+ Qe7: d4 {Protect the knight with a pawn.}] [2+ Qd6: d4 {Protect the knight with a pawn.}] [3+ Bc5: d4 {Hit the bishop and protect the knight with one move.}]
+d4 {Protect the knight with a pawn.}
+^4
+O-O {Black castles.} [Nbd7: O-O {Castle first: your king is safe, and you are still two pawns up.}]
+O-O {Castle too: you are two pawns up with a safe king.}
+@lineplans w: Re1, Nc3 and Bg5: keep the extra pawns. || b: ...Nbd7 and ...Ne4: chase your knight and look for an attack.
+@idea The f7 fork | With your knight on e5 and bishop on c4, Nf7 forks Black's queen and rook. Watch for it whenever Black's f-pawn has left f7.
+
+@line [latvian-fxe4] Latvian Gambit: 3...fxe4 4.Qh5+
+e4 e5 Nf3 f5 Nxe5
+fxe4 {Black takes your e4-pawn.}
+Qh5+ {Check: the diagonal from h5 to e8 is open.}
+g6 {Black blocks.} [Ke7: Qf7+ {Check: the king is driven further forward.}]
+Nxg6 {Take the pawn: if ...hxg6, Qxh8 wins the rook.}
+Nf6 {Black hits your queen.} [hxg6: Qxh8 {Take the rook.}]
+Qe5+ {Check from e5: after Black blocks, your knight takes the h8-rook.}
+^4
+Be7 {Black blocks the check.} [5+ Kf7: Nxh8+ {Take the rook with check.}]
+Nxh8 {Take the rook.}
+@lineplans w: d3, Nc3 and Bf4: bring the pieces out before the h8-knight is caught. || b: ...Nc6 and ...d6: chase your queen and trap the knight.
+@idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
+
+@line [latvian-qe7] Latvian Gambit: 3...Qe7
+@level 2
+e4 e5 Nf3 f5 Nxe5
+Qe7 {Black's queen hits your knight, and e4 behind it.}
+d4 {Protect the knight with a pawn and take the centre.}
+d6 {Black kicks the knight.} [Nf6: Bc4 {Develop and aim at f7: Black's king is still on e8.}] [5+ Nc6: Nc3 {Develop and protect e4. If ...Nxe5, dxe5 and you are well ahead in development.}]
+Qh5+ {Check: if ...g6, Nxg6 hits the h8-rook.}
+@lineplans w: Nxg6, Be3 and Nc3. || b: ...g6 and ...Qxe4+ to win a pawn back.
+@idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
+
+@line [latvian-nc6] Latvian Gambit: 4...Nc6
+@level 2
+e4 e5 Nf3 f5 Nxe5 Qf6 d4
+Nc6 {Black develops and hits d4 and e5.} [fxe4: Bc4 {Develop and aim at f7: Black's king is still on e8.}]
+Nc3 {Develop and protect e4. If ...Nxe5, dxe5 hits the queen.}
+@lineplans w: Nxc6 or d5, Bc4 and O-O. || b: ...fxe4 and ...Bb4.
+@idea Develop with tempo | Black's queen came out early on f6. Moves like Nc3, dxe5 and Ne4 hit it and gain time.
+
+@line [latvian-bf5] Latvian Gambit: 6...Bf5
+@level 3
+e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3
+Bf5 {Black protects e4 with the bishop.}
+Ne3 {Hit the bishop: it is the only piece protecting e4.}
+@lineplans w: Nxf5, Nxe4 and Bd3. || b: ...Bg6 and ...c6.
+@idea Attack the defender | The f5-bishop protects e4. Hit the bishop, and the pawn loses its guard.
+
+@line [latvian-c6] Latvian Gambit: 7...c6
+@level 5
+e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 Ne3
+c6 {Black takes d5 away from your knights.}
+Be2 {Develop and get ready to castle.}
+@lineplans w: O-O, f3 and Bd3. || b: ...Nf6, ...Be7 and ...d5.
+@idea Open the f-file | After you castle, f3 hits Black's e4-pawn and opens the f-file towards his king.
+
+@line [latvian-be7] Latvian Gambit: 8...Be7
+@level 6
+e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 Ne3 Nf6 Be2
+Be7 {Black develops the bishop.}
+Ncd5 {Jump to d5: the knight hits c7 and the e7-bishop.}
+@lineplans w: Nxe7, O-O and c4. || b: ...Nxd5 and ...O-O.
+@idea The d5-square | Without a c6-pawn, Black cannot chase your knight from d5. From there it hits c7 and e7.
+
+@line [latvian-nc6-3] Latvian Gambit: 3...Nc6
+@level 3
+e4 e5 Nf3 f5 Nxe5
+Nc6 {Black develops and offers a knight trade.}
+Qh5+ {Check: the diagonal from h5 to e8 is open.}
+g6 {Black blocks.}
+Nxg6 {Take the pawn: if ...hxg6, Qxh8 wins the rook.}
+Nf6 {Black hits your queen.} [7+ hxg6: Qxh8 {Take the rook.}]
+Qh4 {The queen stays on the h-file: if ...hxg6, Qxh8 wins the rook.}
+@lineplans w: Nxh8 or Nxf8, then d3 and Nc3. || b: ...Rg8 and ...d5.
+@idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
+
+@line [latvian-d6-3] Latvian Gambit: 3...d6
+@level 3
+e4 e5 Nf3 f5 Nxe5
+d6 {Black kicks the knight at once.}
+Qh5+ {Check first: the diagonal from h5 to e8 is open.}
+g6 {Black blocks.}
+Nxg6 {Take the pawn: if ...hxg6, Qxh8 wins the rook.}
+^5
+Nf6 {Black hits your queen.}
+Qh4 {The queen stays on the h-file: if ...hxg6, Qxh8 wins the rook.}
+@lineplans w: Nxh8 or Nxf8, then d3 and Nc3. || b: ...Rg8 and ...fxe4.
+@idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
+
+@line [latvian-nf6-qe7] Latvian Gambit: 4...Qe7
+@level 3
+e4 e5 Nf3 f5 Nxe5 Nf6 Bc4
+Qe7 {Black's queen hits your knight and covers f7.}
+d4 {Protect the knight with a pawn and take the centre.}
+Nc6 {Black adds a second attacker on e5.} [d6: Bf7+ {Check: the king has to move, and Black can no longer castle.}] [fxe4: Bf7+ {Check: the king has to move, and Black can no longer castle.}]
+O-O {Castle: your king is safe, and the d4-pawn protects the knight.}
+^6
+fxe4 {Black takes on e4.} [Nxe5: dxe5 {Take back: the pawn hits the f6-knight.}]
+Bf4 {Develop and protect the e5-knight.}
+@lineplans w: Nc3, Re1 and d5. || b: ...d6 and ...Nxe5.
+@idea Protect the outpost | Your knight on e5 is strong. Protect it with d4 and Bf4, and it can stay there.
+
+@line [latvian-fxe4-hxg6] Latvian Gambit: 5...hxg6
+@level 4
+e4 e5 Nf3 f5 Nxe5 fxe4 Qh5+ g6 Nxg6
+hxg6 {Black takes the knight.}
+Qxh8 {Take the rook: you have a rook for the knight.}
+Kf7 {The king steps up so that ...Bg7 or ...Nf6 can shut your queen in.} [5+ Nf6: Nc3 {Develop: the knight hits the e4-pawn.}]
+Qh7+ {Check: the queen gets out before it is shut in.}
+@lineplans w: Nc3, d3 and Bc4+. || b: ...Bg7 and ...Nf6.
+@idea Get the queen out | After Qxh8 your queen is deep in Black's camp. Bring it back with checks before Black shuts it in.
+
+@line [latvian-nxh8] Latvian Gambit: 7...Nc6
+@level 5
+e4 e5 Nf3 f5 Nxe5 fxe4 Qh5+ g6 Nxg6 Nf6 Qe5+ Be7 Nxh8
+Nc6 {Black develops and hits your queen.} [d6: Qf4 {Step back: the queen hits the f6-knight and the e4-pawn.}]
+Qf4 {Step back: the queen hits the f6-knight and the e4-pawn.}
+@lineplans w: d3, Nc3 and Be2. || b: ...d5 and ...Bf8 to catch the h8-knight.
+@idea The knight in the corner | Your h8-knight has won a rook. It may be lost later, but you stay ahead: develop the other pieces first.

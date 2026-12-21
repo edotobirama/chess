@@ -9,7 +9,7 @@ const COURSE_GROUPS = [
 ];
 /* opening families: every course of one opening together, for both colours (all the Sicilians in one place) */
 const OPENING_FAMILIES = [
-  { id: 'open', title: 'Open games: 1.e4 e5', desc: 'Italian, Ruy Lopez, Scotch, Vienna, Petrov and the gambits.', w: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'ruy', 'scotch', 'vienna'], b: ['e5_b', 'e5_gambits', 'petrov'] },
+  { id: 'open', title: 'Open games: 1.e4 e5', desc: 'Italian, Ruy Lopez, Scotch, Vienna, Petrov and the gambits.', w: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'ruy', 'scotch', 'vienna'], b: ['e5_b', 'e5_gambits', 'petrov'] },
   { id: 'sicilian', title: 'Sicilian Defence: 1.e4 c5', desc: 'Every Sicilian course: the Alapin and 2.Nf3 for White; the Najdorf, the anti-Sicilians and the Accelerated Dragon for Black.', w: ['alapin', 'sicilian_w'], b: ['najdorf', 'najdorf2', 'antisic_b', 'accel'] },
   { id: 'french', title: 'French Defence: 1.e4 e6', desc: 'The Advance for White; the full French for Black.', w: ['french_adv'], b: ['french_b'] },
   { id: 'caro', title: 'Caro-Kann: 1.e4 c6', desc: 'The Advance for White; the full Caro-Kann for Black.', w: ['caro_adv_w'], b: ['caro'] },
@@ -23,7 +23,7 @@ const OPENING_FAMILIES = [
 const FAMILY_ORDER = OPENING_FAMILIES.flatMap(f => [...f.w, ...f.b]);
 const familyOf = id => OPENING_FAMILIES.find(f => f.w.includes(id) || f.b.includes(id));
 const PACKAGES = [
-  { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w'] },
+  { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w'] },
   { id: 'qg', side: 'w', title: '1.d4: Queen\'s Gambit', desc: 'The classical 1.d4 d5 2.c4, with the Declined, Accepted, Slav, Semi-Slav, Cambridge Springs, Albin, Tarrasch and Chigorin, plus the Dutch, Budapest and Englund.', courses: ['qg_w', 'd4_rest'] },
   { id: 'london', side: 'w', title: '1.d4: London System', desc: 'One set-up against everything: easy to learn and solid.', courses: ['london_w'] },
   { id: 'e5', side: 'b', vs: 'e4', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna, plus the Evans, Scotch Gambit, Ponziani, Bishop\'s Opening, Centre Game and Danish.', courses: ['e5_b', 'e5_gambits'] },
