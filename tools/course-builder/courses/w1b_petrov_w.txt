@@ -1,6 +1,7 @@
 @course petrov_w | Petrov Defence (as White) | w | White · 1.e4 e5
 @levels
-@summary What to do when Black answers 2.Nf3 with 2...Nf6: take on e5, meet ...d6 with Nf3, and after the knight trade castle long and attack. Plus the trap that punishes 3...Nxe4?.
+@root e4 e5 Nf3 Nf6
+@summary What to do when Black answers 2.Nf3 with 2...Nf6: take on e5, meet ...d6 with Nf3, and after the knight trade castle long and attack. Plus the trap that punishes 3...Nxe4?, and a calm answer to the Stafford Gambit (3...Nc6).
 @intro After 1.e4 e5 2.Nf3 Nf6 Black counter-attacks your e4-pawn instead of defending e5. Take first with 3.Nxe5: Black has to play ...d6 before winning the pawn back, or he walks into a pin on the e-file.
 @intro The plan of this course is simple and aggressive: trade knights with Nc3, take back towards the centre with dxc3, and castle long. With the kings on opposite wings, your pawns run at Black's king.
 @plans w: Be3, Qd2 and O-O-O, then h4 and g4-g5 against Black's king. || b: Solid development with ...Be7, ...O-O and ...Nd7-f6, then ...c5 and ...Qa5 on the queenside.
@@ -9,7 +10,7 @@
 e4 e5 Nf3
 Nf6 {Petrov's Defence: Black counter-attacks e4 instead of defending e5.}
 Nxe5 {Take the pawn. Black cannot simply take back on e4.}
-d6 {First Black must kick the knight away.} [Nxe4: Qe2 {Copying is a mistake: the e4-knight is pinned to the king, and after ...Qe7 Qxe4 you are a pawn up. See the trap lesson.}] [2+ Nc6: Nxc6 {The Stafford Gambit is a cheap trick. Take the knight and play calm moves like d3, Nc3 and Be2.}]
+d6 {First Black must kick the knight away.} [Nxe4: Qe2 {Copying is a mistake: the e4-knight is pinned to the king, and after ...Qe7 Qxe4 you are a pawn up. See the trap lesson.}] [Nc6: Nxc6 {The Stafford Gambit. Take the knight and play calmly with d3 and Be2: Black's tricks need a loose e4-pawn or a careless bishop move. See the Stafford lesson.}]
 Nf3 {The knight returns home.}
 Nxe4 {Now Black wins the pawn back.}
 Nc3 {Offers a knight trade. After ...Nxc3 dxc3 your bishops get open lines and castling long is easy.}
@@ -40,7 +41,7 @@ c5 {Black grabs space on the queenside and prepares ...c4 to chase the bishop, p
 @line [italian-6] Petrov trap: 3...Nxe4?
 e4 e5 Nf3 Nf6 Nxe5
 Nxe4 {Copying White looks natural, but it is a mistake.}
-Qe2 {Pins the e4-knight to the black king. If the knight moves, Qxe7 or a discovered check follows.}
+Qe2 {Hit the e4-knight. If it moves away, Nc6+ uncovers a check from your queen and hits Black's queen at the same time.}
 Qe7 {Black has to break the pin.}
 Qxe4 {You win the knight back and keep the e5-knight, so you are a pawn up.}
 d6 {Black attacks your knight, which is pinned to your queen.}
@@ -62,3 +63,326 @@ Bf4 {Develop with tempo: the knight on e5 must move or be protected.} <3+ Nb5 {N
 @idea 2+ Use the lead, not the queen | In this endgame your advantage is time. Bring every piece out before Black can play ...Bd6 or castle. Nd5 is a great square for your knight.
 @idea 2+ Why Black's opening failed | 3...Nxe4? was greedy: after Qe2 the knight is pinned on the e-file. Remember this pin: in the Petrov, Black must play ...d6 before taking on e4.
 
+@line [petrov-stafford] Stafford Gambit: 3...Nc6
+e4 e5 Nf3 Nf6 Nxe5
+Nc6 {The Stafford Gambit: Black gives a pawn for quick development and tricks.}
+Nxc6 {Take the knight.}
+dxc6 {Black takes back and opens lines for his queen and his c8-bishop.}
+d3 {Protect e4 calmly. Black's tricks need your e4-pawn to be loose.}
+Bc5 {The bishop aims at f2.} [5+ Qe7: Be2 {Develop and get ready to castle.}]
+Be2 {Develop and get ready to castle. The bishop also covers g4.}
+^2
+h5 {Black gets ready for ...Ng4: if Bxg4, ...hxg4 opens the h-file for his rook.} [Qd4: O-O {Castle: your rook now protects f2.}] [O-O: O-O {Castle too.}] [Be6: O-O {Castle: your king is safe.}] [3+ Ng4: Bxg4 {Take the knight: without a pawn on h5, ...Bxg4 opens no line, and you are a piece up.}] [5+ Qd6: Nd2 {Develop: the knight heads for c4 or f3.}]
+c3 {Prepare d4, which will block the c5-bishop.}
+Ng4 {The knight jumps in and hits f2.} [3+ Bb6: Nd2 {Develop: the knight heads for c4 or f3.}] [Bg4: f3 {Kick the bishop: the f3-pawn also protects e4.}] [3+ Bxf2+: Kxf2 {Take the bishop: Black's attack is not worth a whole piece.}]
+d4 {Block the bishop: now f2 is safe.}
+Bb6 {The bishop steps back.} [Qh4: g3 {Kick the queen: f2 stays safe.}] [Qf6: f3 {Kick the knight: the pawn also shuts the f-file in front of f2.}] [3+ Be7: h3 {Kick the knight.}] [4+ Bd6: Nd2 {Develop: the knight heads for f3.}]
+h3 {Kick the knight.}
+^5
+Nf6 {The knight goes back.}
+a4 {Gain space: a5 can chase the b6-bishop.}
+@lineplans w: a5, Bg5 or Bf3, Nd2 and castling: a pawn up with a safe king. || b: ...a5 and ...Qe7, waiting for a mistake.
+@idea Calm against the Stafford | The Stafford's traps work when you rush: Bg5 or Bc4 too early, or a loose e4-pawn. Play d3, Be2, c3 and d4, and Black has nothing for his pawn.
+
+@line [petrov-qe7] Petrov Defence: 3...Qe7
+e4 e5 Nf3 Nf6 Nxe5
+Qe7 {The queen hits your knight on e5.}
+d4 {Protect the knight with a pawn.}
+d6 {Black kicks the knight.} [Nxe4: Bd3 {Hit the knight: the bishop develops with gain of time.}] [4+ Nc6: Nf3 {Step back: you stay a pawn up.}]
+Nf3 {Step back.}
+Nxe4 {Black wins the pawn back.} [2+ Qxe4+: Be2 {Block the check: Black's queen came out early, and you will gain time against it.}]
+Be2 {Develop and get ready to castle: Black's queen on e7 blocks his own f8-bishop.}
+^2
+Bg4 {Black develops the bishop.} [3+ d5: O-O {Castle: your king is safe, and Re1 comes next.}] [5+ Bf5: O-O {Castle: your king is safe, and Re1 comes next.}]
+O-O {Castle: your king is safe, while Black's queen still blocks his bishop.}
+@lineplans w: Re1, c4 and Nc3: use the lead in development. || b: ...Nc6 and ...O-O-O.
+@idea The queen in the way | With the queen on e7, Black's f8-bishop cannot come out, so his king stays in the centre for a long time.
+
+@line [petrov-bc5] Petrov Defence: 3...Bc5
+@level 2
+e4 e5 Nf3 Nf6 Nxe5
+Bc5 {Black develops and aims at f2, leaving the e5-pawn to you.}
+d4 {Hit the bishop and protect the knight with one move.}
+Bb6 {The bishop steps back.}
+Nc3 {Develop and protect e4: you are a pawn up.}
+O-O {Black castles.}
+Bg5 {Pin the f6-knight to the queen.}
+@lineplans w: Bd3, O-O and Nd5. || b: ...h6, ...d5 to free the game.
+@idea A clean pawn | After 3...Bc5 Black never wins the e5-pawn back. Develop, protect e4, and keep it.
+
+@line [petrov-qe2-d5] Petrov trap: 4...d5
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2
+d5 {Black protects the knight with a pawn.}
+d3 {Hit the knight again: if it moves, Nc6+ uncovers a check from your queen and hits Black's queen.}
+^2
+Qe7 {Black's queen covers the e-file.}
+dxe4 {Take the knight.}
+Qxe5 {Black takes your knight.}
+exd5 {Take the pawn: you are a pawn up.}
+^3
+Qxe2+ {Black trades queens.}
+Bxe2 {Take back: you are a clean pawn up.}
+@lineplans w: O-O, Re1 and c4: keep the extra pawn. || b: ...Bd6 and ...O-O.
+@idea The discovered check | With your queen on e2 and your knight on e5, any knight move can uncover a check on the e-file. If Black's queen sits on d8, Nc6+ wins it.
+
+@line [petrov-qe2-d6] Petrov trap: 4...d6
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2
+d6 {Black kicks your knight, but his own knight on e4 is loose.}
+Nxf7 {Take on f7 first: after ...Kxf7, Qxe4 wins the knight back.}
+Kxf7 {Black takes.}
+Qxe4 {Take the knight: you are a pawn up, and Black's king is in the open.}
+@lineplans w: d4, Bc4+ and O-O. || b: ...Be7, ...Rf8 and ...Kg8.
+@idea Take with tempo | When both sides have a loose knight, take the one that also exposes the king.
+
+@line [petrov-nc3-nf6] Petrov Defence: 5...Nf6
+@level 2
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3
+Nf6 {The knight steps back instead of trading.} [3+ d5: Qe2 {Pin the knight to Black's king: Nxe4 next wins a pawn.}]
+d4 {Take the centre: you have more space and quick development.}
+^3
+Be7 {Black develops.} [d5: Bd3 {Develop the bishop towards Black's king.}] [5+ g6: Bg5 {Develop with a pin on the f6-knight.}] [4+ h6: h3 {Keep ...Bg4 out.}]
+Bd3 {Develop the bishop towards Black's king.}
+^4
+O-O {Black castles.} [5+ Bg4: h3 {Ask the bishop at once.}]
+h3 {Keep ...Bg4 out: it would pin your knight to the queen.}
+Re8 {Black puts a rook on the open e-file.} [5+ b6: O-O {Castle.}] [5+ Nc6: a3 {Stop ...Nb4, which would hit your d3-bishop.}] [5+ c5: O-O {Castle.}] [5+ Nbd7: O-O {Castle.}] [5+ c6: O-O {Castle.}] [6+ a6: O-O {Castle.}] [7+ d5: O-O {Castle.}]
+O-O {Castle.}
+^5
+Nbd7 {Black develops the last knight.} [b6: Re1 {Take the e-file too.}] [6+ c6: Re1 {Take the e-file too.}] [6+ h6: Bf4 {Develop the last bishop.}] [7+ d5: Re1 {Take the e-file too.}] [7+ Nc6: a3 {Stop ...Nb4, which would hit your d3-bishop.}]
+Re1 {Take the e-file too.}
+Nf8 {The knight heads for g6 to guard the king.} [6+ b6: d5 {Gain space: the pawn takes c6 and e6 from Black's pieces.}] [6+ c6: Ne2 {The knight heads for g3, towards Black's king.}]
+d5 {Gain space: the pawn takes c6 and e6 from Black's pieces.}
+@lineplans w: Bf4 or Bg5, Bc4 and Qd2: more space for every piece. || b: ...Ng6, ...Bd7 and ...c6.
+@idea More space | When Black retreats with ...Nf6, d4 gives you the bigger centre. Develop every piece before you look for an attack.
+
+@line [petrov-nc6-6] Petrov Defence: 6...Nc6
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3
+Nc6 {Black develops the knight first.} [Bg4: Be3 {Same plan: Be3, Qd2 and castling long.}] [d5: Be3 {Same plan: Be3, Qd2 and castling long.}] [4+ Be6: Ng5 {Hit the bishop: you can win the bishop pair.}]
+Be3 {Develop and prepare Qd2 and castling long.}
+Be7 {Black develops: this is the same position as after 6...Be7 7.Be3 Nc6.}
+@lineplans w: Qd2, O-O-O and h4. || b: ...Be6, ...Qd7 and ...O-O-O.
+@idea Same plan, any order | Against 6...Nc6 or 6...Be7 you play the same moves: Be3, Qd2 and castling long.
+
+@line [petrov-nc6-7] Petrov Defence: 7...Nc6
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3
+Nc6 {Black develops the knight.} [4+ Be6: Qd2 {Same plan: Qd2 and castling long.}] [Bg4: Qd4 {Centralise the queen: she hits g7 and a7. If ...Bxf3, gxf3 opens the g-file.}] [5+ c5: Qd2 {Same plan: Qd2 and castling long.}]
+Qd2 {Connect the rooks and get ready to castle long.}
+Be6 {Black develops and gets ready to castle long too.} [4+ O-O: O-O-O {Castle long: the kings are on opposite wings, and your pawns can run.}] [5+ Ne5: O-O-O {Castle long: if ...Nxf3, gxf3 opens the g-file for your rook.}] [5+ Bf5: O-O-O {Castle long: your rook is on the open d-file at once.}] [6+ Bg4: Be2 {Develop and cover f3.}]
+O-O-O {Castle long: your rook is on the open d-file at once.}
+Qd7 {Black connects his rooks.} [6+ a6: Kb1 {Protect a2: the e6-bishop was eyeing it.}] [7+ Bf6: h4 {Start the pawn storm: h5 and g4 come next.}]
+Kb1 {Protect a2: the e6-bishop was eyeing it.}
+^4
+Bf6 {The bishop comes to f6 and eyes c3.} [a6: h4 {Start the pawn storm: h5 and g4 come next.}] [5+ h6: Be2 {Develop the last piece before the storm.}] [6+ O-O-O: Nd4 {Jump to d4: the knight hits the e6-bishop and the c6-knight.}] [6+ O-O: h4 {Black castled short: storm his king with h5 and g4.}]
+h4 {Start the pawn storm: h5 and g4 come next.}
+@lineplans w: h5, g4 and Bd3, or Nd4 to trade Black's best minor piece. || b: ...O-O-O and ...d5, or ...h6 to slow your pawns.
+@idea Kb1 first | Before you storm, step to b1: the king leaves the c-file and protects a2 from the e6-bishop.
+
+@line [petrov-nd7-7] Petrov Defence: 7...Nd7
+@level 4
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3
+Nd7 {The knight heads for e5 or f6.}
+Qd2 {Connect the rooks and get ready to castle long.}
+Ne5 {The knight hits your f3-knight.} [Nf6: O-O-O {Castle long: the kings will be on opposite wings.}] [6+ c6: O-O-O {Castle long: the kings will be on opposite wings.}] [6+ Nc5: O-O-O {Castle long: the kings will be on opposite wings.}]
+O-O-O {Castle long: if ...Nxf3, gxf3 opens the g-file for your rook.}
+Nxf3 {Black trades the knights.} [6+ O-O: h4 {Start the pawn storm.}]
+gxf3 {Take back: the g-file is now open towards Black's king.}
+^5
+Be6 {Black develops.}
+Rg1 {Put the rook on the open g-file.}
+@lineplans w: Rg1, f4-f5 and Bd3: use the g-file. || b: ...O-O-O or ...Qd7 and ...O-O-O.
+@idea The open g-file | After ...Nxf3 gxf3 your pawns look ugly, but the g-file is open for a rook against Black's king.
+
+@line [petrov-nc6-8] Petrov Defence: 8...Nc6
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2
+Nc6 {Black develops the knight to c6.} [c6: O-O-O {Castle long: the kings are on opposite wings.}] [Bg4: Be2 {Develop and cover f3.}] [4+ a5: O-O-O {Castle long: the kings are on opposite wings.}] [4+ d5: O-O-O {Castle long: the kings are on opposite wings.}] [4+ Be6: O-O-O {Castle long: the kings are on opposite wings.}]
+O-O-O {Castle long: the kings are on opposite wings.}
+Ne5 {The knight hits your f3-knight.} [6+ Be6: Kb1 {Step off the c-file before Black attacks.}] [6+ Bf5: h3 {Gain space and prepare g4, which will hit the bishop.}] [6+ Re8: Kb1 {Step off the c-file before Black attacks.}] [7+ Bf6: Bd3 {Develop and aim at h7.}] [7+ a5: Bd3 {Develop and aim at h7.}]
+h4 {Start the pawn storm: this is the same position as after 8...Nd7 9.O-O-O Ne5 10.h4.}
+@lineplans w: Kb1, h5 and g4. || b: ...c6, ...Re8 and ...Bg4.
+@idea Same plan, any order | Whether the knight comes via c6 or d7, the plan is the same: castle long, Kb1 and the pawn storm.
+
+@line [petrov-b6-8] Petrov Defence: 8...b6
+@level 4
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2
+b6 {Black prepares ...Bb7.}
+O-O-O {Castle long: the kings are on opposite wings.}
+^5
+Bb7 {The bishop aims at your f3-knight.}
+h4 {Start the pawn storm.}
+@lineplans w: Bd3, h5 and g4. || b: ...Nd7 and ...c5.
+@idea Opposite castling | With the kings on opposite wings, the side that opens lines first usually wins.
+
+@line [petrov-ne5-9] Petrov Defence: 9...Ne5
+@level 4
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O
+Ne5 {The knight hits your f3-knight.} [6+ Nc5: Kb1 {Step off the c-file before Black attacks.}]
+h4 {Start the pawn storm. If ...Nxf3, gxf3 opens the g-file.}
+c6 {Black prepares ...Qa5 and ...b5.} [Re8: Nxe5 {Trade the knight: it was the best defender of Black's kingside.}] [Bg4: Be2 {Develop and cover f3.}] [7+ Be6: Kb1 {Step off the c-file before Black attacks.}] [7+ Bf6: Nxe5 {Take the knight: after ...Bxe5 or ...dxe5, Black's best defender is gone.}] [7+ Bf5: Kb1 {Step off the c-file before Black attacks.}] [7+ Ng4: Bf4 {Keep the bishop: it stays on a good diagonal.}]
+Kb1 {Step off the c-file before Black attacks.}
+@lineplans w: Nxe5, Bd3, h5 and g4. || b: ...Re8, ...Qa5 and ...b5.
+@idea Kb1 first | Before you storm, step to b1: the king leaves the c-file, where Black's queen and rooks will soon arrive.
+
+@line [petrov-trap-bd6] Petrov trap: 10...Bd6
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4 dxe5 dxe5 Nc6 Nc3 Qxe5 Qxe5+ Nxe5 Bf4
+Bd6 {Black protects the knight.} [f6: O-O-O {Castle long: your rook comes to the open d-file at once.}]
+Bg3 {Step back to g3: the bishop still hits the e5-knight, and ...Ng6 cannot chase it.}
+@lineplans w: O-O-O, Nb5 and f4. || b: ...Bd7 and ...O-O-O.
+@idea Pressure on the pinned knight | The e5-knight stands between your bishop and Black's d6-bishop. Keep hitting it, and add Nb5 or f4.
+
+@line [petrov-d5-10] Petrov Defence: 10...d5
+@level 6
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6 Bd3
+d5 {Black takes space in the centre.}
+Rhe1 {Bring the last rook to the e-file.}
+@lineplans w: Bf4, h3 and g4. || b: ...c5 and ...Be6.
+@idea Every piece first | Before the pawns go, bring the last rook into play.
+
+@line [petrov-re8-9] Petrov Defence: 9...Re8
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O
+Re8 {Black puts a rook on the e-file.}
+h4 {Start the pawn storm before Black is organised.}
+Nf6 {The knight comes to f6 to guard the king.} [c6: Kb1 {Step off the c-file before Black attacks.}]
+Bd3 {Develop and aim at h7.}
+@lineplans w: h5, g4 and Kb1. || b: ...c5, ...Qa5 and ...Be6.
+@idea Aim at h7 | With Bd3, your bishop aims at h7 next to Black's king. Pawns and pieces together make the storm work.
+
+@line [petrov-c6-9] Petrov Defence: 9...c6
+@level 4
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O
+c6 {Black prepares ...d5 and ...Qa5.}
+Kb1 {Step off the c-file before Black attacks.}
+d5 {Black takes space in the centre.} [5+ Re8: Bd3 {Develop and aim at h7.}] [6+ Nc5: h4 {Start the pawn storm.}] [6+ Ne5: Nxe5 {Take the knight: it was the best defender of Black's kingside.}] [7+ Nf6: Bd3 {Develop and aim at h7.}]
+h4 {Start the pawn storm.}
+@lineplans w: Bd3, h5 and g4. || b: ...Re8, ...Nf6 and ...Bd6.
+@idea Kb1 first | Before you storm, step to b1: the king leaves the c-file, where Black's queen and rooks will soon arrive.
+
+@line [petrov-qe7-qxe4] Petrov Defence: 5...Qxe4+
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 d6 Nf3
+Qxe4+ {Black takes with the queen and gives check.}
+Be2 {Block the check: Black's queen came out early, and you will gain time against it.}
+Be7 {Black develops.} [Bf5: Na3 {The knight heads for b5, where it hits c7.}] [Bg4: O-O {Castle: your king is safe, and Black's queen is still exposed.}]
+O-O {Castle.}
+^5
+O-O {Black castles.}
+Re1 {Put the rook behind your bishop: when the bishop moves, the rook hits the queen on e4.}
+@lineplans w: Bd3 or Bf1 to uncover the rook, then c4 and Nc3. || b: ...Qf5 or ...Qg6, ...Nc6 and ...Bf5.
+@idea Gain time on the queen | Black's queen on e4 stands in the open. Re1 behind your bishop, Nc3 and Bd3 all hit it with gain of time.
+
+@line [petrov-nc3-d5] Petrov Defence: 5...d5
+@level 7
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3
+d5 {Black protects the knight with a pawn.}
+Qe2 {Pin the knight to Black's king: Nxe4 next wins a pawn.}
+Be7 {Black blocks the pin.}
+Nxe4 {Take the knight: after ...dxe4, Qxe4 wins a pawn.}
+@lineplans w: Qxe4, d4 and Bd3. || b: ...O-O and ...Re8.
+@idea Pin on the e-file | With Black's king on e8 and his knight on e4, Qe2 pins the knight. Then Nxe4 wins it, or a pawn.
+
+@line [petrov-staf-ng4] Stafford Gambit: 6...Ng4
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2
+Ng4 {The knight jumps in at once and hits f2.}
+Bxg4 {Take the knight: without a pawn on h5, ...Bxg4 opens no line.}
+Qh4 {Black hits f2 with the queen and the c5-bishop, and the queen hits your g4-bishop too.}
+Qf3 {Protect f2 and g4 with the queen. If ...Qxg4, trade queens: you stay a pawn up.}
+@lineplans w: Nc3, Be3 and O-O-O. || b: ...Bxg4 and ...O-O-O.
+@idea Cover f2 | In the Stafford, f2 is Black's main target. Count its attackers and defenders before every move.
+
+@line [petrov-staf-qd4] Stafford Gambit: 6...Qd4
+@level 2
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2
+Qd4 {Black's queen hits f2, with the c5-bishop behind her.}
+O-O {Castle: your rook now protects f2.}
+h5 {Black gets ready for ...Ng4.}
+c3 {Hit the queen: she has to leave the centre.}
+@lineplans w: d4, Nd2-f3 and Bf4. || b: ...Qb6 or ...Qd6, ...Ng4.
+@idea Cover f2 | In the Stafford, f2 is Black's main target. Castling puts a rook next to it.
+
+@line [petrov-qe7-bf5] Petrov Defence: 6...Bf5
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 d6 Nf3 Nxe4 Be2
+Bf5 {Black develops the bishop to f5.}
+O-O {Castle.}
+Nd7 {Black develops the knight.} [Nc6: d5 {Kick the knight: it has to move again.}]
+c4 {Gain space in the centre.}
+@lineplans w: Nc3, Re1 and d5. || b: ...O-O-O and ...g5.
+@idea The queen in the way | With the queen on e7, Black's f8-bishop cannot come out, so his king stays in the centre for a long time.
+
+@line [petrov-qe7-d5] Petrov Defence: 6...d5
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 Qe7 d4 d6 Nf3 Nxe4 Be2
+d5 {Black protects the e4-knight with a pawn.}
+O-O {Castle.}
+Be6 {Black develops and protects d5.} [Nc6: c4 {Hit d5: Black's centre comes under fire.}]
+c4 {Hit d5: Black's centre comes under fire.}
+@lineplans w: Nc3, Re1 and cxd5. || b: ...Nc6 and ...O-O-O.
+@idea Hit the centre | When Black's knight stands on e4 supported by d5, c4 and Nc3 attack that support.
+
+@line [petrov-nf6-d5] Petrov Defence: 6...d5
+@level 3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nf6 d4
+d5 {Black takes space in the centre.}
+Bd3 {Develop the bishop towards Black's king.}
+Be7 {Black develops.} [4+ Bg4: h3 {Ask the bishop at once.}] [4+ Bd6: O-O {Castle.}] [6+ c6: O-O {Castle.}]
+h3 {Keep ...Bg4 out: it would pin your knight to the queen.}
+^4
+O-O {Black castles.} [Nbd7: O-O {Castle.}] [7+ Nc6: Bf4 {Develop the last bishop.}] [7+ c6: O-O {Castle.}]
+O-O {Castle.}
+^6
+Re8 {Black puts a rook on the e-file.} [Nbd7: Re1 {Take the e-file too.}]
+Re1 {Take the e-file too.}
+@lineplans w: Bf4, Ne5 and c4. || b: ...c6, ...Nbd7 and ...Bd6.
+@idea The e5-square | With Black's pawn on d5, the e5-square is a strong post for your knight.
+
+@line [petrov-nc6-bf5] Petrov Defence: 7...Bf5
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Nc6 Be3
+Bf5 {Black develops the bishop.} [7+ Bg4: h3 {Ask the bishop at once.}] [7+ Be6: Qd2 {Same plan: Qd2 and castling long.}]
+Qd2 {Same plan: Qd2 and castling long.}
+@lineplans w: O-O-O, Kb1 and h4. || b: ...Qd7 and ...O-O-O.
+@idea Same plan, any order | Be3, Qd2 and castling long work against almost every Black set-up here.
+
+@line [petrov-bh5] Petrov Defence: 8...Bh5
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nf6 d4 Be7 Bd3
+Bg4 {Black pins your knight to the queen.}
+h3 {Ask the bishop at once.}
+Bh5 {The bishop keeps the pin.}
+g4 {Kick the bishop again: it has to leave the pin.}
+@lineplans w: g5 and Bxg6, or Be3 and Qe2. || b: ...Bg6 and ...O-O.
+@idea Break the pin with pawns | h3 and g4 chase the bishop away. Your king has not castled yet, so the pawns do not weaken it.
+
+@line [petrov-staf-qh4] Stafford Gambit: 8...Qh4
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Ng4 d4
+Qh4 {Black's queen joins the attack on f2.}
+g3 {Kick the queen: f2 stays safe.}
+Qf6 {The queen hits f2 again, from f6.}
+Bf3 {Block the f-file with the bishop, which also hits the g4-knight.}
+@lineplans w: dxc5 or Bf4, Nd2 and Qb3. || b: ...Bd6, ...Nh6 and ...h4.
+@idea Cover f2 | In the Stafford, f2 is Black's main target. Count its attackers and defenders before every move.
+
+@line [petrov-bf5-9] Petrov Defence: 8...Bf5
+@level 5
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 Nc6 Qd2
+Bf5 {Black develops the bishop to f5.}
+O-O-O {Castle long.}
+Qd7 {Black connects his rooks.}
+Kb1 {Step off the c-file before Black attacks.}
+@lineplans w: h4, Nd4 and f3. || b: ...O-O-O and ...h5.
+@idea Kb1 first | Before you storm, step to b1: the king leaves the c-file, where Black's queen and rooks will soon arrive.
+
+@line [petrov-nd7-bf6] Petrov Defence: 10...Bf6
+@level 7
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 Nd7 Qd2 Ne5 O-O-O Nxf3 gxf3
+Bf6 {The bishop comes to f6 and eyes c3.}
+Bd3 {Develop and aim at h7.}
+@lineplans w: Rhg1, f4 and Qe2. || b: ...Be6 and ...Qd7.
+@idea The open g-file | After ...Nxf3 gxf3 your pawns look ugly, but the g-file is open for a rook against Black's king.

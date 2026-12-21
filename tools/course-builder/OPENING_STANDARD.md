@@ -119,7 +119,7 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | Course | Status |
 |---|---|
 | Italian Game (`italian`) | done: 0 coverage gaps at all 7 depths, with the widened check for rare positions; each of your systems (4.c3, 4.Ng5, 4.b4 Evans Gambit) checked in full |
-| Petrov (`petrov_w`), Philidor (`philidor_w`) as White | split off from the Italian; to do |
+| Petrov (`petrov_w`, 30 lessons incl. the Stafford Gambit) and Philidor (`philidor_w`, 45 lessons incl. 3...Bg4 and the Hanham) as White | done: 0 coverage gaps at all 7 depths |
 | Elephant Gambit (`elephant_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...d5 side line points to it |
 | Latvian Gambit (`latvian_w`), Damiano Defence (`damiano_w`) as White | done: 0 coverage gaps at all 7 depths; the Italian's 2...f5 and 2...f6 side lines point to them |
 | every other course | to do: generic depth rule only |

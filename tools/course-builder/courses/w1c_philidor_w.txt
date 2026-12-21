@@ -1,7 +1,9 @@
 @course philidor_w | Philidor Defence (as White) | w | White · 1.e4 e5
 @levels
+@root e4 e5 Nf3 d6
 @summary What to do when Black answers 2.Nf3 with 2...d6: strike with 3.d4, recapture with the knight, castle long and use your extra space.
 @intro After 1.e4 e5 2.Nf3 d6 Black protects e5 with a pawn, but his dark-squared bishop is shut in behind it. Hit the centre at once with 3.d4.
+@intro Black's other tries have their own lessons: 3...Bg4 (take on e5 and aim at f7 and b7), 3...Nc6 (push past with d5), and the Hanham set-up with ...Nd7 or ...Nf6 and ...Nbd7 (aim at f7, stop ...b5 with a4).
 @intro After ...exd4 Nxd4 you own more space. Develop with Nc3, Bf4 and Qd2, castle long, and point your pieces at the d6-pawn and at Black's king.
 @plans w: Nc3, Bf4, Qd2 and O-O-O, then f3, g4-g5 against Black's king, and pressure on the d6-pawn. || b: ...Nf6, ...Be7, ...O-O, then ...Nc6 or ...c6 and ...d5 to free the game.
 
@@ -30,3 +32,529 @@ Be6 {Black develops and prepares ...c5 or ...d5.} [3+ a6: f3 {Your plan is the s
 @idea The weak d6-pawn | Black's only centre pawn sits on the open d-file. The f4-bishop, the d4-queen and the d1-rook all aim at it. Black must defend it with pieces, which makes the defence passive.
 @idea Kb1 before Black's ...c5 and ...b5 | Black's counterplay is ...c5, ...b5 and ...b4 against your king. Kb1 and a quick kingside storm keep you a step ahead.
 @idea Meet ...d5 with e5 | If Black breaks with ...d5, push e5 to chase the f6-knight away from the kingside and keep the centre closed in front of your king.
+
+@line [philidor-bg4] Philidor Defence: 3...Bg4
+e4 e5 Nf3 d6 d4
+Bg4 {Black pins your knight to the queen and adds pressure on d4.}
+dxe5 {Take on e5: if ...dxe5, Qxd8+ and Nxe5 win a pawn.}
+Bxf3 {Black gives up the bishop for your knight.}
+Qxf3 {Take back with the queen.}
+dxe5 {Black takes back on e5.}
+Bc4 {Develop with a threat: the queen and the bishop both hit f7.}
+
+Nf6 {Black blocks the f-file with the knight.}
+Qb3 {Hit b7, and line up the queen behind your bishop against f7.}
+Qe7 {Black protects f7 but leaves b7.}
+Qxb7 {Take b7: if ...Qb4+, trade queens, and you stay a pawn up.}
+@lineplans w: Nc3, Bg5 and castling: use the bishop pair and the lead in development. || b: ...c6, ...Nbd7 and ...Qb4+ to trade queens.
+@idea Two attackers on f7 | After ...Bxf3 Qxf3 your queen and the c4-bishop aim at f7 together. Qb3 hits f7 and b7 at once.
+
+@line [philidor-nc6] Philidor Defence: 3...Nc6
+e4 e5 Nf3 d6 d4
+Nc6 {Black develops and adds pressure on d4.}
+d5 {Push past: the knight has to move again.}
+Nd4 {The knight jumps to d4.} [Nce7: c4 {Gain more space: Black's pieces are cramped.}] [4+ Nb8: c4 {Gain more space: the knight went all the way home.}]
+Nxd4 {Take it.}
+exd4 {Black takes back.}
+Qxd4 {Take the pawn: you are a pawn up.}
+@lineplans w: Nc3, Be2 and castling: a clean pawn up. || b: ...Nf6 and ...Be7.
+@idea Push past the knight | When Black puts his knight on c6 in front of the c-pawn, d4-d5 kicks it and gains space.
+
+@line [philidor-f6] Philidor Defence: 3...f6
+e4 e5 Nf3 d6 d4
+f6 {Black protects e5 with another pawn, but it weakens his king and takes f6 from his knight.}
+Bc4 {Develop: the bishop aims at g8, where Black's king wants to go.}
+Ne7 {Black develops the knight.}
+dxe5 {Open lines while Black's king is still in the centre.}
+@lineplans w: Nc3, O-O and Nh4-f5. || b: ...Nbc6 and ...Ng6.
+@idea The weak diagonal | With the f-pawn on f6, the diagonal from c4 to g8 is open. Your bishop there makes castling short dangerous for Black.
+
+@line [philidor-nd7-c6] Philidor Defence: 4...c6
+@level 3
+e4 e5 Nf3 d6 d4
+Nd7 {Black keeps the pawn on e5 and protects it with the knight.}
+Bc4 {Aim at f7: Black's position is cramped.}
+c6 {Black makes room for his queen on c7 or b6.} [4+ Qe7: O-O {Castle: the queen blocks Black's own bishop.}] [5+ exd4: Nxd4 {Take back: your knight is strong in the centre.}]
+O-O {Castle.}
+Be7 {Black develops.} [6+ h6: dxe5 {Open the centre: Black's king is still on e8.}] [7+ exd4: Nxd4 {Take back: your knight is strong in the centre.}] [7+ Qc7: Ng5 {Hit f7 twice: the knight and the bishop both attack it.}]
+dxe5 {Open the centre: if ...dxe5, Ng5 hits f7.}
+dxe5 {Black takes back.} [5+ Nxe5: Nxe5 {Trade knights: if ...dxe5, Qh5 hits e5 and f7.}]
+Ng5 {Hit f7 twice: the knight and the bishop both attack it.}
+Bxg5 {Black takes the knight.} [5+ Nh6: Ne6 {Jump to e6: the knight hits the queen.}]
+Qh5 {Fork: the queen hits the g5-bishop and f7.}
+Qe7 {Black protects f7.} [4+ g6: Qxg5 {Take the bishop.}] [4+ Qf6: Bxg5 {Take with the bishop, which hits the queen.}]
+Qxg5 {Take the bishop back: you keep the bishop pair.}
+^4
+Qxg5 {Black trades queens.} [Ngf6: b3 {Prepare Ba3: the bishop will hit Black's queen and keep his king in the centre.}]
+Bxg5 {Take back: two bishops against bishop and knight.}
+@lineplans w: Nd2, a4 and Rfd1: the bishops and the d6-square. || b: ...f6 and ...Nc5.
+@idea The Ng5 trick | With Black's bishop on e7 and your bishop on c4, dxe5 dxe5 Ng5 hits f7 twice. If ...Bxg5, Qh5 forks g5 and f7.
+
+@line [philidor-nd7-be7] Philidor Defence: 4...Be7
+@level 3
+e4 e5 Nf3 d6 d4
+Nd7 {Black keeps the pawn on e5 and protects it with the knight.}
+Bc4 {Aim at f7: Black's position is cramped.}
+Be7 {Black develops the bishop before ...c6.}
+dxe5 {Open the centre while Black's king is still on e8.}
+Nxe5 {Black takes with the knight.} [5+ dxe5: Qd5 {Threaten Qxf7 mate: the queen and the bishop both hit f7.}] [5+ Nb6: Bb3 {Keep the bishop on its diagonal.}]
+Nxe5 {Trade knights.}
+dxe5 {Black takes back.}
+Qh5 {Fork: the queen hits e5 and f7.}
+g6 {Black blocks the attack on f7 and hits the queen.}
+Qxe5 {Take the pawn: you are a pawn up, and the queen hits the h8-rook.}
+^4
+Nf6 {Black blocks the diagonal and develops.} [7+ f6: Qc3 {Step back: the queen stays on the long diagonal.}]
+Bh6 {Black can no longer castle short: the bishop covers f8.}
+Rg8 {Black's rook leaves h8.} [Qd6: Qxd6 {Trade queens: you stay a pawn up, and Black still cannot castle short.}]
+Bg5 {Step back to g5: on h6 the bishop and your queen could both be hit by ...Ng4.}
+@lineplans w: Nc3, O-O-O and Rd1: a pawn up with Black's king in the centre. || b: ...Ng4, ...Be6 and ...O-O-O.
+@idea Qh5 against e5 and f7 | After the knights are traded on e5, Qh5 hits the e5-pawn and f7 at once.
+
+@line [philidor-nd7-h6] Philidor Defence: 4...h6
+@level 3
+e4 e5 Nf3 d6 d4
+Nd7 {Black keeps the pawn on e5 and protects it with the knight.}
+Bc4 {Aim at f7: Black's position is cramped.}
+h6 {Black stops Ng5, but loses time.}
+dxe5 {Open the centre.}
+^4
+dxe5 {Black takes back.}
+Bxf7+ {Take with check: after ...Kxf7, Nxe5+ checks the king and hits the d7-knight, so you win the piece back with two pawns.}
+@lineplans w: Nxe5+ and Nxd7, then Qh5 or Qd5. || b: ...Ke7 to keep the knight protected.
+@idea A fork after Bxf7+ | Bxf7+ Kxf7 and Nxe5+ checks the king and hits the d7-knight at the same time.
+
+@line [philidor-be7] Philidor Defence: 4...Be7
+e4 e5 Nf3 d6 d4 exd4 Nxd4
+Be7 {Black develops the bishop first.}
+Nc3 {Develop and protect e4. After ...Nf6 you are back in the main line.}
+^3
+c6 {Black prepares ...d5.} [5+ a6: Bf4 {Same plan as in the main line: Bf4, Qd2 and castling long.}]
+Bf4 {Same plan as in the main line: Bf4, Qd2 and castling long.}
+@lineplans w: Qd2, O-O-O and f3. || b: ...Nf6, ...O-O and ...d5.
+@idea Same plan, any order | Bf4, Qd2 and castling long work against almost every Black set-up here.
+
+@line [philidor-c5] Philidor Defence: 4...c5
+e4 e5 Nf3 d6 d4 exd4 Nxd4
+c5 {Black kicks the knight, but the pawn leaves a hole on d5.}
+Ne2 {Step back to e2: the knight can go to c3 or f4 later.}
+^4
+Nc6 {Black develops.}
+Nbc3 {Develop: the knight eyes d5, the hole left by ...c5.}
+@lineplans w: Nf4 and Nfd5, Bc4 and O-O. || b: ...Nf6, ...Be7 and ...O-O.
+@idea The d5-hole | After ...c5 no black pawn can ever chase a knight from d5. Aim your pieces at it.
+
+@line [philidor-g6] Philidor Defence: 4...g6
+@level 6
+e4 e5 Nf3 d6 d4 exd4 Nxd4
+g6 {Black prepares to put his bishop on g7.}
+Nc3 {Develop and protect e4.}
+Bg7 {The bishop comes to g7.}
+Be3 {Develop: Qd2 and Bh6 can trade Black's best bishop.}
+Nf6 {Black develops.} [Nc6: Qd2 {Same plan: Qd2, castling long and Bh6.}] [7+ Ne7: Qd2 {Same plan: Qd2, castling long and Bh6.}]
+Qd2 {Get ready to castle long and play Bh6.}
+O-O {Black castles.} [Nc6: f3 {Protect e4 and prepare g4.}]
+O-O-O {Castle long: the kings are on opposite wings.}
+Re8 {Black's rook hits e4.} [Nc6: f3 {Protect e4 and prepare g4.}] [7+ a6: f3 {Protect e4 and prepare g4.}]
+f3 {Protect e4 and prepare g4.}
+Nc6 {Black develops the knight.} [a6: h4 {Start the pawn storm.}] [7+ Nbd7: Bh6 {Trade Black's best bishop.}]
+g4 {Start the pawn storm.}
+@lineplans w: Bh6, h4-h5 and g5: open lines at Black's king. || b: ...a6, ...b5 and ...Nxd4.
+@idea Trade the g7-bishop | Qd2 and Bh6 offer to trade Black's best defender. Then h4-h5 opens the h-file.
+
+@line [philidor-nc6-4] Philidor Defence: 4...Nc6
+e4 e5 Nf3 d6 d4 exd4 Nxd4
+Nc6 {Black hits your d4-knight.}
+Nc3 {Develop: the knight on d4 is protected by your queen.}
+^2
+Nxd4 {Black trades knights.} [3+ Nf6: Bb5 {Pin the c6-knight: Black's king is still on e8.}] [4+ Bd7: Be3 {Develop: same plan, Qd2 and castling long.}] [4+ Be7: Be3 {Develop: same plan, Qd2 and castling long.}] [5+ g6: Nd5 {Jump to d5: if ...Nxd4, Qxd4 hits the h8-rook through g7.}]
+Qxd4 {Take back with the queen: she stands in the centre.}
+Nf6 {Black develops.}
+Bf4 {Develop: the bishop eyes d6, and Qd2 and castling long come next.}
+@lineplans w: O-O-O, Qd2 and e5 at the right moment. || b: ...Be7, ...O-O and ...c6.
+@idea The queen in the centre | After ...Nxd4 Qxd4 your queen stands well on d4. Black has no minor piece to chase her away quickly.
+
+@line [philidor-bd7] Philidor Defence: 4...Bd7
+@level 2
+e4 e5 Nf3 d6 d4 exd4 Nxd4
+Bd7 {Black develops the bishop to d7.}
+Nc3 {Develop and protect e4.}
+Nc6 {Black develops and hits your d4-knight.}
+Be3 {Protect the knight with the bishop.}
+Nf6 {Black develops.}
+f3 {Protect e4 and prepare Qd2 and castling long.}
+@lineplans w: Qd2, O-O-O and g4. || b: ...Be7, ...O-O and ...Nxd4.
+@idea Same plan, any order | Be3, f3, Qd2 and castling long: the same set-up works against most Black moves.
+
+@line [philidor-g6-5] Philidor Defence: 5...g6
+@level 3
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3
+g6 {Black prepares to put his bishop on g7.} [a6: Be2 {Develop and get ready to castle.}]
+Bg5 {Pin the f6-knight to the queen.}
+^4
+Bg7 {The bishop comes to g7.} [6+ h6: Bxf6 {Take the knight: after ...Qxf6, Nd5 hits the queen and c7.}]
+Nd5 {Add pressure on the pinned knight.}
+@lineplans w: Qd2, O-O-O and Nxf6+. || b: ...h6 and ...O-O.
+@idea Pin and pile up | Pin the f6-knight with Bg5, then hit it again with Nd5.
+
+@line [philidor-a6-6] Philidor Defence: 6...a6
+@level 3
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4
+a6 {Black stops Nb5.} [Bd7: Qd2 {Same plan: Qd2 and castling long.}] [7+ c6: Qd2 {Same plan: Qd2 and castling long.}]
+Qd2 {Same plan: Qd2 and castling long.}
+@lineplans w: O-O-O, f3 and g4. || b: ...O-O, ...b5 and ...c5.
+@idea Same plan, any order | Bf4, Qd2 and castling long work against almost every Black set-up here.
+
+@line [philidor-nc6-6] Philidor Defence: 6...Nc6
+@level 4
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4
+Nc6 {Black hits your d4-knight.}
+Qd2 {Same plan: if ...Nxd4, the queen takes back.}
+^6
+Nxd4 {Black trades knights.}
+Qxd4 {Take back: the queen is strong in the centre.}
+@lineplans w: O-O-O and e5 at the right moment. || b: ...O-O and ...Be6.
+@idea The queen in the centre | After ...Nxd4 Qxd4 your queen stands well on d4, eyeing a7 and the d6-pawn.
+
+@line [philidor-a6-7] Philidor Defence: 7...a6
+@level 3
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+a6 {Black stops Nb5 and prepares ...b5.} [c5: Ndb5 {Jump to b5: the knight hits d6 and c7, with help from the f4-bishop.}] [Nbd7: O-O-O {Castle long.}] [4+ Bd7: O-O-O {Castle long.}]
+O-O-O {Castle long.}
+b5 {Black starts his own attack.} [6+ d5: exd5 {Take: the d-file opens with your rook already on d1.}] [6+ Re8: f3 {Protect e4.}]
+Be2 {Develop the last bishop: if ...b4, the knight jumps to d5.}
+@lineplans w: Nf5 or Nd5, f3 and g4. || b: ...b4, ...c5 and ...Bb7.
+@idea Answer ...b4 with Nd5 | When Black's pawn hits your c3-knight, d5 is the best square for it: in the centre and close to Black's king.
+
+@line [philidor-re8-7] Philidor Defence: 7...Re8
+@level 4
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+Re8 {Black puts a rook on the e-file, behind his bishop.}
+O-O-O {Castle long.}
+^6
+Bf8 {The bishop steps back: now the rook hits e4.} [c6: f3 {Protect e4 and prepare g4.}]
+f3 {Protect e4 and prepare g4.}
+@lineplans w: g4, h4 and Bg5. || b: ...c6, ...b5 and ...d5.
+@idea Protect e4 first | When Black's rook comes to the e-file, f3 protects e4 and prepares the pawn storm at the same time.
+
+@line [philidor-c6-7] Philidor Defence: 7...c6
+@level 4
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+c6 {Black prepares ...b5 and ...d5.}
+O-O-O {Castle long.}
+b5 {Black starts his attack.} [5+ d5: exd5 {Take: the d-file opens with your rook already on d1.}]
+f3 {Protect e4: ...b4 would chase away its defender.}
+b4 {The pawn hits the c3-knight.} [7+ Bd7: g4 {Start the pawn storm.}]
+Na4 {Step aside to a4.}
+@lineplans w: g4, h4 and g5. || b: ...c5, ...Qa5 and ...Rb8.
+@idea The race | With the kings on opposite wings, both sides storm. Protect e4 with f3 first, then push your pawns.
+
+@line [philidor-d5-bb4] Philidor Defence: 8...Bb4
+@level 4
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+d5 {Black strikes in the centre.}
+Ndb5 {Jump to b5: with the f4-bishop, the knight hits c7 twice.}
+Bb4 {Black pins your c3-knight to the queen.}
+O-O-O {Castle long: your king is safe, and the rook joins the d-file behind your queen.}
+c6 {Black kicks the b5-knight.} [7+ Ba5: exd5 {Take the pawn: the d-file opens towards Black's queen.}]
+Nc7 {Jump to c7: protected by the bishop, the knight hits the a8-rook.}
+@lineplans w: Nxa8 and exd5. || b: ...Nxe4 and ...Qa5: counterplay against your king.
+@idea Nb5 and Bf4 against c7 | With the bishop on f4, a knight on b5 hits c7 twice. If Black is careless, Nc7 forks the rook.
+
+@line [philidor-d5-c6] Philidor Defence: 8...c6
+@level 5
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+d5 {Black strikes in the centre.}
+Ndb5 {Jump to b5: with the f4-bishop, the knight hits c7 twice.}
+c6 {Black kicks the knight.}
+Nc7 {Jump to c7: protected by the bishop, the knight hits the a8-rook.}
+^6
+d4 {Black hits your c3-knight in return.} [Bb4: f3 {Protect e4.}]
+Nxa8 {Take the rook.}
+@lineplans w: O-O-O and Nb6 or Nc7 to bring the knight back. || b: ...dxc3 and ...Qxa8.
+@idea Nb5 and Bf4 against c7 | With the bishop on f4, a knight on b5 hits c7 twice. If Black is careless, Nc7 forks the rook.
+
+@line [philidor-nf6] Philidor Defence: 3...Nf6
+@level 5
+e4 e5 Nf3 d6 d4
+Nf6 {Black develops and hits e4.}
+Nc3 {Protect e4 and develop.}
+Nbd7 {Black keeps the pawn on e5: this is the Hanham set-up.} [exd4: Nxd4 {Take back: your knight is strong in the centre.}]
+Bc4 {Aim at f7.}
+Be7 {Black develops.}
+O-O {Castle.}
+O-O {Black castles.} [6+ c6: a4 {Stop ...b5: Black's queenside stays cramped.}] [6+ Nb6: Be2 {Keep the bishop: step back to e2.}]
+Re1 {Put the rook behind e4: it protects the pawn for good.}
+c6 {Black prepares ...b5.} [a6: a4 {Stop ...b5: Black's queenside stays cramped.}] [7+ exd4: Nxd4 {Take back: your knight is strong in the centre.}]
+a4 {Stop ...b5: Black's queenside stays cramped.}
+b6 {Black makes room for ...Bb7.} [a5: h3 {Keep ...Ng4 and ...Bg4 out.}] [h6: h3 {Keep ...Ng4 and ...Bg4 out.}] [Qc7: h3 {Keep ...Ng4 and ...Bg4 out.}] [6+ exd4: Nxd4 {Take back: your knight is strong in the centre.}]
+Ba2 {Step back in time: the bishop stays on its diagonal, safe from ...b5 and ...d5.}
+a6 {Black prepares ...b5 again.} [6+ Bb7: h3 {Keep ...Ng4 and ...Bg4 out.}]
+h3 {Keep ...Ng4 and ...Bg4 out: a useful move before anything else.}
+@lineplans w: Be3, Qd2 and Rad1; d5 when Black plays ...c6. || b: ...b5, ...Bb7 and ...Qc7.
+@idea The cramped Hanham | Black keeps a solid pawn on e5 but has little room. Stop ...b5 with a4, keep your bishop on a2, and let him run out of useful moves.
+
+@line [philidor-qe7] Philidor Defence: 3...Qe7
+@level 5
+e4 e5 Nf3 d6 d4
+Qe7 {Black protects e5 with the queen.}
+Nc3 {Develop and protect e4.}
+c6 {Black prepares ...b5.} [Nf6: Bc4 {Develop and aim at f7.}]
+a4 {Stop ...b5.}
+Nf6 {Black develops.} [Bg4: Be2 {Develop and break the pin.}] [h6: h3 {Keep ...Bg4 out.}] [a5: Bc4 {Develop and aim at f7.}] [g6: Bc4 {Develop and aim at f7.}]
+d5 {Push past: Black's pieces get even less room.}
+@lineplans w: Bc4 or Be2, O-O and Nd2-c4. || b: ...g6, ...Bg7 and ...O-O.
+@idea The queen in the way | With the queen on e7, Black's f8-bishop has no good square. Gain space and keep him cramped.
+
+@line [philidor-f5] Philidor Counter-gambit: 3...f5
+@level 5
+e4 e5 Nf3 d6 d4
+f5 {The Philidor Counter-gambit: Black hits e4.}
+Nc3 {Protect e4 and develop.}
+fxe4 {Black takes.} [exd4: Nxd4 {Take back: Black's king is exposed after ...f5.}]
+Nxe4 {Take back: the knight is strong on e4.}
+d5 {Black hits the knight.} [Nf6: Bg5 {Pin the f6-knight to the queen.}] [exd4: Bb5+ {Check first: Black's king is weak after ...f5.}]
+Neg5 {Jump to g5: the knight eyes f7 and e6, and Black's king is exposed.}
+@lineplans w: dxe5, Bd3 and O-O. || b: ...h6, ...e4 and ...Bd6.
+@idea The open king | After ...f5 the diagonal to Black's king is open. Knights on g5 and checks on the e8-h5 diagonal are your tools.
+
+@line [philidor-bg4-nc6] Philidor Defence: 4...Nc6
+e4 e5 Nf3 d6 d4 Bg4 dxe5
+Nc6 {Black develops instead of taking back.}
+Bb5 {Pin the knight: Black's king is still on e8.}
+^4
+dxe5 {Black takes back.} [5+ Qd7: h3 {Ask the bishop at once.}] [5+ a6: Bxc6+ {Take with check: Black's pawns are broken.}] [5+ Ne7: exd6 {Take the pawn: you are two pawns up.}] [5+ Bd7: Bxc6 {Take the knight: you stay a pawn up.}]
+Qxd8+ {Trade queens with check: then Bxc6 breaks Black's pawns.}
+@lineplans w: Bxc6, Nbd2 and Be3. || b: ...Bxf3 and ...Nf6.
+@idea Pin the knight | With Black's king on e8, Bb5 pins the c6-knight. A pinned knight cannot protect e5.
+
+@line [philidor-bg4-dxe5] Philidor Defence: 4...dxe5
+e4 e5 Nf3 d6 d4 Bg4 dxe5
+dxe5 {Black takes back at once.}
+Qxd8+ {Trade queens with check.}
+Kxd8 {Black's king has to take.}
+Nxe5 {Take the pawn: the knight also hits the g4-bishop and f7.}
+Be6 {The bishop steps back and protects f7.}
+Bc4 {Develop and offer a trade: you stay a clean pawn up.}
+@lineplans w: Nc3, Bf4 and O-O-O. || b: ...Bxc4 and ...Nd7.
+@idea The pinned knight on f3 | After 3...Bg4 4.dxe5, Black cannot take back on e5: Qxd8+ and Nxe5 win a pawn, because the f3-knight is no longer stuck once the queens are gone.
+
+@line [philidor-bg4-nd7] Philidor Defence: 4...Nd7
+@level 4
+e4 e5 Nf3 d6 d4 Bg4 dxe5
+Nd7 {Black develops and waits to take back on e5 with the knight.}
+exd6 {Take on d6: Black's pieces come out, but he is a pawn down.}
+Bxd6 {Black takes back.}
+Be2 {Develop and break the pin.}
+Qe7 {Black's queen comes to e7, ready for ...O-O-O.} [5+ Ngf6: Nd4 {Move the knight: now your bishop hits g4.}]
+Nc3 {Develop: you are a pawn up.}
+@lineplans w: O-O, Be3 and Nd4. || b: ...O-O-O and ...Ngf6.
+@idea A clean pawn | 4...Nd7 gives you the d6-pawn. Develop calmly and keep it.
+
+@line [philidor-f6-bg4] Philidor Defence: 4...Bg4
+@level 3
+e4 e5 Nf3 d6 d4 f6 Bc4
+Bg4 {Black pins your knight.} [4+ c6: Nc3 {Develop and protect e4.}]
+c3 {Protect d4 with a pawn.}
+@lineplans w: Qb3, O-O and Nbd2. || b: ...Nc6 and ...Qd7.
+@idea The weak diagonal | With the f-pawn on f6, the diagonal from c4 to g8 is open. Qb3 and Bc4 together aim at it.
+
+@line [philidor-nce7-f5] Philidor Defence: 5...f5
+@level 3
+e4 e5 Nf3 d6 d4 Nc6 d5
+Nce7 {The knight steps back to e7.}
+c4 {Gain more space: Black's pieces are cramped.}
+f5 {Black hits e4.} [Ng6: Nc3 {Develop and protect e4.}]
+Nc3 {Protect e4 and develop.}
+@lineplans w: Bd3, Ng5 and O-O. || b: ...Nf6 and ...fxe4.
+@idea More space | With pawns on c4, d5 and e4 you have more room, and Black's knights have few good squares.
+
+@line [philidor-nce7-g6] Philidor Defence: 5...g6
+@level 5
+e4 e5 Nf3 d6 d4 Nc6 d5
+Nce7 {The knight steps back to e7.}
+c4 {Gain more space: Black's pieces are cramped.}
+g6 {Black prepares ...Bg7.}
+Nc3 {Develop and protect e4.}
+Bg7 {The bishop comes to g7.}
+c5 {Hit d6: you open the queenside, where you have more space.}
+@lineplans w: Bb5+, Qa4 and cxd6. || b: ...f5 and ...Nf6.
+@idea Play where you have space | Your pawns on c4 and d5 give you room on the queenside. Open it with c5.
+
+@line [philidor-nce7-nf6] Philidor Defence: 5...Nf6
+@level 5
+e4 e5 Nf3 d6 d4 Nc6 d5
+Nce7 {The knight steps back to e7.}
+c4 {Gain more space: Black's pieces are cramped.}
+Nf6 {Black develops.}
+Nc3 {Develop and protect e4.}
+Ng6 {The knight goes to g6, eyeing f4.}
+g3 {Take f4 away from the knight.}
+Be7 {Black develops.}
+h4 {Push the knight back: h5 comes next.}
+@lineplans w: h5, Bh3 and Nh2. || b: ...O-O and ...h5.
+@idea Chase the knight | Black's knight on g6 wants f4 or h4. g3 and h4-h5 take both squares away.
+
+@line [philidor-bg4-qf6] Philidor Defence: 6...Qf6
+e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4
+Qf6 {Black's queen protects f7.}
+Qb3 {Hit b7, and line up the queen behind your bishop against f7.}
+^2
+b6 {Black moves the pawn out of the attack.}
+Nc3 {Develop: Nd5 comes next.}
+c6 {Black takes d5 away from your knight.}
+Nd5 {Jump in anyway: the knight hits the queen and c7, and ...cxd5 opens the diagonal for your bishop.}
+@lineplans w: Nxb6 or Bg5, and O-O-O. || b: ...Qd6 and ...Nd7.
+@idea Two attackers on f7 | After ...Bxf3 Qxf3 your queen and the c4-bishop aim at f7 together. Qb3 hits f7 and b7 at once.
+
+@line [philidor-nc6-bd7] Philidor Defence: 6...Bd7
+@level 3
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nc6 Nc3
+Nf6 {Black develops.}
+Bb5 {Pin the c6-knight: Black's king is still on e8.}
+Bd7 {Black breaks the pin.}
+Bxc6 {Take the knight: Black's pawns are broken.}
+bxc6 {Black takes back.}
+O-O {Castle.}
+Be7 {Black develops.}
+Qf3 {Protect e4: Black's knight can no longer take it.}
+O-O {Black castles.} [5+ c5: Nf5 {Jump to f5: the knight hits the e7-bishop and the d6-pawn.}]
+b3 {Prepare Bb2: the bishop will aim at Black's king along the long diagonal.}
+@lineplans w: Bb2, Rad1 and Nf5. || b: ...Re8, ...Bf8 and ...c5.
+@idea Broken pawns | After Bxc6 bxc6 Black's pawns on c6 and c7 are weak, and his bishops have fewer targets.
+
+@line [philidor-bg4-qd7] Philidor Defence: 7...Qd7
+@level 2
+e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3
+Qd7 {Black protects f7.}
+Qxb7 {Take b7: the queen now hits the a8-rook.}
+@lineplans w: Qxa8 or Nc3 and Bg5. || b: ...Qc6 to trap the queen.
+@idea Two targets | Qb3 hits b7 and f7 at once. Black can only protect one of them.
+
+@line [philidor-g6-nc6] Philidor Defence: 8...Nc6
+@level 6
+e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2
+Nc6 {Black develops the knight.}
+f3 {Protect e4 and prepare g4.}
+O-O {Black castles.}
+O-O-O {Castle long: this is the same position as after 8...O-O 9.O-O-O Nc6 10.f3.}
+@lineplans w: g4, h4 and Bh6. || b: ...Nxd4, ...Be6 and ...Qa5.
+@idea Same plan, any order | Be3, Qd2, f3 and castling long work against most Black set-ups here.
+
+@line [philidor-nd7-g6] Philidor Defence: 8...g6
+@level 5
+e4 e5 Nf3 d6 d4 Nd7 Bc4 c6 O-O Be7 dxe5 dxe5 Ng5 Bxg5 Qh5
+g6 {Black hits the queen instead of protecting f7.}
+Qxg5 {Take the bishop: you have won your piece back, and Black's dark squares are weak.}
+Qxg5 {Black trades queens.}
+Bxg5 {Take back: two bishops against bishop and knight.}
+@lineplans w: Nd2, Rad1 and Bd6 ideas. || b: ...f6 and ...Nb6.
+@idea The Ng5 trick | With Black's bishop on e7 and your bishop on c4, dxe5 dxe5 Ng5 hits f7 twice. If ...Bxg5, Qh5 forks g5 and f7.
+
+@line [philidor-g6-nxd4] Philidor Defence: 9...Nxd4
+@level 6
+e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2 O-O O-O-O
+Nc6 {Black develops the knight.}
+f3 {Protect e4 and prepare g4.}
+Nxd4 {Black trades knights.} [7+ d5: exd5 {Take the pawn: your rook on d1 is already on the open file.}] [7+ Be6: Nxe6 {Take the bishop: after ...fxe6, Black's king loses a pawn shield.}]
+Bxd4 {Take back with the bishop: it now faces Black's g7-bishop.}
+@lineplans w: g4, h4-h5 and Bxf6 when it helps. || b: ...Be6, ...Qa5 and ...Rfc8.
+@idea Trade the g7-bishop | The g7-bishop is Black's best defender. Face it with your own bishop, and storm with g4 and h4.
+
+@line [philidor-nf6-nb6] Philidor Defence: 6...Nb6
+@level 6
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O
+Nb6 {The knight hits your c4-bishop.}
+Be2 {Keep the bishop: step back to e2.}
+exd4 {Black takes in the centre.}
+Nxd4 {Take back: your knight is strong in the centre.}
+O-O {Black castles.}
+a4 {Gain space: a5 would chase the b6-knight.}
+a5 {Black stops a5.}
+f4 {Gain space on the kingside: e5 or f5 can follow.}
+@lineplans w: Bf3, Kh1 and Qe1-g3. || b: ...Re8, ...Bf8 and ...d5.
+@idea More space | Black's pieces sit on the back ranks. Gain space with a4 and f4, and keep them there.
+
+@line [philidor-nf6-c6] Philidor Defence: 6...c6
+@level 6
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O
+c6 {Black prepares ...b5 before castling.}
+a4 {Stop ...b5.}
+O-O {Black castles.} [7+ h6: Re1 {Put the rook behind e4.}]
+Re1 {Put the rook behind e4: this is the same position as in the main Hanham line.}
+@lineplans w: h3, Ba2 and Be3. || b: ...b6, ...Qc7 and ...a6.
+@idea Same plan, any order | a4, Re1, Ba2 and h3 work against every Hanham move order.
+
+@line [philidor-nf6-qc7] Philidor Defence: 7...Qc7
+@level 7
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O
+c6 {Black prepares ...b5 before castling.}
+a4 {Stop ...b5.}
+Qc7 {Black protects e5 again.}
+Re1 {Put the rook behind e4.}
+h6 {Black stops Ng5 and Bg5.}
+h3 {Keep ...Ng4 and ...Bg4 out.}
+@lineplans w: Ba2, Be3 and Qd2. || b: ...O-O and ...Re8.
+@idea Same plan, any order | a4, Re1, Ba2 and h3 work against every Hanham move order.
+
+@line [philidor-nf6-a6] Philidor Defence: 8...a6
+@level 5
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1
+a6 {Black prepares ...b5.}
+a4 {Stop ...b5.}
+b6 {Black prepares ...Bb7.}
+Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}
+Bb7 {The bishop eyes e4.}
+Bg5 {Develop the last bishop with pressure on the f6-knight.}
+@lineplans w: Qd3, Rad1 and Nh4-f5. || b: ...h6, ...Re8 and ...Bf8.
+@idea The cramped Hanham | Black keeps a solid pawn on e5 but has little room. Stop ...b5 with a4, keep your bishop on a2, and develop every piece.
+
+@line [philidor-nf6-exd4-nb6] Philidor Defence: 8...exd4
+@level 7
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1
+exd4 {Black takes in the centre.}
+Nxd4 {Take back: your knight is strong in the centre.}
+Nb6 {The knight hits your c4-bishop.}
+Bf1 {Step back to f1: the bishop covers your king, and the rook keeps protecting e4.}
+@lineplans w: Bf4, Qd2 and Rad1. || b: ...Re8, ...Bf8 and ...c6.
+@idea More space | After ...exd4 you have the bigger centre. Keep it with Re1 and the bishop on f1.
+
+@line [philidor-nf6-qc7-b6] Philidor Defence: 9...Qc7
+@level 6
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4
+Qc7 {Black protects e5 again.}
+h3 {Keep ...Ng4 and ...Bg4 out.}
+b6 {Black prepares ...Bb7.} [h6: Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}] [7+ Re8: Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}]
+Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}
+@lineplans w: Be3, Qd2 and Rad1. || b: ...Bb7 and ...Rfe8.
+@idea The bishop on a2 | On c4 the bishop can be hit by ...b5 or ...d5. On a2 it keeps the same diagonal and is safe.
+
+@line [philidor-nf6-a5] Philidor Defence: 9...a5
+@level 5
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4
+a5 {Black stops a5 and gets the b4-square.}
+h3 {Keep ...Ng4 and ...Bg4 out.}
+Nb6 {The knight hits your c4-bishop.} [exd4: Nxd4 {Take back: your knight is strong in the centre.}] [6+ h6: Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}] [6+ Qc7: Ba2 {Keep the bishop on its diagonal, safe from ...b5 and ...d5.}] [7+ Re8: Be3 {Develop the last bishop.}]
+Ba2 {Keep the bishop on its diagonal.}
+@lineplans w: Be3, Qd2 and Rad1. || b: ...Re8, ...Bf8 and ...h6.
+@idea The bishop on a2 | On c4 the bishop can be hit by ...b5, ...d5 or ...Nb6. On a2 it keeps the same diagonal and is safe.
+
+@line [philidor-nf6-exd4-ne5] Philidor Defence: 9...exd4
+@level 6
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4
+exd4 {Black takes in the centre.}
+Nxd4 {Take back: your knight is strong in the centre.}
+Ne5 {The knight hits your c4-bishop.}
+Ba2 {Keep the bishop on its diagonal.}
+@lineplans w: f4 and Bf1 or h3. || b: ...Re8, ...Bf8 and ...Ng6.
+@idea The bishop on a2 | On c4 the bishop can be hit by ...b5, ...d5 or a knight. On a2 it keeps the same diagonal and is safe.
+
+@line [philidor-nf6-h6] Philidor Defence: 9...h6
+@level 5
+e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4
+h6 {Black stops Ng5 and Bg5.}
+h3 {Keep ...Ng4 out.}
+Re8 {Black puts a rook behind e5.}
+a5 {Gain more space: Black's queenside pawns are stuck.}
+@lineplans w: Ba2, Be3 and Qd2. || b: ...Bf8 and ...Qc7.
+@idea The cramped Hanham | Black keeps a solid pawn on e5 but has little room. Take space and let him run out of useful moves.
