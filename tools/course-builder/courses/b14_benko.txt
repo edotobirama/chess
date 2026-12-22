@@ -1,4 +1,6 @@
 @course benko | Benko Gambit | b | Black · 1.d4 Nf6 2.c4 c5 3.d5
+@levels
+@root d4 Nf6 c4 c5
 @summary 3...b5: give a pawn for lasting pressure on the a- and b-files. One of the few gambits that holds up at the highest level.
 @intro After 1.d4 Nf6 2.c4 c5 3.d5 b5 4.cxb5 a6 you give up a pawn on the queenside. In return you get two half-open files, the a6-bishop and the g7-bishop, all aimed at White's queenside.
 @intro The pressure lasts into the endgame: even with queens off, your rooks on the a- and b-files often win the pawn back or more. Learn the set-up and the plans and the gambit plays itself.
@@ -15,25 +17,46 @@ cxb5 {White takes.} [Nf3: Bb7 {Develop and hit d5; ...e6 next.}] [a4: b4 {Keep t
 a6 {Offer another pawn to open the files.}
 bxa6 {White takes again.} [b6: d6 {Play the normal set-up; win back b6 later with ...Nbd7 and ...Nxb6, or with ...Qxb6.}] [e3: g6 {Develop; take on b5 later.}]
 g6 {Fianchetto first; take on a6 later.}
+^2
 Nc3 {White develops.}
 Bxa6 {Recapture with the bishop.}
+^3
 Nf3 {White develops.} [e4: Bxf1 {Take the bishop: after Kxf1 White can no longer castle, and you continue ...d6, ...Bg7 and ...O-O.}] [g3: d6 {Same set-up: ...Bg7, ...O-O and ...Nbd7.}]
 d6 {Prepare ...Bg7 and ...Nbd7.}
+^4
 g3 {White fianchettoes.} [e4: Bxf1 {Take: White's king loses castling. After Kxf1 Bg7 g3 O-O Kg2, play ...Nbd7 and ...Qa5.}]
 Bg7 {The bishop on the long diagonal.}
+^5
 Bg2 {White develops.}
 O-O {Castle.}
+^6
 O-O {White castles.}
 Nbd7 {The knight goes to b6 or e5 later.}
 Rb1 {White protects b2 in advance.}
 Qa5 {The queen joins the queenside pressure.}
+^7
 Bd2 {White covers c3.}
 Rfb8 {Both rooks on the a- and b-files: the Benko battery.}
-@lineplans b: ...Qa5, ...Rfb8, ...Rb4 and pressure on b2 and a2. || w: Qc2, Rd1 and e4-e5 to break in the centre.
-@idea ...Ne8-c7-b5 | The knight tour: from b5 it hits c3, d4 and a3. | h3 Ne8 Qc2 Nc7
+Qc2 {White's queen comes to c2.}
+Qc7 {Your queen comes to c7.}
+b3 {White makes room for the bishop and holds c4.}
+Nb6 {The knight comes to b6, eyeing a4 and c4.}
+@lineplans 1-1 w: Nc3, e4 and Bd2. || b: ...Bxa6, ...Qa5 and ...Bxf1.
+@lineplans 2-2 w: e4, Bd2 and Kxf1. || b: ...Qa5, ...Bxf1 and ...Qa6+.
+@lineplans 3-3 w: e4, Kxf1 and a4. || b: ...Bxf1, ...Qc8 and ...Bg7.
+@lineplans 4-4 w: Bg2, O-O and Qc2. || b: ...O-O, ...Nbd7 and ...Ng4.
+@lineplans 5-5 w: O-O, Qc2 and Rd1. || b: ...Nbd7, ...Ra7 and ...Qa8.
+@lineplans 6-6 w: Bd2, Qc2 and Nxe5. || b: ...Ng4, ...Nge5 and ...Nxe5.
+@lineplans 7-7 w: Ne1, e4 and Nf3. || b: ...Bb7, ...Ba6 and ...Bxf1.
+@idea 5-6 ...Ne8-c7-b5 | The knight tour: from b5 it hits c3, d4 and a3. | h3 Ne8 Qc2 Nc7
 @idea ...Rb4 | The rook on b4 hits b2, c4 and e4.
 @idea Benko endgames | With queens off, your pressure on the a- and b-files remains. Many Benko endgames favour Black.
 @idea ...Nb6-c4 | A knight on c4 is a great piece.
+@idea 1-1 What comes next | Next come ...Bxa6, ...Qa5 and ...Bxf1. | Nc3 Bxa6 e4 Qa5
+@idea 2-2 What comes next | Next come ...Qa5, ...Bxf1 and ...Qa6+. | e4 Qa5 Bd2 Bxf1
+@idea 3-3 What comes next | Next come ...Bxf1, ...Qc8 and ...Bg7. | e4 Bxf1 Kxf1 Qc8
+@idea 4-4 What comes next | Next come ...O-O, ...Nbd7 and ...Ng4. | Bg2 O-O O-O Nbd7
+@idea 7-7 What comes next | Next come ...Bb7, ...Ba6 and ...Bxf1. | Ne1 Bb7 e4 Ba6
 
 @line Declined: 4.Nf3
 d4 Nf6 c4 c5 d5 b5

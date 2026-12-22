@@ -1,4 +1,6 @@
 @course tromp | Trompowsky Attack | w | White · 1.d4 Nf6
+@levels
+@root d4 Nf6 Bg5
 @summary 1.d4 Nf6 2.Bg5: pin and pressure the knight before Black can play his favourite system. Little theory, clear ideas, and a favourite of Hodgson and Carlsen.
 @intro 2.Bg5 attacks the knight on f6. You are happy to give the bishop for the knight if it doubles Black's pawns or wins time; in return you get a solid centre with e3, c3 and d4.
 @intro It avoids the King's Indian, the Grünfeld and the Nimzo-Indian at one stroke. Black has to think from move two.
@@ -15,14 +17,46 @@ e3 {Build the centre and open the f1-bishop.}
 c5 {Black hits d4.}
 Bd3 {Develop and challenge the e4-knight.}
 Nf6 {The knight retreats.} [Qb6: Bxe4 {Take the knight first: after ...dxe4 Nd2 you will win the e4-pawn; after ...Qxb2 Nd2, Black's queen is far from home.}]
+^2
 c3 {Support d4 with a pawn: your centre is a rock.}
 Nc6 {Black develops.}
+^3
 Nd2 {Develop; next Ngf3, O-O and a kingside attack with Ne5 or a central break with e4.}
-@lineplans w: Ngf3, O-O, Ne5 and Qf3 or e3-e4. || b: ...Bg4, ...e6, ...Bd6 to trade your good bishop.
-@idea Ngf3, O-O and Ne5 | Simple development, then Ne5 and f4: the Stonewall-style attack with your good bishop outside the chain. | Bg4 Ngf3 c4 Bc2 e6 h3
+Bg4 {Black develops the bishop and hits your queen.}
+^4
+Ngf3 {Develop the knight and block the bishop.}
+e6 {Black opens the f8-bishop.}
+^5
+O-O {Castle.}
+Rc8 {Black's rook comes to the c-file.}
+^6
+Qa4 {Pin the c6-knight to the king.}
+Nd7 {Black's knight goes to d7 and protects c5.}
+Ne5 {Your knight jumps to e5 and hits the pinned c6-knight.}
+Nb6 {Black hits your queen.}
+^7
+Nxc6 {Take the knight: now Black's queen is hit too.}
+Nxa4 {Black takes your queen.}
+Nxd8 {Take the queen back.}
+Nxb2 {Black's knight grabs the b2-pawn.}
+@lineplans 1-1 w: Nf3, h3 and c3. || b: ...Nc6, ...e6 and ...Bd6.
+@lineplans 2-2 w: Nd2, Ngf3 and h3. || b: ...Bg4, ...e6 and ...Bxf3.
+@lineplans 3-3 w: Ngf3, h3 and Qb3. || b: ...e6, ...Bh5 and ...Qb6.
+@lineplans 4-4 w: h3, Qb3 and Qxb6. || b: ...Bh5, ...Qb6 and ...axb6.
+@lineplans 5-5 w: Bb5, Qa4 and Nxf3. || b: ...Be7, ...Bxf3 and ...Qb6.
+@lineplans 6-6 w: Nxc6, Nxd8 and Bc2. || b: ...Nxa4, ...Nxb2 and ...Kxd8.
+@lineplans 7-7 w: Bc2, f3 and Bxf5. || b: ...Kxd8, ...Bf5 and ...exf5.
+@idea Ngf3, O-O and Ne5 | Simple development, then Ne5 and f4: the Stonewall-style attack with your good bishop outside the chain.
 @idea h3 against ...Bg4 | With Ngf3 played, ...Bg4 pins the knight. Then h3 asks the bishop to decide: after ...Bxf3 Nxf3 you have the bishop pair; after ...Bh5, g4 and Ne5 can come.
 @idea Meet ...Qb6 with Rb1 or Qb3 | Black's queen hits b2. Rb1 is the calm answer; Qb3 offers a trade that leaves Black with doubled pawns.
 @idea The e4 break | With Bd3 and Nd2 ready, e4 opens the centre. Do it when Black's king is still in the centre.
+@idea 1-1 What comes next | Next come Nf3, h3 and c3. | Nf3 Nc6 h3 e6
+@idea 2-2 What comes next | Next come Nd2, Ngf3 and h3. | Nd2 Bg4 Ngf3 e6
+@idea 3-3 What comes next | Next come Ngf3, h3 and Qb3. | Ngf3 e6 h3 Bh5
+@idea 4-4 What comes next | Next come h3, Qb3 and Qxb6. | h3 Bh5 Qb3 Qb6
+@idea 5-5 What comes next | Next come Bb5, Qa4 and Nxf3. | Bb5 Be7 Qa4 Bxf3
+@idea 6-6 What comes next | Next come Nxc6, Nxd8 and Bc2. | Nxc6 Nxa4 Nxd8 Nxb2
+@idea 7-7 What comes next | Next come Bc2, f3 and Bxf5. | Bc2 Kxd8 f3 Bf5
 
 @line 2...e6 3.e4
 d4 Nf6 Bg5 e6 {Black defends the knight with the queen.}

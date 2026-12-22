@@ -1,4 +1,6 @@
 @course qgd | Queen's Gambit Declined | b | Black · 1.d4
+@levels
+@root d4 d5
 @summary The classical answer to 1.d4: ...d5 and ...e6 build an unbreakable centre. You aim for the freeing breaks ...c5 or ...e5, and solid endgames. This course also covers the London, Colle, Catalan and other 1.d4 systems.
 @intro After 1.d4 d5 2.c4 e6 you keep a pawn on d5. Your only problem piece is the c8-bishop behind the e6-pawn, so the plans are about freeing it: ...c5 or ...e5 breaks, ...b6 and ...Bb7, or ...dxc4 followed by ...c5.
 @intro Many 1.d4 players avoid the Queen's Gambit and play systems: the London (Bf4), the Colle (e3, Bd3), the Catalan (g3) or the Jobava. The same ...d5, ...e6 set-up meets all of them.
@@ -15,23 +17,45 @@ Bg5 {White pins the knight to your queen.} [cxd5: exd5 {See the Exchange line.}]
 Be7 {Breaks the pin.}
 e3 {White develops calmly.}
 O-O {Castle.}
+^2
 Nf3 {White develops.}
 h6 {Ask the bishop.}
+^3
 Bh4 {White keeps the pin.}
 b6 {The Tartakower: your c8-bishop comes to b7, where it is not shut in.}
+^4
 cxd5 {White exchanges.}
 Nxd5 {Recapture with the knight to trade pieces.}
+^5
 Bxe7 {White trades bishops.}
 Qxe7 {Recapture.}
+^6
 Nxd5 {White trades knights.}
 exd5 {Recapture with the pawn: d5 is solid and the c8-bishop is free.}
 Rc1 {White puts the rook on the c-file.}
 Be6 {Develop the bishop; next ...c5 gives you "hanging pawns" on c5 and d5.}
-@lineplans w: Pressure on c5 and d5 with Qa4, Be2 and dxc5; hanging pawns can become targets. || b: ...c5, ...Nd7, ...Rc8: hanging pawns give space and open files for your rooks.
-@idea Hanging pawns with ...c5 | ...c5 creates hanging pawns on c5 and d5. They control the centre and give you open lines; push one of them when White attacks them. | Bd3 c5 b3 a5 O-O Nd7
+^7
+Qa4 {White's queen comes to a4, eyeing a7 and c6.}
+c5 {Strike at d4: your pawns on c5 and d5 control the centre.}
+Qa3 {White's queen hits your c5-pawn.}
+Rc8 {Protect the c5-pawn.}
+Be2 {White develops the bishop.}
+a5 {Gain space on the queenside.}
+@lineplans 1-1 w: Nf3, Qc2 and Bh4. || b: ...Nbd7, ...h6 and ...dxc4.
+@lineplans 2-2 w: Bxf6, Rc1 and h4. || b: ...Bxf6, ...c6 and ...g6.
+@lineplans 3-3 w: Bd3, Bxc4 and O-O. || b: ...dxc4, ...Bb7 and ...Nbd7.
+@lineplans 4-4 w: Bxe7, Nxd5 and Rc1. || b: ...Qxe7, ...exd5 and ...Be6.
+@lineplans 5-5 w: Nxd5, b3 and Bd3. || b: ...exd5, ...Be6 and ...a5.
+@lineplans 6-6 w: Bd3, b3 and h3. || b: ...c5, ...Nd7 and ...a5.
+@lineplans 7-7 w: dxc5, Nd4 and O-O. || b: ...bxc5, ...Nd7 and ...Nf6.
+@idea 4-6 Hanging pawns with ...c5 | ...c5 creates hanging pawns on c5 and d5. They control the centre and give you open lines; push one of them when White attacks them. | Bd3 c5 b3 a5 O-O Nd7
 @idea ...Nd7-f6 | The knight comes back to f6 to protect d5 and the kingside.
 @idea ...a5 and ...Rfc8 | ...a5 stops b4, and your rooks go to the c- and b-files.
 @idea Know Qa4 | White's Qa4 hits a7 and c6. Answer with ...c5 or ...Qb7 and keep the queenside solid.
+@idea 1-1 What comes next | Next come ...Nbd7, ...h6 and ...dxc4. | Nf3 Nbd7 Qc2 h6
+@idea 2-2 What comes next | Next come ...Bxf6, ...c6 and ...g6. | Bxf6 Bxf6 Rc1 c6
+@idea 3-3 What comes next | Next come ...dxc4, ...Bb7 and ...Nbd7. | Bd3 dxc4 Bxc4 Bb7
+@idea 7-7 What comes next | Next come ...bxc5, ...Nd7 and ...Nf6. | dxc5 bxc5 Nd4 Nd7
 
 @line Exchange Variation: the Carlsbad structure
 d4 d5 c4 e6 Nc3 Nf6
@@ -213,66 +237,3 @@ Nc6 {Develop. Castle next: White's attack runs out of steam.}
 @idea Give it back if needed | If White's attack gets dangerous, returning the pawn with ...c5 or ...Nd5 to trade pieces is fine.
 @idea ...Nb4 | The knight on b4 hits d3 and c2.
 @idea Trade pieces | Every trade makes White's attack weaker and your extra pawn more important.
-
-@course english_b | Against 1.c4 and 1.Nf3 | b | Black · 1.c4 / 1.Nf3
-@summary Use the same solid ...e6, ...d5, ...Nf6, ...Be7 set-up against the English and the Réti, so that 1.d4 lines and flank openings feel the same.
-@intro After 1.c4 you build a classical centre with ...e6 and ...d5. White often avoids an early d4; if White plays it later, you are back in Queen's Gambit Declined territory.
-@plans w: Fianchetto and queenside pressure, or a King's Indian Attack with e4. || b: Classical centre, ...c5 for space, and queenside expansion against the KIA.
-
-@line English 1.c4
-c4 {The English: White fights for d5 from the side and keeps many set-ups open.}
-e6 {Prepare ...d5 in the classical way. Your pawns will stand on d5 and e6, solid and central.} [e5: Nc3 {The Reversed Sicilian; this course uses the ...e6 and ...d5 set-up.}]
-Nf3 {White develops and keeps an eye on e5 and d4.}
-d5 {Take the centre: the pawn on d5 is protected by e6.}
-g3 {White fianchettoes: the g2-bishop will press on d5 and the long diagonal.}
-Nf6 {Develop and protect d5 again.}
-Bg2 {White's bishop takes the long diagonal.}
-Be7 {A quiet, solid square: the bishop prepares castling.} <Bd6 {Bd6 is possible, but on e7 the bishop is safer from Nb5 and e4-e5 tricks.}>
-O-O {White castles.}
-O-O {Castle: your king is safe and both sides have finished the kingside.}
-b3 {White plans Bb2: a double fianchetto that aims at the centre from the sides.}
-c5 {Take space: with pawns on c5 and d5 you control the centre.} <b6 {b6 is solid too, but ...c5 grabs more space.}>
-Bb2 {White's bishop points at the long diagonal and your kingside.}
-Nc6 {Develop and add control of d4 and e5.}
-e3 {White prepares d4 and protects the d4-square.}
-d4 {Gain space: the pawn hits e3 and closes the b2-bishop's long diagonal.} <b6 {b6 is the most played move, but Stockfish prefers ...d4, and Black scores better with it in master games.}>
-exd4 {White takes.} [d3: e5 {Build a big centre: your pawns on c5, d4 and e5 cramp White.}]
-cxd4 {Recapture: your big d4-pawn cramps White's position.}
-Re1 {White's rook takes the open e-file and hits your e7-bishop.} [d3: Re8 {Protect e7; then ...Bc5 or ...Nd7-c5.}]
-Re8 {Protect e7 and oppose the rook.}
-d3 {White stops ...d3 for good and prepares Nbd2.}
-Bc5 {The bishop protects d4 and eyes f2.}
-@lineplans w: Nbd2, a3 and b4 to attack your c5-bishop and d4-pawn, or Ne5 to trade pieces. || b: Hold d4, play ...a5 to stop b4, ...Bf5 or ...Bg4, and use the e-file and the space your d4-pawn gives you.
-@idea ...e5 and ...a5 | ...e5 builds a strong centre with your d4-pawn; then ...a5 stops b4, White's way to chase the c5-bishop. | Nbd2 e5 a3 a5
-@idea The d4-pawn | Your d4-pawn takes c3 and e3 away from White and closes the b2-bishop. Keep it protected with ...Bc5 and ...Qb6 or ...Nb4.
-@idea ...Bf5 or ...Bg4 | Develop the last minor piece actively: ...Bg4 pins the f3-knight, ...Bf5 hits d3.
-@idea The e-file | Both sides have rooks on the e-file. Trade them if it helps your d4-pawn; keep them if White's king is weaker.
-
-@line Réti and King's Indian Attack
-Nf3 {The Réti: a flexible move.}
-d5 {Take the centre.}
-g3 {White fianchettoes.}
-Nf6 {Develop.}
-Bg2 {White develops.}
-e6 {Solid set-up.}
-O-O {White castles.}
-Be7 {Develop.}
-d3 {White prepares e4: the King's Indian Attack.}
-O-O {Castle.}
-Nbd2 {White prepares e4.}
-c5 {Take space.}
-e4 {White plays the key break.}
-Nc6 {Develop.}
-Re1 {White supports e4-e5.}
-b5 {Race on the queenside: ...b4, ...a5-a4.}
-e5 {White gains space and chases the f6-knight.}
-Nd7 {The knight goes back; it supports ...c4 or ...f6.}
-Nf1 {The knight heads for e3; or h4 comes first, and then the f1-knight goes to h2 and g4.}
-a5 {Queenside: ...a4 and ...a3 come next.}
-h4 {White starts the kingside attack.}
-b4 {Gain more space: ...a4 and ...a3 open lines.}
-@lineplans w: e5, Nf1, h4 and a kingside attack. || b: ...b4, ...a5-a4 and ...a3: open lines on the queenside first.
-@idea ...a4-a3 | The a-pawn opens lines and loosens White's queenside. | N1h2 Bb7 Ng4 a4
-@idea ...c4 | A central break that opens the c-file and frees your position.
-@idea ...Ba6 | The bishop hits d3 and gets out of the pawn chain.
-@idea Defend in time | White's attack (h5, Ng4) is real. Keep a knight near your king and do not open the kingside yourself.

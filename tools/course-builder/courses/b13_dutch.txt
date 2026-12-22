@@ -1,4 +1,6 @@
 @course dutch | Dutch Defence: Leningrad | b | Black · 1.d4 f5
+@levels
+@root d4 f5
 @summary 1...f5 and a kingside fianchetto: grab e4, then attack on the kingside. An uncompromising choice for players who want to win with Black.
 @intro After 1.d4 f5 you control e4 at once and prepare a kingside attack. In the Leningrad system you add ...g6, ...Bg7, ...O-O and ...d6: a King's Indian set-up with an extra pawn on f5.
 @intro Your main plan is ...e5, opening the long diagonal for the g7-bishop. White's main plan is d5 to block it, and then a queenside attack.
@@ -15,19 +17,47 @@ Nf3 {White develops.} [c4: Bg7 {Same set-up: ...O-O and ...d6.}] [Nh3: Bg7 {Deve
 Bg7 {The bishop on the long diagonal.}
 O-O {White castles.}
 O-O {Castle.}
+^2
 c4 {White gains space on the queenside.} [b3: d6 {Prepare ...e5; if Bb2 then ...Qe8 and ...e5 anyway.}]
 d6 {Prepare ...e5.}
+^3
 Nc3 {White develops.}
 Qe8 {The Leningrad queen move: it supports ...e5 and can go to f7 or h5.} <c6 {...c6 is also good; ...Qe8 is the main line.}>
+^4
 d5 {White stops ...e5 for good by gaining space.} [b3: e5 {Now the break works: the g7-bishop comes to life.}] [Re1: e5 {Strike in the centre.}]
 a5 {Secure the c5-square for a knight and slow down White's b4.}
+^5
 Nd4 {White's knight centralises.}
 Na6 {The knight heads for c5.}
-@lineplans b: ...Na6-c5, ...Bd7 and ...Qf7 or ...e5 later. || w: Be3, Rb1, a3 and b4.
-@idea ...Nc5 and ...Bd7 | The knight on c5 hits e4 and a4; the bishop connects. | Rb1 Bd7 b3 Nc5
+^6
+b3 {White makes room for the bishop on b2.}
+Bd7 {Develop the bishop.}
+Bb2 {White develops the bishop.}
+g5 {Gain space on the kingside: your attack begins.}
+^7
+e3 {White stops ...f4 for now.}
+Nc5 {The knight comes to c5, a strong square.}
+Qc2 {White's queen comes to c2.}
+Qh5 {Your queen joins the kingside attack.}
+Rad1 {White's rook comes to the d-file.}
+f4 {Push f4 to open lines against White's king.}
+@lineplans 1-1 w: c4, Nc3 and Qc2. || b: ...d6, ...c6 and ...Na6.
+@lineplans 2-2 w: Nc3, b3 and Bb2. || b: ...c6, ...Na6 and ...Qc7.
+@lineplans 3-3 w: Re1, e4 and Nxe4. || b: ...a5, ...Nxe4 and ...fxe4.
+@lineplans 4-4 w: Re1, Be3 and dxe6. || b: ...Na6, ...e5 and ...Bxe6.
+@lineplans 5-5 w: Rb1, Ncb5 and Qc2. || b: ...Nc5, ...Qd8 and ...Bd7.
+@lineplans 6-6 w: e4, Nxe4 and Bxe4. || b: ...fxe4, ...Nxe4 and ...Nc5.
+@lineplans 7-7 w: exf4, Nce2 and Nxg3. || b: ...gxf4, ...fxg3 and ...Qg6.
+@idea 5-5 ...Nc5 and ...Bd7 | The knight on c5 hits e4 and a4; the bishop connects. | Rb1 Bd7 b3 Nc5
 @idea ...e5 break | ...e5 gains space; if dxe6, ...Bxe6 is active.
 @idea ...Qf7 | The queen hits c4 and f-file.
 @idea Kingside expansion | ...Ng4, ...e5, ...f4 can follow when White's pieces are on the queenside.
+@idea 1-1 What comes next | Next come ...d6, ...c6 and ...Na6. | c4 d6 Nc3 c6
+@idea 2-2 What comes next | Next come ...c6, ...Na6 and ...Qc7. | Nc3 c6 b3 Na6
+@idea 3-3 What comes next | Next come ...a5, ...Nxe4 and ...fxe4. | Re1 a5 e4 Nxe4
+@idea 4-4 What comes next | Next come ...Na6, ...e5 and ...Bxe6. | Re1 Na6 Be3 e5
+@idea 6-6 What comes next | Next come ...fxe4, ...Nxe4 and ...Nc5. | e4 fxe4 Nxe4 Nxe4
+@idea 7-7 What comes next | Next come ...gxf4, ...fxg3 and ...Qg6. | exf4 gxf4 Nce2 fxg3
 
 @line Anti-Dutch: 2.Bg5
 d4 f5

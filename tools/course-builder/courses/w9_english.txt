@@ -1,4 +1,6 @@
 @course english | English Opening | w | White · 1.c4
+@levels
+@root c4
 @summary 1.c4: control d5 from the side, fianchetto the king's bishop and play on the queenside. A flexible, strategic system used by Carlsen, Kramnik and Botvinnik.
 @intro 1.c4 grabs the d5-square without putting a pawn in the centre yet. Your usual set-up is Nc3, g3, Bg2, Nf3 and castling, and only then do you choose between d2-d3 with e2-e4 or d2-d4.
 @intro The bishop on g2 is the soul of the English: it looks down the long diagonal at b7 and a8. Together with c4 and a later b2-b4, it gives you pressure on the queenside that lasts deep into the middlegame.
@@ -15,24 +17,48 @@ g3 {The fianchetto: the bishop will go to g2 and look at d5 and b7.}
 d5 {Black opens the centre: a Sicilian Dragon with colours reversed.} [Bb4: Bg2 {Finish the fianchetto and castle; if ...Bxc3 bxc3 your pawns control d4.}]
 cxd5 {Trade, so Black's knight has to recapture in the middle.}
 Nxd5 {The knight recaptures.}
+^2
 Bg2 {The bishop hits the d5-knight along the long diagonal.}
 Nb6 {The knight retreats to safety.} [Nxc3: bxc3 {Take towards the centre: your rook gets the b-file and d4 is under control.}]
+^3
 O-O {Castle; your king is safe and the rook can come to the centre.}
 Be7 {Black develops.}
+^4
 d3 {Open the c1-bishop and support a future Be3 and Rc1.}
 O-O {Black castles.}
+^5
 a3 {Prepare b2-b4: the queenside expansion is the main plan in this structure.}
 Be6 {Black develops and eyes b3 and c4.} [Re8: b4 {The queenside plan starts at once.}]
+^6
 b4 {Queenside expansion: b5 next chases the c6-knight.}
 a5 {Black hits b4 at once.}
 b5 {Push past: the c6-knight must leave.}
 Nd4 {The knight lands in the centre.}
+^7
 Nd2 {The knight frees the long diagonal for the g2-bishop and heads for c4 or e4. Later e3 kicks the d4-knight.} <Bb2 {Bb2 is also good: it adds pressure on the long diagonal.}>
-@lineplans w: b4, Bb2, Rc1 and pressure down the c-file and the long diagonal. || b: ...Be6, ...f5 and play on the kingside.
+c6 {Black hits your b5-pawn.}
+bxc6 {Take on c6.}
+Nxc6 {Black takes back with the knight.}
+Rb1 {The rook comes to the open b-file.}
+a4 {Black pushes on and fixes your a3-pawn.}
+@lineplans 1-1 w: Bg2, d3 and a3. || b: ...Nb6, ...Be7 and ...Be6.
+@lineplans 2-2 w: d3, a3 and Qc2. || b: ...Bc5, ...a5 and ...O-O.
+@lineplans 3-3 w: a3, d3 and Be3. || b: ...a5, ...Be6 and ...O-O.
+@lineplans 4-4 w: a3, b4 and Bg5. || b: ...Re8, ...Bf8 and ...f6.
+@lineplans 5-5 w: b4, Bb2 and Bxf3. || b: ...Nd4, ...Nxf3+ and ...c6.
+@lineplans 6-6 w: Bb2, Nxd4 and Ne4. || b: ...f6, ...exd4 and ...a4.
+@lineplans 7-7 w: Nc4, dxc4 and Qxd8. || b: ...Nxc4, ...Bxc4 and ...Nxd8.
 @idea e3: kick the d4-knight | The d4-knight is strong, but e3 asks it to leave. Do it when the e3-pawn does not weaken d3 too much.
 @idea Rb1, Bb2 and the long diagonal | Your pieces line up against b7 and e5. Black's c6 and c7 squares are weak after b5.
-@idea Meet ...c6 with bxc6 | Black's main break is ...c6. After bxc6 the b-file opens for your rook, and Black's queenside becomes loose. | c6 bxc6 Nxc6 Rb1
+@idea Meet ...c6 with bxc6 | Black's main break is ...c6. After bxc6 the b-file opens for your rook, and Black's queenside becomes loose.
 @idea Black's kingside play | Black has more central space and may push ...f5 and ...f4. Keep a knight on e4 or c4 and do not let Black's attack come for free.
+@idea 1-1 What comes next | Next come Bg2, d3 and a3. | Bg2 Nb6 d3 Be7
+@idea 2-2 What comes next | Next come d3, a3 and Qc2. | d3 Bc5 a3 a5
+@idea 3-3 What comes next | Next come a3, d3 and Be3. | a3 a5 d3 Be6
+@idea 4-4 What comes next | Next come a3, b4 and Bg5. | a3 Re8 b4 Bf8
+@idea 5-5 What comes next | Next come b4, Bb2 and Bxf3. | b4 Nd4 Bb2 Nxf3+
+@idea 6-6 What comes next | Next come Bb2, Nxd4 and Ne4. | Bb2 f6 Nxd4 exd4
+@idea 7-7 What comes next | Next come Nc4, dxc4 and Qxd8. | Nc4 Nxc4 dxc4 Bxc4
 
 @line Symmetrical English: 1...c5
 c4 c5 {Black copies you.}

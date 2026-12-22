@@ -1,4 +1,6 @@
 @course grunfeld | Grünfeld Defence | b | Black · 1.d4 Nf6 2.c4 g6 3.Nc3
+@levels
+@root d4 Nf6 c4 g6
 @summary 3...d5: let White build a big centre, then destroy it. The fighting defence of Fischer, Kasparov and Svidler.
 @intro In the Grünfeld you invite White to take the centre with e4 and d4, and then attack it with everything: the g7-bishop, ...c5, ...Nc6 and ...Qa5 or ...Bg4. A big centre is strong only if it can be defended.
 @intro The positions are sharp but logical. Learn the main plans and you will often see White's centre collapse in the middlegame.
@@ -17,29 +19,47 @@ e4 {White builds the big centre with tempo on your knight.}
 Nxc3 {Trade, so White's pawn structure changes.}
 bxc3 {White recaptures; now c3 and d4 are your targets.}
 Bg7 {The bishop on the long diagonal: it already hits c3 and d4.}
+^2
 Nf3 {White develops and protects d4.} [Bc4: c5 {Hit d4 at once; after Ne2 Nc6 Be3 O-O the pressure grows.}] [Be3: c5 {The usual answer: ...Qa5 and ...Nc6 follow.}]
 c5 {The key break against d4.}
+^3
 Rb1 {White's modern move: the rook stops ...Qa5 ideas against a2 and defends b2.} [Be3: Qa5 {Pin c3 and hit a2; after Qd2 Nc6 Rc1 cxd4 cxd4 Qxd2+ the endgame is equal.}]
 O-O {Castle.}
+^4
 Be2 {White develops.}
 cxd4 {Take on d4.}
+^5
 cxd4 {White recaptures.}
 Qa5+ {Check: the queen goes after a2 and d2.}
+^6
 Bd2 {White blocks.}
 Qxa2 {Take the pawn: White gets activity, but you have an extra passed a-pawn.}
 O-O {White castles.}
 Bg4 {Pin the knight and hit d4 again.}
+^7
 Bg5 {White attacks e7.}
 h6 {Ask the bishop.}
 Be3 {The bishop goes back.}
 Nc6 {Develop and hit d4.}
 d5 {White pushes with tempo.}
 Bxf3 {Trade the knight first; then the c6-knight jumps to e5 or d4.}
-@lineplans b: ...Bxf3 and ...Nc6 to win d4, or push the a-pawn. || w: Be3, d5 and an attack in the centre for the pawn.
+@lineplans 1-1 w: Bc4, Ne2 and O-O. || b: ...O-O, ...Nc6 and ...Na5.
+@lineplans 2-2 w: Be3, Qd2 and Rb1. || b: ...Qa5, ...Nc6 and ...cxd4.
+@lineplans 3-3 w: Be2, O-O and cxd4. || b: ...Bg4, ...cxd4 and ...Bxf3.
+@lineplans 4-4 w: cxd4, Be3 and Qd2. || b: ...Bg4, ...Qa5+ and ...Nc6.
+@lineplans 5-5 w: Bd2, O-O and Ng5. || b: ...Qxa2, ...Qe6 and ...Qd6.
+@lineplans 6-6 w: Bg5, Bh4 and Bxf3. || b: ...h6, ...Bxf3 and ...g5.
+@lineplans 7-7 w: gxf3, Bxd4 and Qxd4. || b: ...Nd4, ...Bxd4 and ...Qxe2.
 @idea Your passed a-pawn | White has no a-pawn. Your a7-pawn is passed; in an endgame it can decide the game.
-@idea ...Nd4 or ...Ne5 | After the trade on f3, your knight lands on d4 or e5. | gxf3 Nd4 Bxd4 Bxd4 Qxd4 Qxe2
+@idea 7-7 ...Nd4 or ...Ne5 | After the trade on f3, your knight lands on d4 or e5. | gxf3 Nd4 Bxd4 Bxd4 Qxd4 Qxe2
 @idea The g7-bishop | Your bishop hits d4 and b2. It is your best piece.
 @idea Trade White's attackers | White's compensation is activity. Trade pieces and your extra pawn decides.
+@idea 1-1 What comes next | Next come ...O-O, ...Nc6 and ...Na5. | Bc4 O-O Ne2 Nc6
+@idea 2-2 What comes next | Next come ...Qa5, ...Nc6 and ...cxd4. | Be3 Qa5 Qd2 Nc6
+@idea 3-3 What comes next | Next come ...Bg4, ...cxd4 and ...Bxf3. | Be2 Bg4 O-O cxd4
+@idea 4-4 What comes next | Next come ...Bg4, ...Qa5+ and ...Nc6. | cxd4 Bg4 Be3 Qa5+
+@idea 5-5 What comes next | Next come ...Qxa2, ...Qe6 and ...Qd6. | Bd2 Qxa2 O-O Qe6
+@idea 6-6 What comes next | Next come ...h6, ...Bxf3 and ...g5. | Bg5 h6 Bh4 Bxf3
 
 @line 4.Nf3 Bg7 5.Qb3: the Russian System
 d4 Nf6 c4 g6 Nc3 d5

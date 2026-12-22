@@ -16,26 +16,36 @@ def band(r):
         if lo <= r < hi: return n
     return None
 def files(): return sorted(glob.glob(os.path.join(DATA, 'lichess_*.tsv.gz')))
-def build(prefix, side, maxply=40):
-    key = (' '.join(prefix), side, maxply)
+def build(prefix, side, maxply=40, exclude=()):
+    key = (' '.join(prefix), side, maxply) + ((tuple(sorted(' '.join(e) for e in exclude)),) if exclude else ())
+    exs = [' '.join(e) + ' ' for e in exclude if not e[-1].startswith('!') and not e[0].startswith('+')]
+    keeps = [' '.join(e)[1:] + ' ' for e in exclude if e[0].startswith('+')]   # '+c4': keep only the games that start this way
+    neg = [(' '.join(e[:-1]) + ' ', e[-1][1:] + ' ') for e in exclude if e[-1].startswith('!')]   # 'e4 e5 Nf3 !Nc6': after e4 e5 Nf3, keep only Nc6
     cache = os.path.join(DATA, 'tree_%08x.pkl' % (zlib.crc32(repr(key).encode())))
     if os.path.exists(cache) and os.path.getmtime(cache) > max(os.path.getmtime(f) for f in files()):
         return pickle.load(open(cache, 'rb'))
-    pre = ' '.join(prefix) + ' '; root = {}  # node: {'n': [counts per band 1..6], 'k': {san: node}}
+    pre = (' '.join(prefix) + ' ') if prefix else ''; root = {}  # node: {'n': [counts per band 1..6], 'k': {san: node}}
     def node(): return {'n': [0] * 7, 'k': {}}
     root = node(); games = 0
+    def thin(nd, d):  # keep memory bounded on broad roots: drop deep branches seen only once so far
+        if d >= 8: nd['k'] = {m: k for m, k in nd['k'].items() if sum(k['n']) >= 2}
+        for k in nd['k'].values(): thin(k, d + 1)
     for f in files():
         try:
             with gzip.open(f, 'rt') as fh:
                 for line in fh:
                     p = line.rstrip('\n').split('\t')
                     if len(p) < 4 or not (p[3] + ' ').startswith(pre): continue
+                    if exs and any((p[3] + ' ').startswith(e) for e in exs): continue
+                    if keeps and not any((p[3] + ' ').startswith(k) for k in keeps): continue
+                    if neg and any((p[3] + ' ').startswith(q) and not (p[3] + ' ')[len(q):].startswith(r) for q, r in neg): continue
                     opp = int(p[1] if side == 'w' else p[0]); b = band(opp)
                     if not b: continue
                     mv = p[3].split()[len(prefix):maxply]
                     nd = root; nd['n'][b] += 1; games += 1
                     for m in mv:
                         nd = nd['k'].setdefault(m, node()); nd['n'][b] += 1
+                    if games % 20000 == 0: thin(root, 0)
         except (EOFError, OSError, zlib.error):
             pass  # a file still being written ends early
     def prune(nd):  # positions seen in fewer than 3 games never pass the coverage thresholds: keep the file small

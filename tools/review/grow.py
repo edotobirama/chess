@@ -8,8 +8,8 @@ import coverage, bandtree, res
 cid = sys.argv[1]; a, b = ((sys.argv[2] if len(sys.argv) > 2 else '6-7').split('-') + ['7'])[:2]
 LV = list(range(int(a), int(b) + 1))
 cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid); side = c['side']
-root = (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split()
-t = bandtree.build(root, side)
+root = [x for x in (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split() if x != '-']
+t = bandtree.build(root, side, exclude=[tuple(x.split()) for x in c.get('exclude', [])])
 LIM = {n: len(coverage.line_at(c['lines'][0], n)[0]) for n in LV}
 CP = {n: coverage.course_positions(c, n) for n in LV}
 POS = {n: CP[n][0] for n in LV}
@@ -108,7 +108,7 @@ def show(path, ind):
     print(s)
     for m, (sh, r, n) in sorted(nd['kids'].items(), key=lambda x: -x[1][1]):
         print(f"{' ' * (ind + 2)}.. {m} {sh:.0%} r{r:.2%} {n}+"); show(path + (our, m), ind + 4)
-import pickle; pickle.dump({'tree': tree, 'gaps': gaps, 'root': root, 'LIM': LIM}, open('/tmp/grow.pkl', 'wb'))
+import pickle; pickle.dump({'tree': tree, 'gaps': gaps, 'root': root, 'LIM': LIM}, open(os.environ.get('GROWPKL', '/tmp/grow.pkl'), 'wb'))
 print('limits', LIM, 'gaps', len(gaps))
 for key, lst in sorted(gaps.items(), key=lambda x: (len(x[0]), x[0])):
     print('\n##', ' '.join(key[len(root):-1]), '||', key[-1], lst[0][1][:4], 'ply', len(key))

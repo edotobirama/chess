@@ -125,4 +125,8 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | Scotch (`scotch`, 57 lessons) and Vienna (`vienna`, 50 lessons) as White | done: 0 coverage gaps at all 7 depths; main lines given level marks and extended for the top levels |
 | Ruy Lopez (`ruy`, 167 lessons) as White | done: 0 coverage gaps at all 7 depths; Berlin answered with the Anti-Berlin (d3) and 7...O-O with the Anti-Marshall (a4), so each position has one move of yours |
 | Italian Game as Black (`italian_b`, 78 lessons: 3...Bc5 against 4.c3, 4.d3, 4.O-O, 4.Nc3, the Evans and 5.d4) | done: 0 coverage gaps at all 7 depths. The Italian, Evans and 4.c3/5.d4 lessons moved here from `e5_b` and `e5_gambits` with their lesson ids kept |
-| every other course | to do: generic depth rule only |
+| Black against 1.e4 e5 lines: Closed Ruy (`ruy_b`, 75 lessons), Berlin (`berlin_b`, 106), Scotch (`scotch_b`, 62), Four Knights (`fourknights_b`, 59), Vienna (`vienna_b`, 65), King's Gambit (`kg_b`, 17), gambits and sidelines (`e5_gambits`, 68) | done: 0 coverage gaps at all 7 depths, engine-validated, rarity tags, claims checked, every lesson played through at every level |
+| Petrov as Black (`petrov`, 132 lessons) | done: 0 coverage gaps at all 7 depths; 3.Nc3 is answered with 3...Bb4, so the old 3.Nc3 side lesson was dropped |
+| White against other 1.e4 defences: French Advance (`french_adv`, 64), Caro-Kann Advance (`caro_adv_w`, 75), Scandinavian (`scandi_w`, 75), Alekhine (`alekhine_w`, 46) | done: 0 coverage gaps at all 7 depths; split out of the old `w3_e4_others` file, one course each |
+| Scotch, Vienna and Ruy Lopez as White | the missing `@levels` line was added, so the level marks now apply |
+| every other course | to do: generic depth rule only (coverage work in progress) |

@@ -12,8 +12,8 @@ data = json.load(open(OUT)) if os.path.exists(OUT) else {}
 cs = json.load(open(coverage.CJ))
 for cid in sys.argv[1:]:
     c = next(x for x in cs if x['id'] == cid); side = c['side']
-    root = (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split()
-    t = bandtree.build(root, side)
+    root = [x for x in (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split() if x != '-']
+    t = bandtree.build(root, side, exclude=[tuple(x.split()) for x in c.get('exclude', [])])
     _st = {}
     def stats(path, n):
         k = (tuple(path), n)

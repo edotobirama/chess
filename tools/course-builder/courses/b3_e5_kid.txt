@@ -1,159 +1,10 @@
-@course e5_b | 1...e5: Open Games for Black | b | Black · 1.e4 e5
-@summary The classical answer to 1.e4. You meet the Ruy Lopez (with the Berlin and the Closed main line), the Scotch, the Four Knights, the Vienna and the King's Gambit, each with a plan. The Italian (3.Bc4) has its own course: Italian Game (as Black).
-@intro After 1.e4 e5 you fight for the centre with a pawn of your own. The ideas are classical: develop knights before bishops, castle early, and break with ...d5 when it is safe. Most White tries aim at e5 or f7; you keep both protected.
-@intro The Ruy Lopez (3.Bb5) is the biggest test. The Berlin (3...Nf6 and 4...Nxe4) is the most solid answer; the Closed Ruy (3...a6 and 5...Be7) leads to rich middlegames where Black plays ...b5, ...d6, ...Na5 and ...c5.
-@plans w: Pressure on e5 and f7, and the d4 break. || b: Hold e5, develop, castle, then ...d5, or queenside space with ...a6, ...b5 and ...c5.
-
-@line [e5_b-2] Ruy Lopez: the Berlin Defence
-e4 e5 Nf3 Nc6
-Bb5 {The Ruy Lopez: White attacks the knight that protects e5.}
-Nf6 {The Berlin: counter-attack e4.}
-O-O {White castles; e4 is "hanging" but you cannot keep it.} [d3: Bc5 {Develop actively; ...d6 and ...O-O follow.}]
-Nxe4 {Take the pawn: White wins it back, but the queens come off.}
-d4 {White hits the centre.}
-Nd6 {The knight attacks the b5-bishop.}
-Bxc6 {White gives up the bishop.}
-dxc6 {Recapture towards the centre: your bishops get open lines.}
-dxe5 {White wins back the pawn.}
-Nf5 {The knight steps aside.}
-Qxd8+ {White trades queens.}
-Kxd8 {Recapture: the Berlin endgame. Your king is fine in the centre without queens, and you have the two bishops.}
-Nc3 {White develops and covers e4, where White would like to put a knight.}
-Ke8 {The king steps back: it leaves the d-file, where White's rooks will come, and guards f7.} <Bd7 {Bd7 is the other main move; ...Ke8 first keeps the bishop flexible.}>
-h3 {White takes g4 away from your pieces and prepares g4 to chase the f5-knight.}
-h5 {Stop g4 for good. The h-pawn also prepares ...Rh6, an unusual but strong way to activate the rook.} <Be7 {Be7 allows g4, kicking the f5-knight; ...h5 stops it first.}>
-Bf4 {White develops and protects e5.}
-Be7 {Develop and connect your rooks; the bishop also guards g5.}
-Rad1 {White's rook takes the open d-file.}
-Be6 {Develop the last minor piece: it covers d7 and d5.}
-Ng5 {White hits the e6-bishop, hoping to take it and double your pawns.}
-Rh6 {The rook defends e6 along the sixth rank and becomes active. This is the point of ...h5.}
-@lineplans w: Nc3, h3, Rd1, Ne4: use the kingside pawn majority. || b: ...Ke8, ...h6, ...Be6 and ...b6: the two bishops are a long-term trump.
-@idea The bishop pair | Your two bishops are your long-term trump. Open the position slowly with ...c5, ...b6 and ...Kc8 or ...a5, and the bishops will grow.
-@idea The king to c8 | Your king is safe and useful on c8 or b7, where it protects the queenside pawns and leaves the e-file. Do not hurry; it is an endgame.
-@idea Trade one pair of rooks | ...Rd8 offers to trade rooks on the d-file. Fewer rooks means fewer entry squares for White. | Rfe1 Rd8 Rxd8+ Bxd8 Rd1 Be7
-@idea Stop White's e6 and f4-f5 | White's plan is the kingside majority: f4-f5 or e6. Keep a knight on f5 and your bishop on e6 to block it.
-@idea Why this is a good endgame for Black | White's extra kingside pawn cannot make a passed pawn easily while your knight sits on f5. Many top players hold this as Black for years.
-
-@line [e5_b-3] Ruy Lopez: the Closed main line
-e4 e5 Nf3 Nc6 Bb5
-a6 {Ask the bishop at once (Morphy's Defence).}
-Ba4 {White keeps the pin.} [Bxc6: dxc6 {The Exchange: recapture towards the centre; you get the two bishops. Protect e5 with ...f6 or ...Bd6 if White takes on e5.}]
-Nf6 {Develop and hit e4.}
-O-O {White castles.}
-Be7 {Develop solidly; e4 is safe from you for now.}
-Re1 {White protects e4.}
-b5 {Chase the bishop: now ...Nxe4 is a real threat.}
-Bb3 {White's bishop keeps the diagonal towards f7.}
-d6 {Protect e5 and open the c8-bishop.}
-c3 {White prepares d4 and gives the bishop a retreat to c2.}
-O-O {Castle.}
-h3 {White stops ...Bg4.}
-Na5 {Chase the Spanish bishop and prepare ...c5.}
-Bc2 {White keeps the bishop.}
-c5 {Gain queenside space and put pressure on d4.}
-d4 {White strikes in the centre.}
-Qc7 {Protect e5 and connect the rooks: the Chigorin set-up.}
-Nbd2 {White develops the last minor piece; it will go to f1 and g3, or to b3.}
-cxd4 {Open the c-file for your queen and rooks.}
-cxd4 {White recaptures with the pawn.}
-Nc6 {The knight comes back from a5 and hits d4.}
-Nb3 {White protects d4 with the knight.}
-a5 {Threaten ...a4, chasing the knight away from d4.}
-Be3 {White adds another guard to d4.}
-a4 {Push the knight back.}
-Nbd2 {The knight retreats; it will go to f1 and g3.}
-Bd7 {Develop and connect your rooks: ...Rfc8 and ...Qb7 come next.} <Nb4 {Nb4 is also played: after Bb1 White keeps the bishop and a3 chases your knight later.}>
-@lineplans w: Nbd2-f1-g3, d5 and a kingside attack. || b: ...Nc6, ...cxd4 and pressure on the c-file; ...Bd7 and ...Rac8.
-@idea The c-file | Your rooks belong on c8 and the queen on b7. Pressure on c2 and the c-file is your main plan. | Rc1 Rfc8 Nf1 Qb7
-@idea ...Nb4 against the c2-bishop | The knight on b4 hits White's best bishop. If it retreats to b1, the a4-pawn and ...Qa5 can bother White's queenside.
-@idea ...exd4 and ...Bc6 | Trade in the centre with ...exd4 Nxd4 Nxd4 Bxd4, then ...Bc6 hits e4. Do it when White's d4 is overprotected and you need activity.
-@idea Watch d5 | If White plays d5, your knight must move. Have a square ready (b4 or a5) and switch to the ...f5 break on the kingside.
-
-@line [e5_b-4] Scotch Game
-e4 e5 Nf3 Nc6
-d4 {The Scotch: White opens the centre at once.}
-exd4 {Take: White's pawn is gone from the centre.}
-Nxd4 {White recaptures.}
-Nf6 {Develop and hit e4.} <Bc5 {Also fine; ...Nf6 is simpler and puts pressure on e4 at once.}>
-Nxc6 {White trades and doubles your c-pawns.}
-bxc6 {Recapture towards the centre; the b-file opens for your rook.}
-e5 {White chases the knight.}
-Qe7 {Pin the e5-pawn to the king.}
-Qe2 {White protects e5.}
-Nd5 {The knight jumps to a strong central square.}
-c4 {White chases the knight.}
-Ba6 {Pin the c4-pawn against the queen.}
-b3 {White protects c4, so your a6-bishop's pressure is blunted.}
-g6 {Prepare ...Bg7 to attack the e5-pawn from the side.}
-f4 {White adds a guard to e5.}
-d6 {Hit the e5-pawn at once. After exd6 your pieces become active, and ...Qh4+ checks can be annoying.}
-@lineplans w: b3, g3, Bb2: hold e5. || b: ...Nb6, ...O-O-O, ...g6 and ...Bg7: attack e5.
-@idea Attack the e5-pawn | ...Bg7, ...d6 and ...f6 all hit e5. If it falls, your bishops are free and White's centre is gone. | Qf2 Nb6 Ba3 f6
-@idea ...Nb6 against c4 | The knight on b6 and the a6-bishop hit c4. White must keep it protected, which ties White's pieces down.
-@idea Castle long | With pawns on g6 and d6, your king is often safest on the queenside after ...O-O-O, with the rook straight on the d-file.
-@idea The doubled c-pawns | Your c6 and c7-pawns are doubled, but they control d5 and b5. Avoid simple endgames where they are just weak.
-
-@line [e5_b-5] Four Knights
-e4 e5 Nf3 Nc6
-Nc3 {The Four Knights after ...Nf6.}
-Nf6 {Develop.}
-Bb5 {The Spanish Four Knights.} [d4: exd4 {Take: after Nxd4 Bb4 you pin the knight and attack e4.}]
-Bb4 {Copy: pin the c3-knight.}
-O-O {White castles.}
-O-O {Castle.}
-d3 {White protects e4.}
-d6 {Protect e5.}
-Bg5 {White pins your knight.}
-Bxc3 {Give up the bishop to double White's pawns.}
-bxc3 {White recaptures.}
-Qe7 {Unpin and prepare ...Nd8-e6 to challenge the g5-bishop.}
-Re1 {White protects e4 and prepares d4.}
-Nd8 {The Metger unpin: the knight heads for e6, where it hits the g5-bishop and covers f4 and d4.}
-d4 {White strikes in the centre.}
-Ne6 {The knight arrives with tempo on the bishop.}
-Bc1 {White keeps the bishop pair; the bishop goes back to safety.}
-@lineplans w: Re1, d4 and the bishop pair. || b: ...Nd8-e6, ...c6 and solid play.
-@idea ...c5 and ...Rd8 | Fight for d4: ...c5 hits the centre and ...Rd8 adds the rook. White's bishop pair matters less if the centre stays closed.
-@idea The knight on e6 | Your knight on e6 is excellent: it watches d4, f4 and g5. Later it can go to f4 or c5 when the position changes.
-@idea ...Nd7 and ...f6 | A solid set-up: ...Nd7 and ...f6 keep e5 strong, and the queen can come to f7. | Nd7 a4 a5
-@idea White's bishops | White has the bishop pair and doubled c-pawns. Keep the position closed and aim at the c3 and c4 pawns.
-
-@line [e5_b-6] King's Gambit Accepted
-e4 e5
-f4 {The King's Gambit: White gives a pawn to open the f-file.}
-exf4 {Take the pawn.}
-Nf3 {White stops ...Qh4+.}
-d5 {Give the pawn back at once to free your pieces: the safest answer.}
-exd5 {White takes.}
-Nf6 {Develop and hit d5.}
-Bb5+ {White checks.}
-c6 {Block and gain time.}
-dxc6 {White takes again.}
-Nxc6 {Develop with a fine game: lead in development, and the f4-pawn is still yours.}
-@lineplans w: d4, O-O, Bxf4 to regain the pawn. || b: ...Bd6, ...O-O and pressure on the e-file.
-@idea Develop and castle | ...Bd6, ...O-O and ...Re8: your pieces are active and White's king is weakened by f4. | d4 Bd6 O-O O-O
-@idea The f4-pawn | Your extra pawn on f4 cramps White's c1-bishop. Protect it with ...g5 only if it is safe; often you give it back for fast development.
-@idea ...Bg4 pin | The g4-bishop pins the f3-knight and adds pressure on d4 and e2.
-@idea The e-file | White's king is on e1 or g1 with the e-file open. ...Qe7+ or ...Re8+ often gains time.
-
-@line [e5_b-7] Vienna Game
-e4 e5
-Nc3 {The Vienna: White keeps f4 for later.}
-Nf6 {Develop.}
-f4 {White plays the Vienna Gambit.} [Bc4: Nxe4 {The fork trick: after Nxe4 d5 you get the pawn back with a fine centre.}]
-d5 {Strike in the centre at once.}
-fxe5 {White takes.}
-Nxe4 {Your knight is strong in the centre.}
-Nf3 {White develops.}
-Be7 {Develop and castle next.}
-@lineplans w: d3 to chase the knight, then Be2 and O-O. || b: ...O-O, ...c5, ...Nc6 and ...f6 to open lines.
-@idea ...Nxc3 and ...c5 | Trade the e4-knight and play ...c5: your queenside pawns gain space and your bishop hits the long diagonal. | Qe2 Nxc3 dxc3 c5
-@idea ...f6 against e5 | Black's main break against the e5-pawn is ...f6. After exf6 Bxf6 your bishop and the f-file are active.
-@idea Castle and ...Nc6 | Simple development: ...O-O, ...Nc6, ...Bg4 or ...Be6. White's king has few safe places after f4.
-@idea Black's d5-pawn | Your d5-pawn is the centre of your game. Keep it protected and use it to support ...c5 and ...d4.
-
 @course kid | King's Indian Defence | b | Black · 1.d4 Nf6
+@levels
+@root d4 Nf6 c4 g6
+@also kid2
+@exclude d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3
+@exclude d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4
+@exclude d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5
 @summary A fighting answer to 1.d4: let White build a big centre, then hit it with ...e5 or ...c5. The g7-bishop and a kingside attack with ...f5 are the soul of this opening.
 @intro The King's Indian is hypermodern: you do not fight for the centre with pawns at once. You fianchetto the bishop to g7, castle, and only then strike with ...e5. When the centre locks with d4-d5, White attacks on the queenside and you attack on the kingside with ...Ne8 (or ...Nd7), ...f5, ...f4 and ...g5: a race.
 @plans w: Space and a queenside attack with c5 after d4-d5. || b: ...e5, then after d4-d5 a kingside storm with ...f5, ...f4, ...g5 and ...g4.
@@ -171,27 +22,45 @@ Nf3 {White develops.} [f3: O-O {The Sämisch. Castle and play ...c5 or ...e5; yo
 O-O {Castle: your king is safe before you open the centre.}
 Be2 {White develops.}
 e5 {The key break: fight for the centre.}
+^2
 O-O {White castles.} [dxe5: dxe5 {Then the queens come off; the endgame is equal and the d4-square is yours.}] [d5: a5 {Slow White's queenside play, then ...Na6-c5.}]
 Nc6 {Develop and hit d4.}
+^3
 d5 {White closes the centre with tempo.}
 Ne7 {The knight heads to the kingside; it will support ...f5.}
+^4
 Ne1 {White prepares f3 and the c5 break.}
 Nd7 {Prepare ...f5. The knight also covers c5.}
+^5
 Be3 {White develops and gets ready for c5.} [Nd3: f5 {The same plan: the f-pawn goes first.}] [f3: f5 {Same plan.}]
 f5 {The King's Indian break: hit e4 and prepare ...f4 with a kingside storm.}
+^6
 f3 {White protects e4.}
 f4 {Gain space and lock the centre: the kingside is now yours.}
 Bf2 {The bishop retreats; it eyes c5 and guards the king.}
 g5 {The storm begins: ...g4 next attacks f3.}
+^7
 Rc1 {White prepares c5 and a queenside attack.} [a4: a5 {Stop a4-a5 first and keep the queenside closed; the kingside attack can wait one move.}] [Nd3: Ng6 {Same plan.}]
 Ng6 {The knight joins the kingside attack and supports ...g4 or ...Nh4.}
 c5 {White opens the c-file.}
 Nxc5 {Take: the d7-knight was passive, and on c5 it is active.}
-@lineplans w: f3, Be3, c5 and a queenside attack with Nd3, cxd6 and Nb5. || b: ...f5, ...f4, ...g5, ...Rf6-h6: storm the white king.
+@lineplans 1-1 w: O-O, d5 and a3. || b: ...Re8, ...a5 and ...Nbd7.
+@lineplans 2-2 w: d5, b4 and bxa5. || b: ...Ne7, ...a5 and ...Nd7.
+@lineplans 3-3 w: b4, Re1 and bxa5. || b: ...Nh5, ...a5 and ...Rxa5.
+@lineplans 4-4 w: f3, Be3 and a3. || b: ...f5, ...a5 and ...Nc5.
+@lineplans 5-5 w: f3, a3 and Nd3. || b: ...a5, ...Nc5 and ...b6.
+@lineplans 6-6 w: Nd3, a4 and a5. || b: ...h5, ...Nf6 and ...g4.
+@lineplans 7-7 w: b4, Nb5 and Nxa7. || b: ...Na6, ...Rf7 and ...Bd7.
 @idea ...g4 and ...h5 | The pawn storm: ...h5 and ...g4 open lines against White's king. Every move counts: White is attacking c7 at the same time.
 @idea ...Rf7 guards the seventh rank | The rook on f7 protects c7 along the seventh rank and can later go to g7 for the attack.
 @idea The light-squared bishop sacrifice | When the g-file opens, ...Bxh3 or ...Bd7-e8-h5 brings your last piece to the attack. In the King's Indian the c8-bishop is often the hero.
-@idea ...Na6 and ...b6 | Keep the queenside closed as long as you can. The knight on a6 and the pawn on b6 slow down White's play on the c-file. | b4 Na6 Nb5 b6
+@idea 1-1 ...Na6 and ...b6 | Keep the queenside closed as long as you can. The knight on a6 and the pawn on b6 slow down White's play on the c-file. | b4 Na6 Nb5 b6
+@idea 2-2 What comes next | Next come ...Ne7, ...a5 and ...Nd7. | d5 Ne7 b4 a5
+@idea 3-3 What comes next | Next come ...Nh5, ...a5 and ...Rxa5. | b4 Nh5 Re1 a5
+@idea 4-4 What comes next | Next come ...f5, ...a5 and ...Nc5. | f3 f5 Be3 a5
+@idea 5-5 What comes next | Next come ...a5, ...Nc5 and ...b6. | f3 a5 a3 Nc5
+@idea 6-6 What comes next | Next come ...h5, ...Nf6 and ...g4. | Nd3 h5 a4 Nf6
+@idea 7-7 What comes next | Next come ...Na6, ...Rf7 and ...Bd7. | b4 Na6 Nb5 Rf7
 
 @line Fianchetto Variation
 d4 Nf6 c4 g6

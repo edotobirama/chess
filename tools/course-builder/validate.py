@@ -57,9 +57,17 @@ for c in json.load(open('courses.json')):
             pathwhy.setdefault((c['side'],p), w)
             if not _re.search(r"\b(you|your|yours)\b", w, _re.I): pathwhy.setdefault(('any',p), w)
 problems=[]
+# ONLYLINES=id,id PREV=file.json: check only those lines; every other line keeps its earlier check (same moves), with today's ideas and plans
+ONLYLINES=set(x for x in os.environ.get('ONLYLINES','').split(',') if x)
+PREV={l['id']:l for cc in (json.load(open(os.environ['PREV'])) if os.environ.get('PREV') else []) for l in cc['lines']}
 for c in courses:
     side = chess.WHITE if c['side']=='w' else chess.BLACK
-    for l in c['lines']:
+    for li,l in enumerate(c['lines']):
+        if ONLYLINES and l['id'] not in ONLYLINES and l['id'] in PREV and PREV[l['id']]['moves']==l['moves']:
+            o=dict(PREV[l['id']])
+            for k in ('ideas','idealv','plans','plansx','name','depth','fixedid','master'):
+                if k in l: o[k]=l[k]
+            c['lines'][li]=o; continue
         b=chess.Board(); l['evals']=[]; l['auto']={}
         for i,san in enumerate(l['moves']):
             path=' '.join(l['moves'][:i+1])

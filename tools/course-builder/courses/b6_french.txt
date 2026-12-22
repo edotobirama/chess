@@ -1,4 +1,6 @@
 @course french_b | French Defence | b | Black · 1.e4 e6
+@levels
+@root e4 e6
 @summary 1...e6 and 2...d5: a solid pawn chain, counterplay with ...c5 and ...f6, and positions where understanding beats memory.
 @intro After 1.e4 e6 2.d4 d5 Black challenges e4 at once. If White pushes e5, the pawn chains lock: Black attacks the base of White's chain with ...c5 and later ...f6. If White exchanges or defends, Black gets solid, active play.
 @intro Black's problem piece is the light-squared bishop on c8, shut in by e6. Many lines aim to trade it (...b6 and ...Ba6) or bring it out via d7.
@@ -15,18 +17,42 @@ c3 {White supports d4.}
 Nc6 {More pressure on d4.}
 Nf3 {Protects d4 a third time.}
 Qb6 {The queen adds pressure on d4 and on b2.}
+^2
 a3 {White prepares b4 to gain queenside space.} [Be2: cxd4 {Release the tension; after cxd4 Nge7 the knight heads to f5 to hit d4 again.}] [Bd3: cxd4 {After cxd4 Bd7 the d4-pawn needs protecting, and Bd3 drops it to ...Nxd4 tricks.}]
 c4 {Lock the queenside: White's b4 now cannot open it, and Black plays on the kingside or in the centre later.}
+^3
 Nbd2 {White develops.}
 Na5 {The knight eyes b3, a hole in White's camp since the b-pawn cannot cover it. Next ...Bd7, ...Ne7-c6 or ...Nge7-f5, and ...f6.}
+^4
 Be2 {White develops and gets ready to castle.}
 Bd7 {Develop. The bishop can go to b5 to trade off White's good light-squared bishop.}
+^5
 O-O {White castles.}
 Ne7 {The knight heads for f5 or c6, hitting d4.}
-@lineplans w: Be2, O-O, Rb1 and a kingside build-up with g3 and h4. || b: ...Na5 to grab b3, ...Ne7-f5, ...f6 to break the chain, and queenside castling.
+^6
+Rb1 {White gets ready for b4 to open the b-file.}
+Qc7 {Your queen leaves the b-file and watches e5.}
+Re1 {White's rook protects e5 and frees f1 for the knight.}
+Nc8 {The knight heads for b6, where it guards c4 and eyes a4.}
+^7
+Nf1 {White's knight heads for the kingside.}
+Nb6 {The knight protects your c4-pawn.}
+Bf4 {White's bishop protects e5.}
+h6 {Keep White's pieces off g5.}
+Qd2 {White connects the rooks and backs up the f4-bishop.}
+Be7 {Develop the bishop: next you castle.}
+@lineplans 1-1 w: a3, Nbd2 and h4. || b: ...c4, ...Na5 and ...Bd7.
+@lineplans 2-2 w: Nbd2, Rb1 and Be2. || b: ...Na5, ...Bd7 and ...Ne7.
+@lineplans 3-3 w: Be2, Rb1 and h4. || b: ...Bd7, ...h6 and ...O-O-O.
+@lineplans 4-4 w: Rb1, h4 and Qc2. || b: ...h6, ...O-O-O and ...Ne7.
+@lineplans 5-5 w: Qc2, Bd1 and Rb1. || b: ...Nf5, ...Be7 and ...h5.
+@lineplans 6-6 w: Nf1, Bf4 and Qd2. || b: ...Nb6, ...O-O-O and ...Ba4.
+@lineplans 7-7 w: Bg3, Qf4 and h4. || b: ...O-O-O, ...Rdf8 and ...Kb8.
 @idea ...Nf5 against d4 | The knight on f5 is your best piece: it hits d4 and h4 and covers e7 and g7. White often has to spend moves to guard d4.
 @idea ...Bb5: trade the good bishop | Your c8-bishop is the bad French bishop. ...Bb5 offers it for White's e2-bishop, after which your light squares are fine.
-@idea Castle long, then ...f6 | With the queenside closed by ...c4, your king is safe on c8 or b8. Then ...f6 opens the f-file against White's centre. | Qc2 h6 a4 Nec6
+@idea 5-5 Castle long, then ...f6 | With the queenside closed by ...c4, your king is safe on c8 or b8. Then ...f6 opens the f-file against White's centre. | Qc2 h6 a4 Nec6
+@idea 6-6 ...Nc8-b6 | The knight reroutes to b6, where it protects c4 and eyes a4. | Nf1 Nb6
+@idea 7-7 Castle long | With the queenside closed, your king is safe on c8 or b8. Then ...f6 or ...g5 opens the kingside. | Bg3 O-O-O
 @idea ...Nb3 | The a5-knight jumps to b3 when it can, hitting a1 and c1. It ties down White's queenside pieces.
 
 @line Classical: 3.Nc3 Nf6
@@ -153,3 +179,2108 @@ N1h2 {White's knight heads for g4.}
 @idea ...Ba6 and ...c4 | The bishop and the ...c4 break open the queenside.
 @idea Defend in time | White's attack (Ng4, h5, h6) is real. Keep a knight near your king.
 @idea Race | Count moves: your attack must arrive before White's.
+
+
+@line [french_b-2-nc3] French: 2.Nc3
+@level 2
+e4 e6
+Nc3 {White develops the knight.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+exd5 {White takes your d5-pawn.} [4+ Nf3: Nf6 {Develop the knight and protect the d5-pawn.}] [5+ d3: Bb4 {Pin the c3-knight to the king.}]
+exd5 {Take back.}
+d4 {White opens the c1-bishop.}
+c6 {Protect the d5-pawn.}
+Nf3 {White develops the knight.}
+Bd6 {Develop the bishop.}
+@lineplans w: Bd3, O-O and Ne2. || b: ...Ne7, ...O-O and ...Ng6.
+@idea The plan | Next come ...Ne7, ...O-O and ...Ng6.
+
+@line [french_b-2-bc4] French: 2.Bc4
+@level 2
+e4 e6
+Bc4 {White develops the bishop.}
+d5 {Hit the c4-bishop and e4-pawn and open your c8-bishop.}
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+Bb3 {White's bishop steps back.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+@lineplans w: Nf3, Qe2 and Nc3. || b: ...Qe7+, ...Bg4 and ...c6.
+@idea The plan | Next come ...Qe7+, ...Bg4 and ...c6.
+
+@line [french_b-2-f4] French: 2.f4
+@level 3
+e4 e6
+f4 {White takes space in the centre.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+e5 {White's e-pawn steps out of the attack.} [exd5: exd5 {Take back.}]
+c5 {Take space in the centre.}
+Nf3 {White develops the knight.}
+Nc6 {Develop the knight.}
+Bb5 {White pins your c6-knight to the king.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+@lineplans w: a4, c3 and d4. || b: ...Nh6, ...a6 and ...Nf5.
+@idea The plan | Next come ...Nh6, ...a6 and ...Nf5.
+
+@line [french_b-3-exd5] French: 3.exd5
+@level 1
+e4 e6
+Nf3 {White develops the knight.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+Nc3 {White develops the knight.}
+d4 {Hit the c3-knight.}
+@lineplans w: Ne4, Qe2 and d3. || b: ...Qe7, ...Nc6 and ...h6.
+@idea The plan | Next come ...Qe7, ...Nc6 and ...h6.
+
+@line [french_b-3-e5] French: 3.e5
+@level 1
+e4 e6
+Nf3 {White develops the knight.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+e5 {White's e-pawn steps out of the attack.}
+c5 {Take space in the centre.}
+d4 {White protects the e5-pawn and opens the c1-bishop.} [2+ c3: Nc6 {Develop the knight.}] [4+ b4: cxb4 {Take the b4-pawn.}]
+Nc6 {Develop the knight.}
+@lineplans w: c3, cxd4 and Na3. || b: ...cxd4, ...Nge7 and ...Nf5.
+@idea The plan | Next come ...cxd4, ...Nge7 and ...Nf5.
+
+@line [french_b-3-nc3] French: 3.Nc3
+@level 1
+e4 e6
+Nf3 {White develops the knight.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+Nc3 {White develops the knight and protects the e4-pawn.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+^3
+e5 {White hits your f6-knight.} [4+ exd5: exd5 {Take back.}]
+Nfd7 {The knight steps back.}
+d4 {White protects the e5-pawn and opens the c1-bishop.}
+c5 {Hit the d4-pawn.}
+^4
+dxc5 {White takes your c5-pawn.} [5+ Bg5: Qb6 {The queen steps away and hits the b2-pawn.}]
+Nc6 {Develop the knight.}
+Bf4 {White develops the bishop and protects the e5-pawn.}
+Bxc5 {Take the c5-pawn.}
+Bd3 {White develops the bishop.}
+f6 {Hit the e5-pawn.}
+^5
+exf6 {White takes your f6-pawn.}
+Nxf6 {Take back with the knight.}
+^6
+O-O {White castles.} [Qe2: O-O {Castle.}]
+O-O {Castle.}
+Ne5 {White offers a knight trade.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+^7
+Qe2 {White protects the e5-knight and f2-pawn.}
+Qe7 {The queen comes to e7.}
+Rae1 {White's rook comes to the e-file.}
+Rae8 {The rook comes to the e-file.}
+@lineplans 1-2 w: e5, Ne2 and d4. || b: ...Nfd7, ...c5 and ...cxd4.
+@lineplans 3-3 w: Ne2, c3 and Bb5. || b: ...cxd4, ...Be7 and ...Nc6.
+@lineplans 4-4 w: exf6, Bg3 and O-O. || b: ...O-O, ...a6 and ...Ba7.
+@lineplans 5-5 w: O-O, Bg3 and Qe2. || b: ...O-O, ...Bd6 and ...Ng4.
+@lineplans 6-6 w: Qe2, Qd2 and Rae1. || b: ...Nd4, ...Nc6 and ...Ng4.
+@lineplans 7-7 w: Nb1 and c3. || b: ...Ne4 and ...Qc5.
+@idea The plan | Next come ...Ne4 and ...Qc5.
+
+@line [french_b-3-qe2] French: 3.Qe2
+@level 5
+e4 e6 d3 d5
+Qe2 {White protects the e4-pawn.}
+Nc6 {Develop the knight.}
+Nf3 {White develops the knight.}
+e5 {Take space in the centre.}
+^6
+c3 {White takes space in the centre.} [exd5: Qxd5 {Take back with the queen.}] [g3: Nf6 {Develop the knight and protect the d5-pawn.}]
+Nf6 {Develop the knight and protect the d5-pawn.}
+^7
+Qc2 {White's queen comes to c2.} [b4: Bg4 {Pin the f3-knight to the queen.}]
+a5 {Gain space.}
+Be2 {White develops the bishop.}
+Bc5 {Develop the bishop.}
+@lineplans 5-5 w: exd5, Nc3 and Bd2. || b: ...Bb4 and ...Bg4.
+@lineplans 6-6 w: Nbd2, g3 and Bg2. || b: ...d4, ...a5 and ...b6.
+@lineplans 7-7 w: Bg5, dxe4 and Bh4. || b: ...dxe4, ...h6 and ...g5.
+@idea The plan | Next come ...dxe4, ...h6 and ...g5.
+
+@line [french_b-3-bd3] French: 3.Bd3
+@level 5
+e4 e6 d4 d5
+Bd3 {White develops the bishop and protects the e4-pawn.}
+dxe4 {Take the e4-pawn.}
+Bxe4 {White takes back with the bishop.}
+Nf6 {Develop the knight and hit the e4-bishop.}
+Bf3 {White's bishop steps back.}
+c5 {Hit the d4-pawn.}
+Ne2 {White develops the knight and protects the d4-pawn.}
+Nc6 {Develop the knight.}
+Be3 {White develops the bishop and protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+Nxd4 {White takes back with the knight.}
+Ne5 {Hit the f3-bishop.}
+Nc3 {White develops the knight.}
+a6 {Stop Bb5 and Nb5.}
+@lineplans w: Qe2, Nde2 and O-O-O. || b: ...e5, ...Qc7 and ...Bg4.
+@idea The plan | Next come ...e5, ...Qc7 and ...Bg4.
+
+@line [french_b-4-g3] French: 4.g3
+@level 4
+e4 e6 d3 d5 Nd2 Nf6
+g3 {White opens the f1-bishop.}
+dxe4 {Take the e4-pawn.}
+dxe4 {White takes back.}
+e5 {Take space in the centre.}
+^5
+Ngf3 {White develops the knight and hits your e5-pawn.} [7+ Bg2: Bc5 {Develop the bishop.}]
+Bc5 {Develop the bishop.}
+^6
+Bg2 {White develops the bishop.}
+Nc6 {Develop the knight and protect the e5-pawn.}
+O-O {White castles.}
+O-O {Castle.}
+^7
+c3 {White takes space in the centre.}
+a5 {Gain space.}
+Qc2 {White protects the e4-pawn.}
+b6 {Open your c8-bishop.}
+@lineplans 4-4 w: Bb5+, Qe2 and Nb3. || b: ...Nc6, ...Bc5 and ...Qd6.
+@lineplans 5-5 w: Kg2, Bd3 and Nf3. || b: ...Qd4+, ...Nc6 and ...Qc5.
+@lineplans 6-6 w: c3, Qc2 and h3. || b: ...a5, ...Qe7 and ...h6.
+@lineplans 7-7 w: Nb3, Nbd2 and Rd1. || b: ...Bd6, ...Qe7 and ...Rd8.
+@idea The plan | Next come ...Bd6, ...Qe7 and ...Rd8.
+
+@line [french_b-4-exd5] French: 4.exd5
+@level 4
+e4 e6 d4 d5 Nc3 Nf6
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+@lineplans w: Nf3, Nb5 and c3. || b: ...Bd6, ...Bb4+ and ...Ba5.
+@idea The plan | Next come ...Bd6, ...Bb4+ and ...Ba5.
+
+@line [french_b-4-bd3] French: 4.Bd3
+@level 4
+e4 e6 d4 d5 Nd2 Nf6
+Bd3 {White develops the bishop and protects the e4-pawn.}
+c5 {Hit the d4-pawn.}
+^5
+e5 {White hits your f6-knight.} [6+ c3: cxd4 {Take the d4-pawn.}] [7+ dxc5: dxe4 {Take the e4-pawn.}]
+Nfd7 {The knight steps back and protects the c5-pawn: this is the same position as in the lesson "Tarrasch: 3.Nd2".}
+@idea Same position, other order | This move order reaches a position taught in the lesson "Tarrasch: 3.Nd2". The plans are the same.
+
+@line [french_b-4-exd5-2] French: 4.exd5
+@level 3
+e4 e6 d4 d5 Nd2
+c5 {Hit the d4-pawn.}
+exd5 {White takes your d5-pawn.}
+Qxd5 {Take back with the queen.}
+^4
+Ngf3 {White develops the knight and protects the d4-pawn.} [dxc5: Bxc5 {Take back with the bishop.}]
+cxd4 {Take the d4-pawn.}
+Bc4 {White develops the bishop and hits your queen.}
+Qd6 {The queen steps back.}
+O-O {White castles.} [6+ Qe2: Nf6 {Develop the knight.}] [5+ Nb3: Qb4+ {Check.}]
+Nf6 {Develop the knight.}
+Nb3 {White's knight comes to b3.} [6+ Re1: Nc6 {Develop the knight and protect the d4-pawn.}]
+Nc6 {Develop the knight and protect the d4-pawn.}
+^5
+Nbxd4 {White takes your d4-pawn.} [7+ Re1: a6 {Stop Bb5 and Nb5.}]
+Nxd4 {Take back with the knight.}
+^6
+Nxd4 {White takes back with the knight.} [Qxd4: Qxd4 {Take back with the queen.}]
+a6 {Stop Bb5 and Nb5.}
+Re1 {White's rook comes to the e-file.} [Bb3: Qc7 {The queen comes to c7.}] [c3: Qc7 {Hit the c4-bishop.}] [b3: Qc7 {The queen comes to c7.}] [a4: Qc7 {Hit the c4-bishop.}] [7+ Bd3: Bd7 {Develop the bishop.}]
+Qc7 {Hit the c4-bishop.}
+^7
+Bb3 {White's bishop steps back and protects the c2-pawn.} [Qe2: Bd6 {Develop the bishop.}] [Bf1: Be7 {Develop the bishop.}] [Bd3: Bd6 {Develop the bishop.}]
+Bd6 {Develop the bishop.}
+Nf5 {White hits your d6-bishop and g7-pawn.} [h3: O-O {Castle.}]
+Bxh2+ {Take the h2-pawn with check.}
+Kh1 {White's king steps out of check.}
+O-O {Castle.}
+@lineplans 3-3 w: Ngf3, Bc4 and O-O. || b: ...cxd4, ...Qd6 and ...Nf6.
+@lineplans 4-4 w: Re1, Qe2 and c3. || b: ...Bd7, ...Qc7 and ...Bc5.
+@lineplans 5-5 w: c3, Qe2 and Bb3. || b: ...Bd7, ...Qc7 and ...Rc8.
+@lineplans 6-6 w: Bb3, Qf3 and h3. || b: ...Bd7, ...Bd6 and ...O-O-O.
+@lineplans 7-7 w: Qf3, Bh6+ and Qe3. || b: ...Rd8, ...Kg6 and ...Qa5.
+@idea The plan | Next come ...Rd8, ...Kg6 and ...Qa5.
+
+@line [french_b-4-ngf3] French: 4.Ngf3
+@level 3
+e4 e6 d4 d5 Nd2
+c5 {Hit the d4-pawn.}
+Ngf3 {White develops the knight and protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+^4
+Nxd4 {White takes back with the knight.} [exd5: Qxd5 {Take back with the queen.}]
+Nc6 {Develop the knight and hit the d4-knight.}
+Bb5 {White pins your c6-knight to the king.} [Nxc6: bxc6 {Take back.}]
+Bd7 {Develop the bishop and protect the c6-knight.}
+^5
+Nxc6 {White takes your knight.} [7+ Bxc6: bxc6 {Take back.}]
+bxc6 {Take back.}
+Bd3 {White's bishop steps back and protects the e4-pawn.}
+Bd6 {Develop the bishop.}
+Qe2 {White protects the e4-pawn.} [6+ O-O: Qc7 {The queen comes to c7.}] [7+ Nf3: e5 {Take space in the centre.}] [7+ c4: Nf6 {Develop the knight and protect the d5-pawn.}]
+e5 {Take space in the centre.}
+^6
+c4 {White hits your d5-pawn.} [exd5: cxd5 {Take back.}] [O-O: Ne7 {Develop the knight and protect the d5-pawn.}] [f4: Nf6 {Develop the knight and protect the d5-pawn.}] [7+ Nf3: Nf6 {Develop the knight and protect the d5-pawn.}]
+d4 {Take space in the centre.}
+c5 {White hits your d6-bishop.} [O-O: c5 {Protect the d4-pawn.}] [7+ f4: Nf6 {Develop the knight.}]
+Bxc5 {Take the c5-pawn.}
+^7
+Nc4 {White hits your e5-pawn.}
+Bb4+ {Check.}
+Bd2 {White blocks the check.}
+Qe7 {Protect the e5-pawn and b4-bishop.}
+@lineplans 3-3 w: exd5, Bc4 and O-O. || b: ...Qd6, ...Nf6 and ...Nc6.
+@lineplans 4-4 w: Bd3, Qg4 and Qg5. || b: ...bxc6, ...Bd6 and ...Nf6.
+@lineplans 5-5 w: O-O, c4 and cxd5. || b: ...Nf6, ...O-O and ...cxd5.
+@lineplans 6-6 w: Nc4, Bd2 and f4. || b: ...Bb4+, ...Qe7 and ...exf4.
+@lineplans 7-7 w: O-O, f4 and h3. || b: ...Nh6, ...exf4 and ...O-O.
+@idea The plan | Next come ...Nh6, ...exf4 and ...O-O.
+
+@line [french_b-4-c3] French: 4.c3
+@level 3
+e4 e6 d4 d5 Nd2
+c5 {Hit the d4-pawn.}
+c3 {White protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+dxe4 {Take the e4-pawn.}
+Nxe4 {White takes back with the knight.}
+Bb4+ {Check.}
+Nc3 {White blocks the check.}
+Nf6 {Develop the knight.}
+^4
+Nf3 {White develops the knight and protects the d4-pawn.} [5+ Bd3: O-O {Castle.}]
+O-O {Castle.}
+^5
+Bd3 {White develops the bishop.}
+b6 {Open your c8-bishop.}
+@lineplans 3-3 w: Nf3, a3 and Bd3. || b: ...Bd7, ...Ba5 and ...Bc6.
+@lineplans 4-4 w: a3, bxc3 and c4. || b: ...Qc7, ...Nc6 and ...Rd8.
+@lineplans 5-7 w: a3, O-O and Re1. || b: ...Be7, ...Nc6 and ...Bb7.
+@idea The plan | Next come ...Be7, ...Nc6 and ...Bb7.
+
+@line [french_b-4-dxc5] French: 4.dxc5
+@level 4
+e4 e6 d4 d5 Nd2
+c5 {Hit the d4-pawn.}
+dxc5 {White takes your c5-pawn.}
+Bxc5 {Take back with the bishop.}
+^5
+Bd3 {White develops the bishop and protects the e4-pawn.}
+Nc6 {Develop the knight.}
+Ngf3 {White develops the knight.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+@lineplans 4-4 w: Bd3, Ngf3 and O-O. || b: ...Nc6, ...Nf6 and ...e5.
+@lineplans 5-7 w: O-O, h3 and a3. || b: ...O-O, ...a6 and ...Ba7.
+@idea The plan | Next come ...O-O, ...a6 and ...Ba7.
+
+@line [french_b-4-nf3] French: 4.Nf3
+@level 1
+e4 e6 d4 d5 e5 c5
+Nf3 {White develops the knight and protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+Nxd4 {White takes back with the knight.} [5+ Bd3: Nc6 {Develop the knight and protect the d4-pawn.}]
+Nc6 {Develop the knight and hit the e5-pawn.}
+@lineplans w: Nd2, Nf3 and Bd3. || b: ...bxc6, ...Qc7 and ...Ne7.
+@idea The plan | Next come ...bxc6, ...Qc7 and ...Ne7.
+
+@line [french_b-4-qg4] French: 4.Qg4
+@level 5
+e4 e6 d4 d5 e5 c5
+Qg4 {White's queen comes to g4.}
+cxd4 {Take the d4-pawn.}
+Nf3 {White develops the knight and hits your d4-pawn.}
+Nc6 {Develop the knight and protect the d4-pawn.}
+Bd3 {White develops the bishop.}
+Qc7 {The queen comes to c7.}
+@lineplans w: O-O, Bf4 and Qg3. || b: ...Nf6, ...Qh5 and ...Be7.
+@idea The plan | Next come ...Nf6, ...Qh5 and ...Be7.
+
+@line [french_b-4-nc3] French: 4.Nc3
+@level 2
+e4 e6 d4 d5 exd5 exd5
+Nc3 {White develops the knight.} [5+ Bf4: Bd6 {Develop the bishop and hit the f4-bishop.}]
+c6 {Protect the d5-pawn.}
+Nf3 {White develops the knight.}
+Bd6 {Develop the bishop.}
+^3
+Bd3 {White develops the bishop.}
+Ne7 {Develop the knight and protect the d5-pawn.}
+@lineplans 2-2 w: Bd3, O-O and Ne2. || b: ...Ne7, ...O-O and ...Ng6.
+@lineplans 3-7 w: Ne2, Ng3 and O-O. || b: ...O-O, ...Nd7 and ...Re8.
+@idea The plan | Next come ...O-O, ...Nd7 and ...Re8.
+
+@line [french_b-5-be2] French: 5.Be2
+@level 7
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5
+Be2 {White develops the bishop.}
+Nc6 {Develop the knight.}
+@lineplans w: O-O, Re1 and Bf1. || b: ...Bd6, ...O-O and ...Qc7.
+@idea The plan | Next come ...Bd6, ...O-O and ...Qc7.
+
+@line [french_b-5-e5] French: 5.e5
+@level 3
+e4 e6 d4 d5 Nc3 Nf6 Bg5
+Be7 {Develop the bishop.}
+e5 {White hits your f6-knight.}
+Nfd7 {The knight steps back.}
+Bxe7 {White takes your bishop.} [4+ h4: Bxg5 {Take the bishop.}]
+Qxe7 {Take back with the queen.}
+^4
+f4 {White protects the e5-pawn.} [6+ Qd2: a6 {Stop Bb5 and Nb5.}] [6+ Nb5: Nb6 {The knight comes to b6.}] [5+ Nf3: a6 {Stop Bb5 and Nb5.}] [5+ Qg4: O-O {Castle.}]
+a6 {Stop Bb5 and Nb5.}
+Nf3 {White develops the knight and protects the e5-pawn.} [5+ Qg4: g6 {The g-pawn steps out of the attack.}] [6+ Qd2: c5 {Hit the d4-pawn.}] [7+ Qh5: c5 {Hit the d4-pawn.}]
+c5 {Hit the d4-pawn.}
+^5
+dxc5 {White takes your c5-pawn.} [Qd2: Nc6 {Develop the knight.}] [7+ Bd3: Nc6 {Develop the knight.}]
+Nc6 {Develop the knight.}
+^6
+Qd2 {White's queen comes to d2.} [Bd3: Qxc5 {Take the c5-pawn.}]
+Qxc5 {Take the c5-pawn.}
+O-O-O {White castles.} [Bd3: b5 {Open your c8-bishop.}] [7+ a3: O-O {Castle.}]
+b5 {Open your c8-bishop.}
+^7
+Ne2 {White's knight comes to e2.} [Nd4: Nxd4 {Take the knight.}] [Bd3: b4 {Hit the c3-knight.}] [Kb1: Nb6 {Protect the d5-pawn.}]
+b4 {Gain space.}
+@lineplans 3-3 w: f4, Qg4 and Bd3. || b: ...a6, ...O-O and ...c5.
+@lineplans 4-4 w: Qd2, Ne2 and c3. || b: ...Nc6, ...f6 and ...O-O.
+@lineplans 5-5 w: Qd2, O-O-O and Kb1. || b: ...b5 and ...O-O.
+@lineplans 6-6 w: Ne2, Kb1 and Qc1. || b: ...Qf2, ...O-O and ...b4.
+@lineplans 7-7 w: h4, Kb1 and h5. || b: ...a5, ...O-O and ...Qb6.
+@idea The plan | Next come ...a5, ...O-O and ...Qb6.
+
+@line [french_b-5-bxf6] French: 5.Bxf6
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 Bg5
+Be7 {Develop the bishop.}
+Bxf6 {White takes your knight.}
+Bxf6 {Take back with the bishop.}
+^5
+Nf3 {White develops the knight and protects the d4-pawn.} [7+ e5: Be7 {The bishop steps back.}]
+O-O {Castle.}
+^7
+Bd3 {White develops the bishop and protects the e4-pawn.} [Qd2: c5 {Hit the d4-pawn.}]
+c5 {Hit the d4-pawn.}
+@lineplans 4-4 w: Nf3, Bd3 and dxc5. || b: ...O-O, ...c5 and ...Nd7.
+@lineplans 5-6 w: Bd3, dxc5 and bxc3. || b: ...c5, ...Nd7 and ...exd5.
+@lineplans 7-7 w: dxc5, exd5 and dxe6. || b: ...Nd7, ...Rc8 and ...Qb6.
+@idea The plan | Next come ...Nd7, ...Rc8 and ...Qb6.
+
+@line [french_b-5-bxf6-2] French: 5.Bxf6
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4
+Bxf6 {White takes your knight.}
+gxf6 {Take back.}
+@lineplans w: Nc3, Nf3 and Qd2. || b: ...f5, ...Bg7 and ...O-O.
+@idea The plan | Next come ...f5, ...Bg7 and ...O-O.
+
+@line [french_b-5-nce2] French: 5.Nce2
+@level 2
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7
+Nce2 {White's knight comes to e2.}
+c5 {Hit the d4-pawn.}
+^4
+c3 {White protects the d4-pawn.} [7+ f4: Nc6 {Develop the knight.}]
+Nc6 {Develop the knight.}
+Nf3 {White develops the knight and protects the e5-pawn and d4-pawn.} [f4: Qb6 {Protect the c5-pawn.}] [5+ a3: a5 {Gain space.}]
+Be7 {Develop the bishop.}
+^5
+a3 {White stops ...Bb4 and ...Nb4.} [7+ g3: O-O {Castle.}] [7+ Nf4: Qa5 {Protect the c5-pawn.}]
+O-O {Castle.}
+Nf4 {White's knight comes to f4.}
+Qa5 {Protect the c5-pawn.}
+^7
+Ra2 {White's rook comes to the a-file.} [Be3: Nxd4 {Take the d4-pawn.}]
+Nxd4 {Take the d4-pawn.}
+@lineplans 2-3 w: c3, Nf3 and cxd4. || b: ...Nc6, ...cxd4 and ...f6.
+@lineplans 4-4 w: a3, b4 and Rb1. || b: ...Qb6, ...c4 and ...O-O.
+@lineplans 5-6 w: Be3 and Bd3. || b: ...cxd4 and ...Qc7.
+@lineplans 7-7 w: b4, cxd4 and b5. || b: ...cxd4, ...Qb6 and ...a5.
+@idea The plan | Next come ...cxd4, ...Qb6 and ...a5.
+
+@line [french_b-5-nf3] French: 5.Nf3
+@level 2
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7
+Nf3 {White develops the knight and protects the e5-pawn.}
+c5 {Hit the d4-pawn.}
+^5
+dxc5 {White takes your c5-pawn.}
+Nc6 {Develop the knight.}
+^6
+Bf4 {White develops the bishop and protects the e5-pawn.}
+Bxc5 {Take the c5-pawn.}
+Bd3 {White develops the bishop.}
+f6 {Hit the e5-pawn.}
+exf6 {White takes your f6-pawn.}
+Nxf6 {Take back with the knight.}
+O-O {White castles.} [7+ Qe2: O-O {Castle.}]
+O-O {Castle.}
+^7
+Ne5 {White offers a knight trade.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+@lineplans 2-4 w: Ne2, c3 and Bb5. || b: ...cxd4, ...Be7 and ...Nc6.
+@lineplans 5-5 w: Bg5, Bb5 and O-O. || b: ...Be7 and ...O-O.
+@lineplans 6-6 w: Bg3, Qe2 and Na4. || b: ...Kh8, ...Nh5 and ...Nd4.
+@lineplans 7-7 w: Qe2, Qd2 and Rae1. || b: ...Nd4, ...Nc6 and ...Ng4.
+@idea The plan | Next come ...Nd4, ...Nc6 and ...Ng4.
+
+@line [french_b-5-ngf3] French: 5.Ngf3
+@level 4
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+Ngf3 {White develops the knight and protects the e5-pawn.}
+c5 {Hit the d4-pawn.}
+c3 {White protects the d4-pawn.}
+Nc6 {Develop the knight.}
+Bd3 {White develops the bishop.}
+Qb6 {Protect the c5-pawn.}
+^5
+O-O {White castles.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Nxd4 {Take back with the knight.}
+^6
+Nxd4 {White takes back with the knight.}
+Qxd4 {Take back with the queen.}
+Nf3 {White hits your queen.}
+Qb6 {The queen steps back.}
+^7
+Qa4 {White pins your d7-knight to the king.}
+Qb4 {Offer a queen trade.}
+Qc2 {White's queen steps back and protects the b2-pawn.}
+Nc5 {Hit the d3-bishop.}
+Bd2 {White develops the bishop and hits your queen.}
+Qa4 {The queen steps away and offers a queen trade.}
+@lineplans 4-4 w: O-O, cxd4 and a3. || b: ...cxd4, ...a5 and ...Qa7.
+@lineplans 5-5 w: Nf3, Qe2 and Be3. || b: ...Qb6, ...Nc5 and ...Be7.
+@lineplans 6-6 w: a3, Bc2 and b4. || b: ...Nc5, ...Bd7 and ...Ne4.
+@lineplans 7-7 w: b3 and Ng5. || b: ...Qd7 and ...a5.
+@idea The plan | Next come ...Qd7 and ...a5.
+
+@line [french_b-5-ne2] French: 5.Ne2
+@level 5
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+Ne2 {White develops the knight.}
+c5 {Hit the d4-pawn.}
+c3 {White protects the d4-pawn.}
+Nc6 {Develop the knight.}
+Nf3 {White protects the e5-pawn and d4-pawn.}
+Be7 {Develop the bishop.}
+@lineplans w: a3, b4 and Rb1. || b: ...Qb6, ...c4 and ...O-O.
+@idea The plan | Next come ...Qb6, ...c4 and ...O-O.
+
+@line [french_b-5-bb5] French: 5.Bb5
+@level 2
+e4 e6 d4 d5 e5 c5 c3 Nc6
+Bb5 {White pins your c6-knight to the king.}
+Qb6 {Hit the b5-bishop.}
+^3
+Bxc6+ {White takes your knight with check.}
+bxc6 {Take back.}
+@lineplans 2-2 w: Ba4, Ne2 and Nf4. || b: ...Bd7, ...f6 and ...O-O-O.
+@lineplans 3-7 w: Ne2, dxc5 and O-O. || b: ...Ba6, ...Qb8 and ...Qf6.
+@idea The plan | Next come ...Ba6, ...Qb8 and ...Qf6.
+
+@line [french_b-5-be3] French: 5.Be3
+@level 4
+e4 e6 d4 d5 e5 c5 c3 Nc6
+Be3 {White develops the bishop and protects the d4-pawn.}
+Qb6 {Hit the b2-pawn.}
+Qd2 {White protects the b2-pawn.}
+Bd7 {Develop the bishop.}
+^5
+Nf3 {White develops the knight and protects the e5-pawn and d4-pawn.}
+Rc8 {The rook comes to the c-file.}
+dxc5 {White takes your c5-pawn.}
+Bxc5 {Take back with the bishop.}
+@lineplans 4-4 w: Nf3, Bd3 and Bf4. || b: ...Nh6, ...Ng4 and ...c4.
+@lineplans 5-7 w: Qg5, Bd3 and Qg3. || b: ...Qf8, ...f6 and ...fxe5.
+@idea The plan | Next come ...Qf8, ...f6 and ...fxe5.
+
+@line [french_b-5-ne2-2] French: 5.Ne2
+@level 4
+e4 e6 d4 d5 exd5 exd5
+Bd3 {White develops the bishop.}
+Bd6 {Develop the bishop.}
+Ne2 {White develops the knight.} [5+ c3: Ne7 {Develop the knight.}] [7+ Nc3: c6 {Protect the d5-pawn.}]
+Nf6 {Develop the knight and protect the h7-pawn.}
+^6
+Bf4 {White develops the bishop and offers a bishop trade.} [7+ O-O: O-O {Castle.}]
+O-O {Castle.}
+^7
+O-O {White castles.}
+Bg4 {Pin the e2-knight to the queen.}
+@lineplans 4-5 w: O-O, Bf4 and h3. || b: ...O-O, ...Re8 and ...Nbd7.
+@lineplans 6-6 w: O-O, c3 and Nd2. || b: ...Nc6, ...Ne7 and ...Bf5.
+@lineplans 7-7 w: f3, Nbc3 and Qd2. || b: ...Bh5, ...Re8 and ...Bg6.
+@idea The pin | ...Bg4 pins the e2-knight to the queen: that piece cannot move without losing more.
+
+@line [french_b-5-h3] French: 5.h3
+@level 4
+e4 e6 d4 d5 exd5 exd5
+Bd3 {White develops the bishop.}
+Bd6 {Develop the bishop.}
+h3 {White stops ...Bg4 and ...Ng4.}
+Ne7 {Develop the knight.}
+Nf3 {White develops the knight.}
+Bf5 {Develop the bishop and offer a bishop trade.}
+O-O {White castles.}
+O-O {Castle.}
+@lineplans w: b3, c4 and Nc3. || b: ...c6, ...Re8 and ...Nh4.
+@idea Trade pieces | ...Bf5 offers a bishop trade, and White has to decide whether to take.
+
+@line [french_b-5-qf3] French: 5.Qf3
+@level 5
+e4 e6 d4 d5 exd5 exd5
+Bd3 {White develops the bishop.}
+Bd6 {Develop the bishop.}
+Qf3 {White hits your d5-pawn.}
+c6 {Protect the d5-pawn.}
+Ne2 {White develops the knight.}
+Qf6 {Offer a queen trade.}
+^7
+Bf4 {White develops the bishop and offers a bishop trade.}
+Bxf4 {Take the bishop.}
+@lineplans 5-6 w: Bf4, O-O and Qg3. || b: ...Ne7, ...Nd7 and ...O-O.
+@lineplans 7-7 w: Kd2 and h4. || b: ...Ne7, ...Ng6 and ...hxg6.
+@idea Trade pieces | ...Qf6 offers a queen trade, and White has to decide whether to take.
+
+@line [french_b-5-c4] French: 5.c4
+@level 3
+e4 e6 d4 d5 exd5 exd5 Nf3 Bd6
+c4 {White hits your d5-pawn.} [Be2: Nf6 {Develop the knight.}]
+Nf6 {Develop the knight and protect the d5-pawn.}
+^5
+Nc3 {White develops the knight.} [c5: Be7 {The bishop steps back.}]
+O-O {Castle.}
+cxd5 {White takes your d5-pawn.} [7+ c5: Be7 {The bishop steps back.}]
+Nbd7 {Develop the knight.}
+^6
+Be2 {White develops the bishop.} [Bg5: h6 {Hit the g5-bishop.}]
+h6 {Stop Bg5 and Ng5.}
+O-O {White castles.}
+Nb6 {The knight comes to b6.}
+Ne5 {White's knight comes to e5.}
+Nbxd5 {Take the d5-pawn.}
+@lineplans 3-4 w: Nc3, c5 and Bd3. || b: ...c6, ...Bc7 and ...O-O.
+@lineplans 5-5 w: Bg5, Bh4 and Be2. || b: ...h6, ...Nb6 and ...Be7.
+@lineplans 6-7 w: Nb5, Bf3 and Nc4. || b: ...Re8, ...a5 and ...cxd6.
+@idea The plan | Next come ...Re8, ...a5 and ...cxd6.
+
+@line [french_b-5-nc3] French: 5.Nc3
+@level 3
+e4 e6 d4 d5 exd5 exd5
+c4 {White hits your d5-pawn.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+Nc3 {White develops the knight.}
+Be7 {Develop the bishop.}
+^4
+Nf3 {White develops the knight.} [5+ Bd3: dxc4 {Take the c4-pawn.}]
+O-O {Castle.}
+@lineplans 3-3 w: cxd5, Nf3 and Bc4. || b: ...O-O, ...c6 and ...Be6.
+@lineplans 4-7 w: cxd5, Bc4 and Qb3. || b: ...c6, ...cxd5 and ...Nc6.
+@idea The plan | Next come ...c6, ...cxd5 and ...Nc6.
+
+@line [french_b-6-nxf6] French: 6.Nxf6+
+@level 3
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7
+Nxf6+ {White takes your knight with check.}
+Bxf6 {Take back with the bishop.}
+Bxf6 {White takes back with the bishop.}
+Qxf6 {Take back with the queen.}
+^4
+Nf3 {White develops the knight and protects the d4-pawn.} [7+ c3: O-O {Castle.}]
+O-O {Castle.}
+^5
+Bd3 {White develops the bishop.} [Qd3: c5 {Hit the d4-pawn.}] [7+ Qd2: c5 {Hit the d4-pawn.}] [7+ c3: b6 {Open your c8-bishop.}]
+c5 {Hit the d4-pawn.}
+^7
+Qe2 {White's queen comes to e2.} [O-O: cxd4 {Take the d4-pawn.}] [c3: cxd4 {Take the d4-pawn.}]
+cxd4 {Take the d4-pawn.}
+@lineplans 3-3 w: Nf3, Bb5+ and Qe2. || b: ...c5, ...Bd7 and ...a6.
+@lineplans 4-4 w: Qe2, O-O-O and Qe4. || b: ...c5, ...cxd4 and ...Nc6.
+@lineplans 5-6 w: Qe2, Qe4 and Nb3. || b: ...cxd4, ...g6 and ...Rd8.
+@lineplans 7-7 w: Qe4, Qe3 and O-O-O. || b: ...g6, ...e5 and ...Nc6.
+@idea The plan | Next come ...g6, ...e5 and ...Nc6.
+
+@line [french_b-6-f4] French: 6.f4
+@level 5
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+c3 {White protects the d4-pawn.}
+c5 {Hit the d4-pawn.}
+f4 {White protects the e5-pawn.}
+Nc6 {Develop the knight.}
+Ndf3 {White protects the e5-pawn and d4-pawn.}
+Qb6 {Protect the c5-pawn.}
+g3 {White opens the f1-bishop.} [6+ a3: a5 {Gain space.}] [6+ h4: a5 {Gain space.}] [7+ Ne2: f6 {Hit the e5-pawn.}]
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Be7 {Develop the bishop.}
+^6
+Bh3 {White develops the bishop.} [7+ Kf2: g5 {Hit the f4-pawn.}] [7+ Ne2: O-O {Castle.}]
+O-O {Castle.}
+^7
+Ne2 {White develops the knight and protects the d4-pawn.} [Kf1: a5 {Gain space.}]
+f6 {Hit the e5-pawn.}
+@lineplans 5-5 w: Kf2, Kg2 and exf6. || b: ...f6, ...g5 and ...Bd7.
+@lineplans 6-6 w: Ne2, exf6 and Kf1. || b: ...f6, ...Kh8 and ...Bb4+.
+@lineplans 7-7 w: exf6, Kf1 and a3. || b: ...Kh8, ...Bb4+ and ...Qa6.
+@idea The plan | Next come ...Kh8, ...Bb4+ and ...Qa6.
+
+@line [french_b-6-ngf3] French: 6.Ngf3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+c3 {White protects the d4-pawn.}
+c5 {Hit the d4-pawn.}
+Ngf3 {White develops the knight and protects the e5-pawn and d4-pawn.}
+Nc6 {Develop the knight.}
+^7
+Bd3 {White develops the bishop.}
+Qb6 {Protect the c5-pawn.}
+O-O {White castles.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Nxd4 {Take back with the knight.}
+Nxd4 {White takes back with the knight.}
+Qxd4 {Take back with the queen.}
+Nf3 {White hits your queen.}
+Qb6 {The queen steps back.}
+Qa4 {White pins your d7-knight to the king.}
+Qb4 {Offer a queen trade.}
+Qc2 {White's queen steps back and protects the b2-pawn.}
+Nc5 {Hit the d3-bishop.}
+Bd2 {White develops the bishop and hits your queen.}
+Qa4 {The queen steps away and offers a queen trade.}
+@lineplans 6-6 w: Bd3, cxd4 and O-O. || b: ...cxd4, ...Qb6 and ...a5.
+@lineplans 7-7 w: b3 and Ng5. || b: ...Qd7 and ...a5.
+@idea The plan | Next come ...Qd7 and ...a5.
+
+@line [french_b-6-c3] French: 6.c3
+@level 4
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+f4 {White protects the e5-pawn.}
+c5 {Hit the d4-pawn.}
+c3 {White protects the d4-pawn.}
+Nc6 {Develop the knight.}
+Ndf3 {White protects the e5-pawn and d4-pawn.} [5+ Ngf3: cxd4 {Take the d4-pawn.}]
+Qb6 {Protect the c5-pawn.}
+^5
+g3 {White opens the f1-bishop.} [a3: a5 {Gain space.}] [6+ h4: a5 {Gain space.}] [6+ Ne2: f6 {Hit the e5-pawn.}]
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Be7 {Develop the bishop.}
+^6
+Bh3 {White develops the bishop.} [Kf2: g5 {Hit the f4-pawn.}] [Ne2: O-O {Castle.}]
+O-O {Castle.}
+Ne2 {White develops the knight and protects the d4-pawn.} [Kf1: a5 {Gain space.}]
+f6 {Hit the e5-pawn.}
+^7
+Bxe6+ {White takes your e6-pawn with check.}
+Kh8 {The king steps out of check.}
+exf6 {White takes your f6-pawn.}
+Nxf6 {Take back with the knight.}
+Bxc8 {White takes your bishop.}
+Bb4+ {Check.}
+@lineplans 4-4 w: h4, h5 and Bd3. || b: ...Be7, ...f6 and ...cxd4.
+@lineplans 5-5 w: Kf2, Kg2 and exf6. || b: ...f6, ...g5 and ...Bd7.
+@lineplans 6-6 w: exf6, Kf1 and a3. || b: ...Kh8, ...Bb4+ and ...Qa6.
+@lineplans 7-7 w: Kf1, a3 and Rb1. || b: ...Qa6, ...Ba5 and ...Bd8.
+@idea The plan | Next come ...Qa6, ...Ba5 and ...Bd8.
+
+@line [french_b-6-ngf3-2] French: 6.Ngf3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+f4 {White protects the e5-pawn.}
+c5 {Hit the d4-pawn.}
+Ngf3 {White develops the knight and protects the e5-pawn and d4-pawn.}
+Nc6 {Develop the knight.}
+Nb3 {White protects the d4-pawn.}
+c4 {Hit the b3-knight.}
+Nbd2 {White's knight steps back.}
+b5 {Protect the c4-pawn and open your c8-bishop.}
+Be2 {White develops the bishop.}
+Nb6 {Protect the c4-pawn.}
+@lineplans w: Nf1, Ne3 and O-O. || b: ...a5, ...b4 and ...g6.
+@idea The plan | Next come ...a5, ...b4 and ...g6.
+
+@line [french_b-6-ndf3] French: 6.Ndf3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7
+f4 {White protects the e5-pawn.}
+c5 {Hit the d4-pawn.}
+Ndf3 {White protects the e5-pawn and d4-pawn.}
+Nc6 {Develop the knight.}
+^7
+c3 {White protects the d4-pawn.} [Ne2: Qb6 {Protect the c5-pawn.}]
+Qb6 {Protect the c5-pawn.}
+@lineplans 6-6 w: c3, Ne2 and Rb1. || b: ...Qa5, ...Qb6 and ...Qc7.
+@lineplans 7-7 w: h4, h5 and Rb1. || b: ...a5, ...a4 and ...cxd4.
+@idea The plan | Next come ...a5, ...a4 and ...cxd4.
+
+@line [french_b-6-na3] French: 6.Na3
+@level 7
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6
+Na3 {White develops the knight.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Bb4+ {Check.}
+Bd2 {White blocks the check.}
+Nge7 {Develop the knight.}
+Nc2 {White hits your b4-bishop.}
+Bxd2+ {Take the bishop with check.}
+@lineplans w: Bd3, O-O and h4. || b: ...Qb6, ...h6 and ...Qa5.
+@idea The plan | Next come ...Qb6, ...h6 and ...Qa5.
+
+@line [french_b-7-qd2] French: 7.Qd2
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6
+Qd2 {White's queen comes to d2.} [c3: f5 {Hit the e4-knight.}] [6+ Nc3: c6 {Take space in the centre.}] [6+ Bc4: f5 {Hit the e4-knight.}]
+a6 {Stop Bb5 and Nb5.}
+^6
+O-O-O {White castles.} [g3: Nc6 {Develop the knight.}] [7+ Nf3: f5 {Hit the e4-knight.}] [7+ c4: e5 {Hit the d4-pawn.}]
+b5 {Open your c8-bishop.}
+@lineplans 4-5 w: c4, Ne2 and N4g3. || b: ...e5, ...Bf5 and ...Bg6.
+@lineplans 6-7 w: Qe3, g4 and Bg2. || b: ...Bb7, ...h5 and ...Kf8.
+@idea The plan | Next come ...Bb7, ...h5 and ...Kf8.
+
+@line [french_b-7-qd3] French: 7.Qd3
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6
+Qd3 {White's queen comes to d3.}
+f5 {Hit the e4-knight.}
+Nc3 {White's knight steps back.}
+c6 {Take space in the centre.}
+@lineplans w: h3, g4 and Nf3. || b: ...Qa5, ...Na6 and ...Nb4.
+@idea The plan | Next come ...Qa5, ...Na6 and ...Nb4.
+
+@line [french_b-7-g3] French: 7.g3
+@level 5
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6
+g3 {White opens the f1-bishop.}
+f5 {Hit the e4-knight.}
+Nc3 {White's knight steps back.}
+Bf6 {The bishop comes to f6.}
+^6
+Nge2 {White develops the knight and protects the d4-pawn.}
+Nc6 {Develop the knight.}
+d5 {White hits your c6-knight.}
+exd5 {Take the d5-pawn.}
+@lineplans 5-5 w: Nf3, dxc5 and Qd2. || b: ...c5, ...Bd7 and ...Bc6.
+@lineplans 6-7 w: Qxd5, Nxd5 and Nxc7+. || b: ...Kd8 and ...Be6.
+@idea The plan | Next come ...Kd8 and ...Be6.
+
+@line [french_b-7-ne2] French: 7.Ne2
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6
+Ne2 {White protects the d4-pawn.}
+Qb6 {Protect the c5-pawn.}
+c3 {White protects the d4-pawn.}
+f6 {Hit the e5-pawn.}
+a3 {White stops ...Bb4 and ...Nb4.} [7+ g3: cxd4 {Take the d4-pawn.}]
+a5 {Gain space.}
+@lineplans w: g3, Bh3 and g4. || b: ...a4, ...f5 and ...g6.
+@idea The plan | Next come ...a4, ...f5 and ...g6.
+
+@line [french_b-7-ngf3] French: 7.Ngf3
+@level 4
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6
+Ngf3 {White develops the knight and protects the e5-pawn and d4-pawn.}
+Qb6 {Protect the c5-pawn.}
+O-O {White castles.}
+cxd4 {Take the d4-pawn.}
+^5
+cxd4 {White takes back.}
+Nxd4 {Take back with the knight.}
+^6
+Nxd4 {White takes back with the knight.}
+Qxd4 {Take back with the queen.}
+Nf3 {White hits your queen.}
+Qb6 {The queen steps back.}
+^7
+Qa4 {White pins your d7-knight to the king.} [Qc2: h6 {Stop Bg5 and Ng5.}] [a3: Be7 {Develop the bishop.}]
+Qb4 {Offer a queen trade.}
+Qc2 {White's queen steps back and protects the b2-pawn.}
+Nc5 {Hit the d3-bishop.}
+Bd2 {White develops the bishop and hits your queen.}
+Qa4 {The queen steps away and offers a queen trade.}
+@lineplans 4-4 w: cxd4, Nf3 and a3. || b: ...Qb6, ...Nc5 and ...Qb3.
+@lineplans 5-5 w: Nf3, Qe2 and Be3. || b: ...Qb6, ...Nc5 and ...Be7.
+@lineplans 6-6 w: a3, Bc2 and b4. || b: ...Nc5, ...Bd7 and ...Ne4.
+@lineplans 7-7 w: b3 and Ng5. || b: ...Qd7 and ...a5.
+@idea The plan | Next come ...Qd7 and ...a5.
+
+@line [french_b-7-ndf3] French: 7.Ndf3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6
+Ndf3 {White protects the e5-pawn and d4-pawn.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+f6 {Hit the e5-pawn.}
+exf6 {White takes your f6-pawn.}
+Nxf6 {Take back with the knight.}
+^7
+Nh3 {White develops the knight.}
+Bb4+ {Check.}
+@lineplans 6-6 w: Ne2, O-O and Bf4. || b: ...Bd6, ...O-O and ...Ne4.
+@lineplans 7-7 w: Bd2, Ne5 and Rd1. || b: ...O-O, ...Ne4 and ...dxe4.
+@idea The plan | Next come ...O-O, ...Ne4 and ...dxe4.
+
+@line [french_b-7-o-o] French: 7.O-O
+@level 3
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6
+Bd3 {White develops the bishop.}
+cxd4 {Take the d4-pawn.}
+O-O {White castles.}
+Bd7 {Develop the bishop.}
+^4
+Re1 {White protects the e5-pawn.} [7+ cxd4: Nxd4 {Take back with the knight.}]
+Rc8 {The rook comes to the c-file.}
+^5
+Nbd2 {White develops the knight.} [h4: Nh6 {Develop the knight.}]
+dxc3 {Take the c3-pawn.}
+^6
+bxc3 {White takes back.}
+Na5 {The knight comes to a5.}
+@lineplans 3-3 w: a3, cxd4 and Nc3. || b: ...a5, ...Qb6 and ...Bc6.
+@lineplans 4-4 w: Nbd2, bxc3 and Rb1. || b: ...dxc3, ...Qc7 and ...Na5.
+@lineplans 5-5 w: bxc3, Rb1 and Ng5. || b: ...Na5, ...Qc7 and ...Nh6.
+@lineplans 6-7 w: Rb1, Ng5 and Nb3. || b: ...Qc7 and ...Nh6.
+@idea The plan | Next come ...Qc7 and ...Nh6.
+
+@line [french_b-7-cxd4] French: 7.cxd4
+@level 3
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6
+Bd3 {White develops the bishop.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Bd7 {Develop the bishop.}
+^4
+O-O {White castles.} [Bc2: Nb4 {Hit the c2-bishop.}]
+Nxd4 {Take the d4-pawn.}
+^5
+Nxd4 {White takes back with the knight.} [Nbd2: Nc6 {The knight comes to c6.}]
+Qxd4 {Take back with the queen.}
+^6
+Nc3 {White develops the knight.}
+a6 {Stop Bb5 and Nb5.}
+^7
+Qe2 {White protects the e5-pawn and f2-pawn.}
+Ne7 {Develop the knight and protect the d5-pawn.}
+Kh1 {White's king comes to h1.}
+Nc6 {The knight comes to c6.}
+f4 {White protects the e5-pawn.}
+Nb4 {Hit the d3-bishop.}
+Rd1 {White protects the d3-bishop.}
+Nxd3 {Take the bishop.}
+@lineplans 3-3 w: Be2, Nc3 and Na4. || b: ...Nh6, ...Nf5 and ...Qa5+.
+@lineplans 4-4 w: Nbd2, b4 and Rb1. || b: ...Bc5 and ...Qa4.
+@lineplans 5-5 w: Qe2, Nd2 and Nf3. || b: ...Ne7, ...Nc6 and ...Qb6.
+@lineplans 6-6 w: g3, Re1 and Be3. || b: ...Ne7, ...Rc8 and ...Qd6.
+@lineplans 7-7 w: Be3, Qd2 and a3. || b: ...Qb6, ...Bc5 and ...Qa5.
+@idea The plan | Next come ...Qb6, ...Bc5 and ...Qa5.
+
+@line [french_b-7-cxd4-2] French: 7.cxd4
+@level 3
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6
+Be2 {White develops the bishop.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Nh6 {Develop the knight.}
+^5
+Nc3 {White develops the knight.} [Bxh6: Qxb2 {Take the b2-pawn.}] [6+ b3: Bb4+ {Check.}] [7+ Bd3: Bd7 {Develop the bishop.}]
+Nf5 {The knight comes to f5.}
+Na4 {White hits your queen.}
+Qa5+ {Check.}
+^6
+Bd2 {White blocks the check.} [7+ Kf1: Bd7 {Develop the bishop.}]
+Bb4 {Develop the bishop and offer a bishop trade.}
+Bc3 {White offers a bishop trade.}
+b5 {Hit the a4-knight and open your c8-bishop.}
+^7
+a3 {White hits your b4-bishop.}
+Bxc3+ {Take the bishop with check.}
+Nxc3 {White takes back with the knight.}
+b4 {Hit the c3-knight.}
+axb4 {White takes your b4-pawn.}
+Qxb4 {Take back with the queen.}
+@lineplans 3-4 w: Nbd2, O-O and Rb1. || b: ...gxh6 and ...Qa3.
+@lineplans 5-5 w: Kf1, Nc3 and Nb5. || b: ...b5, ...b4 and ...h5.
+@lineplans 6-6 w: a3, Bb5 and axb4. || b: ...b4, ...Bd7 and ...a6.
+@lineplans 7-7 w: Qa4, Bb5 and O-O. || b: ...a5, ...Bd7 and ...Nfe7.
+@idea Trade pieces | ...Bb4 offers a bishop trade, and White has to decide whether to take.
+
+@line [french_b-7-be2] French: 7.Be2
+@level 3
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4
+Be2 {White develops the bishop.}
+Bd7 {Develop the bishop.}
+^4
+O-O {White castles.} [5+ Nbd2: Na5 {Protect the c4-pawn.}]
+Na5 {Protect the c4-pawn.}
+@lineplans 3-3 w: Nbd2, h4 and h5. || b: ...Na5, ...h6 and ...O-O-O.
+@lineplans 4-7 w: Nbd2, a4 and h4. || b: ...Ne7, ...Nf5 and ...a6.
+@idea The plan | Next come ...Ne7, ...Nf5 and ...a6.
+
+@line [french_b-7-g3-2] French: 7.g3
+@level 5
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4
+g3 {White opens the f1-bishop.}
+Bd7 {Develop the bishop.}
+^6
+Bh3 {White develops the bishop.} [Nbd2: Na5 {Protect the c4-pawn.}] [7+ h4: f6 {Hit the e5-pawn.}] [7+ Bg2: Na5 {The knight comes to a5.}]
+Na5 {The knight comes to a5.}
+@lineplans 5-5 w: Nbd2, Be2 and h4. || b: ...Na5, ...Ne7 and ...O-O-O.
+@lineplans 6-7 w: Nbd2, Bg2 and h4. || b: ...h6, ...O-O-O and ...Kb8.
+@idea The plan | Next come ...h6, ...O-O-O and ...Kb8.
+
+@line [french_b-7-re1] French: 7.Re1
+@level 4
+e4 e6 d4 d5 exd5 exd5 Nf3 Bd6 Bd3 Ne7 O-O O-O
+Re1 {White's rook comes to the e-file.} [h3: Bf5 {Develop the bishop and offer a bishop trade.}]
+Bf5 {Develop the bishop and offer a bishop trade.}
+^7
+Bg5 {White pins your e7-knight to the queen.}
+f6 {Hit the g5-bishop.}
+@lineplans 4-6 w: Nc3, Ne2 and Bf4. || b: ...c6, ...Nd7 and ...Bc7.
+@lineplans 7-7 w: Bh4, Bg3 and c4. || b: ...Nbc6, ...Qd7 and ...Rad8.
+@idea Trade pieces | ...Bf5 offers a bishop trade, and White has to decide whether to take.
+
+@line [french_b-8-ng3] French: 8.Ng3
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5
+Ng3 {White's knight steps back.}
+c5 {Hit the d4-pawn.}
+^6
+Bb5+ {White gives check.} [7+ Qd2: cxd4 {Take the d4-pawn.}] [7+ c3: Nc6 {Develop the knight.}] [7+ dxc5: Qa5+ {Check.}] [7+ Bc4: cxd4 {Take the d4-pawn.}]
+Bd7 {Block the check.}
+Bxd7+ {White takes your bishop with check.}
+Qxd7 {Take back with the queen.}
+^7
+O-O {White castles.} [d5: exd5 {Take the d5-pawn.}] [dxc5: Qxd1+ {Take the queen with check.}]
+cxd4 {Take the d4-pawn.}
+@lineplans 4-5 w: Bb5+, d5 and O-O. || b: ...Bd7, ...exd5 and ...Nc6.
+@lineplans 6-6 w: d5, O-O and Re1. || b: ...exd5, ...Nc6 and ...O-O-O.
+@lineplans 7-7 w: Re1 and Re3. || b: ...h5, ...Nc6 and ...Bd6.
+@idea The plan | Next come ...h5, ...Nc6 and ...Bd6.
+
+@line [french_b-8-ned2] French: 8.Ned2
+@level 5
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5
+Ned2 {White's knight steps back.}
+c5 {Hit the d4-pawn.}
+^6
+dxc5 {White takes your c5-pawn.} [Bb5+: Bd7 {Block the check.}] [7+ Nb3: cxd4 {Take the d4-pawn.}]
+Bxc5 {Take back with the bishop.}
+@lineplans 5-5 w: dxc5, Bb5+ and Qe2. || b: ...Bd7, ...Nd7 and ...Qa5.
+@lineplans 6-7 w: Qe2, O-O-O and g3. || b: ...Nc6, ...Qc7 and ...O-O.
+@idea The plan | Next come ...Nc6, ...Qc7 and ...O-O.
+
+@line [french_b-8-g3] French: 8.g3
+@level 4
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5
+g3 {White opens the f1-bishop.} [6+ h4: Bd7 {Develop the bishop.}]
+Bd7 {Develop the bishop.}
+^5
+h4 {White gains space.} [6+ Bh3: Be7 {Develop the bishop.}] [6+ Bg2: Ne7 {Develop the knight.}]
+O-O-O {Castle.}
+^6
+Bh3 {White develops the bishop.}
+f5 {Take space in the centre.}
+exf6 {White takes your f6-pawn.}
+gxf6 {Take back.}
+^7
+O-O {White castles.}
+Nh6 {Develop the knight.}
+@lineplans 4-4 w: Be2, Kf1 and h4. || b: ...Ne7, ...h6 and ...Qc7.
+@lineplans 5-5 w: Be2, Rb1 and Kf1. || b: ...f6, ...Nh6 and ...Ng4.
+@lineplans 6-6 w: O-O, Rb1 and b3. || b: ...Ne7, ...Rg8 and ...cxb3.
+@lineplans 7-7 w: Rb1, b3 and Qc2. || b: ...Nf5, ...cxb3 and ...Bd6.
+@idea The plan | Next come ...Nf5, ...cxb3 and ...Bd6.
+
+@line [french_b-8-rb1] French: 8.Rb1
+@level 4
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5
+Rb1 {White protects the b2-pawn.}
+Bd7 {Develop the bishop.}
+^6
+h4 {White gains space.} [Be2: Ne7 {Develop the knight.}]
+Ne7 {Develop the knight.}
+h5 {White gains space.} [7+ b4: cxb3 {Take the b3-pawn.}]
+h6 {Stop Bg5 and Ng5.}
+@lineplans 4-5 w: Be2, h4 and h5. || b: ...Ne7, ...h6 and ...O-O-O.
+@lineplans 6-7 w: b4 and Nd2. || b: ...cxb3 and ...Nc6.
+@idea The plan | Next come ...cxb3 and ...Nc6.
+
+@line [french_b-8-bh4] French: 8.Bh4
+@level 5
+e4 e6 d4 d5 exd5 exd5 Nf3 Bd6 Bd3 Ne7 O-O O-O Bg5 f6
+Bh4 {White's bishop steps back.}
+Bf5 {Develop the bishop and offer a bishop trade.}
+^7
+Bg3 {White offers a bishop trade.}
+Nbc6 {Develop the knight.}
+@lineplans 5-6 w: c4, c5 and Bg3. || b: ...Nbc6, ...Bf4 and ...Qd7.
+@lineplans 7-7 w: Re1, c3 and hxg3. || b: ...Re8, ...Qd7 and ...Nf5.
+@idea Trade pieces | ...Bf5 offers a bishop trade, and White has to decide whether to take.
+
+@line [french_b-9-exd5] French: 9.exd5
+@level 5
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+^6
+d4 {White hits your c5-pawn.} [7+ a4: b4 {The b-pawn steps out of the attack.}]
+Qb6 {Protect the c5-pawn.}
+@lineplans 5-5 w: a4, b3 and Ne5. || b: ...bxa4, ...a5 and ...Re8.
+@lineplans 6-7 w: a4, Ne5 and Ndc4. || b: ...b4, ...Be6 and ...Qc7.
+@idea The plan | Next come ...b4, ...Be6 and ...Qc7.
+
+@line [french_b-9-a4] French: 9.a4
+@level 6
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5
+a4 {White hits your b5-pawn.}
+b4 {The b-pawn steps out of the attack.}
+^7
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+@lineplans 6-6 w: e5, Nf1 and h4. || b: ...Nd7, ...Ba6 and ...Rc8.
+@lineplans 7-7 w: d4, Nb3 and Qd3. || b: ...cxd4, ...Re8 and ...Bg4.
+@idea The plan | Next come ...cxd4, ...Re8 and ...Bg4.
+
+@line [french_b-9-re1] French: 9.Re1
+@level 5
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O
+e5 {White hits your f6-knight.}
+Nd7 {The knight steps back.}
+Re1 {White protects the e5-pawn.}
+b5 {Open your c8-bishop: this is the same position as in the lesson "King's Indian Attack: 2.d3".}
+@idea Same position, other order | This move order reaches a position taught in the lesson "King's Indian Attack: 2.d3". The plans are the same.
+
+@line [french_b-9-a4-2] French: 9.a4
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6
+a4 {White gains space.}
+Bf6 {The bishop comes to f6.}
+@lineplans w: Qd2, O-O-O and Qh6. || b: ...Nc6, ...b5 and ...Nb4.
+@idea The plan | Next come ...Nc6, ...b5 and ...Nb4.
+
+@line [french_b-9-nce2] French: 9.Nce2
+@level 5
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5
+Nce2 {White protects the d4-knight.} [Nxc6: bxc6 {Take back.}]
+Qb6 {Hit the b2-pawn.}
+@lineplans w: c3, a4 and cxd4. || b: ...Nb6, ...Nc4 and ...Qb6.
+@idea The plan | Next come ...Nb6, ...Nc4 and ...Qb6.
+
+@line [french_b-9-nf4] French: 9.Nf4
+@level 4
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6
+Nf4 {White hits your e6-pawn.} [f4: fxe5 {Take the e5-pawn.}]
+Nxd4 {Take the d4-pawn.}
+^6
+Qh5+ {White gives check.}
+Ke7 {The king steps out of check.}
+exf6+ {White takes your f6-pawn with check.} [Ng6+: hxg6 {Take the checking piece.}]
+Nxf6 {Take back with the knight.}
+^7
+Ng6+ {White gives check.}
+hxg6 {Take the checking piece.}
+Qxh8 {White takes your rook.}
+Kf7 {Protect the g7-pawn and g6-pawn.}
+O-O {White castles.} [Qh4: e5 {Protect the d4-knight.}]
+e5 {Take space in the centre.}
+@lineplans 4-5 w: Qh5+, exf6+ and Ng6+. || b: ...Ke7, ...hxg6 and ...Kf7.
+@lineplans 6-6 w: Ng6+, O-O and Nf3. || b: ...hxg6, ...Kf7 and ...e5.
+@lineplans 7-7 w: Nf3, gxf3 and Bg5. || b: ...Be6, ...Bd6 and ...Bd7.
+@idea The plan | Next come ...Be6, ...Bd6 and ...Bd7.
+
+@line [french_b-9-rb1] French: 9.Rb1
+@level 6
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2 Bd7
+Rb1 {White protects the b2-pawn.}
+Ne7 {Develop the knight.}
+@lineplans w: h4, h5 and Kf1. || b: ...h6, ...O-O-O and ...Kb8.
+@idea The plan | Next come ...h6, ...O-O-O and ...Kb8.
+
+@line [french_b-10-h4] French: 10.h4
+@level 7
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7
+h4 {White gains space.}
+a5 {Gain space.}
+@lineplans w: Nf1, a3 and Bf4. || b: ...a4, ...b4 and ...Qb6.
+@idea The plan | Next come ...a4, ...b4 and ...Qb6.
+
+@line [french_b-10-o-o-o] French: 10.O-O-O
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6
+Qd2 {White's queen comes to d2.}
+b5 {Open your c8-bishop.}
+O-O-O {White castles.}
+Qd6 {The queen comes to d6.}
+Qe3 {White protects the d4-pawn.} [Kb1: Nd7 {Develop the knight.}] [7+ Bd3: Bb7 {Develop the bishop and hit the f3-knight.}] [7+ g3: b4 {Hit the c3-knight.}] [7+ d5: e5 {Take space in the centre.}]
+Nd7 {Develop the knight.}
+@lineplans w: d5, g3 and Na4. || b: ...e5, ...b4 and ...e4.
+@idea The plan | Next come ...e5, ...b4 and ...e4.
+
+@line [french_b-10-o-o-o-2] French: 10.O-O-O
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6
+Qe2 {White's queen comes to e2.}
+b5 {Open your c8-bishop.}
+O-O-O {White castles.}
+b4 {Hit the c3-knight.}
+Na4 {White's knight steps away.}
+Qd5 {Hit the a2-pawn.}
+^7
+Qc4 {White hits your c7-pawn.} [c4: Qa5 {The queen steps away and hits the a4-knight.}] [b3: Nd7 {Develop the knight.}] [Kb1: Nd7 {Develop the knight.}]
+Qxc4 {Take the queen.}
+@lineplans 6-6 w: b3, Qd2 and Bc4. || b: ...Bb7, ...Nd7 and ...Qd6.
+@lineplans 7-7 w: Rhe1 and d5. || b: ...Nd7, ...Kf8 and ...e5.
+@idea The plan | Next come ...Nd7, ...Kf8 and ...e5.
+
+@line [french_b-10-g3] French: 10.g3
+@level 5
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O
+g3 {White opens the f1-bishop.}
+a6 {Stop Bb5 and Nb5.}
+^6
+Bg2 {White develops the bishop.}
+Nxd4 {Take the knight.}
+^7
+Bxd4 {White takes back with the bishop.}
+b5 {Open your c8-bishop.}
+Ne2 {White protects the d4-bishop.}
+a5 {Gain space.}
+@lineplans 5-5 w: h4, h5 and Na4. || b: ...b5, ...b4 and ...h6.
+@lineplans 6-6 w: O-O, Ne2 and f5. || b: ...b5, ...b4 and ...a5.
+@lineplans 7-7 w: a3, O-O and Qc3. || b: ...Qb6, ...Nb8 and ...Qc7.
+@idea The plan | Next come ...Qb6, ...Nb8 and ...Qc7.
+
+@line [french_b-10-be2] French: 10.Be2
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O
+Be2 {White develops the bishop.}
+a6 {Stop Bb5 and Nb5.}
+O-O {White castles.}
+Nxd4 {Take the knight.}
+@lineplans w: Qe3 and f5. || b: ...Qb6, ...Bd7 and ...Na4.
+@idea The plan | Next come ...Qb6, ...Bd7 and ...Na4.
+
+@line [french_b-10-re1] French: 10.Re1
+@level 6
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2 Bd7 O-O Ne7
+Re1 {White's rook comes to the e-file.} [7+ Qc2: h6 {Stop Bg5 and Ng5.}]
+h6 {Stop Bg5 and Ng5.}
+Rb1 {White protects the b2-pawn.}
+O-O-O {Castle.}
+^7
+Qc2 {White protects the b2-pawn.} [Nf1: Nb3 {Hit the c1-bishop.}]
+Kb8 {The king comes to b8.}
+@lineplans 6-6 w: h4, g4 and h5. || b: ...Nf5, ...Ne7 and ...Kb8.
+@lineplans 7-7 w: h4, Bd1 and h5. || b: ...Nf5, ...Qc7 and ...g6.
+@idea The plan | Next come ...Nf5, ...Qc7 and ...g6.
+
+@line [french_b-11-qe2] French: 11.Qe2
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6 g3 b5 Bg2 Bb7
+Qe2 {White's queen comes to e2.}
+b4 {Hit the c3-knight.}
+@lineplans w: Na4, c4 and O-O. || b: ...O-O, ...bxc3 and ...Nd7.
+@idea The plan | Next come ...O-O, ...bxc3 and ...Nd7.
+
+@line [french_b-11-qf2] French: 11.Qf2
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6
+Qf2 {White's queen comes to f2.}
+Bxd4 {Take the knight.}
+^7
+Bxd4 {White takes back with the bishop.}
+b5 {Open your c8-bishop.}
+Be3 {White's bishop comes to e3.} [Bd3: b4 {Hit the c3-knight.}] [Kb1: b4 {Hit the c3-knight.}]
+Qa5 {Protect the b5-pawn.}
+Kb1 {White protects the a2-pawn.}
+b4 {Hit the c3-knight.}
+@lineplans 4-6 w: h4, a3 and Na2. || b: ...Qa5, ...b5 and ...Rb8.
+@lineplans 7-7 w: Ne2, Nd4 and h4. || b: ...Qc7, ...a5 and ...f6.
+@idea The plan | Next come ...Qc7, ...a5 and ...f6.
+
+@line [french_b-11-h4] French: 11.h4
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6
+h4 {White gains space.}
+Nxd4 {Take the knight.}
+^7
+Bxd4 {White takes back with the bishop.}
+b5 {Open your c8-bishop.}
+Rh3 {White's rook comes to the h-file.} [h5: b4 {Hit the c3-knight.}] [Ne2: a5 {Gain space.}] [Bxc5: Nxc5 {Take back with the knight.}] [Kb1: b4 {Hit the c3-knight.}] [a3: Qc7 {Protect the c5-bishop.}] [Qe3: Qc7 {Protect the c5-bishop.}]
+b4 {Hit the c3-knight.}
+Na4 {White's knight steps away and hits your c5-bishop.} [Ne2: a5 {Protect the b4-pawn.}]
+Bxd4 {Take the bishop.}
+@lineplans 4-6 w: a3, Rh3 and h5. || b: ...b5, ...Qc7 and ...Bb7.
+@lineplans 7-7 w: Bb5, h5 and Bd3. || b: ...a5, ...Qc7 and ...Rb8.
+@idea The plan | Next come ...a5, ...Qc7 and ...Rb8.
+
+@line [french_b-11-kb1] French: 11.Kb1
+@level 5
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6
+Kb1 {White's king comes to b1.}
+Nxd4 {Take the knight.}
+^7
+Bxd4 {White takes back with the bishop.}
+b5 {Open your c8-bishop.}
+Qe3 {White protects the e5-pawn and d4-bishop.} [h4: b4 {Hit the c3-knight.}] [Bxc5: Nxc5 {Take back with the knight.}] [Ne2: a5 {Gain space.}] [Qf2: Qe7 {Protect the c5-bishop.}]
+Qc7 {Protect the c5-bishop.}
+Bd3 {White develops the bishop.}
+Bxd4 {Take the bishop.}
+@lineplans 5-6 w: h4, Na4 and b3. || b: ...b5, ...b4 and ...Qa5.
+@lineplans 7-7 w: Ne2, h4 and h5. || b: ...Qc5, ...b4 and ...a5.
+@idea The plan | Next come ...Qc5, ...b4 and ...a5.
+
+@line [french_b-11-bf4] French: 11.Bf4
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6
+Bf4 {White develops the bishop and offers a bishop trade.}
+Bxf4 {Take the bishop.}
+^7
+Nxf4 {White takes back with the knight.}
+O-O {Castle.}
+@lineplans 6-6 w: Qd2 and Rhe1. || b: ...Qa5+, ...O-O and ...Ne4+.
+@lineplans 7-7 w: O-O, g3 and Ng2. || b: ...Ng4, ...g5 and ...e5.
+@idea The plan | Next come ...Ng4, ...g5 and ...e5.
+
+@line [french_b-11-f4] French: 11.f4
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6
+O-O {White castles.}
+Bd6 {Develop the bishop.}
+f4 {White takes space in the centre.}
+O-O {Castle.}
+Nf3 {White protects the d4-pawn.}
+Qb6 {The queen comes to b6.}
+Kh1 {White's king comes to h1.}
+Bd7 {Develop the bishop.}
+@lineplans w: a3, Bd2 and Ng5. || b: ...Kh8, ...Ne4 and ...dxe4.
+@idea The plan | Next come ...Kh8, ...Ne4 and ...dxe4.
+
+@line [french_b-12-bf4] French: 12.Bf4
+@level 5
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7 Nf1 a5 h4 b4
+Bf4 {White develops the bishop and protects the e5-pawn.}
+a4 {Gain space.}
+^7
+a3 {White hits your b4-pawn.} [N1h2: a3 {Hit the b2-pawn.}]
+Ba6 {Develop the bishop.}
+@lineplans 5-6 w: c4, Ne3 and Ng5. || b: ...Nb6, ...dxc4 and ...Bb7.
+@lineplans 7-7 w: N1h2, bxa3 and Qc1. || b: ...bxa3, ...Rb8 and ...c4.
+@idea The plan | Next come ...bxa3, ...Rb8 and ...c4.
+
+@line [french_b-12-h5] French: 12.h5
+@level 6
+e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7 Nf1 a5 h4 b4
+h5 {White gains space.}
+h6 {Stop Bg5 and Ng5.}
+^7
+N1h2 {White develops the knight.}
+Re8 {The rook comes to the e-file.}
+@lineplans 6-6 w: N1h2, Ng4 and c3. || b: ...Kh8, ...Rg8 and ...Ba6.
+@lineplans 7-7 w: Ng4, Bf4 and a3. || b: ...Rb8, ...Nf8 and ...bxa3.
+@idea The plan | Next come ...Rb8, ...Nf8 and ...bxa3.
+
+@line [french_b-12-ne5] French: 12.Ne5
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6 g3 b5 Bg2 Bb7 O-O O-O
+Ne5 {White's knight comes to e5.} [Qe2: c5 {Hit the d4-pawn.}] [Re1: c5 {Hit the d4-pawn.}] [Qd2: c5 {Hit the d4-pawn.}] [Ne2: Nd7 {Develop the knight.}] [Qc1: b4 {Hit the c3-knight.}] [a4: b4 {Hit the c3-knight.}]
+Bxg2 {Take the bishop.}
+Kxg2 {White takes back with the king.}
+b4 {Hit the c3-knight.}
+Na4 {White's knight steps away.} [Qf3: bxc3 {Take the knight.}] [Ne2: Bf6 {Hit the e5-knight.}]
+Qd5+ {Check.}
+@lineplans w: Qf3, Rac1 and Rfd1. || b: ...Rd8, ...Nc6 and ...Bf6.
+@idea The plan | Next come ...Rd8, ...Nc6 and ...Bf6.
+
+@line [french_b-12-bd3] French: 12.Bd3
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6 Nb3 Bb4
+Bd3 {White develops the bishop.} [a3: Be7 {The bishop steps back.}] [Kb1: b5 {Open your c8-bishop.}] [g4: f6 {Hit the e5-pawn.}]
+b5 {Open your c8-bishop.}
+g4 {White gains space.} [Rhf1: Nb6 {Protect the d5-pawn.}] [Kb1: Bb7 {Develop the bishop.}] [Nd4: Qc7 {Protect the c6-knight.}]
+Bb7 {Develop the bishop.}
+Rhg1 {White's rook comes to the g-file.} [Rhf1: Qe7 {The queen comes to e7.}]
+Rc8 {The rook comes to the c-file.}
+@lineplans w: Rg3, Kb1 and bxc3. || b: ...g6, ...d4 and ...Nb6.
+@idea The plan | Next come ...g6, ...d4 and ...Nb6.
+
+@line [french_b-12-nc3] French: 12.Nc3
+@level 5
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7
+Nc3 {White's knight comes to c3.} [7+ Ng3: O-O {Castle.}]
+a6 {Stop Bb5 and Nb5.}
+^7
+Bg5 {White develops the bishop and hits your f6-knight.} [h3: O-O {Castle.}] [Be3: O-O {Castle.}]
+O-O {Castle.}
+Bh4 {White hits your f6-knight.} [Rc1: Bd7 {Develop the bishop.}]
+Nh5 {The knight comes to h5.}
+@lineplans 5-6 w: Bg5, Bh4 and Re1. || b: ...O-O, ...g6 and ...Nh5.
+@lineplans 7-7 w: Rc1, Na4 and g3. || b: ...g6, ...Bd7 and ...Rae8.
+@idea The plan | Next come ...g6, ...Bd7 and ...Rae8.
+
+@line [french_b-12-g3] French: 12.g3
+@level 5
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7
+g3 {White gains space.}
+O-O {Castle.}
+^7
+Bf4 {White develops the bishop and offers a bishop trade.}
+Bd7 {Develop the bishop.}
+Rc1 {White pins your c6-knight to the queen.} [Re1: Rae8 {The rook comes to the e-file.}]
+Nh5 {Hit the f4-bishop.}
+@lineplans 5-6 w: Nf4, Be3 and Re1. || b: ...Bd7, ...Nb4 and ...Ne4.
+@lineplans 7-7 w: Nc3, Re1 and a3. || b: ...Nf6, ...Rac8 and ...h6.
+@idea The plan | Next come ...Nf6, ...Rac8 and ...h6.
+
+@line [french_b-12-h3] French: 12.h3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7
+h3 {White stops ...Bg4 and ...Ng4.}
+O-O {Castle.}
+^7
+Be3 {White develops the bishop and protects the d4-pawn.}
+Bd7 {Develop the bishop.}
+Re1 {White's rook comes to the e-file.} [Rc1: Rae8 {The rook comes to the e-file.}]
+Rae8 {The rook comes to the e-file.}
+@lineplans 6-6 w: Re1, Nc3 and Bd2. || b: ...Bd7, ...a6 and ...Rae8.
+@lineplans 7-7 w: Rc1, Qd2 and Bf4. || b: ...a6, ...Qb8 and ...Ne4.
+@idea The plan | Next come ...a6, ...Qb8 and ...Ne4.
+
+@line [french_b-12-bd2] French: 12.Bd2
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7
+Bd2 {White develops the bishop.}
+O-O {Castle.}
+^7
+Rc1 {White pins your c6-knight to the queen.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+Ng3 {White's knight comes to g3.}
+Qb6 {Hit the b2-pawn.}
+@lineplans 6-6 w: Rc1, Nc3 and Re1. || b: ...Bd7, ...a6 and ...Ng4.
+@lineplans 7-7 w: Bc3, Ne5 and Bb1. || b: ...Rae8, ...Re7 and ...Be8.
+@idea The plan | Next come ...Rae8, ...Re7 and ...Be8.
+
+@line [french_b-13-bh4] French: 13.Bh4
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Bg5 O-O
+Bh4 {White hits your f6-knight.}
+e5 {Hit the d4-pawn.}
+dxe5 {White takes your e5-pawn.}
+Nxe5 {Take back with the knight.}
+@lineplans w: Bg3, hxg3 and Nf4. || b: ...Bxe5, ...Bxg3 and ...Qb6.
+@idea The plan | Next come ...Bxe5, ...Bxg3 and ...Qb6.
+
+@line [french_b-13-rc1] French: 13.Rc1
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Bg5 O-O
+Rc1 {White pins your c6-knight to the queen.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+Ng3 {White's knight comes to g3.} [Bh4: Qb6 {Hit the b2-pawn.}] [Re1: Rac8 {The rook comes to the c-file.}] [a3: h6 {Hit the g5-bishop.}]
+Qb6 {Hit the b2-pawn.}
+@lineplans w: Qd2, Qh6 and Nh5. || b: ...gxf6, ...Kh8 and ...Rf7.
+@idea The plan | Next come ...gxf6, ...Kh8 and ...Rf7.
+
+@line [french_b-13-nc3] French: 13.Nc3
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Bg5 O-O
+Nc3 {White's knight comes to c3.}
+a6 {Stop Bb5 and Nb5.}
+Bh4 {White hits your f6-knight.}
+Nh5 {The knight comes to h5.}
+@lineplans w: Rc1, Re1 and Bg3. || b: ...Bd7, ...Nf4 and ...h6.
+@idea The plan | Next come ...Bd7, ...Nf4 and ...h6.
+
+@line [french_b-13-bg5] French: 13.Bg5
+@level 7
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2 Bd7 O-O Ne7 Rb1 Qc7 Re1 Nc8 Nf1 Nb6
+Bg5 {White develops the bishop.}
+h6 {Hit the g5-bishop.}
+@lineplans w: Bf4, Qc1 and h4. || b: ...Ba4, ...Be7 and ...Nb3.
+@idea The plan | Next come ...Ba4, ...Be7 and ...Nb3.
+
+
+@line [french_b-4-bd2] French: 4.Bd2
+@level 5
+e4 e6 Nc3 d5
+d3 {White protects the e4-pawn and opens the c1-bishop.}
+Bb4 {Pin the c3-knight to the king.}
+Bd2 {White develops the bishop and protects the c3-knight.}
+c5 {Take space in the centre.}
+@lineplans w: Qg4, Qh6 and a3. || b: ...Nf6, ...Rg8 and ...Nc6.
+@idea The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [french_b-4-nf3-2] French: 4.Nf3
+@level 3
+e4 e6 f4 d5
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+Nf3 {White develops the knight.}
+Bd6 {Develop the bishop and hit the f4-pawn.}
+d4 {White opens the c1-bishop.}
+Ne7 {Develop the knight.}
+@lineplans w: Be2, O-O and Nc3. || b: ...O-O, ...c5 and ...Nd7.
+@idea The plan | Next come ...O-O, ...c5 and ...Nd7.
+
+@line [french_b-5-d4] French: 5.d4
+@level 3
+e4 e6 Bc4 d5 exd5 exd5 Bb3 Nf6
+d4 {White opens the c1-bishop.}
+Bd6 {Develop the bishop.}
+@lineplans w: Nf3, O-O and Re1. || b: ...O-O, ...h6 and ...Re8.
+@idea The plan | Next come ...O-O, ...h6 and ...Re8.
+
+@line [french_b-5-d4-2] French: 5.d4
+@level 5
+e4 e6 Nf3 d5 Nc3 Nf6
+exd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+d4 {White opens the c1-bishop.}
+Bd6 {Develop the bishop.}
+@lineplans w: Nb5, c3 and Bd3. || b: ...Bb4+, ...Ba5 and ...O-O.
+@idea The plan | Next come ...Bb4+, ...Ba5 and ...O-O.
+
+@line [french_b-5-a3] French: 5.a3
+@level 4
+e4 e6 Nf3 d5 e5 c5
+b4 {White hits your c5-pawn and opens the c1-bishop.}
+cxb4 {Take the b4-pawn.}
+a3 {White hits your b4-pawn.}
+Nc6 {Develop the knight and protect the b4-pawn.}
+axb4 {White takes your b4-pawn.}
+Bxb4 {Take back with the bishop.}
+c3 {White hits your b4-bishop.}
+Be7 {The bishop steps back.}
+d4 {White protects the e5-pawn and opens the c1-bishop.}
+Bd7 {Develop the bishop.}
+^5
+Bd3 {White develops the bishop.}
+a6 {Stop Bb5 and Nb5.}
+@lineplans 4-4 w: Bd3, O-O and Re1. || b: ...a6, ...Na5 and ...Bb5.
+@lineplans 5-7 w: O-O, h4 and c4. || b: ...b5, ...b4 and ...a5.
+@idea The plan | Next come ...b5, ...b4 and ...a5.
+
+@line [french_b-5-d4-3] French: 5.d4
+@level 5
+e4 e6 Nf3 d5 e5 c5
+b4 {White hits your c5-pawn and opens the c1-bishop.}
+cxb4 {Take the b4-pawn.}
+d4 {White protects the e5-pawn and opens the c1-bishop.}
+Nc6 {Develop the knight.}
+a3 {White hits your b4-pawn.}
+bxa3 {Take the a3-pawn.}
+c3 {White protects the d4-pawn.}
+Bd7 {Develop the bishop.}
+Bd3 {White develops the bishop.}
+h6 {Stop Bg5 and Ng5.}
+@lineplans w: O-O, h4 and h5. || b: ...a6, ...Na5 and ...Ne7.
+@idea The plan | Next come ...a6, ...Na5 and ...Ne7.
+
+@line [french_b-5-bb5-2] French: 5.Bb5
+@level 5
+e4 e6 Nf3 d5 e5 c5
+c3 {White takes space in the centre.}
+Nc6 {Develop the knight.}
+Bb5 {White pins your c6-knight to the king.}
+Bd7 {Develop the bishop and protect the c6-knight.}
+Bxc6 {White takes your knight.}
+Bxc6 {Take back with the bishop.}
+@lineplans w: d4, dxc5 and b4. || b: ...Ne7, ...Nf5 and ...a5.
+@idea The plan | Next come ...Ne7, ...Nf5 and ...a5.
+
+@line [french_b-5-bg5] French: 5.Bg5
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 exd5 exd5
+Bg5 {White pins your f6-knight to the queen.}
+Be7 {Develop the bishop.}
+^7
+Bd3 {White develops the bishop.}
+Nc6 {Develop the knight and hit the d4-pawn.}
+Nge2 {White develops the knight and protects the d4-pawn.}
+Nb4 {Hit the d3-bishop.}
+@lineplans 6-6 w: Nf3, Bd3 and Bh4. || b: ...O-O, ...h6 and ...Bg4.
+@lineplans 7-7 w: Bb5+, a3 and O-O. || b: ...c6, ...cxb5 and ...O-O.
+@idea The plan | Next come ...c6, ...cxb5 and ...O-O.
+
+@line [french_b-5-bd3] French: 5.Bd3
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 exd5 exd5
+Bd3 {White develops the bishop.}
+Nc6 {Develop the knight and hit the d4-pawn.}
+^7
+Nge2 {White develops the knight and protects the d4-pawn.}
+Nb4 {Hit the d3-bishop.}
+@lineplans 6-6 w: Nf3, Bb5 and O-O. || b: ...Bg4, ...Bb4 and ...bxc6.
+@lineplans 7-7 w: O-O, Ng3 and Re1. || b: ...c6, ...Be7 and ...O-O.
+@idea The plan | Next come ...c6, ...Be7 and ...O-O.
+
+@line [french_b-5-c3] French: 5.c3
+@level 4
+e4 e6 f4 d5 e5 c5 Nf3 Nc6
+c3 {White takes space in the centre.}
+Nh6 {Develop the knight.}
+^7
+Na3 {White develops the knight.}
+Nf5 {The knight comes to f5.}
+Nc2 {White's knight comes to c2.}
+d4 {Hit the c3-pawn.}
+@lineplans 4-6 w: Na3, d4 and cxd4. || b: ...f6, ...cxd4 and ...fxe5.
+@lineplans 7-7 w: Bd3, Be4 and d3. || b: ...b6, ...Bb7 and ...h5.
+@idea The plan | Next come ...b6, ...Bb7 and ...h5.
+
+@line [french_b-6-nc3] French: 6.Nc3
+@level 6
+e4 e6 d3 d5 Qe2 Nc6 Nf3 e5
+exd5 {White takes your d5-pawn.}
+Qxd5 {Take back with the queen.}
+Nc3 {White develops the knight and hits your queen.}
+Bb4 {Pin the c3-knight to the king.}
+Bd2 {White develops the bishop and protects the c3-knight.}
+Bxc3 {Take the knight.}
+Bxc3 {White takes back with the bishop.}
+Bg4 {Pin the f3-knight to the queen.}
+Qe4 {White hits your g4-bishop.}
+Bxf3 {Take the knight.}
+@lineplans w: gxf3, Bd2 and O-O-O. || b: ...f6, ...Nd4 and ...Ne6.
+@idea The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [french_b-6-cxd4] French: 6.cxd4
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 Bd3 c5
+c3 {White protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+dxe4 {Take the e4-pawn.}
+Nxe4 {White takes back with the knight.}
+Bb4+ {Check.}
+@lineplans w: Nc3, Nf3 and O-O. || b: ...O-O, ...Nc6 and ...h6.
+@idea The plan | Next come ...O-O, ...Nc6 and ...h6.
+
+@line [french_b-6-nxe4] French: 6.Nxe4
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 Bd3 c5
+dxc5 {White takes your c5-pawn.}
+dxe4 {Take the e4-pawn.}
+Nxe4 {White takes back with the knight.}
+Nxe4 {Take back with the knight.}
+Bxe4 {White takes back with the bishop.}
+Qxd1+ {Take the queen with check.}
+Kxd1 {White takes back with the king.}
+Bxc5 {Take the c5-pawn.}
+@lineplans w: Nh3, Bf3 and Bd5. || b: ...f5, ...e5 and ...Ke7.
+@idea The plan | Next come ...f5, ...e5 and ...Ke7.
+
+@line [french_b-6-ngf3-3] French: 6.Ngf3
+@level 4
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5
+dxc5 {White takes your c5-pawn.}
+Bxc5 {Take back with the bishop.}
+Ngf3 {White develops the knight and protects the d2-knight.}
+Nf6 {Develop the knight.}
+^5
+Bc4 {White develops the bishop and hits your queen.} [6+ Bd3: O-O {Castle.}]
+Qc6 {The queen steps back.}
+Qe2 {White protects the f2-pawn.} [6+ O-O: O-O {Castle.}]
+O-O {Castle.}
+O-O {White castles.} [6+ Nb3: Bd6 {The bishop comes to d6.}]
+a6 {Stop Bb5 and Nb5.}
+^6
+Bd3 {White's bishop comes to d3.} [a4: Nbd7 {Develop the knight.}] [Nb3: Bd6 {The bishop comes to d6.}] [7+ a3: b6 {Open your c8-bishop.}]
+Nbd7 {Develop the knight.}
+@lineplans 4-4 w: Bc4, Qe2 and Nb3. || b: ...Qh5, ...Nc6 and ...Bb6.
+@lineplans 5-5 w: Bd3, Ne4 and c3. || b: ...Nbd7, ...Qc7 and ...h6.
+@lineplans 6-7 w: Ne4, c3 and Bc2. || b: ...Qc7, ...Nf6 and ...b5.
+@idea The plan | Next come ...Qc7, ...Nf6 and ...b5.
+
+@line [french_b-7-hxg5] French: 7.hxg5
+@level 4
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7
+h4 {White protects the g5-bishop.}
+Bxg5 {Take the bishop.}
+hxg5 {White takes back.}
+Qxg5 {Take back with the queen.}
+Nh3 {White develops the knight and hits your queen.} [5+ Qd3: g6 {Gain space.}] [6+ Nb5: Qd8 {Protect the c7-pawn.}] [7+ Nf3: Qe7 {The queen steps back.}]
+Qe7 {The queen steps back.}
+^5
+Nf4 {White's knight comes to f4.} [Qg4: g6 {The g-pawn steps out of the attack.}] [7+ Qd2: Nc6 {Develop the knight.}] [7+ Qh5: Nf8 {Protect the h7-pawn.}]
+Nc6 {Develop the knight.}
+^6
+Qg4 {White hits your g7-pawn.} [Qd2: Nf8 {Protect the h7-pawn and e6-pawn.}] [Qd3: g6 {Gain space.}] [Bb5: Qb4 {Pin the c3-knight to the king.}]
+g6 {The g-pawn steps out of the attack.}
+O-O-O {White castles.}
+h5 {Hit the queen.}
+@lineplans 4-4 w: Qg4, Ng5 and exf6. || b: ...g6, ...f5 and ...Nc6.
+@lineplans 5-5 w: Qd2, a4 and Nh5. || b: ...Nb6, ...a6 and ...Rg8.
+@lineplans 6-7 w: Qh3, g4 and Qe3. || b: ...Nb6, ...h4 and ...Bd7.
+@idea Gain time | ...h5 hits the queen and gains time.
+
+@line [french_b-7-bd3] French: 7.Bd3
+@level 4
+e4 e6 d4 d5 Nd2 c5 Ngf3 cxd4 Nxd4 Nc6
+Nxc6 {White takes your knight.}
+bxc6 {Take back.}
+Bd3 {White develops the bishop and protects the e4-pawn.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+^5
+O-O {White castles.} [7+ Qe2: Be7 {Develop the bishop.}]
+Be7 {Develop the bishop.}
+^7
+b3 {White opens the c1-bishop.} [Qe2: O-O {Castle.}]
+O-O {Castle.}
+Bb2 {White develops the bishop and hits your f6-knight.}
+a5 {Gain space.}
+@lineplans 4-4 w: O-O, f4 and e5. || b: ...Bd6, ...Nd7 and ...Be7.
+@lineplans 5-6 w: e5, Qh5 and Re1. || b: ...Nd7, ...h6 and ...Nc5.
+@lineplans 7-7 w: c4, bxa4 and exd5. || b: ...a4, ...Qa5 and ...cxd5.
+@idea The plan | Next come ...a4, ...Qa5 and ...cxd5.
+
+@line [french_b-7-qe2] French: 7.Qe2
+@level 7
+e4 e6 d4 d5 Nd2 c5 dxc5 Bxc5 Bd3 Nc6 Ngf3 Nf6
+Qe2 {White protects the e4-pawn and f2-pawn.}
+O-O {Castle.}
+@lineplans w: O-O, c3 and e5. || b: ...Qc7, ...a5 and ...Ng4.
+@idea The plan | Next come ...Qc7, ...a5 and ...Ng4.
+
+@line [french_b-7-bd3-2] French: 7.Bd3
+@level 6
+e4 e6 d4 d5 exd5 exd5 Nf3 Bd6 c4 Nf6
+c5 {White hits your d6-bishop.}
+Be7 {The bishop steps back.}
+Bd3 {White develops the bishop.}
+O-O {Castle.}
+O-O {White castles.}
+b6 {Hit the c5-pawn and open your c8-bishop.}
+^7
+Be3 {White develops the bishop.}
+bxc5 {Take the c5-pawn.}
+@lineplans 6-6 w: Be3, dxc5 and Bf4. || b: ...bxc5, ...Ng4 and ...Nf6.
+@lineplans 7-7 w: dxc5, Bf4 and Qc2. || b: ...Ng4, ...Nf6 and ...Na6.
+@idea The plan | Next come ...Ng4, ...Nf6 and ...Na6.
+
+@line [french_b-7-bxc4] French: 7.Bxc4
+@level 5
+e4 e6 d4 d5 exd5 exd5 c4 Nf6 Nc3 Be7
+Bd3 {White develops the bishop.}
+dxc4 {Take the c4-pawn.}
+Bxc4 {White takes back with the bishop.}
+O-O {Castle.}
+Nge2 {White develops the knight and protects the d4-pawn.}
+Nbd7 {Develop the knight.}
+O-O {White castles.}
+Nb6 {Hit the c4-bishop.}
+^7
+Bb3 {White's bishop steps back.}
+c6 {Take space in the centre.}
+@lineplans 5-6 w: Bb3, Ng3 and Re1. || b: ...Re8, ...c6 and ...Nbd5.
+@lineplans 7-7 w: Ng3, Bg5 and Re1. || b: ...Nbd5, ...Be6 and ...h6.
+@idea The plan | Next come ...Nbd5, ...Be6 and ...h6.
+
+@line [french_b-8-c3] French: 8.c3
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7
+Nb5 {White hits your c7-pawn.}
+Nb6 {The knight comes to b6.}
+c3 {White protects the d4-pawn.} [7+ a4: a6 {Hit the b5-knight.}]
+a6 {Hit the b5-knight.}
+Na3 {White's knight steps back.}
+c5 {Hit the d4-pawn.}
+^7
+f4 {White protects the e5-pawn.} [Nc2: Nc6 {Develop the knight.}]
+Nc6 {Develop the knight.}
+@lineplans 6-6 w: f4, Nc2 and Nf3. || b: ...Nc6, ...Bd7 and ...Na4.
+@lineplans 7-7 w: Nf3, Be2 and cxd4. || b: ...f6, ...cxd4 and ...Qb4+.
+@idea The plan | Next come ...f6, ...cxd4 and ...Qb4+.
+
+@line [french_b-8-nd1] French: 8.Nd1
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7
+Qd2 {White's queen comes to d2.}
+a6 {Stop Bb5 and Nb5.}
+Nd1 {White's knight comes to d1.}
+c5 {Hit the d4-pawn.}
+@lineplans w: c3, f4 and Nf3. || b: ...Nc6, ...f6 and ...O-O.
+@idea The plan | Next come ...Nc6, ...f6 and ...O-O.
+
+@line [french_b-8-bd3] French: 8.Bd3
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7
+Qg4 {White hits your g7-pawn.}
+O-O {Castle.}
+Bd3 {White develops the bishop.}
+c5 {Hit the d4-pawn.}
+@lineplans w: Nf3, O-O and Qg3. || b: ...h6, ...f5 and ...Nc6.
+@idea The plan | Next come ...h6, ...f5 and ...Nc6.
+
+@line [french_b-8-nb3] French: 8.Nb3
+@level 6
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6
+Qe2 {White's queen comes to e2.}
+Nf6 {Develop the knight.}
+Nb3 {White's knight comes to b3.}
+Nc6 {Develop the knight and protect the d4-pawn.}
+Bg5 {White develops the bishop and hits your f6-knight.}
+a6 {Stop Bb5 and Nb5.}
+O-O-O {White castles.}
+b5 {Hit the c4-bishop and open your c8-bishop.}
+Bd3 {White's bishop steps back.}
+Be7 {Develop the bishop and protect the f6-knight.}
+^7
+Kb1 {White's king comes to b1.} [Nbxd4: Nxd4 {Take back with the knight.}]
+Bb7 {Develop the bishop.}
+Nbxd4 {White takes your d4-pawn.}
+Nxd4 {Take back with the knight.}
+Nxd4 {White takes back with the knight.}
+O-O {Castle.}
+@lineplans 6-6 w: Ne5, Rhe1 and Bh4. || b: ...Bb7, ...Qc7 and ...h6.
+@lineplans 7-7 w: f3, Bh4 and Bg3. || b: ...Qc7, ...Rfd8 and ...Bd6.
+@idea The plan | Next come ...Qc7, ...Rfd8 and ...Bd6.
+
+@line [french_b-9-o-o] French: 9.O-O
+@level 7
+e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bf3 c5 Ne2 Nc6 Be3 cxd4 Nxd4 Ne5
+O-O {White castles.}
+Be7 {Develop the bishop.}
+@lineplans w: Nc3, Qc1 and Rfd1. || b: ...Nc4, ...a6 and ...Qc7.
+@idea The plan | Next come ...Nc4, ...a6 and ...Qc7.
+
+@line [french_b-9-dxc5] French: 9.dxc5
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6
+Qd2 {White's queen comes to d2.}
+c5 {Hit the d4-pawn.}
+dxc5 {White takes your c5-pawn.}
+Nc6 {Develop the knight.}
+@lineplans w: Nf3, a3 and Qe3. || b: ...f6 and ...fxe5.
+@idea The plan | Next come ...f6 and ...fxe5.
+
+@line [french_b-9-nf3] French: 9.Nf3
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6
+Qg4 {White hits your g7-pawn.}
+g6 {The g-pawn steps out of the attack.}
+Nf3 {White develops the knight and protects the e5-pawn.} [7+ h4: h5 {Hit the queen.}]
+c5 {Hit the d4-pawn.}
+@lineplans w: dxc5, Qg3 and Qf2. || b: ...h5, ...h4 and ...Nc6.
+@idea The plan | Next come ...h5, ...h4 and ...Nc6.
+
+@line [french_b-9-b3] French: 9.b3
+@level 6
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5 f4 Nc6 Ndf3 Qb6
+a3 {White stops ...Bb4 and ...Nb4.}
+a5 {Gain space.}
+b3 {White opens the c1-bishop.}
+Qc7 {The queen comes to c7.}
+@lineplans w: h4, h5 and h6. || b: ...Rb8, ...b5 and ...g6.
+@idea The plan | Next come ...Rb8, ...b5 and ...g6.
+
+@line [french_b-9-bc2] French: 9.Bc2
+@level 7
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6
+Bd3 {White's bishop comes to d3.}
+Bd7 {Develop the bishop.}
+Bc2 {White's bishop comes to c2.}
+Nf5 {The knight comes to f5.}
+@lineplans w: O-O, Nc3 and Ne2. || b: ...exf5, ...Be6 and ...Be7.
+@idea The plan | Next come ...exf5, ...Be6 and ...Be7.
+
+@line [french_b-9-nbd2] French: 9.Nbd2
+@level 5
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6
+Bxh6 {White takes your knight.}
+Qxb2 {Take the b2-pawn.}
+Nbd2 {White develops the knight.}
+gxh6 {Take the bishop.}
+^6
+O-O {White castles.}
+Nxd4 {Take the d4-pawn.}
+@lineplans 5-5 w: O-O, Rb1 and Rfc1. || b: ...Qc3, ...Qa5 and ...Bg7.
+@lineplans 6-7 w: Rb1, Bb5+ and Qf3. || b: ...Qc3, ...Kd8 and ...Qf5.
+@idea The plan | Next come ...Qc3, ...Kd8 and ...Qf5.
+
+@line [french_b-9-nc3] French: 9.Nc3
+@level 7
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6
+Bxh6 {White takes your knight.}
+Qxb2 {Take the b2-pawn.}
+Nc3 {White develops the knight and protects the e2-bishop and a2-pawn.}
+Qxc3+ {Take the knight with check.}
+Bd2 {White blocks the check.}
+Qa3 {The queen steps away.}
+@lineplans w: Rb1, O-O and Rb6. || b: ...a6, ...h6 and ...Be7.
+@idea The plan | Next come ...a6, ...h6 and ...Be7.
+
+@line [french_b-10-qe2] French: 10.Qe2
+@level 6
+e4 e6 d4 d5 Bd3 dxe4 Bxe4 Nf6 Bf3 c5 Ne2 Nc6 Be3 cxd4 Nxd4 Ne5 Nc3 a6
+Qe2 {White's queen comes to e2.}
+Nxf3+ {Take the bishop with check.}
+Qxf3 {White takes back with the queen.} [7+ gxf3: Nd5 {Hit the e3-bishop.}]
+e5 {Hit the d4-knight.}
+@lineplans w: Nde2, Bg5 and Nd5. || b: ...Be7, ...O-O and ...Bg5.
+@idea The plan | Next come ...Be7, ...O-O and ...Bg5.
+
+@line [french_b-10-o-o-o-3] French: 10.O-O-O
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5
+Qd2 {White's queen comes to d2.}
+Nc6 {Develop the knight.}
+O-O-O {White castles.} [7+ g3: b5 {Open your c8-bishop.}]
+b5 {Open your c8-bishop.}
+dxc5 {White takes your c5-pawn.}
+Nxc5 {Take back with the knight.}
+^7
+Bd3 {White develops the bishop.}
+b4 {Hit the c3-knight.}
+Ne2 {White's knight steps back.}
+a5 {Protect the b4-pawn.}
+@lineplans 6-6 w: Ne2, Ned4 and h4. || b: ...b4, ...O-O and ...a5.
+@lineplans 7-7 w: Bb5, f5 and Nd4. || b: ...Bd7 and ...Ne4.
+@idea The plan | Next come ...Bd7 and ...Ne4.
+
+@line [french_b-10-o-o-o-4] French: 10.O-O-O
+@level 6
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Nxf6+ Bxf6 Bxf6 Qxf6 Nf3 O-O
+Qd3 {White's queen comes to d3.}
+c5 {Hit the d4-pawn.}
+O-O-O {White castles.}
+Rd8 {The rook comes to the d-file.}
+Qe4 {White protects the d4-pawn.}
+Nc6 {Develop the knight.}
+@lineplans w: Bd3, Qe3 and fxe3. || b: ...Qh6+, ...cxd4 and ...Bd7.
+@idea The plan | Next come ...Qh6+, ...cxd4 and ...Bd7.
+
+@line [french_b-10-nf3] French: 10.Nf3
+@level 6
+e4 e6 d4 d5 Nd2 c5 Ngf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Nxc6 bxc6 Bd3 Bd6
+O-O {White castles.}
+Qc7 {The queen comes to c7.}
+Nf3 {White protects the h2-pawn.} [h3: Ne7 {Develop the knight and protect the d5-pawn.}]
+Ne7 {Develop the knight and protect the d5-pawn.}
+@lineplans w: c4, Bd2 and Rc1. || b: ...O-O, ...Ng6 and ...dxe4.
+@idea The plan | Next come ...O-O, ...Ng6 and ...dxe4.
+
+@line [french_b-10-o-o] French: 10.O-O
+@level 7
+e4 e6 d4 d5 Nd2 c5 c3 cxd4 cxd4 dxe4 Nxe4 Bb4+ Nc3 Nf6 Nf3 O-O Bd3 b6
+O-O {White castles.}
+Bb7 {Develop the bishop and hit the f3-knight.}
+@lineplans w: a3, Re1 and Bf4. || b: ...Be7, ...Nbd7 and ...a6.
+@idea The plan | Next come ...Be7, ...Nbd7 and ...a6.
+
+@line [french_b-10-o-o-2] French: 10.O-O
+@level 6
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 g3 Bd7
+Bg2 {White develops the bishop.}
+Ne7 {Develop the knight.}
+O-O {White castles.}
+h6 {Stop Bg5 and Ng5.}
+^7
+Re1 {White's rook comes to the e-file.}
+O-O-O {Castle.}
+@lineplans 6-6 w: h4, Re1 and Nf1. || b: ...O-O-O, ...Kb8 and ...Qb3.
+@lineplans 7-7 w: Rb1, h4 and h5. || b: ...Kb8, ...Qc7 and ...Nc8.
+@idea The plan | Next come ...Kb8, ...Qc7 and ...Nc8.
+
+@line [french_b-10-o-o-3] French: 10.O-O
+@level 6
+e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 g3 Bd7
+Bh3 {White develops the bishop.}
+Be7 {Develop the bishop.}
+O-O {White castles.}
+h5 {Gain space.}
+@lineplans w: Bg2, Re1 and Rb1. || b: ...h4, ...O-O-O and ...hxg3.
+@idea The plan | Next come ...h4, ...O-O-O and ...hxg3.
+
+@line [french_b-11-qe2-2] French: 11.Qe2
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 dxc5 Nc6
+Bd3 {White develops the bishop.}
+Qxc5 {Take the c5-pawn.}
+Qe2 {White protects the e5-pawn.}
+Qb4 {Pin the c3-knight to the king.}
+@lineplans w: Qd2, Rb1 and O-O. || b: ...Qa3, ...Qa5 and ...Nc5.
+@idea The pin | ...Qb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [french_b-11-fxg5] French: 11.fxg5
+@level 7
+e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5 f4 Nc6 Ndf3 Qb6 g3 cxd4 cxd4 Be7
+Kf2 {White's king comes to f2.}
+g5 {Hit the f4-pawn.}
+fxg5 {White takes your g5-pawn.}
+Ndxe5 {Take the e5-pawn.}
+@lineplans w: Kg2 and Nf3. || b: ...Nc6 and ...e5.
+@idea The plan | Next come ...Nc6 and ...e5.
+
+@line [french_b-11-c4] French: 11.c4
+@level 6
+e4 e6 d4 d5 Nd2 c5 Ngf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Nxc6 bxc6 Bd3 Bd6 Qe2 e5
+exd5 {White takes your d5-pawn.}
+cxd5 {Take back.}
+c4 {White hits your d5-pawn.}
+Ne7 {Develop the knight and protect the d5-pawn.}
+@lineplans w: cxd5, Nc4 and Bd2. || b: ...Bb4+, ...O-O and ...Nf4.
+@idea The plan | Next come ...Bb4+, ...O-O and ...Nf4.
+
+@line [french_b-11-nxd4] French: 11.Nxd4
+@level 6
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4
+Qxd4 {White takes back with the queen.}
+Qxd4 {Take back with the queen.}
+Nxd4 {White takes back with the knight.}
+Bd7 {Develop the bishop.}
+^7
+Bf4 {White develops the bishop.} [Be2: Bc5 {Develop the bishop and hit the d4-knight.}]
+Rc8 {Hit the c4-bishop.}
+Bb3 {White's bishop steps back and protects the c2-pawn.} [Be2: Bc5 {Develop the bishop and hit the d4-knight.}]
+Bc5 {Develop the bishop and hit the d4-knight.}
+Rad1 {White protects the d4-knight.}
+O-O {Castle.}
+@lineplans 6-6 w: Be2, Nf3 and a4. || b: ...Bc5, ...O-O-O and ...Be8.
+@lineplans 7-7 w: a4, c3 and Rfe1. || b: ...Rfd8, ...h6 and ...Be8.
+@idea The plan | Next come ...Rfd8, ...h6 and ...Be8.
+
+@line [french_b-12-a3] French: 12.a3
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 dxc5 Nc6 Qd2 Qxc5
+Bd3 {White develops the bishop.}
+b5 {Open your c8-bishop.}
+a3 {White stops ...Bb4 and ...Nb4.} [Ne2: b4 {Gain space.}] [Qf2: Qb4 {Pin the c3-knight to the king.}]
+Bb7 {Develop the bishop.}
+Qf2 {White offers a queen trade.} [Ne2: Qb6 {The queen comes to b6.}]
+Qxf2+ {Take the queen with check.}
+@lineplans w: h4, h5 and Rhe1. || b: ...h6, ...Rc8 and ...O-O.
+@idea The plan | Next come ...h6, ...Rc8 and ...O-O.
+
+@line [french_b-12-qf3] French: 12.Qf3
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6
+Bb3 {White's bishop comes to b3.}
+Qc7 {The queen comes to c7.}
+Qf3 {White's queen comes to f3.}
+Bd6 {Develop the bishop.}
+h3 {White stops ...Bg4 and ...Ng4.} [Kh1: O-O {Castle.}]
+O-O {Castle.}
+Bg5 {White develops the bishop and hits your f6-knight.}
+Nd7 {The knight comes to d7.}
+@lineplans w: a3, Bd2 and Ba2. || b: ...h6, ...Nc5 and ...Bh2+.
+@idea The plan | Next come ...h6, ...Nc5 and ...Bh2+.
+
+@line [french_b-12-bb2] French: 12.Bb2
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6
+b3 {White opens the c1-bishop.}
+Qc7 {The queen comes to c7.}
+Bb2 {White develops the bishop.}
+Bd6 {Develop the bishop.}
+@lineplans w: Nf3, Bd3 and a4. || b: ...b5, ...Bb7 and ...O-O.
+@idea The plan | Next come ...b5, ...Bb7 and ...O-O.
+
+@line [french_b-12-qe2] French: 12.Qe2
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6
+c3 {White protects the d4-knight.}
+Qc7 {Hit the c4-bishop.}
+Qe2 {White protects the c4-bishop.}
+Bd6 {Develop the bishop.}
+h3 {White stops ...Bg4 and ...Ng4.}
+O-O {Castle.}
+Bg5 {White develops the bishop and hits your f6-knight.}
+Ne4 {Hit the g5-bishop.}
+@lineplans w: Be3, Bb3 and Bc2. || b: ...b5, ...Bb7 and ...Nc5.
+@idea The plan | Next come ...b5, ...Bb7 and ...Nc5.
+
+@line [french_b-12-bb3] French: 12.Bb3
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6
+c3 {White protects the d4-knight.}
+Qc7 {Hit the c4-bishop.}
+Bb3 {White's bishop steps back.}
+Bd6 {Develop the bishop.}
+h3 {White stops ...Bg4 and ...Ng4.}
+O-O {Castle.}
+@lineplans w: Bg5, Bh4 and Bc2. || b: ...Ne4, ...b5 and ...Bb7.
+@idea The plan | Next come ...Ne4, ...b5 and ...Bb7.
+
+@line [french_b-13-b3] French: 13.b3
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 gxf6 Nf3 f5 Nc3 a6 Qe2 b5 O-O-O b4 Na4 Qd5
+c4 {White hits your queen.}
+Qa5 {The queen steps away and hits the a4-knight.}
+b3 {White protects the a4-knight.} [Qe5: Qxe5 {Take the queen.}]
+Bd7 {Develop the bishop and hit the a4-knight.}
+@lineplans w: d5, bxa4 and dxe6. || b: ...Bxa4, ...Qxa4 and ...b3.
+@idea The plan | Next come ...Bxa4, ...Qxa4 and ...b3.
+
+@line [french_b-13-qf3] French: 13.Qf3
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6 Re1 Qc7
+Bf1 {White's bishop steps back.}
+Be7 {Develop the bishop.}
+Qf3 {White's queen comes to f3.}
+O-O {Castle.}
+Bf4 {White develops the bishop and hits your queen.}
+Bd6 {Offer a bishop trade.}
+@lineplans w: Rad1, Qb3 and c4. || b: ...Qb6, ...Qc7 and ...h6.
+@idea Trade pieces | ...Bd6 offers a bishop trade, and White has to decide whether to take.
+
+@line [french_b-13-bg5-2] French: 13.Bg5
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6 Re1 Qc7
+Qe2 {White protects the c4-bishop.}
+Bd6 {Develop the bishop.}
+Bg5 {White develops the bishop and hits your f6-knight.}
+O-O {Castle.}
+Bxf6 {White takes your knight.} [Bd3: Nd5 {The knight comes to d5.}]
+gxf6 {Take back.}
+@lineplans w: g3, Rad1 and Qf3. || b: ...Kh8, ...Rg8 and ...Be7.
+@idea The plan | Next come ...Kh8, ...Rg8 and ...Be7.
+
+@line [french_b-14-ne2] French: 14.Ne2
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6 Qf2 Bxd4 Bxd4 b5
+Bd3 {White develops the bishop.}
+b4 {Hit the c3-knight.}
+Ne2 {White's knight steps back and protects the d4-bishop.} [Na4: Nxd4 {Take the bishop.}]
+a5 {Gain space.}
+@lineplans w: Kb1, h4 and h5. || b: ...a4, ...Ba6 and ...Qa5.
+@idea The plan | Next come ...a4, ...Ba6 and ...Qa5.
+
+@line [french_b-14-na4] French: 14.Na4
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6 h4 Nxd4 Bxd4 b5
+Kb1 {White's king comes to b1.}
+b4 {Hit the c3-knight.}
+Na4 {White's knight steps away and hits your c5-bishop.} [Ne2: a5 {Protect the b4-pawn.}]
+Bxd4 {Take the bishop.}
+@lineplans w: h5, g4 and Qg1. || b: ...a5, ...h6 and ...f6.
+@idea The plan | Next come ...a5, ...h6 and ...f6.
+
+@line [french_b-14-na4-2] French: 14.Na4
+@level 7
+e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6 h4 Nxd4 Bxd4 b5
+h5 {White gains space.}
+b4 {Hit the c3-knight.}
+Na4 {White's knight steps away and hits your c5-bishop.} [Ne2: a5 {Protect the b4-pawn.}]
+Bxd4 {Take the bishop.}
+@lineplans w: b3, f5 and fxe6. || b: ...Qa5, ...Bb7 and ...Qc7.
+@idea The plan | Next come ...Qa5, ...Bb7 and ...Qc7.
+
+@line [french_b-14-bg5] French: 14.Bg5
+@level 7
+e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6 Re1 Qc7 Bb3 Bd6
+h3 {White stops ...Bg4 and ...Ng4.}
+O-O {Castle.}
+Bg5 {White develops the bishop and hits your f6-knight.}
+Bh2+ {Check.}
+@lineplans w: Kh1, c3 and Qe2. || b: ...Be5, ...b5 and ...Bf4.
+@idea The plan | Next come ...Be5, ...b5 and ...Bf4.

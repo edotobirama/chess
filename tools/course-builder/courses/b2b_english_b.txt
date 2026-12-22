@@ -1,0 +1,68 @@
+@course english_b | Against 1.c4 and 1.Nf3 | b | Black · 1.c4 / 1.Nf3
+@levels
+@root -
+@also qgd
+@exclude +c4
+@exclude +Nf3
+@exclude +g3
+@summary Use the same solid ...e6, ...d5, ...Nf6, ...Be7 set-up against the English and the Réti, so that 1.d4 lines and flank openings feel the same.
+@intro After 1.c4 you build a classical centre with ...e6 and ...d5. White often avoids an early d4; if White plays it later, you are back in Queen's Gambit Declined territory.
+@plans w: Fianchetto and queenside pressure, or a King's Indian Attack with e4. || b: Classical centre, ...c5 for space, and queenside expansion against the KIA.
+
+@line English 1.c4
+c4 {The English: White fights for d5 from the side and keeps many set-ups open.}
+e6 {Prepare ...d5 in the classical way. Your pawns will stand on d5 and e6, solid and central.} [e5: Nc3 {The Reversed Sicilian; this course uses the ...e6 and ...d5 set-up.}]
+Nf3 {White develops and keeps an eye on e5 and d4.}
+d5 {Take the centre: the pawn on d5 is protected by e6.}
+g3 {White fianchettoes: the g2-bishop will press on d5 and the long diagonal.}
+Nf6 {Develop and protect d5 again.}
+Bg2 {White's bishop takes the long diagonal.}
+Be7 {A quiet, solid square: the bishop prepares castling.} <Bd6 {Bd6 is possible, but on e7 the bishop is safer from Nb5 and e4-e5 tricks.}>
+O-O {White castles.}
+O-O {Castle: your king is safe and both sides have finished the kingside.}
+b3 {White plans Bb2: a double fianchetto that aims at the centre from the sides.}
+c5 {Take space: with pawns on c5 and d5 you control the centre.} <b6 {b6 is solid too, but ...c5 grabs more space.}>
+Bb2 {White's bishop points at the long diagonal and your kingside.}
+Nc6 {Develop and add control of d4 and e5.}
+e3 {White prepares d4 and protects the d4-square.}
+d4 {Gain space: the pawn hits e3 and closes the b2-bishop's long diagonal.} <b6 {b6 is the most played move, but Stockfish prefers ...d4, and Black scores better with it in master games.}>
+exd4 {White takes.} [d3: e5 {Build a big centre: your pawns on c5, d4 and e5 cramp White.}]
+cxd4 {Recapture: your big d4-pawn cramps White's position.}
+Re1 {White's rook takes the open e-file and hits your e7-bishop.} [d3: Re8 {Protect e7; then ...Bc5 or ...Nd7-c5.}]
+Re8 {Protect e7 and oppose the rook.}
+d3 {White stops ...d3 for good and prepares Nbd2.}
+Bc5 {The bishop protects d4 and eyes f2.}
+@lineplans w: Nbd2, a3 and b4 to attack your c5-bishop and d4-pawn, or Ne5 to trade pieces. || b: Hold d4, play ...a5 to stop b4, ...Bf5 or ...Bg4, and use the e-file and the space your d4-pawn gives you.
+@idea ...e5 and ...a5 | ...e5 builds a strong centre with your d4-pawn; then ...a5 stops b4, White's way to chase the c5-bishop. | Nbd2 e5 a3 a5
+@idea The d4-pawn | Your d4-pawn takes c3 and e3 away from White and closes the b2-bishop. Keep it protected with ...Bc5 and ...Qb6 or ...Nb4.
+@idea ...Bf5 or ...Bg4 | Develop the last minor piece actively: ...Bg4 pins the f3-knight, ...Bf5 hits d3.
+@idea The e-file | Both sides have rooks on the e-file. Trade them if it helps your d4-pawn; keep them if White's king is weaker.
+
+@line Réti and King's Indian Attack
+Nf3 {The Réti: a flexible move.}
+d5 {Take the centre.}
+g3 {White fianchettoes.}
+Nf6 {Develop.}
+Bg2 {White develops.}
+e6 {Solid set-up.}
+O-O {White castles.}
+Be7 {Develop.}
+d3 {White prepares e4: the King's Indian Attack.}
+O-O {Castle.}
+Nbd2 {White prepares e4.}
+c5 {Take space.}
+e4 {White plays the key break.}
+Nc6 {Develop.}
+Re1 {White supports e4-e5.}
+b5 {Race on the queenside: ...b4, ...a5-a4.}
+e5 {White gains space and chases the f6-knight.}
+Nd7 {The knight goes back; it supports ...c4 or ...f6.}
+Nf1 {The knight heads for e3; or h4 comes first, and then the f1-knight goes to h2 and g4.}
+a5 {Queenside: ...a4 and ...a3 come next.}
+h4 {White starts the kingside attack.}
+b4 {Gain more space: ...a4 and ...a3 open lines.}
+@lineplans w: e5, Nf1, h4 and a kingside attack. || b: ...b4, ...a5-a4 and ...a3: open lines on the queenside first.
+@idea ...a4-a3 | The a-pawn opens lines and loosens White's queenside. | N1h2 Bb7 Ng4 a4
+@idea ...c4 | A central break that opens the c-file and frees your position.
+@idea ...Ba6 | The bishop hits d3 and gets out of the pawn chain.
+@idea Defend in time | White's attack (h5, Ng4) is real. Keep a knight near your king and do not open the kingside yourself.

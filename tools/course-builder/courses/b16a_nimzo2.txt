@@ -1,0 +1,126 @@
+@course nimzo2 | Nimzo-Indian: 4.a3, 4.f3, 4.Bg5, and the Queen's Indian | b | Black · 1.d4 Nf6 2.c4 e6
+@levels
+@root d4 Nf6 c4 e6
+@also nimzo qgd
+@exclude d4 Nf6 c4 e6 Nc3 Bb4 e3
+@exclude d4 Nf6 c4 e6 Nc3 Bb4 Qc2
+@summary The Sämisch (4.a3), 4.f3, the Leningrad (4.Bg5), and what to play when White avoids the Nimzo with 3.Nf3.
+@intro The Nimzo-Indian course covers 4.e3 and 4.Qc2. Here are White's other main tries, and the Queen's Indian for when White plays 3.Nf3 to avoid ...Bb4.
+@intro Against the doubled c-pawns, your plan is always the same: fix them, attack c4, and keep the position closed enough that White's bishop pair stays quiet.
+@plans b: ...c5, ...b6 and ...Ba6 against c4; ...f5 against e4; knights to strong squares. || w: The bishop pair, e4 and a kingside attack.
+
+@line Sämisch: 4.a3
+d4 Nf6 c4 e6 Nc3 Bb4
+a3 {The Sämisch: White forces the trade to get the bishop pair.}
+Bxc3+ {Take: White gets doubled c-pawns.}
+bxc3 {White recaptures.}
+c5 {Hit d4 at once: the doubled c-pawns are your target.}
+^2
+e3 {White protects d4.}
+Nc6 {Develop and add pressure on d4.}
+^3
+Bd3 {White develops.}
+O-O {Castle.}
+^4
+Ne2 {White's knight keeps f2 free for f3 and e4.}
+b6 {Prepare ...Ba6 to hit c4.}
+^5
+e4 {White takes the centre.}
+Ne8 {The knight steps back to avoid Bg5 and prepares ...f5.}
+^6
+O-O {White castles.}
+Ba6 {Hit c4, White's weak doubled pawn.}
+f4 {White prepares f5.}
+f5 {Stop f5 and fight for the light squares.}
+^7
+exf5 {White takes on f5.}
+exf5 {Take back.}
+dxc5 {White takes on c5.}
+bxc5 {Take back: your c5-pawn hits d4.}
+Be3 {White develops the bishop and hits your c5-pawn.}
+d6 {Protect the c5-pawn.}
+@lineplans 1-1 w: e3, Nf3 and Qc2. || b: ...Qa5, ...O-O and ...cxd4.
+@lineplans 2-2 w: Bd3, Ne2 and O-O. || b: ...O-O, ...e5 and ...d6.
+@lineplans 3-3 w: Ne2, O-O and e4. || b: ...e5, ...Re8 and ...exd4.
+@lineplans 4-4 w: O-O, e4 and Bf4. || b: ...Na5, ...Ne8 and ...Ba6.
+@lineplans 5-5 w: O-O, f4 and f5. || b: ...Ba6, ...Rc8 and ...exf5.
+@lineplans 6-6 w: Ng3, cxd4 and exd5. || b: ...cxd4, ...d5 and ...exd5.
+@lineplans 7-7 w: Bf2, Bh4 and Re1. || b: ...Qd7, ...g6 and ...Ng7.
+@idea Attack c4 | ...Na5, ...Rc8 and ...Qc7 all hit c4. If it falls, White's whole position collapses.
+@idea 5-6 The blockade | Keep the position closed: your knights are better than White's bishops when pawns block the diagonals. | Ng3 g6 Be3 Nf6
+@idea ...g6 and ...Nf6 | Your king is safe, and the knight returns to the centre.
+@idea Watch d5 | White's d5 push opens the diagonal for the c1-bishop. Keep e6 protected.
+@idea 1-1 What comes next | Next come ...Qa5, ...O-O and ...cxd4. | e3 Qa5 Nf3 O-O
+@idea 2-2 What comes next | Next come ...O-O, ...e5 and ...d6. | Bd3 O-O Ne2 e5
+@idea 3-3 What comes next | Next come ...e5, ...Re8 and ...exd4. | Ne2 e5 O-O Re8
+@idea 4-4 What comes next | Next come ...Na5, ...Ne8 and ...Ba6. | O-O Na5 e4 Ne8
+@idea 7-7 What comes next | Next come ...Qd7, ...g6 and ...Ng7. | Bf2 Qd7 Bh4 g6
+
+@line 4.f3
+d4 Nf6 c4 e6 Nc3 Bb4
+f3 {White prepares e4 and a big centre.}
+d5 {Hit c4 and stop e4.}
+a3 {White asks the bishop.}
+Bxc3+ {Take.}
+bxc3 {White recaptures.}
+c5 {Hit d4 and c4.}
+cxd5 {White trades in the centre.}
+exd5 {Recapture with the pawn: a solid structure, and your c8-bishop is free.} <Nxd5 {Nxd5 is the sharp main line; ...exd5 is calmer and easier to play.}>
+e3 {White protects d4.}
+O-O {Castle.}
+Bd3 {White develops.}
+b6 {Prepare ...Ba6.}
+Ne2 {White develops.}
+Ba6 {Trade White's best minor piece, the d3-bishop.}
+O-O {White castles.}
+Re8 {Stop e4 and use the e-file.}
+@lineplans b: Trade the light-squared bishops, ...Nc6 and ...Rc8, pressure on c4 and stop e4. || w: e4 with Ng3, the bishop pair.
+@idea Trade on d3 | ...Bxd3 removes White's attacker. | Ng3 Bxd3 Qxd3 Nc6
+@idea Stop e4 | ...Re8, ...Nc6 and ...cxd4 keep e4 under control.
+@idea The c-file | ...Rc8 and ...cxd4 at the right moment open the c-file against c3.
+@idea The knight on a6-c7 | If Bxa6, take back with ...Nxa6, and the knight returns to the game via ...Nc7.
+
+@line Leningrad: 4.Bg5
+d4 Nf6 c4 e6 Nc3 Bb4
+Bg5 {The Leningrad: White pins the f6-knight.}
+h6 {Ask the bishop.}
+Bh4 {White keeps the pin.}
+c5 {Hit d4.}
+d5 {White gains space.}
+d6 {Solid: stop d6 and prepare ...e5.}
+e3 {White develops.}
+Bxc3+ {Take: doubled c-pawns.}
+bxc3 {White recaptures.}
+e5 {Fix the dark squares: White's c-pawns and the h4-bishop bite on granite.}
+Qc2 {White develops the queen.}
+@lineplans b: ...g5 and ...e4, ...Qe7 and ...Nbd7, the dark squares. || w: f3 and e4, Bd3 and a kingside attack.
+@idea ...g5 and ...e4 | Kick the h4-bishop, then ...e4 fixes the structure. | g5 Bg3 Qe7 Nf3 e4
+@idea ...Qe7 and ...Nbd7 | Develop and keep e5 strong.
+@idea The dark squares | White's dark-squared bishop has no good diagonal. Keep pawns on dark squares.
+@idea ...Bf5 | Develop the light-squared bishop actively.
+
+@line Queen's Indian: 3.Nf3 b6
+d4 Nf6 c4 e6
+Nf3 {White avoids the Nimzo-Indian.}
+b6 {The Queen's Indian: control e4 from b7 or attack c4 from a6.}
+g3 {White fianchettoes.}
+Ba6 {Hit c4: White must spend a move on it.}
+b3 {White protects c4.}
+Bb4+ {A useful check: White's bishop on d2 gets in the way of the knight.}
+Bd2 {White blocks.}
+Be7 {Back: the d2-bishop is badly placed.}
+Bg2 {White develops.}
+c6 {Prepare ...d5.}
+Bc3 {White improves the bishop.}
+d5 {Take the centre.}
+Ne5 {White centralises the knight.}
+Nfd7 {Challenge the e5-knight.}
+Nxd7 {White trades.}
+Nxd7 {Recapture.}
+Nd2 {White develops.}
+O-O {Castle.}
+@lineplans b: ...f5 or ...Nf6, ...Rc8 and ...c5, ...b5 tricks. || w: e4, Rc1 and pressure on the c-file.
+@idea ...f5 or ...Nf6 | Control e4. | O-O f5 a4 Nf6
+@idea ...c5 break | Strike at d4 when your rooks are ready.
+@idea ...b5 | Hit c4 again.
+@idea ...Bb7 | The bishop returns to the long diagonal.

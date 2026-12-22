@@ -1,6 +1,6 @@
 import json
 c=json.load(open('courses.checked.json'))
-order=['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'ruy', 'scotch', 'vienna', 'alapin', 'sicilian_w', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'alekhine_w', 'qg_w', 'catalan', 'indian_w', 'd4_rest', 'london_w', 'tromp', 'english', 'italian_b', 'e5_b', 'e5_gambits', 'petrov', 'najdorf', 'najdorf2', 'antisic_b', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'kid2', 'grunfeld', 'nimzo', 'nimzo2', 'qgd', 'slav', 'dutch', 'benko', 'english_b', 'flank_b']
+order=['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'ruy', 'scotch', 'vienna', 'alapin', 'sicilian_w', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'modern_w', 'alekhine_w', 'qg_w', 'catalan', 'indian_w', 'd4_rest', 'london_w', 'tromp', 'english', 'italian_b', 'ruy_b', 'berlin_b', 'scotch_b', 'fourknights_b', 'vienna_b', 'kg_b', 'e5_gambits', 'petrov', 'najdorf', 'najdorf2', 'antisic_b', 'accel', 'french_b', 'caro', 'scandi_b', 'kid', 'kid2', 'grunfeld', 'nimzo', 'nimzo2', 'qgd', 'slav', 'dutch', 'benko', 'english_b', 'flank_b']
 c.sort(key=lambda x: order.index(x['id']))
 # how often each lesson and side line comes up, per depth (tools/review/rarity.py)
 import os

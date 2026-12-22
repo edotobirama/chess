@@ -24,7 +24,7 @@ eng=None
 def engine():
     global eng
     if eng is None:
-        eng=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads':2,'Hash':256})
+        eng=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads':2,'Hash':96})
     return eng
 def masters(ucis, db='masters'):
     k=(db,','.join(ucis))
@@ -36,7 +36,7 @@ def masters(ucis, db='masters'):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'ChessLearner course research'}), timeout=25) as r: d=json.load(r); break
             except Exception as e: time.sleep(3)
-        mc[k]=d; _save(mc,MC); time.sleep(0.5)
+        mc[k]=d; _save(mc,MC); time.sleep(0.15)
     return mc[k]
 def ev(board, depth=20, multipv=4):
     k=(board.fen(),depth,multipv)

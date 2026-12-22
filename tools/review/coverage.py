@@ -34,9 +34,17 @@ def line_at(l, n):
         if al: alts[i] = al
     return l['moves'][:end], alts
 
-def course_positions(c, n):
-    """FEN -> moves the course teaches there at depth n (both sides), plus the line ends"""
+def course_positions(c, n, also=True):
+    """FEN -> moves the course teaches there at depth n (both sides), plus the line ends. Positions taught in the
+    courses named by @also (the same repertoire) count as taught too, so a transposition into them is no gap."""
     pos, ends = {}, set()
+    if also and c.get('also'):
+        cs = json.load(open(CJ)); cs = cs if isinstance(cs, list) else list(cs.values())
+        for oid in c['also']:
+            o = next((x for x in cs if x['id'] == oid), None)
+            if not o: continue
+            p2, _ = course_positions(o, n, False)
+            for f, ms in p2.items(): pos.setdefault(f, set()).update(ms)
     for l in c['lines']:
         if (l.get('level') or 1) > n: continue
         mv, alts = line_at(l, n)
@@ -65,8 +73,11 @@ def pgn(p):
 def run(cid, levels, root=None, quiet=False):
     cs = json.load(open(CJ)); cs = cs if isinstance(cs, list) else list(cs.values())
     c = next(x for x in cs if x['id'] == cid); side = c['side']
-    root = (root or c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split()
-    t = bandtree.build(root, side); R = tuple(root)
+    root = [x for x in (root or c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split() if x != '-']   # '-': the starting position
+    EX = [tuple(x.split()) for x in c.get('exclude', [])]   # lines other courses teach (the sidelines course skips them)
+    KEEP = [tuple(' '.join(e)[1:].split()) for e in EX if e[0].startswith('+')]   # '+c4': only these first moves belong to the course
+    EX = [e for e in EX if not e[0].startswith('+')]
+    t = bandtree.build(root, side, exclude=EX + [('+' + k[0],) + k[1:] for k in KEEP]); R = tuple(root)
     out = {}
     for n in levels:
         pos, ends = course_positions(c, n)
@@ -134,6 +145,8 @@ def run(cid, levels, root=None, quiet=False):
                 b2 = b.copy()
                 try: b2.push_san(m)
                 except Exception: continue
+                if any((path + (m,))[:len(e)] == e for e in EX if len(path) + 1 >= len(e) and not e[-1].startswith('!')): continue
+                if KEEP and not any((path + (m,))[:len(k)] == k[:len(path) + 1] for k in KEEP): continue
                 if m in taught or k4(b2) in pos:   # taught here, or a transposition into a taught position
                     continue
                 if k4(b2) in ends:   # a transposition into a lesson's end: check the replies there, with this reach

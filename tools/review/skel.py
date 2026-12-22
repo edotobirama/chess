@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage
 cid = sys.argv[1]
 cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid)
-G = pickle.load(open('/tmp/grow.pkl', 'rb')); tree, gaps = G['tree'], G['gaps']
+G = pickle.load(open(os.environ.get('GROWPKL', '/tmp/grow.pkl'), 'rb')); tree, gaps = G['tree'], G['gaps']
 def k4b(path):
     b = chess.Board()
     for m in path: b.push_san(m)

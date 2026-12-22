@@ -83,6 +83,8 @@ def parse(text):
                 cur={'id':p[0],'name':p[1],'side':p[2],'group':p[3],'summary':'','intro':[],'plans':{},'lines':[]}; courses.append(cur); line=None
             elif key=='summary': cur['summary']=rest.strip()
             elif key=='root': cur['root']=rest.strip()   # the position the coverage check starts from
+            elif key=='exclude': cur.setdefault('exclude',[]).append(rest.strip())   # a line another course covers: the coverage check skips it
+            elif key=='also': cur.setdefault('also',[]).extend(rest.split())   # courses of the same repertoire: a transposition into them counts as taught
             elif key=='intro':
                 lv,txt=split_lv(rest.strip())
                 if lv: cur.setdefault('introx',[]).append(lv+[txt])

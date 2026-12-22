@@ -1,4 +1,10 @@
 @course nimzo | Nimzo-Indian Defence | b | Black · 1.d4 Nf6 2.c4 e6
+@levels
+@root d4 Nf6 c4 e6 Nc3 Bb4
+@also nimzo2
+@exclude d4 Nf6 c4 e6 Nc3 Bb4 a3
+@exclude d4 Nf6 c4 e6 Nc3 Bb4 f3
+@exclude d4 Nf6 c4 e6 Nc3 Bb4 Bg5
 @summary 3...Bb4: pin the c3-knight and fight for e4 with pieces. Flexible, sound and full of strategic ideas.
 @intro After 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 Black pins the knight that controls e4. Black is often ready to give the bishop for the knight, doubling White's c-pawns, and then plays against them.
 @intro If White avoids 3.Nc3 with 3.Nf3, Black can play 3...d5 and reach a Queen's Gambit Declined.
@@ -15,19 +21,47 @@ e3 {The Rubinstein: White develops calmly and avoids doubled pawns.} [Qc2: O-O {
 O-O {Castle first and wait to see where White's pieces go.}
 Bd3 {White develops.}
 d5 {Take the centre.}
+^2
 Nf3 {White develops.}
 c5 {Hit d4: Black's pieces are active.}
+^3
 O-O {White castles.}
 dxc4 {Trade to make White's bishop move again.}
+^4
 Bxc4 {White recaptures.}
 Nbd7 {Develop and support ...b6 and ...Bb7.}
+^5
 Qe2 {White's queen supports e4 and d5 ideas.}
 b6 {Prepare ...Bb7.}
-@lineplans w: Qe2, Rd1 and d4-d5 or e4. || b: ...b6, ...Bb7, ...cxd4 and pressure on c3 and e4.
-@idea ...Bb7 and ...cxd4 | Develop the bishop to the long diagonal, then ...cxd4 can give White an isolated pawn. | Rd1 Qe7 dxc5 Nxc5 Bd2 Bb7
+^6
+Rd1 {White's rook comes behind the d4-pawn.}
+cxd4 {Take on d4.}
+exd4 {White takes back: now White has an isolated d-pawn.}
+Bb7 {Develop the bishop: it aims at f3 and g2.}
+^7
+d5 {White pushes d5 to open lines.}
+Bxc3 {Take the c3-knight.}
+dxe6 {White takes on e6.}
+Bxf3 {Take the f3-knight.}
+gxf3 {White takes back: White's kingside pawns are broken.}
+fxe6 {Take back.}
+@lineplans 1-1 w: Nf3, O-O and dxc5. || b: ...c5, ...b6 and ...dxc4.
+@lineplans 2-2 w: cxd5, dxc5 and O-O. || b: ...exd5, ...Bg4 and ...Bxc5.
+@lineplans 3-3 w: Bxc4, exd4 and a3. || b: ...cxd4, ...Nc6 and ...Bxc3.
+@lineplans 4-4 w: a3, bxc3 and Bd3. || b: ...Bxc3, ...b6 and ...Bb7.
+@lineplans 5-5 w: d5, dxe6 and bxc3. || b: ...Bxc3, ...Ne5 and ...Nxf3+.
+@lineplans 6-6 w: d5, Nxd5 and Qc2. || b: ...exd5, ...Re8 and ...Nxd5.
+@lineplans 7-7 w: bxc3, Bxe6+ and Be3. || b: ...Qc7, ...Kh8 and ...Rae8.
+@idea 5-5 ...Bb7 and ...cxd4 | Develop the bishop to the long diagonal, then ...cxd4 can give White an isolated pawn. | Rd1 Qe7 dxc5 Nxc5 Bd2 Bb7
 @idea Blockade d5 | If White gets an IQP, put a knight on d5 and trade pieces.
 @idea ...Qe7 and ...Rc8 | Connect rooks and use the c-file.
 @idea Watch d5 | White's d5 push can be strong; keep enough control of d5.
+@idea 1-1 What comes next | Next come ...c5, ...b6 and ...dxc4. | Nf3 c5 O-O b6
+@idea 2-2 What comes next | Next come ...exd5, ...Bg4 and ...Bxc5. | cxd5 exd5 dxc5 Bg4
+@idea 3-3 What comes next | Next come ...cxd4, ...Nc6 and ...Bxc3. | Bxc4 cxd4 exd4 Nc6
+@idea 4-4 What comes next | Next come ...Bxc3, ...b6 and ...Bb7. | a3 Bxc3 bxc3 b6
+@idea 6-6 What comes next | Next come ...exd5, ...Re8 and ...Nxd5. | d5 exd5 Nxd5 Re8
+@idea 7-7 What comes next | Next come ...Qc7, ...Kh8 and ...Rae8. | bxc3 Qc7 Bxe6+ Kh8
 
 @line Classical: 4.Qc2
 d4 Nf6 c4 e6 Nc3 Bb4

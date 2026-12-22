@@ -1,4 +1,9 @@
 @course d4_rest | 1.d4: the Dutch, Budapest, Tarrasch, Chigorin, Queen's Indian and Englund | w | White · 1.d4
+@levels
+@root d4
+@also qg_w catalan indian_w
+@exclude d4 d5 c4
+@exclude d4 Nf6 c4
 @summary The rest of the 1.d4 repertoire: a fianchetto against all three Dutch set-ups, the main lines against the Budapest, Tarrasch and Chigorin, the Queen's Indian set-up against your g3, and how to punish the Englund Gambit.
 @intro Your Queen's Gambit, Catalan and fianchetto courses cover Black's main defences. This course covers the others. They are rarer at the top but common at club level, and each one asks a different question.
 @intro The common thread is the g2-bishop and a solid centre. Against the Dutch you fianchetto and break with e4 or d5; against the Tarrasch you attack the isolated d5-pawn with the same bishop; against the gambits you keep the extra pawn only when it is safe and develop faster than Black.
@@ -15,23 +20,47 @@ Nf3 {Develop.}
 Bg7 {Black's bishop takes the long diagonal.}
 O-O {Castle first: your king is safe before the fight starts.}
 O-O {Black castles.}
+^2
 c4 {Space on the queenside.}
 d6 {Black prepares ...e5.}
+^3
 Nc3 {Develop and control e4.}
 c6 {Black prepares ...Qa5 or ...Qe8 and covers d5.} [Qe8: d5 {Gain space and stop ...e5 for good: the g7-bishop bites on granite.}] [Nc6: d5 {Chase the knight: after ...Na5 Qd3, the a5-knight is out of play.}]
+^4
 d5 {Gain space: Black's ...e5 break will now open lines on your terms.}
 e5 {Black strikes back.} [Bd7: Rb1 {Prepare b4: a queenside attack.}]
+^5
 dxe6 {Take en passant: Black's d6-pawn becomes a backward pawn on an open file.}
 Bxe6 {Black recaptures.}
+^6
 b3 {Protect c4 and prepare Bb2: the a1-h8 diagonal is yours.}
 Na6 {Black's knight heads for c5.}
 Ng5 {Hit the e6-bishop, the guard of d5 and the light squares.}
 Bc8 {Black keeps the bishop.} [Qe7: Qd2 {Develop and connect the rooks; Bb2 and Rad1 next.}]
+^7
 Bb2 {The bishop joins the long diagonal. You have a small, lasting edge: Black's d6-pawn is weak and e6 is a hole.}
-@lineplans w: Qd2 and Rad1 against d6, Nf3-d4, and e4 to open lines when your pieces are ready. || b: ...Nc5 and ...Ne6 or ...Ng4, ...h6 and ...Be6, and pressure on the long diagonal.
-@idea Pressure on d6 | Qd2, Rad1 and Nf3-d4 aim everything at the backward d6-pawn. | Qe7 Qd2 Nc5 Rad1
+Qe7 {Black's queen comes to e7.}
+Qc2 {Your queen comes to c2, where it watches e4.}
+Bd7 {Black's bishop goes to d7.}
+Rad1 {Your rook comes to the d-file.}
+Rad8 {Black's rook comes to the d-file too.}
+@lineplans 1-1 w: c4, Nc3 and Qc2. || b: ...d6, ...c6 and ...Na6.
+@lineplans 2-2 w: Nc3, b3 and Bb2. || b: ...c6, ...Na6 and ...Qc7.
+@lineplans 3-3 w: b3, Re1 and dxe5. || b: ...Qc7, ...e5 and ...dxe5.
+@lineplans 4-4 w: dxe6, b3 and Ng5. || b: ...Bxe6, ...Na6 and ...Qe7.
+@lineplans 5-5 w: b3, Ng5 and Nxe6. || b: ...Na6, ...Nc5 and ...Nxe6.
+@lineplans 6-6 w: Bb2, Nf3 and Qc2. || b: ...h6, ...Be6 and ...Qe7.
+@lineplans 7-7 w: e3, Nf3 and Rfe1. || b: ...Ng4, ...g5 and ...Be8.
+@idea Pressure on d6 | Qd2, Rad1 and Nf3-d4 aim everything at the backward d6-pawn.
 @idea The e6-square | The pawn has gone from e6, so e6 is a hole. A knight on e6, via g5 or d4, attacks c7, d8, f8 and g7 at once.
 @idea The e4 break | Prepare e4 with Qd2 and Rad1. When it comes, the f5-pawn is exchanged and the e-file and long diagonal open for your pieces.
+@idea 1-1 What comes next | Next come c4, Nc3 and Qc2. | c4 d6 Nc3 c6
+@idea 2-2 What comes next | Next come Nc3, b3 and Bb2. | Nc3 c6 b3 Na6
+@idea 3-3 What comes next | Next come b3, Re1 and dxe5. | b3 Qc7 Re1 e5
+@idea 4-4 What comes next | Next come dxe6, b3 and Ng5. | dxe6 Bxe6 b3 Na6
+@idea 5-5 What comes next | Next come b3, Ng5 and Nxe6. | b3 Na6 Ng5 Nc5
+@idea 6-6 What comes next | Next come Bb2, Nf3 and Qc2. | Bb2 h6 Nf3 Be6
+@idea 7-7 What comes next | Next come e3, Nf3 and Rfe1. | e3 Ng4 Nf3 g5
 
 @line Dutch: the Stonewall
 d4 f5 g3 Nf6 Bg2

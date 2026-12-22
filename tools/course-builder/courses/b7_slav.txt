@@ -1,4 +1,7 @@
 @course slav | Slav Defence | b | Black · 1.d4 d5 2.c4
+@levels
+@root d4 d5 c4
+@also qgd
 @summary 2...c6: protect d5 without shutting in the c8-bishop. One of the most reliable answers to the Queen's Gambit.
 @intro In the Queen's Gambit Declined (2...e6) the c8-bishop is locked in. The Slav keeps d5 protected with 2...c6, so the bishop can come out to f5 or g4 before ...e6 is played.
 @intro In the main line Black takes on c4 and develops the bishop to f5; White wins the pawn back, and Black gets a solid, comfortable game.
@@ -17,25 +20,47 @@ a4 {Stops ...b5, which would keep the pawn.} [e4: b5 {Hold the pawn: after e5 Nd
 Bf5 {The bishop comes out before ...e6.}
 e3 {White prepares Bxc4.} [Ne5: e6 {Develop calmly; ...Bb4 follows.}]
 e6 {Now ...e6 is fine: the bishop is already outside the pawn chain.}
+^2
 Bxc4 {White wins the pawn back.}
 Bb4 {Pin the knight and keep e4 under control.}
+^3
 O-O {White castles.}
 O-O {Black castles.}
+^4
 Qe2 {White prepares e4.}
 Nbd7 {Develops and prepares ...Bg6 or ...e5.}
+^5
 e4 {White takes the centre.}
 Bg6 {The bishop steps back but stays on the b1-h7 diagonal.}
+^6
 Bd3 {White protects e4.}
 Bh5 {Pin the f3-knight.}
 e5 {White gains space with tempo on the f6-knight.}
 Nd5 {Centralise the knight.}
+^7
 Nxd5 {White trades.}
 cxd5 {Recapture with the c-pawn: a French-like structure where your light-squared bishop is already outside the chain.}
-@lineplans w: e4, Rd1, e5; or Nh4 to chase the bishop. || b: ...Bg6 when e4 comes, ...c5 or ...e5 breaks, ...Qa5.
-@idea ...Be7 and ...Bg6 | Trade White's d3-bishop with ...Bg6: then your light squares are safe. | Qe3 Be7 Ng5 Bxg5 Qxg5 Bg6
+Qe3 {White's queen comes to e3.}
+Be7 {Your bishop comes back to e7.}
+Ng5 {White's knight jumps to g5.}
+Bxg5 {Take the knight.}
+@lineplans 1-1 w: Bxc4, Qe2 and O-O. || b: ...Bb4, ...a5 and ...Ne4.
+@lineplans 2-2 w: Qe2, O-O and e4. || b: ...h6, ...O-O and ...Bg6.
+@lineplans 3-3 w: Qe2, e4 and Bg5. || b: ...Re8, ...Bg6 and ...Qa5.
+@lineplans 4-4 w: e4, Bd3 and e5. || b: ...Bg6, ...Bh5 and ...Nd5.
+@lineplans 5-5 w: Bd3, e5 and Nxd5. || b: ...Bh5, ...Nd5 and ...cxd5.
+@lineplans 6-6 w: Nxd5, Qe3 and Bd2. || b: ...cxd5, ...Be7 and ...Nb8.
+@lineplans 7-7 w: Qxg5, Bb5 and Be2. || b: ...Bg6, ...a6 and ...Nb8.
+@idea 6-6 ...Be7 and ...Bg6 | Trade White's d3-bishop with ...Bg6: then your light squares are safe. | Qe3 Be7 Ng5 Bxg5 Qxg5 Bg6
 @idea ...f6 break | ...f6 opens lines and challenges White's e5-pawn.
 @idea ...Rc8 and the c-file | The c-file is open; your rooks belong there.
 @idea ...Nb8-c6 | The knight reroutes to c6 to hit d4 and support ...Qb6.
+@idea 1-1 What comes next | Next come ...Bb4, ...a5 and ...Ne4. | Bxc4 Bb4 Qe2 a5
+@idea 2-2 What comes next | Next come ...h6, ...O-O and ...Bg6. | Qe2 h6 O-O O-O
+@idea 3-3 What comes next | Next come ...Re8, ...Bg6 and ...Qa5. | Qe2 Re8 e4 Bg6
+@idea 4-4 What comes next | Next come ...Bg6, ...Bh5 and ...Nd5. | e4 Bg6 Bd3 Bh5
+@idea 5-5 What comes next | Next come ...Bh5, ...Nd5 and ...cxd5. | Bd3 Bh5 e5 Nd5
+@idea 7-7 What comes next | Next come ...Bg6, ...a6 and ...Nb8. | Qxg5 Bg6 Bb5 a6
 
 @line 4.e3 Bf5
 d4 d5 c4 c6 Nf3 Nf6

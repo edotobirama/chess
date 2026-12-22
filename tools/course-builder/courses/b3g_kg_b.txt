@@ -1,0 +1,277 @@
+@course kg_b | King's Gambit (as Black) | b | Black · 1.e4 e5
+@levels
+@root e4 e5 f4 exf4
+@summary Meet the King's Gambit by taking, 2...exf4, then giving the pawn back with ...d5 at the right moment: answers to 3.Nf3, the Bishop's Gambit 3.Bc4 and the rest.
+@intro After 1.e4 e5 2.f4 exf4 you have an extra pawn and White has open lines. Do not cling to the pawn: ...d5 and ...Nf6 free your pieces, and White's king is the one that is weakened.
+@plans b: ...d5, ...Nf6, ...Bd6 and ...O-O, and checks on the e-file. || w: d4, Bxf4 and O-O to win the pawn back.
+
+@line [e5_b-6] King's Gambit Accepted
+e4 e5
+f4 {The King's Gambit: White gives a pawn to open the f-file.}
+exf4 {Take the pawn.}
+Nf3 {White develops and stops ...Qh4+.}
+d5 {Strike in the centre: your pieces come out, and you can give the pawn back if needed.}
+exd5 {White takes.}
+Nf6 {Develop and hit d5.}
+Bc4 {White protects d5.} [Bb5+: c6 {Block the check and gain time: after dxc6 Nxc6 your pieces come out fast.}]
+Nxd5 {Take the pawn: you are a pawn up again.}
+^2
+O-O {White castles.}
+Be6 {Develop and protect the d5-knight.}
+^3
+Bb3 {White's bishop keeps its eye on d5.}
+Be7 {Develop and get ready to castle.}
+^4
+c4 {White hits the d5-knight.}
+Nb6 {The knight steps back.}
+^5
+d4 {White builds the centre.}
+Nxc4 {Take the c4-pawn.}
+^6
+Nc3 {White develops.}
+Nb6 {The knight steps back.}
+d5 {White hits your e6-bishop.}
+Bg4 {The bishop steps away and pins the f3-knight to the queen.}
+^7
+Bxf4 {White wins back the f4-pawn.}
+O-O {Castle.}
+Qe1 {White's queen heads for g3.}
+Na6 {The other knight heads for c5.}
+@lineplans 1-1 w: O-O, Bxd5 or d4. || b: ...Be6 or ...Be7, then ...O-O.
+@lineplans 2-2 w: Bb3, d4 and Bxf4. || b: ...Be7, ...O-O and ...Nc6.
+@lineplans 3-3 w: c4, d4 and Nc3. || b: ...Nb6, ...O-O and ...Nc6.
+@lineplans 4-4 w: d4, Nc3 and Bxf4. || b: ...Nxc4 or ...O-O, then ...Nc6.
+@lineplans 5-5 w: Nc3, d5 and Bxf4. || b: ...Nb6, ...Bg4 and ...O-O.
+@lineplans 6-6 w: Bxf4, h3 and Qe1. || b: ...O-O, ...Bh5 and ...Bd6.
+@lineplans 7-7 w: Qg3, Rad1 and Kh1. || b: ...Bh5, ...Nc5 and ...Bd6.
+@idea Give the pawn back | ...d5 frees your pieces. Do not cling to the f4-pawn: fast development is worth more.
+@idea 6-7 Pin with ...Bg4 | ...Bg4 pins the f3-knight to the queen, so it cannot easily join the attack.
+@idea The e-file | White's king is weakened by f4. ...Re8 and checks on the e-file can gain time.
+
+
+@line [kg_b-3-bc4] King's Gambit: 3.Bc4
+@level 1
+e4 e5 f4 exf4
+Bc4 {White develops the bishop.}
+Nf6 {Develop the knight and hit the e4-pawn.}
+^2
+Nc3 {White develops the knight and protects the e4-pawn.} [4+ d3: d5 {Hit the c4-bishop and open your c8-bishop.}] [e5: d5 {Hit the c4-bishop and open your c8-bishop.}] [4+ Nf3: Nxe4 {Take the e4-pawn.}]
+c6 {Take space in the centre.}
+Bb3 {White's bishop comes to b3.} [d4: Bb4 {Pin the c3-knight to the king.}] [5+ Qf3: d5 {Hit the c4-bishop and open your c8-bishop.}] [4+ Nf3: d5 {Hit the c4-bishop and open your c8-bishop.}] [6+ Qe2: d5 {Hit the c4-bishop and open your c8-bishop.}] [5+ e5: d5 {Hit the c4-bishop and open your c8-bishop.}]
+d5 {Hit the e4-pawn and open your c8-bishop.}
+exd5 {White takes your d5-pawn.}
+cxd5 {Take back.}
+d4 {White opens the c1-bishop.} [5+ Nf3: Nc6 {Develop the knight.}]
+Bd6 {Develop the bishop and protect the f4-pawn.}
+^4
+Nge2 {White develops the knight.} [Nf3: Nc6 {Develop the knight.}] [5+ Qf3: Bg4 {Develop the bishop and hit the queen.}]
+O-O {Castle.}
+^6
+O-O {White castles.} [Bxf4: Bxf4 {Take back with the bishop.}]
+g5 {Protect the f4-pawn.}
+@lineplans 1-2 w: Nc3, Nf3 and e5. || b: ...Nc6, ...Na5 and ...Nxc4.
+@lineplans 3-3 w: Nge2 and gxf3. || b: ...f3 and ...h6.
+@lineplans 4-5 w: O-O, h4 and hxg5. || b: ...g5, ...h6 and ...hxg5.
+@lineplans 6-7 w: h4, hxg5 and Nxf4. || b: ...h6, ...hxg5 and ...gxf4.
+@idea The plan | Next come ...h6, ...hxg5 and ...gxf4.
+
+@line [kg_b-3-d4] King's Gambit: 3.d4
+@level 1
+e4 e5 f4 exf4
+d4 {White opens the c1-bishop.}
+Qh4+ {Check.}
+g3 {White blocks the check.} [Ke2: d5 {Hit the e4-pawn and open your c8-bishop.}]
+fxg3 {Take the g3-pawn.}
+Nf3 {White develops the knight and hits your queen.}
+g2+ {Check.}
+@lineplans w: Nxh4, Nf3 and c3. || b: ...gxh1=Q, ...Bb4+ and ...Be7.
+@idea Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
+
+@line [kg_b-3-nc3] King's Gambit: 3.Nc3
+@level 6
+e4 e5 f4 exf4
+Nc3 {White develops the knight.}
+Qh4+ {Check.}
+Ke2 {White's king steps out of check.}
+Qe7 {The queen comes to e7.}
+@lineplans w: Ke1, Qe2 and Nf3. || b: ...Nf6, ...Nc6 and ...d6.
+@idea The plan | Next come ...Nf6, ...Nc6 and ...d6.
+
+@line [kg_b-4-e5] King's Gambit: 4.e5
+@level 1
+e4 e5 f4 exf4 Nf3 d5
+e5 {White's e-pawn steps out of the attack.} [Nc3: d4 {Hit the c3-knight.}] [d3: g5 {Protect the f4-pawn and open your f8-bishop.}]
+g5 {Open your f8-bishop.}
+d4 {White protects the e5-pawn and opens the c1-bishop.} [h3: Ne7 {Develop the knight.}] [2+ h4: g4 {Hit the f3-knight.}] [3+ Be2: g4 {Hit the f3-knight.}]
+g4 {Hit the f3-knight.}
+^3
+Bxf4 {White takes your f4-pawn.} [Ng1: Qh4+ {Check.}] [Bd3: gxf3 {Take the knight.}] [Nfd2: Qh4+ {Check.}]
+gxf3 {Take the knight.}
+@lineplans 1-2 w: Ng1, Ke2 and gxf3. || b: ...Qh4+, ...f3+ and ...Nc6.
+@lineplans 3-7 w: Qxf3, c3 and Bd3. || b: ...Nc6, ...Be6 and ...Qh4+.
+@idea A piece for a pawn | At the end of this line you have an extra piece and White has a pawn for it. Finish your development: in the long run the piece counts more.
+
+@line [kg_b-5-c4] King's Gambit: 5.c4
+@level 1
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6
+c4 {White protects the d5-pawn.} [5+ Be2: Nxd5 {Take the d5-pawn.}]
+c6 {Hit the d5-pawn.}
+^2
+d4 {White opens the c1-bishop.} [dxc6: Nxc6 {Take back with the knight.}] [Nc3: cxd5 {Take the d5-pawn.}]
+Bb4+ {Check.}
+^5
+Nc3 {White blocks the check.} [6+ Bd2: Bxd2+ {Take the bishop with check.}]
+cxd5 {Take the d5-pawn.}
+^6
+Bxf4 {White takes your f4-pawn.} [Bd3: dxc4 {Take the c4-pawn.}] [Be2: O-O {Castle.}] [Qa4+: Nc6 {Block the check.}]
+O-O {Castle.}
+@lineplans 1-1 w: d4, Nc3 and Bd3. || b: ...Bb4+, ...cxd5 and ...Qe7+.
+@lineplans 2-4 w: Nc3, Be2 and c5. || b: ...cxd5, ...Be6 and ...Ne4.
+@lineplans 5-5 w: Bd3, Bxc4 and O-O. || b: ...dxc4, ...O-O and ...Bg4.
+@lineplans 6-7 w: Be2, Bxc4 and Ne5. || b: ...dxc4, ...Re8+ and ...Be6.
+@idea The plan | Next come ...dxc4, ...Re8+ and ...Be6.
+
+@line [kg_b-5-d4] King's Gambit: 5.d4
+@level 1
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6
+d4 {White opens the c1-bishop.}
+Nxd5 {Take the d5-pawn.}
+^2
+c4 {White hits your d5-knight.} [Bc4: Be6 {Develop the bishop and protect the d5-knight.}] [5+ Bd3: Qe7+ {Check.}] [5+ Be2: g5 {Protect the f4-pawn and open your f8-bishop.}]
+Bb4+ {Check.}
+@lineplans 1-1 w: Bc4, Qe2 and Kxe2. || b: ...Qe7+, ...Qxe2+ and ...Nb6.
+@lineplans 2-7 w: Kf2, Qb3 and Bxe3. || b: ...Ne3, ...Nc6 and ...fxe3+.
+@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+
+@line [kg_b-5-nc3] King's Gambit: 5.Nc3
+@level 1
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6
+Nc3 {White develops the knight and protects the d5-pawn.}
+Nxd5 {Take the d5-pawn.}
+^2
+Nxd5 {White takes back with the knight.} [Bc4: Nxc3 {Take the knight.}] [3+ Bb5+: c6 {Block the check.}] [4+ d4: Bb4 {Pin the c3-knight to the king.}] [5+ Qe2+: Be7 {Block the check.}]
+Qxd5 {Take back with the queen.}
+^3
+d4 {White opens the c1-bishop.}
+Be7 {Develop the bishop.}
+^4
+Bd3 {White develops the bishop.} [c4: Qd6 {The queen steps back and protects the f4-pawn.}] [5+ Be2: Nc6 {Develop the knight.}]
+g5 {Protect the f4-pawn.}
+@lineplans 1-1 w: Nxd5, d4 and Bd3. || b: ...Qxd5, ...g5 and ...Nc6.
+@lineplans 2-2 w: d4, Bd3 and Qe2+. || b: ...g5, ...Nc6 and ...Be7.
+@lineplans 3-3 w: Bd3, O-O and Bxf4. || b: ...Nc6, ...Nxd4 and ...Nxf3+.
+@lineplans 4-7 w: O-O, c3 and Qb3. || b: ...Bg4, ...Nc6 and ...O-O-O.
+@idea The plan | Next come ...Bg4, ...Nc6 and ...O-O-O.
+
+@line [kg_b-6-dxc6] King's Gambit: 6.dxc6
+@level 2
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6
+Bb5+ {White gives check.}
+c6 {Block the check.}
+dxc6 {White takes your c6-pawn.}
+Nxc6 {Take back with the knight.}
+^3
+d4 {White opens the c1-bishop.} [5+ Nc3: Bd6 {Develop the bishop.}] [6+ Ne5: Qb6 {Hit the b5-bishop.}]
+Bd6 {Develop the bishop and protect the f4-pawn.}
+^4
+O-O {White castles.} [Qe2+: Be6 {Block the check.}]
+O-O {Castle.}
+^5
+Nbd2 {White develops the knight.} [c4: Bg4 {Pin the f3-knight to the queen.}] [c3: Bg4 {Pin the f3-knight to the queen.}] [Nc3: Qb6 {Protect the c6-knight.}]
+Bg4 {Pin the f3-knight to the queen.}
+@lineplans 2-2 w: Nc3, Qe2+ and d3. || b: ...Bd6, ...Kf8 and ...Bg4.
+@lineplans 3-3 w: c4, O-O and Nc3. || b: ...O-O, ...Bg4 and ...Bc7.
+@lineplans 4-4 w: c4, Nc3 and Ba4. || b: ...Bg4, ...a6 and ...Bc7.
+@lineplans 5-7 w: Nc4, Bxc6 and Qd3. || b: ...Re8, ...bxc6 and ...Bh5.
+@idea The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+
+@line [kg_b-6-bxd5] King's Gambit: 6.Bxd5
+@level 2
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5
+Bxd5 {White takes back with the bishop.}
+Qxd5 {Take back with the queen.}
+^3
+Nc3 {White develops the knight and hits your queen.} [5+ O-O: Nc6 {Develop the knight.}] [7+ d4: Bd6 {Develop the bishop and protect the f4-pawn.}]
+Qf5 {The queen steps away.}
+^5
+O-O {White castles.} [d4: Bd6 {Develop the bishop and protect the f4-pawn.}] [Qe2+: Be7 {Block the check.}]
+Nc6 {Develop the knight.}
+@lineplans 2-2 w: O-O, Nc3 and Nh4. || b: ...Bd6, ...Qf5 and ...Qf6.
+@lineplans 3-4 w: d4, d5 and O-O. || b: ...Nc6, ...Nb4 and ...Bc5+.
+@lineplans 5-7 w: d4, Nh4 and Nf3. || b: ...Be6, ...Qa5 and ...O-O-O.
+@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+
+@line [kg_b-7-qe2] King's Gambit: 7.Qe2
+@level 3
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be6
+Qe2 {White pins your e6-bishop to the king.} [6+ Bxd5: Qxd5 {Take back with the queen.}] [6+ Re1: Be7 {Develop the bishop.}]
+Be7 {Develop the bishop.}
+@lineplans w: Nc3, d4 and bxc3. || b: ...Nc6, ...Nxc3 and ...Bxc4.
+@idea The plan | Next come ...Nc6, ...Nxc3 and ...Bxc4.
+
+@line [kg_b-8-d4] King's Gambit: 8.d4
+@level 6
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be6 Bb3 Be7
+d4 {White opens the c1-bishop.}
+O-O {Castle.}
+@lineplans w: Nc3, bxc3 and Ne5. || b: ...Nxc3, ...Bd6 and ...Bxe5.
+@idea The plan | Next come ...Nxc3, ...Bd6 and ...Bxe5.
+
+
+@line [kg_b-5-exd5] King's Gambit: 5.exd5
+@level 6
+e4 e5 f4 exf4 Bc4 Nf6
+d3 {White protects the e4-pawn and opens the c1-bishop.}
+d5 {Hit the c4-bishop and open your c8-bishop.}
+exd5 {White takes your d5-pawn.}
+Nxd5 {Take back with the knight.}
+@lineplans w: Nf3, O-O and Bxd5. || b: ...Nc6, ...Be6 and ...Qxd5.
+@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+
+@line [kg_b-5-nf3] King's Gambit: 5.Nf3
+@level 5
+e4 e5 f4 exf4 d4 Qh4+
+Ke2 {White's king steps out of check.}
+d5 {Hit the e4-pawn and open your c8-bishop.}
+Nf3 {White develops the knight and hits your queen.}
+Bg4 {Pin the f3-knight to the king.}
+@lineplans w: exd5, gxf3 and Qe1. || b: ...Bxf3+, ...Ne7 and ...Qxe1+.
+@idea The pin | ...Bg4 pins the f3-knight to the king: that piece cannot move without losing more.
+
+@line [kg_b-6-e5] King's Gambit: 6.e5
+@level 4
+e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6
+d4 {White opens the c1-bishop.}
+Bb4 {Pin the c3-knight to the king.}
+e5 {White hits your f6-knight.} [Ne2: d5 {Hit the c4-bishop and open your c8-bishop.}] [5+ Qf3: d5 {Hit the c4-bishop and open your c8-bishop.}] [7+ Bd3: d5 {Hit the e4-pawn and open your c8-bishop.}]
+Ne4 {The knight steps away and offers a knight trade.}
+^5
+Kf1 {White's king comes to f1.} [Qh5: d5 {Hit the c4-bishop and open your c8-bishop.}] [Qf3: Qh4+ {Check.}]
+Nxc3 {Take the knight.}
+@lineplans 4-4 w: Qf3, Kf1 and exd6. || b: ...Qh4+, ...d5 and ...Nxd6.
+@lineplans 5-7 w: bxc3, Rb1 and exd6. || b: ...Bxc3, ...d5 and ...O-O.
+@idea The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [kg_b-7-d4] King's Gambit: 7.d4
+@level 3
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 c4 c6
+dxc6 {White takes your c6-pawn.}
+Nxc6 {Take back with the knight.}
+d4 {White opens the c1-bishop.} [Nc3: Bc5 {Develop the bishop.}] [d3: Bc5 {Develop the bishop.}]
+Bg4 {Pin the f3-knight to the queen.}
+@lineplans w: Be2 and Bxf3. || b: ...Bxf3, ...Qe7+ and ...O-O-O.
+@idea The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+
+@line [kg_b-9-ng5] King's Gambit: 9.Ng5
+@level 5
+e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6
+Qe2+ {White gives check.}
+Be6 {Block the check.}
+Ng5 {White hits your e6-bishop.} [6+ Ne5: O-O {Castle.}]
+O-O {Castle.}
+^6
+Nxe6 {White takes your bishop.} [7+ Bxc6: Bg4 {The bishop steps away and hits the queen.}]
+Qb6 {The queen steps away and protects the c6-knight.}
+@lineplans 5-5 w: Nxe6, Nc3 and Na4. || b: ...Qb6 and ...Rfe8.
+@lineplans 6-7 w: Nc3, Na4 and Bd2. || b: ...Rae8, ...Qa5+ and ...Nb4.
+@idea The plan | Next come ...Rae8, ...Qa5+ and ...Nb4.
