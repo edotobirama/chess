@@ -28,6 +28,47 @@ const Live = {
   live(id) { return !!this.joined['realtime:og-' + id]; }
 };
 
+
+/* the end of an online game: a clear result on the board, a step-through bar, and the review read aloud */
+const GameEnd = {
+  // a big result card over the board; a tap hides it
+  show(boardEl, title, reason, cls) {
+    if (!boardEl) return;
+    const old = boardEl.querySelector('.gameover'); if (old) old.remove();
+    const ov = h('div', { class: 'gameover ' + (cls || ''), role: 'status', onclick: () => ov.remove() },
+      h('div', { class: 'go-t' }, title), reason ? h('div', { class: 'go-r' }, reason) : '', h('div', { class: 'go-h' }, T('Tap to see the board')));
+    if (cls === 'win') for (let i = 0; i < 28; i++) ov.append(h('i', { class: 'conf', style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * .6).toFixed(2)}s;background:hsl(${Math.floor(Math.random() * 360)},85%,60%);transform:rotate(${Math.floor(Math.random() * 360)}deg)` }));
+    boardEl.append(ov);
+    Sound.play('end'); try { navigator.vibrate && navigator.vibrate([120, 60, 160]); } catch (e) { }
+  },
+  // ⏮ ◀ ▶ ⏭ under the board: walk through a finished game (show(k) puts the position after k moves on the board)
+  nav(n, show) {
+    let k = n;
+    const go = x => { k = Math.max(0, Math.min(n, x)); show(k); };
+    return h('div', { class: 'ctrlbar' },
+      h('button', { class: 'btn', 'aria-label': T('Start'), onclick: () => go(0) }, '⏮'),
+      h('button', { class: 'btn', 'aria-label': T('Back'), onclick: () => go(k - 1) }, '◀'),
+      h('button', { class: 'btn', 'aria-label': T('Forward'), onclick: () => go(k + 1) }, '▶'),
+      h('button', { class: 'btn', 'aria-label': T('End'), onclick: () => go(n) }, '⏭'));
+  },
+  // analyse the game with Stockfish and open the spoken review
+  async review(g, statusEl) {
+    if (Review.running) return toast(T('An analysis is already running.'));
+    const say = t => { if (statusEl) statusEl.innerHTML = `<p class="muted">${esc(t)}</p>`; };
+    say(T('Analysing your game…'));
+    try {
+      Review.running = true;
+      await Review.analyse(g, (k, n) => say(`${T('Analysing your game…')} ${k}/${n}`));
+      const D = Store.data.games; if (D.engineQueue) D.engineQueue = D.engineQueue.filter(x => x.id !== g.id);   // already done: not again in the background
+    } catch (e) { toast(T('Could not analyse the game.')); return; }
+    finally { Review.running = false; }
+    App.go('review', { id: g.id, listen: true });
+  },
+  pgn(sans, tags) {
+    const head = Object.entries(tags).map(([k, v]) => `[${k} "${String(v).replace(/"/g, '')}"]`).join('\n');
+    return head + '\n\n' + sans.map((m, i) => (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + m).join(' ') + ' ' + (tags.Result || '*');
+  }
+};
 /* Lichess: OAuth (PKCE, no app registration needed) and the Board API */
 const Lichess = {
   HOST: 'https://lichess.org', CLIENT: 'chesslearner',
@@ -207,9 +248,10 @@ const Online = {
   myColor() { const me = Cloud.user && Cloud.user.id; return this.game.white === me ? 'w' : this.game.black === me ? 'b' : null; },
   renderGame(root) {
     const g = this.game, me = this.myColor(), v = VChess.VARIANTS[g.variant] || VChess.VARIANTS.standard;
+    document.body.classList.add('focus');
     this.vg = new VChess(g.variant, g.initial_fen || null);
     root.append(h('div', { class: 'train' },
-      h('div', { class: 'boardcol' }, h('div', { id: 'oTop' }), h('div', { id: 'oBoard' }), h('div', { id: 'oBottom' })),
+      h('div', { class: 'boardcol' }, h('div', { id: 'oTop' }), h('div', { id: 'oBoard' }), h('div', { id: 'oBottom' }), h('div', { id: 'oNav' })),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
           h('h2', {}, (v.icon ? v.icon + ' ' : '') + T(v.name) + ` · ${g.clock_initial / 60}+${g.clock_increment}`),
@@ -280,8 +322,10 @@ const Online = {
     let msg;
     if (g.status === 'finished' || g.status === 'aborted') {
       this.board.movable = 'none'; this.board.reveal = true; this.board.render();
-      const res = g.status === 'aborted' ? T('Game aborted') : g.result === '1/2-1/2' ? T('Draw') : g.result === '1-0' ? T('White wins') : T('Black wins');
-      msg = `<p><b>${res}</b>${g.reason ? ' · ' + esc(T(g.reason)) : ''}</p>`;
+      const won = me && g.result === (me === 'w' ? '1-0' : '0-1'), lost = me && g.result && g.result !== '1/2-1/2' && !won;
+      const res = g.status === 'aborted' ? T('Game aborted') : g.result === '1/2-1/2' ? '½ ' + T('Draw') : !me ? (g.result === '1-0' ? T('White wins') : T('Black wins')) : won ? '🏆 ' + T('You won!') : T('You lost');
+      msg = `<div class="result ${won ? 'win' : lost ? 'loss' : 'draw'}"><b>${esc(res)}</b>${g.reason ? '<span>' + esc(T(g.reason)) + '</span>' : ''}</div>`;
+      if (this.endShown !== g.id) { this.endShown = g.id; GameEnd.show(this.board.el, res, g.reason ? T(g.reason) : '', won ? 'win' : lost ? 'loss' : 'draw'); }
     } else if (g.status === 'active') {
       const toMove = vg.turn();
       msg = `<p class="${toMove === me ? '' : 'muted'}">${toMove === me ? T('Your move') : T('Waiting for your opponent…')}${vg.inCheck() ? ' · ' + T('check!') : ''}</p>`;
@@ -301,8 +345,20 @@ const Online = {
       g.status === 'invite' ? btn('Copy invite link', () => this.share(g.id)) : null,
       btn('Flip board', () => { this.board.flip(); this.updGame(); }),
       !active ? btn('Back to lobby', () => this.leave()) : null,
+      g.status === 'finished' && g.variant === 'standard' && me && hist.length >= 4 ? btn('🔊 Review with voice', () => GameEnd.review({ id: 'cl:' + g.id, pgn: GameEnd.pgn(hist, { White: g.white_name || 'White', Black: g.black_name || 'Black', Result: g.result || '*' }), color: me,
+        opp: (me === 'w' ? g.black_name : g.white_name) || T('Opponent'), oppRating: me === 'w' ? g.black_rating : g.white_rating, result: g.result === '1/2-1/2' ? 'draw' : g.result === (me === 'w' ? '1-0' : '0-1') ? 'win' : 'loss', date: Date.now(), tc: `${g.clock_initial / 60}+${g.clock_increment}` }, $('#oStatus')), 'primary') : null,
+      g.status === 'finished' ? btn('⚔ New game', () => { this.leave(); this.quick(); }) : null,
       g.status === 'finished' ? btn('Copy PGN', () => { navigator.clipboard && navigator.clipboard.writeText(vg.pgn({ White: g.white_name, Black: g.black_name, Result: g.result || '*' })); toast(T('PGN copied')); }) : null
     ].filter(Boolean));
+    const nav = $('#oNav');
+    if (nav && (g.status === 'finished' || g.status === 'aborted') && !nav.childElementCount && !vg.R.fog) {
+      const hv = vg.history({ verbose: true });
+      nav.replaceChildren(GameEnd.nav(hv.length, k => {
+        const t = new VChess(g.variant, g.initial_fen || null); for (let i = 0; i < k; i++) { try { t.move(hv[i].uci); } catch (e) { break; } }
+        const lm = hv[k - 1]; this.board.lastMove = lm && lm.from !== '@' ? { from: lm.from, to: lm.to } : null;
+        this.board.setGame(k === hv.length ? vg : t);
+      }));
+    }
   },
   leave() { if (this.game) Live.unwatch(this.game.id); clearInterval(this.tick); clearTimeout(this.pollT); this.game = null; this.view = 'lobby'; App.go('online'); },
 
@@ -371,12 +427,14 @@ const Online = {
   },
   renderLichessGame(root) {
     const L = this.lg;
+    document.body.classList.add('focus');
     root.append(h('div', { class: 'train' },
-      h('div', { class: 'boardcol' }, h('div', { id: 'oTop' }), h('div', { id: 'oBoard' }), h('div', { id: 'oBottom' })),
+      h('div', { class: 'boardcol' }, h('div', { id: 'oTop' }), h('div', { id: 'oBoard' }), h('div', { id: 'oBottom' }), h('div', { id: 'oNav' })),
       h('div', { class: 'side' },
-        h('div', { class: 'card' }, h('h2', {}, 'Lichess'), h('div', { id: 'oStatus' }, T('Connecting…')), h('div', { class: 'mono small movelist', id: 'oMoves' }),
-          h('p', { class: 'small' }, h('a', { href: `${Lichess.HOST}/${L.id}`, target: '_blank', rel: 'noopener' }, T('Open on lichess.org')))),
-        h('div', { class: 'row gap wrap', id: 'oBtns' }))));
+        h('div', { class: 'card' }, h('div', { id: 'oStatus' }, T('Connecting…')),
+          h('div', { class: 'row gap wrap', id: 'oBtns', style: 'margin:10px 0' }),
+          h('div', { class: 'mono small movelist', id: 'oMoves' }),
+          h('p', { class: 'small' }, h('a', { href: `${Lichess.HOST}/${L.id}`, target: '_blank', rel: 'noopener' }, T('Open on lichess.org')))))));
     if (L.board) { $('#oBoard').replaceWith(L.board.el); this.lichessUpd(); }
     if (!L.started) {
       L.started = true;
@@ -437,7 +495,14 @@ const Online = {
     $('#oTop').replaceChildren(line(topC)); $('#oBottom').replaceChildren(line(bottomC));
     $('#oMoves').textContent = L.vg.history().map((m, i) => (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + m).join(' ');
     const over = st.status && st.status !== 'started' && st.status !== 'created';
-    let msg = over ? `<p><b>${st.winner ? (st.winner === 'white' ? T('White wins') : T('Black wins')) : T('Game over')}</b> · ${esc(st.status)}</p>` : `<p>${L.vg.turn() === L.me ? T('Your move') : T('Waiting for your opponent…')}</p>`;
+    const myCol = L.me === 'w' ? 'white' : 'black', won = st.winner === myCol, lost = st.winner && !won;
+    const R = { mate: T('by checkmate'), resign: won ? T('your opponent resigned') : T('you resigned'), outoftime: won ? T('your opponent ran out of time') : T('you ran out of time'),
+      timeout: won ? T('your opponent left the game') : T('you left the game'), draw: T('by agreement'), stalemate: T('stalemate'), aborted: '', noStart: T('the game did not start'),
+      variantEnd: T('by the variant rule'), cheat: T('cheat detected'), insufficientMaterial: T('not enough material') };
+    const resTitle = st.status === 'aborted' || st.status === 'noStart' ? T('Game aborted') : won ? '🏆 ' + T('You won!') : lost ? T('You lost') : '½ ' + T('Draw');
+    const resReason = R[st.status] != null ? R[st.status] : (st.status || '');
+    let msg = over ? `<div class="result ${won ? 'win' : lost ? 'loss' : 'draw'}"><b>${esc(resTitle)}</b>${resReason ? '<span>' + esc(resReason) + '</span>' : ''}</div>` : `<p class="turn ${L.vg.turn() === L.me ? 'me' : ''}">${L.vg.turn() === L.me ? T('Your move') : T('Waiting for your opponent…')}</p>`;
+    if (over && !L.endShown) { L.endShown = true; GameEnd.show(L.board.el, resTitle, resReason, won ? 'win' : lost ? 'loss' : 'draw'); }
     const oppDraw = L.me === 'w' ? st.bdraw : st.wdraw;
     if (!over && oppDraw) msg += `<p class="note">${T('Your opponent offers a draw.')}</p>`;
     if (!over && L.gone && L.gone.gone) msg += `<p class="small muted">${T('Your opponent left the game.')}${L.gone.claimWinInSeconds ? ' ' + T('You can claim the win in') + ' ' + L.gone.claimWinInSeconds + 's.' : ''}</p>`;
@@ -450,11 +515,54 @@ const Online = {
       !over && L.vg.history().length >= 2 ? btn(oppDraw ? 'Accept draw' : 'Offer draw', () => post('draw/yes'), oppDraw ? 'primary' : '') : null,
       !over && oppDraw ? btn('Decline', () => post('draw/no')) : null,
       !over && L.gone && L.gone.gone && L.gone.claimWinInSeconds === 0 ? btn('Claim victory', () => post('claim-victory'), 'primary') : null,
-      btn('Flip board', () => { L.board.flip(); this.lichessUpd(); }),
-      over ? btn('Back to lobby', () => { L.ctrl.abort(); this.lg = null; this.view = 'lobby'; this.tab = 'lichess'; App.go('online'); }) : null
+      over && L.variant === 'standard' && L.vg.history().length >= 4 ? btn('🔊 Review with voice', () => this.lichessReview(), 'primary') : null,
+      over ? btn('⟳ Rematch', () => this.lichessRematch()) : null,
+      over ? btn('⚔ New opponent', () => this.lichessAgain()) : null,
+      !over ? btn('Flip board', () => { L.board.flip(); this.lichessUpd(); }) : null,
+      over ? btn('Lobby', () => this.lichessLeave()) : null
     ].filter(Boolean));
+    const nav = $('#oNav');
+    if (nav && over && !nav.childElementCount) {
+      const hist = L.vg.history({ verbose: true });
+      nav.replaceChildren(GameEnd.nav(hist.length, k => {
+        const t = new VChess(L.variant, L.fen); for (let i = 0; i < k; i++) { try { t.move(hist[i].uci); } catch (e) { break; } }
+        const lm = hist[k - 1]; L.board.lastMove = lm && lm.from !== '@' ? { from: lm.from, to: lm.to } : null;
+        L.board.setGame(k === hist.length ? L.vg : t);
+      }));
+    }
+  },
+  lichessLeave() { const L = this.lg; if (L) L.ctrl.abort(); this.lg = null; this.view = 'lobby'; this.tab = 'lichess'; App.go('online'); },
+  opp() { const L = this.lg, F = L.full; return L.me === 'w' ? F.black : F.white; },
+  // the same opponent, the same clock, colours swapped
+  async lichessRematch() {
+    const L = this.lg, F = L.full, o = this.opp(), ck = F.clock || {};
+    const form = { rated: !!F.rated, variant: Lichess.VAR[L.variant] || 'standard', color: L.me === 'w' ? 'black' : 'white' };
+    if (ck.initial != null) { form['clock.limit'] = Math.round(ck.initial / 1000); form['clock.increment'] = Math.round((ck.increment || 0) / 1000); } else if (F.daysPerTurn) form.days = F.daysPerTurn;
+    Lichess.startEvents();
+    try {
+      if (o && o.aiLevel) { const g = await Lichess.api('/api/challenge/ai', { method: 'POST', form: { ...form, level: o.aiLevel } }); if (g && g.id) this.openLichess(g.id); return; }
+      if (!o || !o.id) return toast(T('No opponent to challenge.'));
+      await Lichess.api('/api/challenge/' + encodeURIComponent(o.id), { method: 'POST', form });
+      toast('⟳ ' + T('Rematch offer sent. The game opens here when they accept.'), 5000);
+    } catch (e) { toast(T('Lichess: ') + e.message, 6000); }
+  },
+  // a new opponent with the same clock
+  lichessAgain() {
+    const L = this.lg, F = L.full, ck = F.clock;
+    if (ck && ck.initial != null) this.ltc = `${Math.round(ck.initial / 60000) || 1}+${Math.round((ck.increment || 0) / 1000)}`;
+    this.lvariant = L.variant; this.rated = !!F.rated;
+    this.lichessLeave(); this.lichessSeek();
+  },
+  lichessReview() {
+    const L = this.lg, F = L.full, st = L.state || {}, o = this.opp() || {};
+    const sans = L.vg.history(), name = p => p ? (p.name || p.id || (p.aiLevel ? 'Stockfish ' + p.aiLevel : '?')) : '?';
+    const resTag = st.winner === 'white' ? '1-0' : st.winner === 'black' ? '0-1' : '1/2-1/2';
+    const g = { id: 'li:' + L.id, pgn: GameEnd.pgn(sans, { Event: 'Lichess', Site: Lichess.HOST + '/' + L.id, White: name(F.white), Black: name(F.black), Result: resTag }),
+      color: L.me, opp: name(o), oppRating: o.rating, result: !st.winner ? 'draw' : (st.winner === (L.me === 'w' ? 'white' : 'black') ? 'win' : 'loss'),
+      date: Date.now(), tc: F.speed || '', rated: !!F.rated, url: Lichess.HOST + '/' + L.id };
+    GameEnd.review(g, $('#oStatus'));
   }
 };
-window.Online = Online; window.Lichess = Lichess; window.Live = Live;
+window.Online = Online; window.Lichess = Lichess; window.Live = Live; window.GameEnd = GameEnd;
 // finish a Lichess sign-in when the page opens with ?code=…
 if (/[?&]code=/.test(location.search) && /[?&]state=/.test(location.search)) Lichess.finish().then(ok => { if (ok) setTimeout(() => App.go('online'), 300); });

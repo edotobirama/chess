@@ -39,7 +39,7 @@ const Insights = {
   card() {
     const m = this.me(), r = this.report();
     if (!m) return h('section', { class: 'card ins' }, h('h3', {}, '🕸 ' + T('Your strengths and weaknesses')),
-      h('p', { class: 'small muted' }, T('Add your chess.com or Lichess username: the app reads your recent games, draws your strengths and weaknesses, and builds a weekly plan for your weakest areas.')),
+      h('p', { class: 'small muted' }, T('Add your username: we read your games and show what to train.')),
       h('div', { class: 'row gap wrap' },
         h('select', { id: 'insSrc' }, h('option', { value: 'cc' }, 'chess.com'), h('option', { value: 'li' }, 'Lichess')),
         h('input', { id: 'insUser', placeholder: T('username'), autocomplete: 'off' }),

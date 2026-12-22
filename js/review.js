@@ -3,7 +3,7 @@
 const Review = {
   fetched: [], cur: null, ply: 0, board: null, running: false,
   render(root, args = {}) {
-    if (args.id) { this.cur = Store.data.games.analyzed[args.id]; this.ply = 0; }
+    if (args.id) { this.cur = Store.data.games.analyzed[args.id]; this.ply = 0; this.autoListen = !!args.listen; }
     if (this.cur) return this.renderGame(root);
     const P = Store.data.profile;
     const A = Object.values(Store.data.games.analyzed).filter(g => !g.spectator).sort((a, b) => b.date - a.date);
@@ -204,33 +204,86 @@ const Review = {
   /* --------- game viewer ---------- */
   renderGame(root) {
     const g = this.cur;
+    document.body.classList.add('focus');
+    const res = g.spectator ? '' : g.result === 'win' ? '🏆 ' + T('You won') : g.result === 'loss' ? T('You lost') : '½ ' + T('Draw');
     root.append(h('div', { class: 'train' },
-      h('div', { class: 'boardcol' }, h('div', { id: 'gBoard' }), h('canvas', { id: 'gGraph', width: 600, height: 110 })),
+      h('div', { class: 'boardcol' }, h('div', { id: 'gBoard' }),
+        h('div', { class: 'ctrlbar' },
+          h('button', { class: 'btn', 'aria-label': T('Start'), onclick: () => { this.stopListen(); this.goto(0); } }, '⏮'),
+          h('button', { class: 'btn', 'aria-label': T('Back'), onclick: () => { this.stopListen(); this.goto(this.ply - 1); } }, '◀'),
+          h('button', { class: 'btn', 'aria-label': T('Forward'), onclick: () => { this.stopListen(); this.goto(this.ply + 1); } }, '▶'),
+          h('button', { class: 'btn', 'aria-label': T('End'), onclick: () => { this.stopListen(); this.goto(g.sans.length); } }, '⏭'),
+          h('span', { class: 'grow' }),
+          h('button', { class: 'btn wide', onclick: () => { this.stopListen(); this.nextError(); } }, T('Next mistake'))),
+        h('canvas', { id: 'gGraph', width: 600, height: 90 })),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
-          h('div', { class: 'row between' }, h('h2', {}, `vs ${g.opp}`), h('button', { class: 'link', onclick: () => { this.cur = null; App.go('review'); } }, '← games')),
-          h('div', { class: 'muted small' }, `${g.spectator ? '' : g.result.toUpperCase() + ' · '}${g.opening} · accuracy ${g.accuracy}% · ${g.counts.blunder} blunders, ${g.counts.mistake} mistakes, ${g.counts.inaccuracy} inaccuracies`,
-            g.url ? h('span', {}, ' · ', h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'original')) : ''),
-          g.deviation ? h('p', { class: 'warnbox' }, `Repertoire check: on move ${Math.floor(g.deviation.ply / 2) + 1} you played ${g.deviation.played}; your repertoire says ${g.deviation.expected}.`) : '',
+          h('div', { class: 'row between' }, h('div', {}, h('h2', { style: 'margin:0' }, `${res ? res + ' · ' : ''}${T('vs')} ${g.opp}`),
+            h('div', { class: 'small muted' }, [g.opening, g.accuracy + '% ' + T('accuracy'), `${g.counts.blunder} ?? · ${g.counts.mistake} ? · ${g.counts.inaccuracy} ?!`].filter(Boolean).join(' · '))),
+            h('button', { class: 'link', onclick: () => { this.stopListen(); this.cur = null; App.go('review'); } }, '← ' + T('Games'))),
+          h('div', { class: 'row gap wrap', style: 'margin:10px 0 4px' },
+            h('button', { class: 'btn primary', id: 'gListen', onclick: () => this.listening ? this.stopListen() : this.listen() }, '🔊 ' + T('Listen to the review')),
+            h('button', { class: 'btn', onclick: () => { this.stopListen(); App.go('play', { fen: this.board.fen(), orientation: g.color }); } }, T('Play from here')),
+            h('button', { class: 'btn', id: 'gDeepBtn', onclick: () => this.showDeep() }, '📖 ' + T('Deep analysis'))),
+          h('div', { class: 'caption', id: 'gSay', 'aria-live': 'polite' }),
+          g.deviation ? h('p', { class: 'warnbox' }, `${T('Repertoire check')}: ${T('on move')} ${Math.floor(g.deviation.ply / 2) + 1} ${T('you played')} ${g.deviation.played}; ${T('your repertoire says')} ${g.deviation.expected}.`) : '',
           h('div', { id: 'gInfo' }),
-          h('div', { class: 'movelist', id: 'gMoves' })),
-        h('div', { class: 'row gap' },
-          h('button', { class: 'btn', onclick: () => this.goto(0) }, '⏮'), h('button', { class: 'btn', onclick: () => this.goto(this.ply - 1) }, '◀'),
-          h('button', { class: 'btn', onclick: () => this.goto(this.ply + 1) }, '▶'), h('button', { class: 'btn', onclick: () => this.goto(g.sans.length) }, '⏭'),
-          h('button', { class: 'btn', onclick: () => this.nextError() }, 'Next mistake'),
-          h('button', { class: 'btn', id: 'gDeepBtn', onclick: () => this.showDeep() }, '📖 ' + T('Deep analysis')),
-          h('button', { class: 'btn primary', onclick: () => App.go('play', { fen: this.board.fen(), orientation: g.color }) }, 'Play from here')))),
+          h('div', { class: 'movelist', id: 'gMoves' }),
+          g.url ? h('p', { class: 'small' }, h('a', { href: g.url, target: '_blank', rel: 'noopener' }, T('Open the original game'))) : ''))),
       h('div', { id: 'gDeep', class: 'deep' }));
     this.board = new Board($('#gBoard'), { orientation: g.color, interactive: false });
     const ml = $('#gMoves');
     g.sans.forEach((s, i) => {
       if (i % 2 === 0) ml.append(h('span', { class: 'no' }, (i / 2 + 1) + '.'));
-      ml.append(h('span', { class: 'mv ' + (g.tags[i] || ''), 'data-i': i + 1, onclick: () => this.goto(i + 1) }, s + ({ blunder: '??', mistake: '?', inaccuracy: '?!' }[g.tags[i]] || '')));
+      ml.append(h('span', { class: 'mv ' + (g.tags[i] || ''), 'data-i': i + 1, onclick: () => { this.stopListen(); this.goto(i + 1); } }, s + ({ blunder: '??', mistake: '?', inaccuracy: '?!' }[g.tags[i]] || '')));
     });
     const cv = $('#gGraph');
-    cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); this.goto(Math.round((e.clientX - r.left) / r.width * g.sans.length)); });
+    cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); this.stopListen(); this.goto(Math.round((e.clientX - r.left) / r.width * g.sans.length)); });
     document.onkeydown = e => { if (App.page !== 'review' || !this.cur) return; if (e.key === 'ArrowRight') this.goto(this.ply + 1); if (e.key === 'ArrowLeft') this.goto(this.ply - 1); };
     this.goto(this.ply);
+    if (this.autoListen) { this.autoListen = false; setTimeout(() => this.listen(), 400); }
+  },
+  /* the review read aloud: the result, then each turning point on the board, then what to train */
+  reviewScript() {
+    const g = this.cur, mine = i => g.spectator ? true : (i % 2 === 0) === (g.color === 'w');
+    const who = i => g.spectator ? (i % 2 === 0 ? T('White') : T('Black')) : mine(i) ? T('you') : T('your opponent');
+    const san = (i, uci) => { if (!uci) return ''; try { const c = new Chess(); for (let k = 0; k < i; k++) c.move(g.sans[k]); return c.move(uciToMove(uci)).san; } catch (e) { return ''; } };
+    const moveNo = i => Math.floor(i / 2) + 1;
+    const steps = [];
+    const head = g.spectator ? `${g.opp}. ` : `${g.result === 'win' ? T('You won this game') : g.result === 'loss' ? T('You lost this game') : T('This game was a draw')} ${T('against')} ${g.opp}. `;
+    steps.push({ ply: 0, say: head + `${T('Your accuracy was')} ${g.accuracy} ${T('percent')}, ${T('with')} ${g.counts.blunder} ${g.counts.blunder === 1 ? T('blunder') : T('blunders')} ${T('and')} ${g.counts.mistake} ${g.counts.mistake === 1 ? T('mistake') : T('mistakes')}.` + (g.opening ? ' ' + T('The opening was the') + ' ' + g.opening + '.' : '') });
+    if (g.deviation) steps.push({ ply: g.deviation.ply, say: `${T('On move')} ${moveNo(g.deviation.ply)} ${T('you left your repertoire: you played')} ${g.deviation.played}, ${T('and your course plays')} ${g.deviation.expected}.` });
+    const key = []; g.tags.forEach((t, i) => { if (t === 'blunder' || (t === 'mistake' && mine(i))) key.push(i); });
+    for (const i of key.slice(0, 8)) {
+      const better = san(i, g.bests[i]);
+      const lab = (() => { const L = typeof Patterns !== 'undefined' && Patterns.forGame(g).find(x => x[1] === i); return L && typeof LEAKS !== 'undefined' && LEAKS[L[0]] ? ' ' + T(LEAKS[L[0]].tip) : ''; })();
+      if (mine(i)) steps.push({ ply: i, say: `${T('Move')} ${moveNo(i)}. ${g.spectator ? who(i) + ' ' + T('played') : T('Here you played')} ${g.sans[i]}. ${T('That was a')} ${T(g.tags[i])}.${better ? ' ' + T('Better was') + ' ' + better + ', ' + T('the blue arrow') + '.' : ''}${lab}` });
+      else {
+        const pun = san(i + 1, g.bests[i + 1]), missed = g.sans[i + 1] && pun && g.sans[i + 1] !== pun;
+        steps.push({ ply: i + 1, say: `${T('Move')} ${moveNo(i)}. ${T('Your opponent blundered with')} ${g.sans[i]}.${pun ? ' ' + T('The punishment was') + ' ' + pun + (missed ? ', ' + T('but you played') + ' ' + g.sans[i + 1] + '.' : '. ' + T('You found it.')) : ''}` });
+      }
+    }
+    if (!key.length) steps.push({ ply: g.sans.length, say: T('No serious mistakes in this game. Well played.') });
+    steps.push({ ply: g.sans.length, say: g.spectator ? T('That is the review.') : T('That is the review. Your mistakes are now puzzles in Tactics, under My games.') });
+    return steps;
+  },
+  listen() {
+    const steps = this.reviewScript(); let k = 0; this.listening = true;
+    if (!Voice.on) { Store.data.settings.voice = true; Store.save(); }   // asking to listen turns the voice on
+    const b = $('#gListen'); if (b) b.textContent = '■ ' + T('Stop');
+    const next = () => {
+      if (!this.listening || App.page !== 'review' || !this.cur) return this.stopListen();
+      if (k >= steps.length) return this.stopListen();
+      const st = steps[k++]; this.goto(st.ply);
+      const cap = $('#gSay'); if (cap) cap.textContent = st.say;
+      Voice.speak(st.say, 1, () => setTimeout(next, 700));
+    };
+    next();
+  },
+  stopListen() {
+    if (!this.listening) return;
+    this.listening = false; Voice.cancel();
+    const b = $('#gListen'); if (b) b.textContent = '🔊 ' + T('Listen to the review');
   },
   goto(p) {
     const g = this.cur; p = Math.max(0, Math.min(g.sans.length, p)); this.ply = p;

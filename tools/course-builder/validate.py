@@ -5,10 +5,12 @@ cache=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}
 eng=chess.engine.SimpleEngine.popen_uci(os.environ.get('STOCKFISH', '/usr/games/stockfish').split('|')); 
 try: eng.configure({'Threads':2,'Hash':128})
 except Exception: eng.configure({'Hash':128})
-def an(board, multipv=1):
-    k=(board.fen(), multipv, DEPTH)
+TAILD=int(os.environ.get('TAILDEPTH','12'))
+def an(board, multipv=1, depth=None):
+    d=depth or DEPTH
+    k=(board.fen(), multipv, d)
     if k in cache: return cache[k]
-    r=eng.analyse(board, chess.engine.Limit(depth=DEPTH), multipv=multipv)
+    r=eng.analyse(board, chess.engine.Limit(depth=d), multipv=multipv)
     out=[(i['score'].pov(board.turn).score(mate_score=10000), [m.uci() for m in i.get('pv',[])]) for i in r]
     cache[k]=out; return out
 def cp_after(board, mv):  # score for the mover after playing mv
@@ -68,8 +70,31 @@ for c in courses:
             for k in ('ideas','idealv','plans','plansx','name','depth','fixedid','master'):
                 if k in l: o[k]=l[k]
             c['lines'][li]=o; continue
+        # a line that only grew at its end (same moves first): keep the earlier check for those, and for the new
+        # moves (Stockfish's own continuation) record the evaluation only
+        P=PREV.get(l['id']) if ONLYLINES and l['id'] not in ONLYLINES else None
+        K=len(P['moves']) if P and len(P['moves'])<len(l['moves']) and l['moves'][:len(P['moves'])]==P['moves'] and len(P.get('evals',[]))==len(P['moves']) else 0
+        if not K: P=None
         b=chess.Board(); l['evals']=[]; l['auto']={}
         for i,san in enumerate(l['moves']):
+            if P and i<K:
+                path=' '.join(l['moves'][:i+1])
+                if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
+                pa={a[0]:a for a in P['alts'].get(str(i),[])}; la=l['alts'].get(str(i),[])
+                if all(a[0] in pa and pa[a[0]][1]==a[1] and len(pa[a[0]])>len(a) for a in la):
+                    l['alts'][str(i)]=[pa[a[0]] for a in la]
+                    pw={w[0]:w for w in P['whynot'].get(str(i),[])}
+                    if all(w[0] in pw for w in l['whynot'].get(str(i),[])): l['whynot'][str(i)]=[pw[w[0]] for w in l['whynot'].get(str(i),[])]
+                    if str(i) in (P.get('auto') or {}): l['auto'][str(i)]=P['auto'][str(i)]
+                    b.push_san(san); l['evals'].append(P['evals'][i]); continue
+            if P and i>=K:
+                path=' '.join(l['moves'][:i+1])
+                if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
+                try: b.push_san(san)
+                except Exception as e:
+                    problems.append(f"ILLEGAL {l['id']} ply{i} {san} in {' '.join(l['moves'][:i])}"); break
+                ev=an(b,1,TAILD)[0][0] if not b.is_game_over() else 0
+                l['evals'].append(int(ev if b.turn==chess.WHITE else -ev)); continue
             path=' '.join(l['moves'][:i+1])
             if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
             try: mv=b.parse_san(san)

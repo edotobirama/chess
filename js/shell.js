@@ -112,6 +112,7 @@ const Shell = {
   closeSheet() { const s = $('#sheet'); if (s) s.classList.remove('open'); const bg = $('.sheet-bg'); if (bg) bg.remove(); },
   head(page) {
     const m = PAGE[page] || { label: page, group: '', desc: '' };
+    document.body.classList.remove('focus');   // a board view (a game, a lesson) sets it again: then the page title steps aside on phones
     const el = $('#pagehead'); if (!el) return;
     el.innerHTML = '';
     el.append(h('div', {}, page === 'dashboard' ? '' : h('div', { class: 'crumb' }, T(m.group)), h('h1', {}, page === 'dashboard' ? this.greeting() : T(m.label)), h('p', { class: 'desc' }, T(m.desc))), h('div', { class: 'actions', id: 'headActions' }));

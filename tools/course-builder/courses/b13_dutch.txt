@@ -107,9 +107,42 @@ g6 {Open your f8-bishop.}
 ^2
 Bd3 {White develops the bishop.} [4+ Be2: Bg7 {Develop the bishop.}] [5+ Bc4: Bg7 {Develop the bishop.}]
 Bg7 {Develop the bishop.}
+^7
+Nc3 {White develops the knight.}
+O-O {Castle.}
+Qd2 {White's queen comes to d2.}
+a6 {Stop Bb5 and Nb5.}
+e4 {White hits your f5-pawn.}
+fxe4 {Take the e4-pawn.}
+Nxe4 {White takes back with the knight.}
+Nxe4 {Take back with the knight.}
+Bxe4 {White takes back with the bishop.}
+d5 {Hit the e4-bishop.}
+Bd3 {White's bishop steps back.}
+Nc6 {Develop the knight.}
+Qe3 {White protects the d4-pawn.}
+Bg4 {Develop the bishop and hit the f3-knight.}
+Ne5 {White hits your g4-bishop.}
+Qd6 {Protect the g6-pawn and c6-knight.}
+O-O {White castles.}
+Nxe5 {Take the knight.}
+dxe5 {White takes back.}
+Qb6 {The queen steps away and hits the b2-pawn.}
+Qxb6 {White takes your queen.}
+cxb6 {Take back.}
+g3 {White protects the f4-bishop.}
+b5 {Gain space.}
+a4 {White hits your b5-pawn.}
+Bh3 {Hit the f1-rook.}
+Rfe1 {White's rook steps away and protects the e5-pawn.}
+bxa4 {Take the a4-pawn.}
+Rxa4 {White takes back with the rook.}
+e6 {Protect the d5-pawn.}
 @lineplans 1-1 w: Nc3, h4 and h5. || b: ...Bg7, ...O-O and ...gxh5.
-@lineplans 2-7 w: Nc3, Qd2 and h4. || b: ...O-O, ...Nc6 and ...e6.
-@idea The plan | Next come ...O-O, ...Nc6 and ...e6.
+@lineplans 2-6 w: Nc3, Qd2 and h4. || b: ...O-O, ...Nc6 and ...e6.
+@lineplans 7-7 w: c3, Bd2 and f4. || b: ...Rf7, ...Rc8 and ...Bf8.
+@idea 1-6 The plan | Next come ...O-O, ...Nc6 and ...e6.
+@idea 7-7 The plan | Next come ...Rf7, ...Rc8 and ...Bf8.
 
 @line [dutch-2-nf3] Dutch: 2.Nf3
 @level 1
@@ -435,9 +468,6 @@ d5 {Hit the e4-bishop and open your c8-bishop.}
 @lineplans 5-5 w: c3, e4 and exf5. || b: ...O-O, ...d6 and ...gxf5.
 @lineplans 6-7 w: Bg2, c3 and Nh3. || b: ...O-O, ...c6 and ...Qd6.
 @idea The plan | Next come ...O-O, ...c6 and ...Qd6.
-@lineplans 5-5 w: c3, e4 and exf5. || b: ...O-O, ...d6 and ...gxf5.
-@lineplans 6-7 w: exf5, Ngf3 and O-O. || b: ...gxf5, ...O-O and ...e6.
-@idea The plan | Next come ...gxf5, ...O-O and ...e6.
 
 @line [dutch-5-h4] Dutch: 5.h4
 @level 6
@@ -489,9 +519,6 @@ d6 {Open your c8-bishop.}
 @lineplans 4-4 w: h4, d6 and Qd2. || b: ...O-O, ...exf6 and ...f5.
 @lineplans 5-7 w: O-O-O, Nge2 and h4. || b: ...O-O, ...Nbd7 and ...Ne5.
 @idea The plan | Next come ...O-O, ...Nbd7 and ...Ne5.
-@lineplans 4-4 w: Ng3, Bd3 and Nf3. || b: ...Qg6, ...Nc6 and ...Qf6.
-@lineplans 5-7 w: h4, Nf3 and c3. || b: ...Be7, ...Nc6 and ...d6.
-@idea The plan | Next come ...Be7, ...Nc6 and ...d6.
 
 @line [dutch-5-c4] Dutch: 5.c4
 @level 5
@@ -758,8 +785,6 @@ Qb3 {White protects the d5-pawn.}
 Rb8 {Protect the b7-pawn.}
 @lineplans w: Qc2, Nh3 and Rd1. || b: ...Qd8, ...Bd7 and ...c6.
 @idea The plan | Next come ...Qd8, ...Bd7 and ...c6.
-@lineplans w: a5, Qb3 and Ne6. || b: ...c5, ...Qb4 and ...cxb4.
-@idea The plan | Next come ...c5, ...Qb4 and ...cxb4.
 
 @line [dutch-9-dxe5] Dutch: 9.dxe5
 @level 6

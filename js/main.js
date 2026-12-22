@@ -43,12 +43,12 @@ function dailyPlan() {
   const dueLines = Openings.due().length, dueRep = Tactics.dueRepeats().length, dueMine = Tactics.dueMine().length;
   const scale = mins / 60;
   const tasks = [
-    { key: 'puzzles', target: Math.round(20 * scale) + Math.min(dueRep + dueMine, 15), label: `Solve ${Math.round(20 * scale) + Math.min(dueRep + dueMine, 15)} puzzles (repeats & My games first: ${dueRep + dueMine} due)`, go: () => { Tactics.mode = dueMine ? 'mine' : dueRep ? 'repeat' : 'rated'; App.go('tactics'); }, mins: Math.round(25 * scale) },
-    REPERTOIRE.length ? { key: 'openingLines', target: Math.max(2, Math.min(dueLines, Math.round(6 * scale)) || 2), label: `Drill ${Math.max(2, Math.min(dueLines, Math.round(6 * scale)) || 2)} opening lines (${dueLines} due)`, go: () => App.go('openings'), mins: Math.round(10 * scale) }
-      : { key: 'openingLines', target: 1, label: 'Study one line from an opening course', go: () => { Openings.view = 'library'; App.go('openings'); }, mins: Math.round(10 * scale) },
-    { key: 'endgames', target: mins >= 45 ? 2 : 1, label: `${mins >= 45 ? 2 : 1} endgame position(s) vs the tablebase`, go: () => App.go('endgames'), mins: Math.round(10 * scale) },
-    { key: 'lessons', target: 1, label: 'Watch 1 lesson or read 1 book section (Lessons / Books)', go: () => App.go('lessons'), mins: Math.round(10 * scale) },
-    { key: 'gamesAnalysed', target: 1, label: 'Play 1 game (a long online game, or against Stockfish in Play) and have it analysed', go: () => App.go(Store.data.profile.chesscom || Store.data.profile.lichess ? 'review' : 'play'), mins: Math.round(15 * scale), daily: mins >= 45 }
+    { key: 'puzzles', target: Math.round(20 * scale) + Math.min(dueRep + dueMine, 15), label: `Solve ${Math.round(20 * scale) + Math.min(dueRep + dueMine, 15)} puzzles`, go: () => { Tactics.mode = dueMine ? 'mine' : dueRep ? 'repeat' : 'rated'; App.go('tactics'); }, mins: Math.round(25 * scale) },
+    REPERTOIRE.length ? { key: 'openingLines', target: Math.max(2, Math.min(dueLines, Math.round(6 * scale)) || 2), label: `Drill ${Math.max(2, Math.min(dueLines, Math.round(6 * scale)) || 2)} opening lines`, go: () => App.go('openings'), mins: Math.round(10 * scale) }
+      : { key: 'openingLines', target: 1, label: 'Learn an opening line', go: () => { Openings.view = 'library'; App.go('openings'); }, mins: Math.round(10 * scale) },
+    { key: 'endgames', target: mins >= 45 ? 2 : 1, label: mins >= 45 ? '2 endgames' : '1 endgame', go: () => App.go('endgames'), mins: Math.round(10 * scale) },
+    { key: 'lessons', target: 1, label: 'Watch a lesson', go: () => App.go('lessons'), mins: Math.round(10 * scale) },
+    { key: 'gamesAnalysed', target: 1, label: 'Play a game and review it', go: () => App.go(Store.data.profile.chesscom || Store.data.profile.lichess ? 'review' : 'play'), mins: Math.round(15 * scale), daily: mins >= 45 }
   ].filter(t => t.daily !== false);
   // your most frequent kind of mistake (from analysed games: online, imported and against Stockfish) becomes part of today's work
   let leak = null;
@@ -111,18 +111,16 @@ const Dashboard = {
           h('div', { class: 'nums' }, h('span', { class: 'muted' }, P.startRating), h('b', {}, P.currentRating), h('span', { class: 'muted' }, T('goal') + ' ' + P.goal)),
           h('div', { class: 'track' }, h('i', { style: `width:${pct}%` })))),
       h('section', { class: 'clock', 'aria-label': T("Today's session") },
-        h('div', { class: 'face due' }, h('div', { class: 'n' }, due), h('div', { class: 't' }, due ? T('items for today: reviews first, then new material') : T('all done for today'))),
-        h('div', { class: 'face' }, h('div', { class: 'n' }, `${done}/${plan.length}`), h('div', { class: 't' }, `${T("of today's tasks done")} · ${P.minutes} ${T('min plan')} · 🔥 ${streak()} ${T('day streak')}`)),
+        h('div', { class: 'face due' }, h('div', { class: 'n' }, due), h('div', { class: 't' }, due ? T('to do today') : T('all done for today'))),
+        h('div', { class: 'face' }, h('div', { class: 'n' }, `${done}/${plan.length}`), h('div', { class: 't' }, `${T('tasks done')} · 🔥 ${streak()}`)),
         h('div', { class: 'go' }, h('button', { class: 'btn primary', onclick: startSession }, '▶ ' + (due ? T('Start today\'s session') : nextTask ? T('Continue today’s plan') : T('Extra training'))))),
       Streak.card(false),
       ...HW.map(a => h('div', { class: 'card' }, h('h3', {}, T('Homework') + ': ' + a.title), Coach.assignmentCard(a))),
       h('div', { class: 'homecols' },
         h('div', { class: 'card' }, h('h3', {}, T("Today's plan")),
-          h('p', { class: 'small muted' }, T('Hardest thinking first, while you are fresh. Tasks tick themselves off as you train.')),
           ...plan.map(t => h('div', { class: 'task ' + (t.done >= t.target ? 'done' : ''), onclick: t.go },
             h('span', { class: 'box' }, t.done >= t.target ? '✓' : ''), h('span', { class: 'grow' }, T(t.label)), h('span', { class: 'muted small' }, `${t.done}/${t.target} · ~${t.mins} min`)))),
         h('div', { class: 'card' }, h('h3', {}, T('Goals for this stage')),
-          h('p', { class: 'small' }, T(stage.focus)),
           ...stage.goals.map(gl => h('div', { class: 'goal ' + (goalMet(m, gl) ? 'done' : '') }, (goalMet(m, gl) ? '✓ ' : '○ ') + T(gl[2]))),
           h('button', { class: 'link small', style: 'margin-top:8px', onclick: () => App.go('roadmap') }, T('See the full roadmap')))),
       h('div', { class: 'sectionlabel' }, T('Jump to')),
@@ -140,7 +138,7 @@ const Dashboard = {
         h('div', { class: 'card' }, h('h3', {}, T('Last 14 days')),
           h('div', { class: 'week' }, ...week.map(([d, a, b]) => h('div', { class: 'wk', title: d },
             h('div', { class: 'bar b2', style: `height:${b / max * 60}px` }), h('div', { class: 'bar b1', style: `height:${a / max * 60}px` }), h('span', {}, d.slice(3))))),
-          h('p', { class: 'small muted' }, T('Brass: puzzles. Green: openings, endgames, lessons and game reviews.')))));
+          h('p', { class: 'small muted' }, '▮ ' + T('puzzles') + '  ▮ ' + T('other training')))));
   },
   onboarding() {
     const P = Store.data.profile;

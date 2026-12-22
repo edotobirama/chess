@@ -14,38 +14,38 @@ const OPENING_FAMILIES = [
   { id: 'french', title: 'French Defence: 1.e4 e6', desc: 'The Advance for White; the full French for Black.', w: ['french_adv'], b: ['french_b'] },
   { id: 'caro', title: 'Caro-Kann: 1.e4 c6', desc: 'The Advance for White; the full Caro-Kann for Black.', w: ['caro_adv_w'], b: ['caro'] },
   { id: 'scandi', title: 'Scandinavian: 1.e4 d5', desc: 'Both sides of 1...d5.', w: ['scandi_w'], b: ['scandi_b'] },
-  { id: 'e4other', title: 'Pirc, Modern and Alekhine', desc: 'White\'s answers to the other replies to 1.e4.', w: ['pirc_w', 'modern_w', 'alekhine_w'], b: [] },
+  { id: 'e4other', title: 'Pirc, Modern, Alekhine and the rare replies', desc: 'White\'s answers to every other reply to 1.e4.', w: ['pirc_w', 'modern_w', 'alekhine_w', 'e4_rest_w'], b: [] },
   { id: 'qg', title: 'Queen\'s Gambit and Slav: 1.d4 d5', desc: 'The Queen\'s Gambit for White; the Declined and the Slav for Black.', w: ['qg_w'], b: ['qgd', 'slav'] },
-  { id: 'indian', title: 'Indian defences: 1.d4 Nf6', desc: 'Catalan, fianchetto and Trompowsky for White; Nimzo-Indian, King\'s Indian, Grünfeld and Benko for Black.', w: ['catalan', 'indian_w', 'tromp'], b: ['nimzo', 'nimzo2', 'kid', 'kid2', 'grunfeld', 'benko'] },
+  { id: 'indian', title: 'Indian defences: 1.d4 Nf6', desc: 'Catalan, fianchetto and Trompowsky for White; Nimzo-Indian, King\'s Indian, Grünfeld and Benko for Black.', w: ['catalan', 'indian_w', 'tromp'], b: ['nimzo', 'nimzo2', 'kid', 'kid2', 'grunfeld', 'benko', 'd4sys_b'] },
   { id: 'd4sys', title: 'London, Dutch and 1.d4 sidelines', desc: 'The London System and White\'s answers to the Dutch, Budapest, Tarrasch, Chigorin and Englund; the Leningrad Dutch for Black.', w: ['london_w', 'd4_rest'], b: ['dutch'] },
   { id: 'flank', title: 'Flank openings: 1.c4, 1.Nf3, 1.f4, 1.b3', desc: 'The English for White; Black\'s answers to the English, Réti, Bird, Larsen and Polish.', w: ['english'], b: ['english_b', 'flank_b'] },
 ];
 const FAMILY_ORDER = OPENING_FAMILIES.flatMap(f => [...f.w, ...f.b]);
 const familyOf = id => OPENING_FAMILIES.find(f => f.w.includes(id) || f.b.includes(id));
 const PACKAGES = [
-  { id: 'e4', side: 'w', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'modern_w', 'alekhine_w'] },
-  { id: 'qg', side: 'w', title: '1.d4: Queen\'s Gambit', desc: 'The classical 1.d4 d5 2.c4, with the Declined, Accepted, Slav, Semi-Slav, Cambridge Springs, Albin, Tarrasch and Chigorin, plus the Dutch, Budapest and Englund.', courses: ['qg_w', 'd4_rest'] },
-  { id: 'london', side: 'w', title: '1.d4: London System', desc: 'One set-up against everything: easy to learn and solid.', courses: ['london_w'] },
-  { id: 'e5', side: 'b', vs: 'e4', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna, plus the Evans, Scotch Gambit, Ponziani, Bishop\'s Opening, Centre Game and Danish.', courses: ['italian_b', 'ruy_b', 'berlin_b', 'scotch_b', 'fourknights_b', 'vienna_b', 'kg_b', 'e5_gambits'] },
-  { id: 'caro', side: 'b', vs: 'e4', title: 'Caro-Kann', desc: 'Rock-solid: Advance, Classical, Exchange, Panov and all side lines.', courses: ['caro'] },
-  { id: 'qgd', side: 'b', vs: 'd4', title: 'Queen\'s Gambit Declined', desc: 'Classical and solid, plus the London, Colle, Catalan, Jobava and gambits.', courses: ['qgd', 'english_b', 'flank_b'] },
-  { id: 'kid', side: 'b', vs: 'd4', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king. Classical, Fianchetto, Sämisch, Four Pawns and Averbakh.', courses: ['kid', 'kid2', 'english_b', 'flank_b'] },
-  { id: 'ruy', side: 'w', title: '1.e4: Ruy Lopez and Scotch', desc: 'The two big classical answers to 1...e5. Add them to your 1.e4 to replace or vary the Italian.', courses: ['ruy', 'scotch'] },
-  { id: 'catalan', side: 'w', title: '1.d4: Catalan', desc: 'd4, c4 and g3: long-term pressure on the long diagonal, with the same fianchetto against the King\'s Indian, Grünfeld, Benoni, Benko and the Bogo-Indian check.', courses: ['catalan', 'indian_w', 'd4_rest'] },
-  { id: 'najdorf', side: 'b', vs: 'e4', title: 'Sicilian Najdorf', desc: 'The fighting Sicilian: every White 6th move (Be3, Bg5, Be2, Bc4, h3, f3, f4, g3) and the anti-Sicilians: 3.Bb5+, Alapin, Smith-Morra, Grand Prix and Closed.', courses: ['najdorf', 'najdorf2', 'antisic_b'] },
-  { id: 'french', side: 'b', vs: 'e4', title: 'French Defence', desc: 'A solid pawn chain and counterplay: Advance, Classical (4.e5 and 4.Bg5), Tarrasch, Exchange and the King\'s Indian Attack.', courses: ['french_b'] },
-  { id: 'scandi', side: 'b', vs: 'e4', title: 'Scandinavian', desc: 'Hit e4 on move one and develop easily: 3.Nc3 Qa5 and 3.Nf3.', courses: ['scandi_b'] },
-  { id: 'slav', side: 'b', vs: 'd4', title: 'Slav Defence', desc: 'Protect d5 with ...c6 and develop the bishop to f5: main line, 4.e3 and the Exchange.', courses: ['slav', 'english_b', 'flank_b'] },
-  { id: 'nimzo', side: 'b', vs: 'd4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein, Classical, Sämisch, 4.f3 and Leningrad. Against 3.Nf3 the Queen\'s Indian, and the Queen\'s Gambit Declined for the rest.', courses: ['nimzo', 'nimzo2', 'qgd', 'english_b', 'flank_b'] },
-  { id: 'sic2', side: 'w', title: '1.e4: 2.Nf3 against the Sicilian', desc: 'A classical alternative to the Alapin: the Rossolimo and Moscow (Bb5 lines) and the Open Sicilian against 2...e6.', courses: ['sicilian_w'] },
-  { id: 'vienna', side: 'w', title: '1.e4: Vienna Game', desc: '2.Nc3 and an early f4: the Vienna Gambit, plus answers to 2...Nc6 and 2...Bc5. A sharp alternative to the Italian.', courses: ['vienna'] },
-  { id: 'english', side: 'w', title: '1.c4: English Opening', desc: 'Fianchetto and play on the queenside: Reversed Sicilian, Symmetrical and the Botvinnik set-up.', courses: ['english'] },
-  { id: 'tromp', side: 'w', title: '1.d4: Trompowsky', desc: '2.Bg5 against 1...Nf6: dodge the King\'s Indian, Grünfeld and Nimzo with little theory.', courses: ['tromp'] },
-  { id: 'petrov', side: 'b', vs: 'e4', title: 'Petrov Defence', desc: 'Counterattack e4 with 2...Nf6: the most solid answer to 1.e4, with the classical 5.d4, 5.Nc3 and 3.d4.', courses: ['petrov'] },
-  { id: 'accel', side: 'b', vs: 'e4', title: 'Sicilian Accelerated Dragon', desc: 'The Dragon bishop without the Yugoslav Attack: the ...b5 trick, the Maróczy Bind and the Rossolimo.', courses: ['accel'] },
-  { id: 'grunfeld', side: 'b', vs: 'd4', title: 'Grünfeld Defence', desc: 'Let White build a big centre, then destroy it: the Exchange, the Russian System, 3.f3, 4.Bf4 and the fianchetto.', courses: ['grunfeld', 'english_b', 'flank_b'] },
-  { id: 'dutch', side: 'b', vs: 'd4', title: 'Dutch: Leningrad', desc: '1...f5 and a kingside fianchetto: main line, 2.Bg5 and the Staunton Gambit.', courses: ['dutch'] },
-  { id: 'benko', side: 'b', vs: 'd4', title: 'Benko Gambit', desc: 'Give a pawn for lasting pressure on the a- and b-files: accepted and declined.', courses: ['benko', 'english_b', 'flank_b'] }
+  { id: 'e4', side: 'w', short: 'Italian, plus an answer to every Black defence', title: '1.e4 (complete)', desc: 'Italian Game, plus an answer to every Black defence: Alapin vs the Sicilian, Advance vs the French and Caro-Kann, and lines vs the Scandinavian, Pirc, Modern and Alekhine.', courses: ['italian', 'petrov_w', 'philidor_w', 'elephant_w', 'latvian_w', 'damiano_w', 'alapin', 'french_adv', 'caro_adv_w', 'scandi_w', 'pirc_w', 'modern_w', 'alekhine_w', 'e4_rest_w'] },
+  { id: 'qg', side: 'w', short: 'The classical 1.d4 d5 2.c4', title: '1.d4: Queen\'s Gambit', desc: 'The classical 1.d4 d5 2.c4, with the Declined, Accepted, Slav, Semi-Slav, Cambridge Springs, Albin, Tarrasch and Chigorin, plus the Dutch, Budapest and Englund.', courses: ['qg_w', 'd4_rest'] },
+  { id: 'london', side: 'w', short: 'One easy set-up against everything', title: '1.d4: London System', desc: 'One set-up against everything: easy to learn and solid.', courses: ['london_w'] },
+  { id: 'e5', side: 'b', vs: 'e4', short: 'Classical open games, every White try', title: '1...e5', desc: 'Classical open games: Italian, Ruy Lopez (Berlin and Closed), Scotch, Four Knights, King\'s Gambit, Vienna, plus the Evans, Scotch Gambit, Ponziani, Bishop\'s Opening, Centre Game and Danish.', courses: ['italian_b', 'ruy_b', 'berlin_b', 'scotch_b', 'fourknights_b', 'vienna_b', 'kg_b', 'e5_gambits'] },
+  { id: 'caro', side: 'b', vs: 'e4', short: 'Rock-solid and simple', title: 'Caro-Kann', desc: 'Rock-solid: Advance, Classical, Exchange, Panov and all side lines.', courses: ['caro'] },
+  { id: 'qgd', side: 'b', vs: 'd4', short: 'Classical and solid', title: 'Queen\'s Gambit Declined', desc: 'Classical and solid, plus the London, Colle, Catalan, Jobava and gambits.', courses: ['qgd', 'english_b', 'flank_b'] },
+  { id: 'kid', side: 'b', vs: 'd4', short: 'Fighting chess: attack the king', title: 'King\'s Indian', desc: 'Fighting chess: let White build a centre, then attack it and the king. Classical, Fianchetto, Sämisch, Four Pawns and Averbakh.', courses: ['kid', 'kid2', 'english_b', 'flank_b', 'd4sys_b'] },
+  { id: 'ruy', side: 'w', short: 'The two big classical answers to 1...e5', title: '1.e4: Ruy Lopez and Scotch', desc: 'The two big classical answers to 1...e5. Add them to your 1.e4 to replace or vary the Italian.', courses: ['ruy', 'scotch'] },
+  { id: 'catalan', side: 'w', short: 'd4, c4, g3: long-term pressure', title: '1.d4: Catalan', desc: 'd4, c4 and g3: long-term pressure on the long diagonal, with the same fianchetto against the King\'s Indian, Grünfeld, Benoni, Benko and the Bogo-Indian check.', courses: ['catalan', 'indian_w', 'd4_rest'] },
+  { id: 'najdorf', side: 'b', vs: 'e4', short: 'The sharpest Sicilian', title: 'Sicilian Najdorf', desc: 'The fighting Sicilian: every White 6th move (Be3, Bg5, Be2, Bc4, h3, f3, f4, g3) and the anti-Sicilians: 3.Bb5+, Alapin, Smith-Morra, Grand Prix and Closed.', courses: ['najdorf', 'najdorf2', 'antisic_b'] },
+  { id: 'french', side: 'b', vs: 'e4', short: 'Solid pawn chain, counterplay', title: 'French Defence', desc: 'A solid pawn chain and counterplay: Advance, Classical (4.e5 and 4.Bg5), Tarrasch, Exchange and the King\'s Indian Attack.', courses: ['french_b'] },
+  { id: 'scandi', side: 'b', vs: 'e4', short: 'Hit e4 on move one', title: 'Scandinavian', desc: 'Hit e4 on move one and develop easily: 3.Nc3 Qa5 and 3.Nf3.', courses: ['scandi_b'] },
+  { id: 'slav', side: 'b', vs: 'd4', short: 'Solid d5 and an active bishop', title: 'Slav Defence', desc: 'Protect d5 with ...c6 and develop the bishop to f5: main line, 4.e3 and the Exchange.', courses: ['slav', 'english_b', 'flank_b'] },
+  { id: 'nimzo', side: 'b', vs: 'd4', short: 'Pin the knight, fight for e4', title: 'Nimzo-Indian', desc: 'Pin the c3-knight and fight for e4: Rubinstein, Classical, Sämisch, 4.f3 and Leningrad. Against 3.Nf3 the Queen\'s Indian, and the Queen\'s Gambit Declined for the rest.', courses: ['nimzo', 'nimzo2', 'qgd', 'english_b', 'flank_b', 'd4sys_b'] },
+  { id: 'sic2', side: 'w', short: 'Rossolimo, Moscow and the Open Sicilian', title: '1.e4: 2.Nf3 against the Sicilian', desc: 'A classical alternative to the Alapin: the Rossolimo and Moscow (Bb5 lines) and the Open Sicilian against 2...e6.', courses: ['sicilian_w'] },
+  { id: 'vienna', side: 'w', short: '2.Nc3 and an early f4', title: '1.e4: Vienna Game', desc: '2.Nc3 and an early f4: the Vienna Gambit, plus answers to 2...Nc6 and 2...Bc5. A sharp alternative to the Italian.', courses: ['vienna'] },
+  { id: 'english', side: 'w', short: 'Flexible queenside play', title: '1.c4: English Opening', desc: 'Fianchetto and play on the queenside: Reversed Sicilian, Symmetrical and the Botvinnik set-up.', courses: ['english'] },
+  { id: 'tromp', side: 'w', short: '2.Bg5: little theory', title: '1.d4: Trompowsky', desc: '2.Bg5 against 1...Nf6: dodge the King\'s Indian, Grünfeld and Nimzo with little theory.', courses: ['tromp'] },
+  { id: 'petrov', side: 'b', vs: 'e4', short: 'The most solid answer to 1.e4', title: 'Petrov Defence', desc: 'Counterattack e4 with 2...Nf6: the most solid answer to 1.e4, with the classical 5.d4, 5.Nc3 and 3.d4.', courses: ['petrov'] },
+  { id: 'accel', side: 'b', vs: 'e4', short: 'The Dragon bishop, no Yugoslav Attack', title: 'Sicilian Accelerated Dragon', desc: 'The Dragon bishop without the Yugoslav Attack: the ...b5 trick, the Maróczy Bind and the Rossolimo.', courses: ['accel'] },
+  { id: 'grunfeld', side: 'b', vs: 'd4', short: 'Let White build a centre, then hit it', title: 'Grünfeld Defence', desc: 'Let White build a big centre, then destroy it: the Exchange, the Russian System, 3.f3, 4.Bf4 and the fianchetto.', courses: ['grunfeld', 'english_b', 'flank_b', 'd4sys_b'] },
+  { id: 'dutch', side: 'b', vs: 'd4', short: '1...f5 and a kingside fianchetto', title: 'Dutch: Leningrad', desc: '1...f5 and a kingside fianchetto: main line, 2.Bg5 and the Staunton Gambit.', courses: ['dutch', 'english_b', 'flank_b'] },
+  { id: 'benko', side: 'b', vs: 'd4', short: 'A pawn for lasting pressure', title: 'Benko Gambit', desc: 'Give a pawn for lasting pressure on the a- and b-files: accepted and declined.', courses: ['benko', 'english_b', 'flank_b', 'd4sys_b'] }
 ];
 const Openings = {
   view: 'list', line: null, idx: 0, board: null, errors: 0, queue: [], course: null,
@@ -146,54 +146,61 @@ const Openings = {
     const c = this.card(l.id);
     const st = !c ? 'new' : SRS.isDue(c) ? 'due' : 'ok';
     const lk = this.isFree(l) ? '' : Premium.lock('courses');
-    return h('div', { class: 'line' + (lk ? ' locked' : '') + (opt.depth ? ' sub' : ''), style: opt.depth ? `margin-left:${Math.min(4, opt.depth) * 18}px` : '' },
+    const stop = f => e => { e.stopPropagation(); f(); };
+    return h('div', { class: 'line tap' + (lk ? ' locked' : '') + (opt.depth ? ' sub' : ''), style: opt.depth ? `margin-left:${Math.min(4, opt.depth) * 14}px` : '',
+        role: 'button', tabindex: 0, title: T('Watch the lesson'), onclick: () => l.why ? this.watch(l) : this.startQueue([l], 'study') },
       mine ? h('span', { class: 'pill ' + (st === 'new' ? '' : st === 'due' ? 'warn' : 'ok') }, st === 'new' ? T('new') : st === 'due' ? T('due') : '✓ ' + SRS.days(c) + 'd') : '',
-      opt.branch ? h('span', { class: 'mono small branchlab', title: T('Where this lesson leaves the one above') }, '↳ ' + opt.branch) : '',
-      h('b', { class: 'lname' }, (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name + lk), opt.whatifs ? h('span', { class: 'small muted', title: T('Side lines inside this lesson at your depth') }, ' · ' + opt.whatifs + ' ' + T(opt.whatifs === 1 ? 'side line inside' : 'side lines inside')) : '', l.level > 1 ? h('span', { class: 'pill', title: T('Written for this depth and deeper') }, T('Depth') + ' ' + l.level + '+') : '',
-      opt.freq != null ? Rarity.chip(opt.freq) : '',
-      h('span', { class: 'muted small mono lmoves' }, ' ' + this.pgn(l.moves, 6)),
+      h('div', { class: 'lmain' },
+        h('b', { class: 'lname' }, (opt.branch && !l.name.replace(/^[^:]+: /, '').startsWith(opt.branch.replace('...', '.')) && !l.name.includes(opt.branch) ? h('span', { class: 'mono branchlab' }, '↳ ' + opt.branch + ' ') : (opt.depth ? '↳ ' : '')), (showSide ? (l.side === 'w' ? '♔ ' : '♚ ') : '') + l.name.replace(/^[^:]+: /, '') + lk),
+        h('span', { class: 'lsub' }, opt.freq != null ? Rarity.chip(opt.freq) : '', opt.whatifs ? h('span', { class: 'tiny muted' }, '+' + opt.whatifs + ' ' + T(opt.whatifs === 1 ? 'side line' : 'side lines')) : '')),
       h('span', { class: 'lbtns' },
-        l.why ? h('button', { class: 'btn tiny', title: T('Narrated lesson: every move explained, with the other options'), onclick: () => this.watch(l) }, '▶ ' + T('Watch')) : '',
-        h('button', { class: 'btn tiny', title: T('Play through it with explanations'), onclick: () => this.startQueue([l], 'study') }, '📖 ' + T('Study')),
-        h('button', { class: 'btn tiny', title: T('Find the moves yourself; the opponent varies'), onclick: () => this.startQueue([l], 'drill') }, '🎯 ' + T('Drill')),
-        !l.custom && !mine ? (this.inRep(l.id) ? h('button', { class: 'btn tiny', onclick: () => { this.removeLines([l.id]); App.go(this.pg()); } }, '✓ ' + T('In repertoire')) : h('button', { class: 'btn tiny primary', onclick: () => { this.addLines([l.id]); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add'))) : '',
-        l.custom ? h('button', { class: 'link small', onclick: () => { if (confirm(T('Delete this custom line?'))) { Store.data.openings.custom = Store.data.openings.custom.filter(x => x.id !== l.id); Store.save(); App.go(this.pg()); } } }, T('delete')) : ''));
+        h('button', { class: 'btn icon', title: T('Study: play through it with explanations'), 'aria-label': T('Study'), onclick: stop(() => this.startQueue([l], 'study')) }, '📖'),
+        h('button', { class: 'btn icon', title: T('Drill: find the moves yourself'), 'aria-label': T('Drill'), onclick: stop(() => this.startQueue([l], 'drill')) }, '🎯'),
+        !l.custom && !mine ? (this.inRep(l.id) ? h('button', { class: 'btn icon ok', title: T('In your repertoire: tap to remove'), 'aria-label': T('Remove from repertoire'), onclick: stop(() => { this.removeLines([l.id]); App.go(this.pg()); }) }, '✓')
+          : h('button', { class: 'btn icon primary', title: T('Add to your repertoire'), 'aria-label': T('Add to your repertoire'), onclick: stop(() => { this.addLines([l.id]); toast(T('Added to your repertoire')); App.go(this.pg()); }) }, '+')) : '',
+        l.custom ? h('button', { class: 'link small', onclick: stop(() => { if (confirm(T('Delete this custom line?'))) { Store.data.openings.custom = Store.data.openings.custom.filter(x => x.id !== l.id); Store.save(); App.go(this.pg()); } }) }, T('delete')) : ''));
   },
   picker() {
-    const box = h('div', { class: 'card hero' },
+    const side = this.pickSide || 'w';
+    const box = h('div', { class: 'card hero picker' },
       h('h2', {}, T('Build your repertoire')),
-      h('p', {}, T('Your repertoire is empty: nothing is drilled until you choose it. Pick what you actually play (or want to learn). You can open any course first to see it, and change your mind later.')));
-    const grp = (title, list) => h('div', { class: 'pickgrp' }, h('h3', {}, T(title)), h('div', { class: 'pkgs' }, ...list.map(p => {
-      const has = p.courses.every(id => { const c = this.courseById(id); return c && this.courseInRep(c) === 'all'; });
-      return h('div', { class: 'pkg' + (has ? ' on' : '') },
-        h('b', {}, T(p.title)), h('p', { class: 'small muted' }, T(p.desc)),
-        h('div', { class: 'row gap wrap' },
-          h('button', { class: 'btn tiny' + (has ? '' : ' primary'), onclick: () => { if (has) p.courses.forEach(id => this.removeLines(this.courseById(id).lines.map(l => l.id))); else p.courses.forEach(id => this.addCourse(id)); App.go(this.pg()); } }, has ? '✓ ' + T('Added') : '+ ' + T('Add to my repertoire')),
-          h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: p.courses[0] }) }, T('Look first'))));
-    })));
-    box.append(
-      grp('With White I play', PACKAGES.filter(p => p.side === 'w')),
-      grp('Against 1.e4 I play', PACKAGES.filter(p => p.vs === 'e4')),
-      grp('Against 1.d4 I play', PACKAGES.filter(p => p.vs === 'd4')),
-      h('p', { class: 'small muted' }, T('Prefer to choose line by line, or play something not listed? Use the Course library, or add your own line.')));
+      h('p', { class: 'muted' }, T('Pick one opening for each situation. You can change it any time.')),
+      h('div', { class: 'seg big', role: 'tablist' }, ...[['w', '♔ ' + T('As White')], ['b', '♚ ' + T('As Black')]].map(([k, lab]) =>
+        h('button', { class: side === k ? 'on' : '', onclick: () => { this.pickSide = k; App.go(this.pg()); } }, lab))));
+    const card = p => {
+      const cs = p.courses.map(id => this.courseById(id)).filter(Boolean); if (!cs.length) return null;
+      const has = cs.every(c => this.courseInRep(c) === 'all'), first = cs[0], n = cs.reduce((t, c) => t + c.lines.length, 0);
+      const toggle = e => { e.stopPropagation(); if (has) cs.forEach(c => this.removeLines(c.lines.map(l => l.id))); else { cs.forEach(c => this.addCourse(c.id)); toast('✓ ' + T(p.title) + ' · ' + T('added')); } App.go(this.pg()); };
+      return h('div', { class: 'pkg2' + (has ? ' on' : ''), role: 'button', tabindex: 0, onclick: () => App.go('openings', { course: first.id }) },
+        h('div', { class: 'mini', html: miniBoard(this.fenAfter(first.lines[0].moves.slice(0, Math.min(first.lines[0].moves.length, first.side === 'w' ? 5 : 4))), first.side) }),
+        h('div', { class: 'pk' }, h('b', {}, T(p.title).replace(/^1\.(e4|d4|c4): /, '')), h('span', { class: 'small muted' }, T(p.short || '')), h('span', { class: 'tiny muted' }, n + ' ' + T('lessons'))),
+        h('button', { class: 'btn tiny addbtn' + (has ? ' ok' : ' primary'), 'aria-label': has ? T('Remove') : T('Add'), onclick: toggle }, has ? '✓' : '+'));
+    };
+    const sec = (title, list) => { const cards = list.map(card).filter(Boolean); return cards.length ? h('div', { class: 'pickgrp' }, h('h3', {}, T(title)), h('div', { class: 'pkgs2' }, ...cards)) : null; };
+    const P = id => PACKAGES.find(p => p.id === id);
+    if (side === 'w') box.append(...[
+      sec('1.e4', ['e4', 'ruy', 'vienna', 'sic2'].map(P)),
+      sec('1.d4', ['qg', 'catalan', 'london', 'tromp'].map(P)),
+      sec('1.c4', ['english'].map(P))].filter(Boolean));
+    else box.append(...[
+      sec('Against 1.e4', PACKAGES.filter(p => p.vs === 'e4')),
+      sec('Against 1.d4, 1.c4 and the rest', PACKAGES.filter(p => p.vs === 'd4'))].filter(Boolean));
+    box.append(h('p', { class: 'small muted' }, T('Tap a card to look inside first.')));
     return box;
   },
   /* ---------- library ---------- */
   renderLibrary(root) {
-    root.append(this.tabs('library'),
-      h('p', { class: 'muted' }, T('Every course explains each move for both sides, shows what to do when the opponent plays something else, and ends with the plans. Open a course to watch or study it; add the lines you want to your repertoire.')));
-    const side = this.libSide || 'both', by = this.libBy || 'moves';
+    root.append(this.tabs('library'));
+    const side = this.libSide || 'both', by = this.libBy || 'family';
     root.append(h('div', { class: 'row gap wrap', style: 'margin:6px 0 12px' },
-      h('div', { class: 'seg' }, ...[['moves', 'By moves'], ['family', 'By family']].map(([k, lab]) => h('button', { class: by === k ? 'on' : '', onclick: () => { this.libBy = k; App.go(this.pg()); } }, T(lab)))),
+      h('div', { class: 'seg' }, ...[['family', 'By opening'], ['moves', 'By moves']].map(([k, lab]) => h('button', { class: by === k ? 'on' : '', onclick: () => { this.libBy = k; App.go(this.pg()); } }, T(lab)))),
       h('div', { class: 'seg' }, ...[['both', 'Both colours'], ['w', 'As White'], ['b', 'As Black']].map(([k, lab]) => h('button', { class: side === k ? 'on' : '', onclick: () => { this.libSide = k; this._mt = null; App.go(this.pg()); } }, T(lab))))));
     const card = c => { const st = this.courseInRep(c);
-      return h('div', { class: 'coursecard' },
-        h('div', { class: 'mini', html: miniBoard(this.fenAfter(c.lines[0].moves.slice(0, Math.min(c.lines[0].moves.length, 6)))) }),
-        h('div', { class: 'cc' }, h('b', {}, (c.side === 'w' ? '♔ ' : '♚ ') + c.name), h('div', { class: 'small muted' }, `${c.group} · ${c.lines.length} ${T('lines')}`),
-          h('p', { class: 'small' }, c.summary),
-          h('div', { class: 'row gap wrap' },
-            h('button', { class: 'btn tiny primary', onclick: () => App.go('openings', { course: c.id }) }, T('Open course')),
-            st === 'all' ? h('span', { class: 'pill ok' }, '✓ ' + T('in your repertoire')) : h('button', { class: 'btn tiny', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, st === 'some' ? T('Add the rest') : '+ ' + T('Add all lines'))))); };
+      return h('div', { class: 'pkg2' + (st === 'all' ? ' on' : ''), role: 'button', tabindex: 0, onclick: () => App.go('openings', { course: c.id }) },
+        h('div', { class: 'mini', html: miniBoard(this.fenAfter(c.lines[0].moves.slice(0, Math.min(c.lines[0].moves.length, 6))), c.side) }),
+        h('div', { class: 'pk' }, h('b', {}, (c.side === 'w' ? '♔ ' : '♚ ') + c.name), h('span', { class: 'small muted' }, c.group.replace(/^(White|Black) · /, '')), h('span', { class: 'tiny muted' }, `${c.lines.length} ${T('lessons')}`)),
+        st === 'all' ? h('button', { class: 'btn tiny addbtn ok', 'aria-label': T('In your repertoire'), onclick: e => { e.stopPropagation(); this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } }, '✓')
+          : h('button', { class: 'btn tiny addbtn primary', 'aria-label': T('Add to your repertoire'), onclick: e => { e.stopPropagation(); this.addCourse(c.id); toast('✓ ' + c.name + ' · ' + T('added')); App.go(this.pg()); } }, '+')); };
     if (by === 'moves') return this.renderBrowse(root, side, card);
     const nav = h('div', { class: 'famnav' });
     root.append(nav);
@@ -202,8 +209,8 @@ const Openings = {
       if (!cols.length) continue;
       const n = cols.reduce((t, [, l]) => t + l.reduce((u, c) => u + c.lines.length, 0), 0);
       nav.append(h('a', { href: '#fam-' + F.id, onclick: e => { e.preventDefault(); const t = document.getElementById('fam-' + F.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, T(F.title.split(':')[0])));
-      root.append(h('div', { class: 'card fam', id: 'fam-' + F.id }, h('h3', {}, T(F.title)), h('p', { class: 'small muted' }, `${T(F.desc)} ${n} ${T('lines')}.`),
-        ...cols.map(([sd, list]) => h('div', { class: 'famside' }, h('div', { class: 'aplabel' }, T(sd === 'w' ? 'As White' : 'As Black')), h('div', { class: 'coursegrid' }, ...list.map(card))))));
+      root.append(h('div', { class: 'card fam', id: 'fam-' + F.id }, h('h3', {}, T(F.title)), h('p', { class: 'small muted' }, `${n} ${T('lessons')}`),
+        ...cols.map(([sd, list]) => h('div', { class: 'famside' }, h('div', { class: 'aplabel' }, T(sd === 'w' ? 'As White' : 'As Black')), h('div', { class: 'pkgs2' }, ...list.map(card))))));
     }
   },
   /* the library as a tree of moves: 1.e4, then 1...e5, then 2.Nf3 ... down to the named openings, with the courses and lessons found at every step */
@@ -261,7 +268,7 @@ const Openings = {
     }
     if (!path.length) return;
     // the courses that pass through this position, and its lessons once there are few enough to list
-    root.append(h('div', { class: 'card' }, h('h3', {}, T('Courses from here')), h('div', { class: 'coursegrid' }, ...courses.map(card))));
+    root.append(h('div', { class: 'card' }, h('h3', {}, T('Courses from here')), h('div', { class: 'pkgs2' }, ...courses.map(card))));
     if (nd.lines.length <= 16) {
       nd.lines.forEach(([c, l]) => this.shape(c, l));
       root.append(h('div', { class: 'card' }, h('h3', {}, T('Lessons from here')), h('div', { class: 'lines' }, ...nd.lines.map(([, l]) => this.lineRow(l, false, side === 'both')))));
@@ -276,18 +283,20 @@ const Openings = {
       h('div', { class: 'row gap wrap', style: 'margin-bottom:10px' }, h('button', { class: 'btn', onclick: () => { this.view = 'library'; App.go(this.pg()); } }, '← ' + T('Course library'))),
       h('div', { class: 'card hero' },
         h('div', { class: 'small muted' }, c.group), h('h2', {}, c.name),
-        ...c.intro.map(p => h('p', {}, p)),
-        h('div', { class: 'plans' },
-          h('div', {}, h('b', {}, '♔ ' + T('White\'s plans')), h('p', { class: 'small' }, c.plans.w || '')),
-          h('div', {}, h('b', {}, '♚ ' + T('Black\'s plans')), h('p', { class: 'small' }, c.plans.b || ''))),
+        c.summary ? h('p', {}, c.summary) : (c.intro[0] ? h('p', {}, c.intro[0]) : ''),
+        h('details', { class: 'more' }, h('summary', {}, T('About this opening and the plans')),
+          ...c.intro.map(p => h('p', {}, p)),
+          h('div', { class: 'plans' },
+            h('div', {}, h('b', {}, '♔ ' + T('White\'s plans')), h('p', { class: 'small' }, c.plans.w || '')),
+            h('div', {}, h('b', {}, '♚ ' + T('Black\'s plans')), h('p', { class: 'small' }, c.plans.b || '')))),
         h('div', { class: 'row gap wrap' },
-          h('button', { class: 'btn primary', onclick: () => this.watch(c.lines[0]) }, '▶ ' + T('Start with the first lesson')),
-          h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill this opening')),
-          h('button', { class: 'btn', title: T('Every variation played through in order, automatically or step by step'), onclick: () => RepTree.open({ course: c.id }, 'revise') }, '⚡ ' + T('Revise all lines')),
-          h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('All lines as one tree')),
-          h('button', { class: 'btn', onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall the whole course')),
+          h('button', { class: 'btn primary', onclick: () => this.watch(c.lines[0]) }, '▶ ' + T('Start')),
+          h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill')),
+          h('button', { class: 'btn', title: T('Every variation played through in order, automatically or step by step'), onclick: () => RepTree.open({ course: c.id }, 'revise') }, '⚡ ' + T('Revise all')),
+          h('button', { class: 'btn', title: T('All lines as one tree'), onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('Tree')),
+          h('button', { class: 'btn', title: T('Recall the whole course'), onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall')),
           st === 'all' ? h('button', { class: 'btn', onclick: () => { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } }, '✓ ' + T('In your repertoire (remove)')) : h('button', { class: 'btn', onclick: () => { this.addCourse(c.id); toast(T('Added to your repertoire')); App.go(this.pg()); } }, '+ ' + T('Add the whole course to my repertoire')))),
-      h('div', { class: 'card' }, h('h3', {}, T('Lessons')), h('p', { class: 'small muted' }, T('The main line comes first; every side line sits under the lesson it branches from (↳ shows the move where it leaves it). Your depth decides which lessons and side lines you get:') + ' ' + Depth.label(Depth.get()) + '. ' + T('Watch = narrated lesson with every alternative. Study = play through it with explanations; try your own moves and the app plays against you and explains its replies. Drill = find the moves yourself while the opponent varies its replies.')),
+      h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h3', {}, T('Lessons')), h('span', { class: 'small muted' }, Depth.label(Depth.get()))),
         h('div', { class: 'lines' }, ...this.courseRows(c))));
   },
   courseRows(c) {

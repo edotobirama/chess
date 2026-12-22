@@ -154,7 +154,7 @@ def note(b, mv, prev, prev_cap=False):
             head = say(f"The {nm} comes to {sqn(mv.to_square)}", f"{OPP}'s {nm} comes to {sqn(mv.to_square)}")
     s_ = head + (' and ' + ' and '.join(tail) if tail else '')
     return s_[0].upper() + s_[1:] + '.'
-PREF = set(c.get('prefer', []))
+PREF = set() if os.environ.get('NOPREF') else set(c.get('prefer', []))
 def steered(b, n=10):
     # the engine's line, but at your turns a move of your system when it is within 35 cp of the best
     bb = b.copy(); out = []

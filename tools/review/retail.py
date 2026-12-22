@@ -20,7 +20,7 @@ assert f, 'line not found'
 L = open(f).read().split('\n')
 s = next(i for i, x in enumerate(L) if x.startswith(f'@line [{lid}]'))
 e = s + 1
-while e < len(L) and not L[e].startswith('@line') and not L[e].startswith('@course'): e += 1
+while e < len(L) and not L[e].startswith('@line ') and not L[e].startswith('@course'): e += 1
 while e > s and not L[e - 1].strip(): e -= 1
 blk = L[s:e]
 title = blk[0].split('] ', 1)[1]; oname, sub = (title.split(': ', 1) + [''])[:2]

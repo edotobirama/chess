@@ -798,7 +798,7 @@ const Lessons = {
     const total = Curriculum.all().length, nDone = Curriculum.all().filter(l => done[l.key]).length;
     root.append(h('div', { class: 'card hero' },
       h('h2', {}, '🎬 ' + T('Lessons')),
-      h('p', {}, T('A complete course in four levels, from how the pieces move to grandmaster studies. Each lesson is narrated while the board moves, and many end with "your move" questions. Pause any lesson and play your own move: the app explains what it does.')),
+      h('p', { class: 'muted' }, T('Narrated lessons from the first moves to grandmaster games. Pause any lesson and try your own move.')),
       h('div', { class: 'row gap wrap', style: 'align-items:center' },
         next ? h('button', { class: 'btn primary', onclick: () => this.play(next) }, '▶ ' + T('Continue') + ': ' + next.title) : h('span', { class: 'pill ok' }, '✓ ' + T('All lessons watched')),
         h('span', { class: 'small muted' }, `${nDone} / ${total} ${T('lessons watched')}`)),
@@ -847,30 +847,30 @@ const Lessons = {
   },
   renderPlayer(root) {
     const L = this.lesson;
+    document.body.classList.add('focus');
     root.append(h('div', { class: 'train lessonp' },
       h('div', { class: 'boardcol' },
         h('div', { class: 'boards', id: 'lBoards' },
           h('div', { class: 'bslot' }, h('div', { class: 'btitle' }, T('The position')), h('div', { id: 'lBoard' })),
           h('div', { class: 'bslot ideaslot' }, h('div', { class: 'btitle', id: 'lIdeaT' }, '💡 ' + T('The idea')), h('div', { id: 'lIdeaBoard' }))),
-        h('div', { class: 'progress' }, h('div', { id: 'lProg' }))),
-      h('div', { class: 'side' },
-        h('div', { class: 'card' },
-          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title)), L.freq != null && !L.main ? Rarity.chip(L.freq) : ''), h('button', { class: 'link', onclick: () => this.backToList() }, '← ' + T('all lessons'))),
-          h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
-          h('div', { class: 'row gap wrap ctrl' },
+        h('div', { class: 'progress' }, h('div', { id: 'lProg' })),
+          h('div', { class: 'ctrlbar ctrl' },
             h('button', { class: 'btn', title: T('Restart'), 'aria-label': T('Restart'), onclick: () => this.seek(0) }, '⏮'),
             h('button', { class: 'btn', title: T('Previous'), 'aria-label': T('Previous'), onclick: () => this.seek(Math.max(0, this.i - 2)) }, '◀'),
             h('button', { class: 'btn primary', id: 'lPlay', onclick: () => this.toggle() }, this.playing ? '⏸ ' + T('Pause') : '▶ ' + T('Play')),
             h('button', { class: 'btn', title: T('Next'), 'aria-label': T('Next'), onclick: () => { Voice.cancel(); this.step(false); } }, '▶'),
             h('select', { 'aria-label': T('Speed'), onchange: e => { this.rate = +e.target.value; } }, ...[0.8, 1, 1.15, 1.3, 1.5].map(r => h('option', { value: r, selected: r === this.rate }, r + '×'))),
-            h('label', { class: 'chk', style: 'margin:0' }, h('input', { type: 'checkbox', checked: Voice.on, onchange: e => { Store.data.settings.voice = e.target.checked; Store.save(); if (!e.target.checked) Voice.cancel(); } }), ' ' + T('Voice')),
-            h('button', { class: 'btn', title: T('Export this lesson for the video maker (tools/make_video.py)'), onclick: () => this.exportScript() }, '🎞')),
+            h('label', { class: 'chk', style: 'margin:0' }, h('input', { type: 'checkbox', checked: Voice.on, onchange: e => { Store.data.settings.voice = e.target.checked; Store.save(); if (!e.target.checked) Voice.cancel(); } }), ' ' + T('Voice')))),
+      h('div', { class: 'side' },
+        h('div', { class: 'card' },
+          h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title)), L.freq != null && !L.main ? Rarity.chip(L.freq) : ''), h('button', { class: 'link', onclick: () => this.backToList() }, '← ' + T('all lessons'))),
+          h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
           L.depth ? h('div', { class: 'row gap wrap depthrow', style: 'align-items:center;margin-top:8px' },
             h('label', { class: 'small', for: 'lDepth' }, T('Depth')),
             h('select', { id: 'lDepth', 'aria-label': T('Lesson depth'), onchange: e => this.setDepth(+e.target.value) },
               ...LESSON_DEPTHS.map(d => h('option', { value: d.n, selected: d.n === L.depth }, Depth.label(d.n) + (d.n === Depth.auto() ? ' · ' + T('your rating') : '')))),
             h('span', { class: 'small muted' }, Depth.chosen() ? '' : T('chosen from your rating'))) : '',
-          h('p', { class: 'small muted', style: 'margin:6px 0 0' }, T('Tip: pause, then play any move on the board to see what it does.'))),
+          ),
         h('div', { class: 'card' }, h('h3', {}, T('Transcript')), h('div', { class: 'transcript', id: 'lTr' })))));
     this.orients(L);
     this.board = new Board($('#lBoard'), { orientation: this.orientAt(0), movable: 'none', onUserMove: mv => this.userMove(mv) });

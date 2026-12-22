@@ -124,5 +124,6 @@ def parse(text):
 if __name__=='__main__':
     allc=[]
     for f in sorted(glob.glob('courses/*.txt')): allc+=parse(open(f).read())
-    json.dump(allc, open('courses.json','w'), indent=1)
+    import os
+    tmp='courses.json.%d.tmp' % os.getpid(); json.dump(allc, open(tmp,'w'), indent=1); os.replace(tmp, 'courses.json')   # atomic: other jobs read it at any time
     print(len(allc),'courses', sum(len(c['lines']) for c in allc),'lines')

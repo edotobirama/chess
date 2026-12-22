@@ -12,7 +12,6 @@ const Play = {
       h('div', { class: 'side' },
         h('div', { class: 'card' },
           h('h2', {}, 'Play & analyse'),
-          h('p', { class: 'small muted' }, 'Use this to: play out positions from your games and puzzles, practise converting won endgames, or test opening ideas. For real improvement, play LONG games (15+10 or slower) on chess.com or Lichess, then review them in My games.'),
           h('div', { class: 'row gap wrap' },
             h('label', {}, 'Engine strength ', h('select', { id: 'pElo', onchange: e => this.elo = +e.target.value },
               ...[600, 800, 1000, 1200, 1400, 1600, 1800, 1900, 2000, 2200, 2400, 2700, 3190].map(v => h('option', { value: v, selected: v === this.elo }, v === 3190 ? 'Max' : v < 1320 ? '~' + v : v)))),
@@ -34,8 +33,11 @@ const Play = {
   upd() {
     $('#pMoves').textContent = this.board.chess.history().map((m, i) => (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + m).join(' ');
     const c = this.board.chess;
-    $('#pStatus').innerHTML = c.isCheckmate() ? '<p><b>Checkmate.</b></p>' : c.isDraw() ? '<p><b>Draw.</b></p>' : '';
-    if (c.isGameOver()) this.record(c.isCheckmate() ? (c.turn() === this.color ? 'loss' : 'win') : 'draw');
+    $('#pStatus').innerHTML = '';
+    if (c.isGameOver()) {
+      const res = c.isCheckmate() ? (c.turn() === this.color ? 'loss' : 'win') : 'draw';
+      this.record(res); this.over(res, c.isCheckmate() ? T('by checkmate') : c.isStalemate() ? T('stalemate') : T('draw'));
+    }
   },
   async maybeEngine() {
     const c = this.board.chess;
@@ -76,9 +78,19 @@ const Play = {
   resign() {
     if (!this.board || this.board.chess.isGameOver()) return;
     if (this.myMoves() < 1) { toast(T('Play a move first.')); return; }
-    this.record('loss'); $('#pStatus').innerHTML = '<p><b>' + T('You resigned.') + '</b></p>'; this.board.movable = 'none';
+    this.record('loss'); this.board.movable = 'none'; this.over('loss', T('you resigned'));
   },
   keep() { if (this.board && this.game && !this.game.saved && !this.board.chess.isGameOver()) this.record('unfinished'); },
+  over(res, reason) {
+    const title = res === 'win' ? '🏆 ' + T('You won!') : res === 'loss' ? T('You lost') : '½ ' + T('Draw');
+    if (window.GameEnd && this.game && !this.game.shown) { this.game.shown = true; GameEnd.show(this.board.el, title, reason, res === 'win' ? 'win' : res === 'loss' ? 'loss' : 'draw'); }
+    const st = $('#pStatus'); if (!st) return;
+    st.replaceChildren(h('div', { class: 'result ' + (res === 'win' ? 'win' : res === 'loss' ? 'loss' : 'draw') }, h('b', {}, title), h('span', {}, reason)),
+      h('div', { class: 'row gap wrap', style: 'margin-top:8px' },
+        this.lastGame && window.GameEnd ? h('button', { class: 'btn primary', onclick: () => GameEnd.review(this.lastGame, $('#pStatus')) }, '🔊 ' + T('Review with voice')) : '',
+        h('button', { class: 'btn', onclick: () => { this.keep(); this.startFen = new Chess().fen(); App.go('play'); } }, '⟳ ' + T('New game'))));
+  },
+  resignOver() { this.over('loss', T('you resigned')); },
   record(result) {
     const g = this.game; if (!g || g.saved || !this.board) return;
     g.saved = true;
@@ -90,7 +102,8 @@ const Play = {
     c.setHeader('White', this.color === 'w' ? me : sf); c.setHeader('Black', this.color === 'w' ? sf : me);
     c.setHeader('Result', result === 'win' ? (this.color === 'w' ? '1-0' : '0-1') : result === 'loss' ? (this.color === 'w' ? '0-1' : '1-0') : result === 'draw' ? '1/2-1/2' : '*');
     const D = Store.data.games; D.engineQueue = D.engineQueue || [];
-    D.engineQueue.push({ id: 'sf:' + g.start.toString(36), pgn: c.pgn(), color: this.color, opp: sf, oppRating: g.elo, result, date: Date.now(), tc: 'engine' });
+    this.lastGame = { id: 'sf:' + g.start.toString(36), pgn: c.pgn(), color: this.color, opp: sf, oppRating: g.elo, result, date: Date.now(), tc: 'engine' };
+    D.engineQueue.push(this.lastGame);
     Store.save();
     toast(T('Game saved. It will be analysed in the background, and your mistakes become puzzles in Tactics → My games.'), 5000);
     this.drain();

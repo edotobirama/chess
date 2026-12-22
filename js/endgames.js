@@ -146,14 +146,15 @@ const Endgames = {
     $('#eStatus').append(Queue.continueButton());
   }
 };
-function miniBoard(fen) {
-  const rows = fen.split(' ')[0].split('/'); let s = '<div class="mb">';
-  rows.forEach((r, ri) => {
+function miniBoard(fen, orient) {
+  // orient 'b': seen from Black's side
+  const sq = [];
+  fen.split(' ')[0].split('/').forEach((r, ri) => {
     let fi = 0;
     for (const ch of r) {
-      if (/\d/.test(ch)) { for (let k = 0; k < +ch; k++) { s += `<i class="${(ri + fi) % 2 ? 'd' : 'l'}"></i>`; fi++; } }
-      else { const c = ch === ch.toUpperCase() ? 'w' : 'b'; s += `<i class="${(ri + fi) % 2 ? 'd' : 'l'}"><img src="${pieceSrc(c, ch)}"></i>`; fi++; }
+      if (/\d/.test(ch)) { for (let k = 0; k < +ch; k++) { sq.push(`<i class="${(ri + fi) % 2 ? 'd' : 'l'}"></i>`); fi++; } }
+      else { const c = ch === ch.toUpperCase() ? 'w' : 'b'; sq.push(`<i class="${(ri + fi) % 2 ? 'd' : 'l'}"><img src="${pieceSrc(c, ch)}"></i>`); fi++; }
     }
   });
-  return s + '</div>';
+  return '<div class="mb">' + (orient === 'b' ? sq.reverse() : sq).join('') + '</div>';
 }
