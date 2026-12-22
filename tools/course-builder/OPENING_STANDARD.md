@@ -62,7 +62,7 @@ What each level gets, as a guide:
 | 4 | a few more moves into the middlegame | move-order points, rarer replies | pawn-structure ideas, the sharp lines start (own lessons) |
 | 5 | deeper theory | what masters play most (from the database) | modern main lines, transpositions |
 | 6 | critical lines | sidelines of the sharp lines | concrete manoeuvres |
-| 7 | as deep as top-level practice | top-level move orders | model games, draw/score statistics |
+| 7 | as deep as top-level practice, and at least 20 moves (40 plies) in every lesson: where the masters' games run out, the line goes on with Stockfish's best moves (`tools/review/deepen.py`), ending on your move, with a level-7 plan and idea for the new end position | top-level move orders, and every reply the deeper line needs (the coverage limit follows the longer main line) | model games, draw/score statistics |
 
 Higher levels include everything of the lower ones. A whole line can start at a level (`@level N`).
 
@@ -110,6 +110,7 @@ Higher levels include everything of the lower ones. A whole line can start at a 
    - Read every unique sentence and its picture. Fix the text (or the parser) until each picture is right.
 6. **Parser changes** must not break other courses: `node tools/review/redump.js "" /tmp/rv/newN.txt` and `python3 tools/review/dd.py old new 200` (diff over all lessons), plus `node tools/review/robust.js` and `node tools/review/harness.js`.
 7. **Play-through**: `python3 tools/review/play_all_levels.py` (every lesson at every level, every question answered) and `sideline_quiz_test.py`.
+7b. **Deeper prep (level 7)**: `python3 tools/review/deepen.py <course> 40` continues every shorter line with Stockfish (depth 18) and notes it with autonote (`^7` on the new tail; old plans and auto ideas become levels up to 6). Then coverage (`lowerlv.py`, `grow.py` rounds 50+), `validate.py` in incremental mode (the old part copied, the new tail checked at `TAILDEPTH`), retail/merge, rarity, claims and the play-through, as for any change.
 8. **Release**: `tools/release.py`, commit, push, then pull in the owner's local folder.
 
 ---
@@ -136,3 +137,7 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | White: 1.d4 sidelines (`d4_rest`, 48), London (`london_w`, 104) | done: the same checks |
 | Black against 1.d4 / 1.c4 / the rest: QGD (`qgd`, 103), Slav (`slav`, 106), Nimzo-Indian (`nimzo`, 104; `nimzo2`, 139), King's Indian (`kid`, 66; `kid2`, 89), Grünfeld (`grunfeld`, 113), Leningrad Dutch (`dutch`, 86), against the English and Réti (`english_b`, 62), against 1.f4, 1.b3, 1.b4 (`flank_b`, 39) | done: the same checks. The Slav now covers 2...c6 only (`@exclude +c6`); 2...e6 is the QGD course's job |
 | every course | done: a final sweep found 0 coverage gaps in all 51 courses (French Advance needed 4 more lines after the French as Black changed) |
+| 1.e4: the rare replies (`e4_rest_w`, 36 lessons: 1...Nc6, 1...b6, 1...a6, 1...g5 and the others) as White | done: new course, 0 coverage gaps at all 7 depths, main line 20 moves deep; `@prefer` keeps your d4/Nf3/Nc3 set-up |
+| 1...Nf6 against the London, Torre, Trompowsky and other systems (`d4sys_b`, 49 lessons) as Black | done: new course, the King's Indian set-up (`@prefer` g6, Bg7, O-O, d6, c5/e5); 0 coverage gaps at all 7 depths |
+| Against 1.f4, 1.b3, 1.b4 and the other first moves (`flank_b`, 60 lessons) | done: now also 1.Nc3, 1.e3, 1.d3, 1.g4, 1.a3, 1.h3, 1.c3, 1.Na3, 1.Nh3, 1.f3, 1.h4 and 1.a4 |
+| Deeper prep: every course | in progress: each lesson goes to at least 40 plies at level 7 (deepen → coverage → validate → claims → play-through); published so far: Elephant, Damiano, Ruy Lopez, Scotch, Vienna, Alapin, Against 1.f4/1.b3/1.b4 |

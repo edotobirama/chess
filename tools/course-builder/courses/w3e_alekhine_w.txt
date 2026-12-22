@@ -40,19 +40,30 @@ Nxg6 {Take the bishop: now you have the bishop pair.}
 hxg6 {Black takes back towards the centre.}
 Bf3 {The bishop comes to the long diagonal, where it eyes d5 and the c6-pawn.}
 e5 {Black strikes in the centre.}
+d5 {Hit the c6-pawn.}
+cxd5 {Black takes your d5-pawn.}
+Nxd5 {Take back with the knight.}
+e4 {Black hits your f3-bishop.}
+Bg2 {The bishop steps back.}
+Re8 {Black protects the e4-pawn.}
+Bg5 {Pin the f6-knight to the queen.}
+Be7 {Black's bishop comes to e7.}
+Nxe7+ {Take the bishop with check.}
+Qxe7 {Black takes back with the queen.}
+Qe2 {The queen comes to e2.}
 @lineplans 1-1 w: Be2, O-O and Nf3. || b: ...Bf5, ...Nd7 and ...h6.
 @lineplans 2-2 w: O-O, Nf3 and c3. || b: ...Nd7, ...Nb4 and ...Bc2.
 @lineplans 3-3 w: Nf3, c4 and Nh4. || b: ...e6, ...N5f6 and ...Bg6.
 @lineplans 4-4 w: c4, Nh4 and Nc3. || b: ...N5f6, ...Bg6 and ...Bd6.
 @lineplans 5-5 w: Nh4, Nc3 and g3. || b: ...Bg6, ...Bd6 and ...O-O.
 @lineplans 6-6 w: c5, Re1 and Nxg6. || b: ...Be7, ...a5 and ...hxg6.
-@lineplans 7-7 w: d5, Nxd5 and Bg2. || b: ...cxd5, ...e4 and ...Re8.
+@lineplans 7-7 w: Rad1, h4 and Rd2. || b: ...Nc5, ...Nd3 and ...Rad8.
 @idea 5-5 Nh4: hunt the f5-bishop | Black's best minor piece is the f5-bishop. Nh4 chases it; after ...Bg6 Nxg6 you have the bishop pair. | Nh4 Bg6 Nc3 Bd6
 @idea Nc3, Be3 or Bf4 | Develop with purpose: your space in the centre lets you place every piece well.
 @idea c5 for space | c5 gains queenside space and takes d6 away from Black's bishop.
 @idea Qb3 against b7 | The b7-pawn is loose. Qb3 hits it and eyes e6.
 @idea 6-6 The bishop pair | g3 keeps the h4-knight safe, and Nxg6 then gives you the two bishops. | g3 O-O Nxg6 hxg6
-@idea 7-7 d5 | Push past the e5-pawn: d5 opens the long diagonal for your f3-bishop and frees d4 for your pieces. | d5 cxd5 Nxd5
+@idea 7-7 The pin | Bg5 pins the f6-knight to the queen: that piece cannot move without losing more.
 
 @line Modern Variation: 4...Bg4
 e4 Nf6 e5 Nd5 d4 d6 Nf3
@@ -64,11 +75,38 @@ Be7 {Black develops.}
 c4 {Chases the knight and grabs space.}
 Nb6 {The knight retreats.}
 Nc3 {Develops and controls d5 and e4. Next comes exd6 or h3 to question the g4-bishop.}
-@lineplans w: exd6 at a good moment, h3, b3 and Be3; you keep a space edge. || b: ...O-O, ...N8d7 and pressure on e5.
-@idea exd6 and d5 | Opening the centre with exd6 and d5 hits e6 and frees your pieces. | Nc6 exd6 cxd6 d5
-@idea Meet ...d5 with c5 | If Black closes the centre with ...d5, c5 chases the b6-knight to the rim and gains space. | d5 c5
+^7
+O-O {Black castles.}
+h3 {Hit the g4-bishop.}
+Bxf3 {Black takes your knight.}
+Bxf3 {Take back with the bishop.}
+Nc6 {Black develops the knight.}
+Bxc6 {Take the knight.}
+bxc6 {Black takes back.}
+Qg4 {The queen comes to g4.}
+Kh8 {Black's king comes to h8.}
+b3 {Protect the c4-pawn and open your c1-bishop.}
+a5 {Black gains space.}
+Qf3 {Hit the c6-pawn.}
+a4 {Black hits your b3-pawn.}
+Bf4 {Develop the bishop and protect the e5-pawn.}
+Qd7 {Black protects the c6-pawn.}
+Rfe1 {Protect the e5-pawn.}
+axb3 {Black takes your b3-pawn.}
+axb3 {Take back.}
+Rxa1 {Black takes your rook.}
+Rxa1 {Take back with the rook.}
+f6 {Black hits your e5-pawn.}
+exd6 {Take the d6-pawn.}
+cxd6 {Black takes back.}
+Qd3 {Protect the c4-pawn.}
+@lineplans 1-6 w: exd6 at a good moment, h3, b3 and Be3; you keep a space edge. || b: ...O-O, ...N8d7 and pressure on e5.
+@lineplans 7-7 w: Ne4, Qe2 and Qh5. || b: ...Qb7, ...Rd8 and ...Bf8.
+@idea 1-6 exd6 and d5 | Opening the centre with exd6 and d5 hits e6 and frees your pieces. | Nc6 exd6 cxd6 d5
+@idea 1-6 Meet ...d5 with c5 | If Black closes the centre with ...d5, c5 chases the b6-knight to the rim and gains space. | d5 c5
 @idea b3, Qd2 and Rad1 | A solid build-up: the d4-pawn is protected and the d-file is ready.
 @idea Black's ...Bxf3 | If ...Bxf3, take back with Bxf3: it hits the long diagonal and b7.
+@idea 7-7 The plan | Next come Ne4, Qe2 and Qh5.
 
 
 @line [alekhine_w-2-ne4] Alekhine: 2...Ne4
@@ -80,8 +118,41 @@ Nc5 {Black's knight steps back.} [Nxf2: Kxf2 {Take back with the king.}]
 d4 {Hit the c5-knight.}
 Ne4 {Black's knight steps away.} [Ne6: d5 {Hit the e6-knight.}]
 f3 {Hit the e4-knight.}
-@lineplans w: fxe4, Ke2 and c3. || b: ...e6, ...Qh4+ and ...c5.
+^7
+e6 {Black opens the f8-bishop.}
+fxe4 {Take the knight.}
+Qh4+ {Black gives check.}
+Ke2 {The king steps out of check.}
+c5 {Black hits your d4-pawn.}
+Nf3 {Develop the knight and hit the queen.}
+Qxe4+ {Black takes your e4-pawn with check.}
+Kf2 {The king steps out of check.}
+cxd4 {Black takes your d4-pawn.}
+Bd3 {Develop the bishop and hit the queen.}
+Qd5 {Black's queen steps back.}
+c3 {Hit the d4-pawn.}
+dxc3 {Black takes your c3-pawn.}
+Nxc3 {Take back with the knight.}
+Qa5 {Black's queen steps away.}
+Re1 {Protect the e5-pawn.}
+Nc6 {Black develops the knight.}
+Kf1 {The king comes to f1.}
+d6 {Black hits your e5-pawn and opens the c8-bishop.}
+Qe2 {The queen comes to e2.}
+dxe5 {Black takes your e5-pawn.}
+Nxe5 {Take back with the knight.}
+Qxe5 {Black takes back with the queen.}
+Qxe5 {Take back with the queen.}
+Nxe5 {Black takes back with the knight.}
+Rxe5 {Take back with the rook.}
+Bd6 {Black develops the bishop and hits your e5-rook.}
+Rh5 {The rook steps away and protects the h2-pawn.}
+Bd7 {Black develops the bishop.}
+Be3 {Develop the bishop.}
+@lineplans 1-6 w: fxe4, Ke2 and c3. || b: ...e6, ...Qh4+ and ...c5.
+@lineplans 7-7 w: Rh4, Rb4 and h3. || b: ...g6, ...Be5 and ...b6.
 @idea Trap the knight | d3, d4 and f3 chase the e4-knight until it has no safe square left: next you take it.
+@idea 7-7 A piece for 2 pawns | At the end of this line you have an extra piece and Black has 2 pawns for it. Finish your development: in the long run the piece counts more.
 
 @line [alekhine_w-2-ng8] Alekhine: 2...Ng8
 @level 2
@@ -90,8 +161,43 @@ Ng8 {Black's knight steps back.}
 d4 {Protect the e5-pawn and open your c1-bishop.}
 d6 {Black hits your e5-pawn and opens the c8-bishop.} [e6: Bd3 {Develop the bishop.}]
 Nf3 {Develop the knight and protect the e5-pawn.}
-@lineplans w: Be3, Qf3 and c3. || b: ...dxe5, ...Nf6 and ...e6.
-@idea The plan | Next come Be3, Qf3 and c3.
+^7
+dxe5 {Black takes your e5-pawn.}
+Nxe5 {Take back with the knight.}
+Nd7 {Black develops the knight and offers a knight trade.}
+Qf3 {The queen comes to f3.}
+Nxe5 {Black takes your knight.}
+dxe5 {Take back.}
+c6 {Black takes space in the centre.}
+Qc3 {The queen comes to c3.}
+Be6 {Black develops the bishop.}
+Be3 {Develop the bishop.}
+Bd5 {Black protects the c6-pawn.}
+Nd2 {Develop the knight.}
+e6 {Black opens the f8-bishop.}
+O-O-O {Castle.}
+Ne7 {Black develops the knight and protects the c6-pawn.}
+Bc5 {Hit the e7-knight.}
+Ng6 {Black protects the f8-bishop.}
+Bxf8 {Take the bishop.}
+Kxf8 {Black takes back with the king.}
+Qc5+ {Check.}
+Qe7 {Black blocks the check.}
+Qxe7+ {Take the queen with check.}
+Kxe7 {Black takes back with the king.}
+c4 {Hit the d5-bishop.}
+Bxg2 {Black takes your g2-pawn.}
+Bxg2 {Take back with the bishop.}
+Nxe5 {Black takes your e5-pawn.}
+Kc2 {The king comes to c2.}
+Rad8 {Black's rook comes to the d-file.}
+c5 {Take space in the centre.}
+Rd4 {Black's rook comes to the d-file.}
+Ne4 {The knight comes to e4.}
+@lineplans 2-6 w: Be3, Qf3 and c3. || b: ...dxe5, ...Nf6 and ...e6.
+@lineplans 7-7 w: Rd1, Kb1 and Nd6. || b: ...Rhd8, ...Rc4+ and ...f5.
+@idea 2-6 The plan | Next come Be3, Qf3 and c3.
+@idea 7-7 A piece for 2 pawns | At the end of this line you have an extra piece and Black has 2 pawns for it. Finish your development: in the long run the piece counts more.
 
 @line [alekhine_w-3-e6] Alekhine: 3...e6
 @level 1
@@ -103,9 +209,40 @@ Nc3 {Develop the knight.}
 ^2
 d5 {Black hits your c4-pawn and opens the c8-bishop.} [d6: f4 {Protect the e5-pawn.}] [Bb4: Qg4 {Hit the g7-pawn.}] [c5: dxc5 {Take the c5-pawn.}]
 exd6 {Take the d6-pawn.}
+^7
+cxd6 {Black takes back.}
+Nf3 {Develop the knight.}
+Be7 {Black develops the bishop.}
+Be2 {Develop the bishop.}
+O-O {Black castles.}
+O-O {Castle.}
+Nc6 {Black develops the knight.}
+Be3 {Develop the bishop and protect the d4-pawn.}
+Bd7 {Black develops the bishop.}
+b3 {Protect the c4-pawn.}
+Bf6 {Black's bishop comes to f6.}
+Ne4 {Hit the f6-bishop and d6-pawn.}
+Be7 {Black protects the d6-pawn.}
+Nc3 {The knight comes to c3.}
+Bf6 {Black's bishop comes to f6.}
+Qd2 {The queen comes to d2.}
+d5 {Black hits your c4-pawn.}
+c5 {Hit the b6-knight.}
+Nc8 {Black's knight steps back.}
+Rab1 {The rook comes to the b-file.}
+a6 {Black stops Bb5 and Nb5.}
+b4 {Gain space.}
+N8e7 {Black develops the knight and protects the d5-pawn.}
+a4 {Gain space.}
+e5 {Black hits your d4-pawn.}
+dxe5 {Take the e5-pawn.}
+Nxe5 {Black takes back with the knight.}
+Bd4 {Hit the e5-knight.}
 @lineplans 1-1 w: f4, a4 and fxe5. || b: ...d6, ...Be7 and ...dxe5.
-@lineplans 2-7 w: Nf3, Bd3 and O-O. || b: ...cxd6, ...Nc6 and ...Be7.
-@idea The plan | Next come Nf3, Bd3 and O-O.
+@lineplans 2-6 w: Nf3, Bd3 and O-O. || b: ...cxd6, ...Nc6 and ...Be7.
+@lineplans 7-7 w: Rfd1, g3 and b5. || b: ...Be6, ...Qd7 and ...Rfd8.
+@idea 1-6 The plan | Next come Nf3, Bd3 and O-O.
+@idea 7-7 The plan | Next come Rfd1, g3 and b5.
 
 @line [alekhine_w-3-nc6] Alekhine: 3...Nc6
 @level 1
@@ -114,8 +251,41 @@ Nc6 {Black develops the knight.}
 c4 {Hit the d5-knight.}
 Nb6 {Black's knight steps back.}
 d5 {Hit the c6-knight.}
-@lineplans w: c5, Be3 and cxb6. || b: ...Nc6, ...b6 and ...axb6.
-@idea The plan | Next come c5, Be3 and cxb6.
+^7
+Nxe5 {Black takes your e5-pawn.}
+c5 {Hit the b6-knight.}
+Nbc4 {Black's knight steps away.}
+Qd4 {Protect the b2-pawn.}
+b5 {Black protects the c4-knight and opens the c8-bishop.}
+cxb6 {Take the b6-pawn.}
+c5 {Black hits your queen.}
+Qc3 {The queen steps back.}
+g6 {Black opens the f8-bishop.}
+f4 {Hit the e5-knight.}
+Bg7 {Black develops the bishop and protects the e5-knight.}
+fxe5 {Take the knight.}
+Bxe5 {Black takes back with the bishop.}
+Qxc4 {Take the knight.}
+O-O {Black castles.}
+Nf3 {Develop the knight and hit the e5-bishop.}
+Bg7 {Black's bishop steps back.}
+Nc3 {Develop the knight.}
+e6 {Black hits your d5-pawn.}
+Be2 {Develop the bishop.}
+Bb7 {Black develops the bishop.}
+d6 {Take space in the centre.}
+Qxb6 {Black takes your b6-pawn.}
+Qb5 {Hit the d7-pawn.}
+Bxf3 {Black takes your knight.}
+Qxb6 {Take the queen.}
+Bxe2 {Black takes your bishop.}
+Qxc5 {Take the c5-pawn.}
+Bd3 {Black's bishop steps back.}
+Qc7 {Hit the d7-pawn.}
+@lineplans 1-6 w: c5, Be3 and cxb6. || b: ...Nc6, ...b6 and ...axb6.
+@lineplans 7-7 w: Qc6, Qb7 and Bg5. || b: ...Be5, ...Rfd8 and ...Rac8.
+@idea 1-6 The plan | Next come c5, Be3 and cxb6.
+@idea 7-7 Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
 
 @line [alekhine_w-3-nb6] Alekhine: 3...Nb6
 @level 3
@@ -128,8 +298,37 @@ a5 {Black gains space.}
 Nc3 {Develop the knight and protect the a4-pawn.}
 g6 {Black opens the f8-bishop.} [4+ Bg4: h3 {Hit the g4-bishop.}] [4+ dxe5: Nxe5 {Take back with the knight.}]
 exd6 {Take the d6-pawn.}
-@lineplans w: Bb5+, h4 and Bg5. || b: ...cxd6, ...Bd7 and ...h5.
-@idea The plan | Next come Bb5+, h4 and Bg5.
+^7
+exd6 {Black takes back.}
+h4 {Gain space.}
+Bg7 {Black develops the bishop.}
+Bg5 {Develop the bishop and hit the queen.}
+f6 {Black hits your g5-bishop.}
+Be3 {The bishop steps back.}
+d5 {Black takes space in the centre.}
+h5 {Hit the g6-pawn.}
+Bg4 {Black pins your f3-knight to the queen.}
+hxg6 {Take the g6-pawn.}
+hxg6 {Black takes back.}
+Rxh8+ {Take the rook with check.}
+Bxh8 {Black takes back with the bishop.}
+Qd2 {The queen comes to d2.}
+Qe7 {Black pins your e3-bishop to the king.}
+Bd3 {Develop the bishop and hit the g6-pawn.}
+Kf7 {Black protects the g6-pawn.}
+O-O-O {Castle.}
+Bxf3 {Black takes your knight.}
+gxf3 {Take back.}
+Nc6 {Black develops the knight.}
+Nb5 {Protect the d4-pawn.}
+Bg7 {Black develops the bishop.}
+Bf4 {The bishop comes to f4.}
+Rc8 {Black protects the c7-pawn.}
+b3 {Protect the a4-pawn.}
+@lineplans 3-6 w: Bb5+, h4 and Bg5. || b: ...cxd6, ...Bd7 and ...h5.
+@lineplans 7-7 w: Kb1 and Bh6. || b: ...Na8, ...Re8 and ...f5.
+@idea 3-6 The plan | Next come Bb5+, h4 and Bg5.
+@idea 7-7 Gain time | Bg5 hits the queen and gains time.
 
 @line [alekhine_w-3-b5] Alekhine: 3...b5
 @level 3
@@ -140,8 +339,39 @@ c5 {Black hits your d4-pawn.}
 c4 {Hit the d5-knight.}
 cxd4 {Black takes your d4-pawn.}
 Qxd4 {Take back with the queen.}
-@lineplans w: Qd1, Ne2 and Nbc3. || b: ...Nb4, ...Qc7 and ...Bb7.
-@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+^7
+Nc7 {Black's knight steps back and hits your b5-bishop.}
+Nf3 {Develop the knight.}
+Bb7 {Black develops the bishop and hits your f3-knight.}
+Ba4 {The bishop comes to a4.}
+Ne6 {Black hits your queen.}
+Qe3 {The queen steps back and protects the f3-knight.}
+g6 {Black opens the f8-bishop.}
+Nc3 {Develop the knight.}
+Qc7 {Black hits your c4-pawn.}
+O-O {Castle.}
+Bg7 {Black develops the bishop.}
+b3 {Protect the c4-pawn and open your c1-bishop.}
+Bxf3 {Black takes your knight.}
+Qxf3 {Take back with the queen.}
+Nc6 {Black develops the knight and hits your e5-pawn.}
+Be3 {Develop the bishop.}
+O-O {Black castles.}
+Rad1 {The rook comes to the d-file.}
+Nxe5 {Black takes your e5-pawn.}
+Qh3 {The queen steps away.}
+f5 {Black takes space in the centre.}
+Nd5 {Hit the queen and e7-pawn.}
+Qd8 {Black's queen steps back and protects the e7-pawn.}
+f4 {Hit the e5-knight.}
+Ng4 {Black's knight steps away and hits your e3-bishop.}
+b4 {Gain space.}
+Rf7 {Black protects the e7-pawn.}
+Kh1 {The king comes to h1.}
+@lineplans 3-6 w: Qd1, Ne2 and Nbc3. || b: ...Nb4, ...Qc7 and ...Bb7.
+@lineplans 7-7 w: Bg1, Qd3 and c5. || b: ...Nc7, ...e6 and ...Nf6.
+@idea 3-6 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+@idea 7-7 Gain time | Nd5 hits the queen and gains time.
 
 @line [alekhine_w-4-g6] Alekhine: 4...g6
 @level 2
@@ -171,15 +401,28 @@ Bxf6 {Black takes your bishop.} [O-O: Bxg7 {Take the bishop.}]
 Nxf6+ {Take back with the knight and check.}
 Ke7 {Black's king steps out of check.}
 Ng4 {The knight steps back and hits the e5-pawn.}
+N8d7 {Black develops the knight and protects the e5-pawn.}
+O-O {Castle.}
+h5 {Black hits your g4-knight.}
+Nxe5 {Take the e5-pawn.}
+Nxe5 {Black takes back with the knight.}
+dxe5 {Take back.}
+Qxe5 {Black takes back with the queen.}
+Nd2 {Develop the knight.}
+h4 {Black gains space.}
+Rfe1 {Hit the queen.}
+Qf5 {Black's queen steps away and offers a queen trade.}
+Qe3 {The queen comes to e3.}
 @lineplans 2-2 w: f4, fxe5 and Nf3. || b: ...e6, ...dxe5 and ...h6.
 @lineplans 3-3 w: Ne4, Qg3 and dxe5. || b: ...Qe7, ...h6 and ...dxe5.
 @lineplans 4-4 w: exd6, Bf4 and Nd6+. || b: ...h6, ...cxd6 and ...d5.
 @lineplans 5-5 w: Bd2, dxe5 and a4. || b: ...Qb4+, ...Qf8 and ...a5.
 @lineplans 6-6 w: dxe5, Nbd2 and Qg3. || b: ...O-O, ...N8d7 and ...Kg7.
-@lineplans 7-7 w: Nd2, Ne3 and Rc1. || b: ...N8d7, ...exd4 and ...h5.
+@lineplans 7-7 w: Bd1, Nf3 and Ne5. || b: ...a5, ...Bd7 and ...Rad8.
 @idea 7-7 The king in the centre | Black's king is stuck on e7. Bring the other knight with Nd2 and attack the e5-pawn and the open centre.
 @idea 2-4 Pressure on f7 | Ng5 and Qf3 aim at f7, and the b3-bishop joins in.
 @idea 5-6 Gain time | Bg5 hits the queen and gains time.
+@idea 7-7 Gain time | Bg5 hits the queen and gains time.
 
 @line [alekhine_w-4-nc6] Alekhine: 4...Nc6
 @level 2
@@ -199,11 +442,34 @@ Be3 {Develop the bishop and protect the d4-pawn.}
 ^5
 e5 {Black hits your d4-pawn.} [O-O: h5 {Hit the g6-pawn.}] [7+ d5: c5 {Hit the b6-knight.}] [7+ Nd7: h5 {Hit the g6-pawn.}]
 d5 {Hit the c6-knight.}
+^7
+Nd4 {Black's knight steps away and offers a knight trade.}
+Nxd4 {Take the knight.}
+exd4 {Black takes back.}
+Bxd4 {Take back with the bishop.}
+Bxd4 {Black takes back with the bishop.}
+Qxd4 {Take back with the queen.}
+e5 {Black hits your queen.}
+dxe6 {Take the e6-pawn.}
+O-O {Black castles.}
+h5 {Hit the g6-pawn.}
+Qf6 {Black hits your e6-pawn.}
+Nb5 {Hit the c7-pawn.}
+Bxe6 {Black takes your e6-pawn.}
+hxg6 {Take the g6-pawn.}
+hxg6 {Black takes back.}
+Qxf6 {Take the queen.}
+Rxf6 {Black takes back with the rook.}
+Nxc7 {Take the c7-pawn.}
+Rc8 {Black's rook steps away and hits your c7-knight.}
+Nxe6 {Take the bishop.}
 @lineplans 2-2 w: d5, Be3 and c5. || b: ...e5, ...Nd4 and ...Nd7.
 @lineplans 3-3 w: h5, d5 and hxg6. || b: ...Bg7, ...e5 and ...Nd4.
 @lineplans 4-4 w: d5 and dxe6. || b: ...e5, ...Nd4 and ...exd4.
-@lineplans 5-7 w: dxe6 and h5. || b: ...Nd4, ...exd4 and ...e5.
-@idea The plan | Next come dxe6 and h5.
+@lineplans 5-6 w: dxe6 and h5. || b: ...Nd4, ...exd4 and ...e5.
+@lineplans 7-7 w: Kd2, Rae1 and Rc1. || b: ...Re5 and ...dxe5.
+@idea 2-6 The plan | Next come dxe6 and h5.
+@idea 7-7 The plan | Next come Kd2, Rae1 and Rc1.
 
 @line [alekhine_w-4-nb6] Alekhine: 4...Nb6
 @level 6
@@ -216,8 +482,35 @@ g6 {Black opens the f8-bishop.} [Bg4: h3 {Hit the g4-bishop.}] [dxe5: Nxe5 {Take
 exd6 {Take the d6-pawn.}
 cxd6 {Black takes back.} [Qxd6: Bd3 {Develop the bishop.}] [exd6: Bd3 {Develop the bishop.}]
 Bb5+ {Check.}
-@lineplans w: h4, O-O and Bg5. || b: ...Bd7, ...h5 and ...Bg7.
-@idea The plan | Next come h4, O-O and Bg5.
+^7
+Bd7 {Black blocks the check.}
+h4 {Gain space.}
+h6 {Black stops Bg5 and Ng5.}
+d5 {Take space in the centre.}
+Bg7 {Black develops the bishop and hits your c3-knight.}
+Be3 {Develop the bishop and hit the b6-knight.}
+Bxb5 {Black takes your bishop.}
+Bd4 {Hit the b6-knight and g7-bishop.}
+Bc4 {Black's bishop steps away.}
+Bxg7 {Take the bishop.}
+Rh7 {Black's rook steps away and hits your g7-bishop.}
+Qd4 {Protect the g7-bishop.}
+N8d7 {Black develops the knight and protects the b6-knight.}
+h5 {Hit the g6-pawn.}
+f6 {Black takes space in the centre.}
+b3 {Hit the c4-bishop.}
+Rxg7 {Black takes your bishop.}
+bxc4 {Take the bishop.}
+Rc8 {Black's rook comes to the c-file.}
+Qe3 {Hit the h6-pawn.}
+Rxc4 {Black takes your c4-pawn.}
+Qxh6 {Take the h6-pawn.}
+Kf7 {Black protects the g7-rook and g6-pawn.}
+hxg6+ {Take the g6-pawn with check.}
+@lineplans 6-6 w: h4, O-O and Bg5. || b: ...Bd7, ...h5 and ...Bg7.
+@lineplans 7-7 w: Qh7+, Qh5+ and Ne2. || b: ...Rg7, ...Kf8 and ...Qc8.
+@idea 6-6 The plan | Next come h4, O-O and Bg5.
+@idea 7-7 The plan | Next come Qh7+, Qh5+ and Ne2.
 
 @line [alekhine_w-4-c6] Alekhine: 4...c6
 @level 6
@@ -244,11 +537,34 @@ Bxe2 {Black takes your bishop.} [Bf5: Ndf3 {Protect the d4-pawn.}] [6+ Be6: Ne4 
 Qxe2 {Take back with the queen.}
 N8d7 {Black develops the knight and offers a knight trade.} [6+ e6: Qf3 {The queen comes to f3.}]
 b3 {Protect the c4-pawn and open your c1-bishop.}
+^7
+Nxe5 {Black takes your knight.}
+dxe5 {Take back.}
+Qd4 {Black hits your a1-rook.}
+Rb1 {The rook steps away.}
+e6 {Black opens the f8-bishop.}
+Bb2 {Develop the bishop and hit the queen.}
+Qf4 {Black's queen steps away.}
+O-O {Castle.}
+Rd8 {Black's rook comes to the d-file.}
+Ne4 {Protect the f2-pawn.}
+Be7 {Black develops the bishop.}
+Rbd1 {Offer a rook trade.}
+O-O {Black castles.}
+g3 {Hit the queen.}
+Qf5 {Black's queen steps back.}
+f4 {Protect the e5-pawn.}
+Qg6 {Black's queen comes to g6.}
+Bd4 {Hit the b6-knight.}
+Nd7 {Black's knight comes to d7.}
+g4 {Gain space.}
 @lineplans 2-2 w: Nc3 and Nxe5. || b: ...Nb6 and ...dxe5.
 @lineplans 3-3 w: O-O, a4 and dxe5. || b: ...dxe5, ...e6 and ...N8d7.
 @lineplans 4-4 w: b3, dxe5 and Rb1. || b: ...N8d7, ...Qd4 and ...e6.
-@lineplans 5-7 w: dxe5, Rb1 and Bb2. || b: ...Qd4, ...e6 and ...Qf4.
-@idea The plan | Next come dxe5, Rb1 and Bb2.
+@lineplans 5-6 w: dxe5, Rb1 and Bb2. || b: ...Qd4, ...e6 and ...Qf4.
+@lineplans 7-7 w: Bf2, h3 and hxg4. || b: ...c5, ...h5 and ...hxg4.
+@idea 2-6 The plan | Next come dxe5, Rb1 and Bb2.
+@idea 7-7 Gain time | Bb2 hits the queen and gains time.
 
 @line [alekhine_w-5-nc6] Alekhine: 5...Nc6
 @level 2
@@ -263,10 +579,35 @@ O-O {Castle.}
 ^4
 Be7 {Black develops the bishop.}
 b3 {Protect the c4-pawn and open your c1-bishop.}
+^7
+Bf6 {Black's bishop comes to f6.}
+Be3 {Develop the bishop and protect the d4-pawn.}
+O-O {Black castles.}
+h3 {Hit the g4-bishop.}
+Bxf3 {Black takes your knight.}
+Bxf3 {Take back with the bishop.}
+d5 {Black hits your c4-pawn.}
+c5 {Hit the b6-knight.}
+Nc8 {Black's knight steps back.}
+Nc3 {Develop the knight.}
+N8e7 {Black develops the knight and protects the d5-pawn.}
+Rb1 {The rook comes to the b-file.}
+Nf5 {Black hits your e3-bishop.}
+Bxd5 {Take the d5-pawn.}
+Re8 {Black's rook comes to the e-file.}
+Qd2 {Protect the e3-bishop.}
+Bxd4 {Black takes your d4-pawn.}
+Bxd4 {Take back with the bishop.}
+Nfxd4 {Black takes back with the knight.}
+Rbd1 {The rook comes to the d-file.}
+Qh4 {Black protects the d4-knight.}
+b4 {Gain space.}
 @lineplans 2-2 w: Nc3, d5 and a3. || b: ...exd6, ...Be7 and ...Nb4.
 @lineplans 3-3 w: b3, Nc3 and Be3. || b: ...Be7, ...Bf6 and ...O-O.
-@lineplans 4-7 w: Be3, c5 and b4. || b: ...O-O, ...d5 and ...Nc8.
-@idea The plan | Next come Be3, c5 and b4.
+@lineplans 4-6 w: Be3, c5 and b4. || b: ...O-O, ...d5 and ...Nc8.
+@lineplans 7-7 w: Rfe1, a4 and b5. || b: ...a6, ...h6 and ...Rd8.
+@idea 2-6 The plan | Next come Be3, c5 and b4.
+@idea 7-7 The plan | Next come Rfe1, a4 and b5.
 
 @line [alekhine_w-5-g6] Alekhine: 5...g6
 @level 2
@@ -287,12 +628,33 @@ Nd2 {Develop the knight.}
 ^6
 Nd7 {Black develops the knight and offers a knight trade.} [Nc7: c3 {Protect the d4-pawn.}] [7+ a5: c3 {Protect the d4-pawn.}]
 Ndf3 {Protect the e5-knight.}
+^7
+Nxe5 {Black takes your knight.}
+Nxe5 {Take back with the knight.}
+a5 {Black gains space.}
+c3 {Protect the d4-pawn.}
+Qd6 {Black protects the c6-pawn.}
+h4 {Gain space.}
+Rfd8 {Black's rook comes to the d-file.}
+h5 {Hit the g6-pawn.}
+a4 {Black hits your b3-bishop.}
+Bxa4 {Take the a4-pawn.}
+Bxe5 {Black takes your knight.}
+Rxe5 {Take back with the rook.}
+Nb6 {Black hits your a4-bishop.}
+Rxe6 {Take the bishop.}
+Qxe6 {Black takes back with the queen.}
+Bb3 {Hit the queen.}
+Qf5 {Black's queen steps away.}
+Bh6 {Develop the bishop.}
 @lineplans 2-2 w: O-O, Re1 and Bb3. || b: ...c6, ...Bg7 and ...O-O.
 @lineplans 3-3 w: h3, c3 and Nd2. || b: ...O-O, ...Nc7 and ...Be6.
 @lineplans 4-4 w: Bg5, Nd2 and c3. || b: ...Be6, ...Re8 and ...Nc7.
 @lineplans 5-5 w: Nef3, Ne4 and axb3. || b: ...Nd7, ...Nc7 and ...Nd5.
-@lineplans 6-7 w: a4, Nf3 and c3. || b: ...a5, ...Qc7 and ...Bg4.
-@idea The plan | Next come a4, Nf3 and c3.
+@lineplans 6-6 w: a4, Nf3 and c3. || b: ...a5, ...Qc7 and ...Bg4.
+@lineplans 7-7 w: Bc2, hxg6 and Bf4. || b: ...e5, ...e4 and ...Nd5.
+@idea 2-6 The plan | Next come a4, Nf3 and c3.
+@idea 7-7 Gain time | Bb3 hits the queen and gains time.
 
 @line [alekhine_w-5-nd7] Alekhine: 5...Nd7
 @level 3
@@ -311,10 +673,31 @@ Qf7 {The queen steps away.}
 ^6
 Ne5 {Black hits your queen.} [Nb8: c5+ {Check.}] [7+ Nb6: c5+ {Check.}]
 Bf4 {Pin the e5-knight to the king.}
+^7
+g5 {Black hits your f4-bishop and opens the f8-bishop.}
+c5+ {Check.}
+Kxc5 {Black takes the checking piece.}
+Bxe5 {Take the knight.}
+Qxd5 {Black takes your d5-pawn.}
+Qxd5+ {Take back with the queen with check.}
+Kxd5 {Black takes back with the king.}
+Bxc7 {Take the c7-pawn.}
+Ne4 {Black's knight comes to e4.}
+f3 {Hit the e4-knight.}
+Nd6 {Black's knight steps back.}
+Nc3+ {Check.}
+Kc6 {Black's king steps out of check.}
+Nb5 {Offer a knight trade.}
+Be6 {Black develops the bishop.}
+Ba5 {The bishop comes to a5.}
+Kd7 {Black's king comes to d7.}
+Nc7 {Hit the a8-rook and e6-bishop.}
 @lineplans 3-4 w: d5+, Qf7 and b4. || b: ...N5f6, ...Kd6 and ...Nc5.
 @lineplans 5-5 w: b4, bxc5 and Nc3. || b: ...Nc5, ...Kd7 and ...Qe8.
-@lineplans 6-7 w: Nc3, c5 and c6. || b: ...Bf5, ...Kd7 and ...Qe8.
-@idea The pin | Bf4 pins the e5-knight to the king: that piece cannot move without losing more.
+@lineplans 6-6 w: Nc3, c5 and c6. || b: ...Bf5, ...Kd7 and ...Qe8.
+@lineplans 7-7 w: h4, hxg5 and Rd1. || b: ...Rc8, ...Bg7 and ...Nc4.
+@idea 3-6 The pin | Bf4 pins the e5-knight to the king: that piece cannot move without losing more.
+@idea 7-7 The pin | Bf4 pins the e5-knight to the king: that piece cannot move without losing more.
 
 @line [alekhine_w-6-nc6] Alekhine: 6...Nc6
 @level 3
@@ -332,11 +715,32 @@ cxd5 {Take back.}
 ^6
 Bxf3 {Black takes your knight.}
 Bxf3 {Take back with the bishop.}
+^7
+Ne5 {Black's knight steps away and hits your f3-bishop.}
+Be2 {The bishop comes to e2.}
+Be7 {Black develops the bishop.}
+a4 {Gain space.}
+O-O {Black castles.}
+a5 {Hit the b6-knight.}
+Nbd7 {Black's knight steps back.}
+Be3 {Develop the bishop.}
+Ng6 {Black's knight comes to g6.}
+Nd2 {Develop the knight.}
+Bg5 {Black offers a bishop trade.}
+f4 {Hit the g5-bishop.}
+Bf6 {Black's bishop steps back and hits your b2-pawn.}
+Kh1 {The king comes to h1.}
+Re8 {Black hits your e3-bishop.}
+Bg1 {The bishop steps back.}
+Bxb2 {Black takes your b2-pawn.}
+Rb1 {The rook steps away and hits the b2-bishop.}
 @lineplans 3-3 w: d5, cxd5 and gxf3. || b: ...cxd6, ...exd5 and ...Ne5.
 @lineplans 4-4 w: cxd5, gxf3 and f4. || b: ...exd5, ...Ne5 and ...Ned7.
 @lineplans 5-5 w: gxf3, f4 and a4. || b: ...Ne5, ...Ned7 and ...Be7.
-@lineplans 6-7 w: Be2, a4 and a5. || b: ...Ne5, ...Be7 and ...O-O.
-@idea The plan | Next come Be2, a4 and a5.
+@lineplans 6-6 w: Be2, a4 and a5. || b: ...Ne5, ...Be7 and ...O-O.
+@lineplans 7-7 w: Bb5 and Bc6. || b: ...Bc3, ...Re7 and ...Rb8.
+@idea 3-6 The plan | Next come Be2, a4 and a5.
+@idea 7-7 The plan | Next come Bb5 and Bc6.
 
 @line [alekhine_w-6-nd7] Alekhine: 6...Nd7
 @level 3
@@ -356,11 +760,30 @@ O-O {Black castles.}
 Bf4 {Develop the bishop and hit the c7-knight.}
 Ne6 {Black hits your f4-bishop.} [c5: d5 {Take space in the centre.}] [Nf6: h3 {Stop ...Bg4 and ...Ng4.}]
 Be3 {The bishop steps back and protects the d4-pawn.}
+^7
+Nf6 {Black's knight comes to f6.}
+h3 {Stop ...Bg4 and ...Ng4.}
+b6 {Black opens the c8-bishop.}
+Qd2 {The queen comes to d2.}
+Ne8 {Black's knight comes to e8.}
+Rad1 {The rook comes to the d-file.}
+Nd6 {Black develops the knight.}
+d5 {Hit the e6-knight and c6-pawn.}
+cxd5 {Black takes your d5-pawn.}
+cxd5 {Take back.}
+Nc7 {Black's knight steps back.}
+Nd4 {The knight comes to d4.}
+Qd7 {Black's queen comes to d7.}
+Bh6 {Offer a bishop trade.}
+Bxh6 {Black takes your bishop.}
+Qxh6 {Take back with the queen.}
 @lineplans 3-3 w: c4, O-O and Re1. || b: ...g6, ...Nc7 and ...Bg7.
 @lineplans 4-4 w: Nc3, Bg5 and Be3. || b: ...Nc7, ...e5 and ...f6.
 @lineplans 5-5 w: Bf4, dxe5 and Bg3. || b: ...O-O, ...e5 and ...Ne6.
-@lineplans 6-7 w: h3, Ne5 and cxb5. || b: ...Nf6, ...b5 and ...Bb7.
-@idea The plan | Next come h3, Ne5 and cxb5.
+@lineplans 6-6 w: h3, Ne5 and cxb5. || b: ...Nf6, ...b5 and ...Bb7.
+@lineplans 7-7 w: Rfe1, Qh4 and Nc6. || b: ...Ba6, ...Rfe8 and ...Rac8.
+@idea 3-6 The plan | Next come h3, Ne5 and cxb5.
+@idea 7-7 Trade pieces | Bh6 offers a bishop trade, and Black has to decide whether to take.
 
 @line [alekhine_w-6-g6] Alekhine: 6...g6
 @level 4
@@ -372,9 +795,34 @@ c4 {Hit the d5-knight.}
 ^6
 Nc7 {Black's knight steps back.} [Nb6: Nc3 {Develop the knight.}] [7+ Nf6: Nc3 {Develop the knight.}]
 Be3 {Develop the bishop and protect the d4-pawn.}
+^7
+c5 {Black hits your d4-pawn.}
+Nf3 {Protect the d4-pawn.}
+Bg4 {Black develops the bishop and hits your f3-knight.}
+d5 {Take space in the centre.}
+Bxb2 {Black takes your b2-pawn.}
+Nbd2 {Develop the knight and protect the f3-knight.}
+Bxa1 {Black takes your rook.}
+Qxa1 {Take back with the queen.}
+O-O {Black castles.}
+Bxc5 {Take the c5-pawn.}
+Nd7 {Black develops the knight and hits your c5-bishop.}
+Ba3 {The bishop steps back.}
+Ne8 {Black's knight comes to e8.}
+Re1 {The rook comes to the e-file.}
+Bxf3 {Black takes your knight.}
+Bxf3 {Take back with the bishop.}
+Qa5 {Black hits your d2-knight and a3-bishop.}
+Qc1 {Protect the a3-bishop and d2-knight.}
+Nd6 {Black develops the knight.}
+Rxe7 {Take the e7-pawn.}
+Nc5 {Black's knight steps away and protects the b7-pawn.}
+Nb3 {Hit the queen.}
 @lineplans 4-5 w: f4, Nc3 and fxe5. || b: ...Nc7, ...Nd7 and ...O-O.
-@lineplans 6-7 w: Nc3, Bf3 and dxe5. || b: ...Nd7, ...O-O and ...e5.
-@idea The plan | Next come Nc3, Bf3 and dxe5.
+@lineplans 6-6 w: Nc3, Bf3 and dxe5. || b: ...Nd7, ...O-O and ...e5.
+@lineplans 7-7 w: axb3, Kf1 and b4. || b: ...Nf5, ...Rfe8 and ...Rab8.
+@idea 4-6 The plan | Next come Nc3, Bf3 and dxe5.
+@idea 7-7 Gain time | Nb3 hits the queen and gains time.
 
 @line [alekhine_w-8-o-o] Alekhine: 8...O-O
 @level 4
@@ -394,11 +842,24 @@ Nxd5 {Black takes back with the knight.} [Bxf3: Bxb6 {Take the knight.}]
 Qxd5 {Take back with the queen.}
 Bf6 {Black hits your b2-pawn.} [Be6: Qb5 {The queen steps away and hits the b7-pawn.}] [Qc7: Rad1 {The rook comes to the d-file.}] [Qc8: Rac1 {The rook comes to the c-file.}]
 Qd2 {Protect the b2-pawn.}
+a5 {Black gains space.}
+h3 {Hit the g4-bishop.}
+Bf5 {Black's bishop steps back.}
+Rad1 {The rook comes to the d-file.}
+Re8 {Black's rook comes to the e-file.}
+Nh2 {The knight comes to h2.}
+Nb4 {Black hits your a2-pawn.}
+b3 {Gain space.}
+Nc2 {Black hits your e3-bishop.}
+Ng4 {Hit the f6-bishop.}
+Nxe3 {Black takes your bishop.}
+Nxf6+ {Take the bishop with check.}
 @lineplans 4-4 w: exd6, d5 and cxd5. || b: ...Nc6, ...cxd6 and ...exd5.
 @lineplans 5-5 w: d5, cxd5 and Be2. || b: ...cxd6, ...exd5 and ...Ne5.
 @lineplans 6-6 w: Rfd1, Rab1 and Qe4. || b: ...Bf6 and ...Be6.
-@lineplans 7-7 w: Rfd1, h3 and Bg5. || b: ...Qa5, ...Rfe8 and ...Be6.
-@idea The plan | Next come Rfd1, h3 and Bg5.
+@lineplans 7-7 w: fxe3, Bf3 and Qd5. || b: ...Qg5 and ...Rad8.
+@idea 4-6 The plan | Next come Rfd1, h3 and Bg5.
+@idea 7-7 The plan | Next come fxe3, Bf3 and Qd5.
 
 @line [alekhine_w-8-h6] Alekhine: 8...h6
 @level 5
@@ -408,49 +869,161 @@ c4 {Hit the d5-knight.}
 ^6
 Nb4 {Black's knight steps away.} [N5f6: Nc3 {Develop the knight.}]
 Nc3 {Develop the knight and protect the a2-pawn.}
+^7
+Nc2 {Black hits your a1-rook.}
+Rb1 {The rook steps away.}
+e5 {Black hits your d4-pawn and opens the f8-bishop.}
+Bd3 {Hit the c2-knight and f5-bishop.}
+Bxd3 {Black takes your bishop.}
+Qxd3 {Take back with the queen.}
+Nxd4 {Black takes your d4-pawn.}
+Nxd4 {Take back with the knight.}
+exd4 {Black takes back.}
+Re1+ {Check.}
+Be7 {Black blocks the check.}
+Qxd4 {Take the d4-pawn.}
+O-O {Black castles.}
+Bxh6 {Take the h6-pawn.}
+Bf6 {Black hits your queen.}
+Qg4 {The queen steps away.}
+Ne5 {Black hits your queen.}
+Qg3 {The queen steps back.}
+Ng6 {Black's knight comes to g6.}
+Bf4 {The bishop steps back.}
 @lineplans 5-5 w: d5, dxe6 and Nd4. || b: ...N5f6, ...e6 and ...Qa5.
-@lineplans 6-7 w: Rb1, dxe5 and b4. || b: ...Nc2, ...e5 and ...Nc5.
-@idea The plan | Next come Rb1, dxe5 and b4.
+@lineplans 6-6 w: Rb1, dxe5 and b4. || b: ...Nc2, ...e5 and ...Nc5.
+@lineplans 7-7 w: Bg5, Qg4 and bxc3. || b: ...Re8, ...Be5 and ...Qe5.
+@idea 5-6 The plan | Next come Rb1, dxe5 and b4.
+@idea 7-7 The plan | Next come Bg5, Qg4 and bxc3.
 
 @line [alekhine_w-9-nb4] Alekhine: 9...Nb4
 @level 5
 e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7 Nf3 e6 c4
 Nb4 {Black's knight steps away.}
 a3 {Hit the b4-knight.}
-@lineplans w: Ra2, Bg5 and Qc3. || b: ...Nc2, ...e5 and ...f6.
-@idea The plan | Next come Ra2, Bg5 and Qc3.
+^7
+Nc2 {Black's knight steps away and hits your a1-rook.}
+Ra2 {The rook steps away.}
+Nxd4 {Black takes your d4-pawn.}
+Qxd4 {Take back with the queen.}
+Bxb1 {Black takes your knight.}
+Bg5 {Develop the bishop and hit the queen.}
+f6 {Black hits your g5-bishop.}
+Rxb1 {Take the bishop.}
+fxg5 {Black takes your bishop.}
+b4 {Gain space.}
+Be7 {Black develops the bishop.}
+Rd2 {The rook comes to the d-file.}
+Bf6 {Black hits your queen.}
+Qe3 {The queen steps back and hits the e6-pawn.}
+Qe7 {Black protects the e6-pawn.}
+Rbd1 {The rook comes to the d-file.}
+O-O-O {Black castles.}
+Qxa7 {Take the a7-pawn.}
+Nb8 {Black's knight comes to b8.}
+Nd4 {The knight comes to d4.}
+@lineplans 5-6 w: Ra2, Bg5 and Qc3. || b: ...Nc2, ...e5 and ...f6.
+@lineplans 7-7 w: g3, Bf1 and b5. || b: ...Qf6, ...Qe5 and ...Rf8.
+@idea 5-6 The plan | Next come Ra2, Bg5 and Qc3.
+@idea 7-7 Gain time | Bg5 hits the queen and gains time.
 
 @line [alekhine_w-10-ne4] Alekhine: 10...Ne4
 @level 6
 e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7 Nf3 e6 c4 N5f6 Nc3
 Ne4 {Black offers a knight trade.} [Qc7: Nh4 {Hit the f5-bishop.}] [h6: d5 {Hit the c6-pawn.}] [Be7: Nh4 {Hit the f5-bishop.}]
 Nxe4 {Take the knight.}
-@lineplans w: Bf4, Qb3 and Qe3. || b: ...Be7, ...Qb6 and ...Nf6.
-@idea The plan | Next come Bf4, Qb3 and Qe3.
+^7
+Bxe4 {Black takes back with the bishop.}
+Bf4 {Develop the bishop.}
+Be7 {Black develops the bishop.}
+Qb3 {Hit the b7-pawn.}
+Qb6 {Black offers a queen trade.}
+Qe3 {Hit the e4-bishop.}
+Bg6 {Black's bishop steps back.}
+Ne5 {Hit the g6-bishop.}
+Nxe5 {Black takes your knight.}
+Bxe5 {Take back with the bishop.}
+O-O {Black castles.}
+c5 {Hit the queen.}
+Qd8 {Black's queen steps back.}
+Rad1 {Protect the d4-pawn.}
+Qc8 {Black's queen comes to c8.}
+Rd2 {The rook comes to the d-file.}
+Rd8 {Black's rook comes to the d-file.}
+Rfd1 {The rook comes to the d-file.}
+@lineplans 6-6 w: Bf4, Qb3 and Qe3. || b: ...Be7, ...Qb6 and ...Nf6.
+@lineplans 7-7 w: b4, a4 and b5. || b: ...Rd7, ...a6 and ...h6.
+@idea 6-6 The plan | Next come Bf4, Qb3 and Qe3.
+@idea 7-7 Gain time | c5 hits the queen and gains time.
 
 @line [alekhine_w-11-o-o] Alekhine: 11...O-O
 @level 6
 e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7 Nf3 e6 c4 N5f6 Nc3 Bd6 Nh4
 O-O {Black castles.}
 Nxf5 {Take the bishop.}
-@lineplans w: Qc2, c5 and g3. || b: ...exf5, ...g6 and ...Bc7.
-@idea The plan | Next come Qc2, c5 and g3.
+^7
+exf5 {Black takes back.}
+Qc2 {Hit the f5-pawn.}
+g6 {Black protects the f5-pawn.}
+c5 {Hit the d6-bishop.}
+Bc7 {Black's bishop steps back.}
+Bf3 {The bishop comes to f3.}
+Re8 {Black's rook comes to the e-file.}
+Rd1 {The rook comes to the d-file.}
+Ne4 {Black offers a knight trade.}
+d5 {Hit the c6-pawn.}
+Nxc3 {Black takes your knight.}
+Qxc3 {Take back with the queen.}
+Be5 {Black hits your queen.}
+Qc4 {The queen steps away and protects the d5-pawn.}
+Rc8 {Black protects the c6-pawn.}
+Be3 {Develop the bishop and protect the c5-pawn.}
+@lineplans 6-6 w: Qc2, c5 and g3. || b: ...exf5, ...g6 and ...Bc7.
+@lineplans 7-7 w: d6, Qa4 and Bd2. || b: ...Qe7, ...Qe6 and ...Qf6.
+@idea 6-6 The plan | Next come Qc2, c5 and g3.
+@idea 7-7 The plan | Next come d6, Qa4 and Bd2.
 
 @line [alekhine_w-12-e5] Alekhine: 12...e5
 @level 7
 e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7 Nf3 e6 c4 N5f6 Nc3 Bd6 Nh4 Bg6 g3
 e5 {Black hits your d4-pawn.} [Qc7: Nxg6 {Take the bishop.}]
 d5 {Hit the c6-pawn.}
-@lineplans w: dxc6, Bf3 and Qe2. || b: ...Bc5, ...bxc6 and ...Rc8.
-@idea The plan | Next come dxc6, Bf3 and Qe2.
+Bc5 {Black's bishop comes to c5.}
+Bf3 {Protect the d5-pawn.}
+Rc8 {Black protects the c6-pawn.}
+Bg5 {Pin the f6-knight to the queen.}
+Qc7 {Black's queen comes to c7.}
+Qe2 {Protect the f2-pawn.}
+O-O {Black castles.}
+Nxg6 {Take the bishop.}
+hxg6 {Black takes back.}
+Rac1 {The rook comes to the c-file.}
+Nh7 {Black hits your g5-bishop.}
+Be3 {The bishop steps back and offers a bishop trade.}
+Bxe3 {Black takes your bishop.}
+Qxe3 {Take back with the queen.}
+@lineplans w: Be2, dxc6 and b4. || b: ...f5, ...e4 and ...Ne5.
+@idea The pin | Bg5 pins the f6-knight to the queen: that piece cannot move without losing more.
 
 @line [alekhine_w-13-fxg6] Alekhine: 13...fxg6
 @level 7
 e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7 Nf3 e6 c4 N5f6 Nc3 Bd6 Nh4 Bg6 g3 O-O Nxg6
 fxg6 {Black takes back.}
 c5 {Hit the d6-bishop.}
-@lineplans w: Qb3 and d5. || b: ...Bc7, ...Re8 and ...e5.
-@idea The plan | Next come Qb3 and d5.
+Bc7 {Black's bishop steps back.}
+Qb3 {Hit the e6-pawn and b7-pawn.}
+Re8 {Black protects the e6-pawn.}
+Qxb7 {Take the b7-pawn.}
+e5 {Black hits your d4-pawn.}
+d5 {Hit the c6-pawn.}
+cxd5 {Black takes your d5-pawn.}
+Nxd5 {Take back with the knight.}
+Nxc5 {Black takes your c5-pawn.}
+Qxc7 {Take the bishop.}
+Qxd5 {Black takes your knight.}
+Rd1 {Hit the queen.}
+@lineplans w: Be3, Qa6 and Bf1. || b: ...Qe4, ...Rac8 and ...Ne6.
+@idea Gain time | Rd1 hits the queen and gains time.
 
 
 @line [alekhine_w-3-d5] Alekhine: 3...d5
@@ -458,8 +1031,43 @@ c5 {Hit the d6-bishop.}
 e4 Nf6 e5 Ng8 d4
 d5 {Black opens the c8-bishop.}
 c4 {Hit the d5-pawn.}
-@lineplans w: cxd5, Nc3 and Be3. || b: ...e6, ...exd5 and ...Nc6.
-@idea The plan | Next come cxd5, Nc3 and Be3.
+^7
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+cxd5 {Take the d5-pawn.}
+exd5 {Black takes back.}
+Nc3 {Develop the knight.}
+c5 {Black hits your d4-pawn.}
+Bb5+ {Check.}
+Bd7 {Black blocks the check.}
+Nf3 {Develop the knight and protect the d4-pawn.}
+Bxb5 {Black takes your bishop.}
+Nxb5 {Take back with the knight.}
+a6 {Black hits your b5-knight.}
+Nc3 {The knight steps back.}
+Nc6 {Black develops the knight.}
+O-O {Castle.}
+c4 {Black takes space in the centre.}
+a3 {Stop ...Bb4 and ...Nb4.}
+Be7 {Black develops the bishop.}
+b3 {Hit the c4-pawn and open your c1-bishop.}
+b5 {Black protects the c4-pawn.}
+bxc4 {Take the c4-pawn.}
+bxc4 {Black takes back.}
+Rb1 {The rook comes to the b-file.}
+Qd7 {Black's queen comes to d7.}
+Re1 {Protect the e5-pawn.}
+Nh6 {Black develops the knight.}
+e6 {Hit the queen.}
+fxe6 {Black takes your e6-pawn.}
+Na4 {The knight comes to a4.}
+Qc7 {Black's queen comes to c7.}
+Bxh6 {Take the knight.}
+gxh6 {Black takes back.}
+Rb6 {The rook comes to the b-file.}
+@lineplans 5-6 w: cxd5, Nc3 and Be3. || b: ...e6, ...exd5 and ...Nc6.
+@lineplans 7-7 w: Qe2, Qd2 and Ng5. || b: ...Nd8, ...Bd6 and ...O-O.
+@idea 5-6 The plan | Next come cxd5, Nc3 and Be3.
+@idea 7-7 Gain time | e6 hits the queen and gains time.
 
 @line [alekhine_w-4-e6] Alekhine: 4...e6
 @level 1
@@ -471,9 +1079,40 @@ Nf3 {Develop the knight.}
 ^2
 Bc5+ {Black gives check.}
 d4 {Block the check.}
+^7
+Be7 {Black's bishop steps back.}
+c3 {Protect the d4-pawn.}
+d6 {Black hits your e5-pawn and opens the c8-bishop.}
+Be2 {Develop the bishop.}
+dxe5 {Black takes your e5-pawn.}
+dxe5 {Take back.}
+Nd7 {Black develops the knight.}
+Ke1 {The king comes to e1.}
+b6 {Black opens the c8-bishop.}
+Bf4 {Develop the bishop and protect the e5-pawn.}
+Bb7 {Black develops the bishop and hits your f3-knight.}
+Bg3 {The bishop comes to g3.}
+h6 {Black stops Bg5 and Ng5.}
+Nbd2 {Develop the knight and protect the f3-knight.}
+g5 {Black gains space.}
+Nd4 {The knight comes to d4.}
+c5 {Black hits your d4-knight.}
+Bf3 {Hit the b7-bishop.}
+Bxf3 {Black takes your bishop.}
+N4xf3 {Take back with the knight.}
+g4 {Black hits your f3-knight.}
+Ng1 {The knight steps back.}
+h5 {Black protects the g4-pawn.}
+h4 {Gain space.}
+gxh3 {Black takes your h3-pawn.}
+Rxh3 {Take back with the rook.}
+Qc7 {Black's queen comes to c7.}
+Rxh5 {Take the h5-pawn.}
 @lineplans 1-1 w: Ke1, g3 and exd6. || b: ...c5, ...Nc6 and ...d6.
-@lineplans 2-7 w: Nc3, exd6 and Ke1. || b: ...Be7, ...d5 and ...cxd6.
-@idea A piece for a pawn | At the end of this line you have an extra piece and Black has a pawn for it. Finish your development: in the long run the piece counts more.
+@lineplans 2-6 w: Nc3, exd6 and Ke1. || b: ...Be7, ...d5 and ...cxd6.
+@lineplans 7-7 w: Qf3, Bf4 and Kf1. || b: ...Rg8, ...O-O-O and ...c4.
+@idea 1-6 A piece for a pawn | At the end of this line you have an extra piece and Black has a pawn for it. Finish your development: in the long run the piece counts more.
+@idea 7-7 An extra piece | At the end of this line you are a piece up. Bring your king to safety and trade pieces.
 
 @line [alekhine_w-4-dxe5] Alekhine: 4...dxe5
 @level 4
@@ -483,9 +1122,40 @@ Nxe5 {Take back with the knight.}
 ^5
 Nd7 {Black develops the knight and offers a knight trade.}
 Qf3 {The queen comes to f3.}
+^7
+Nxe5 {Black takes your knight.}
+dxe5 {Take back.}
+c6 {Black takes space in the centre.}
+Qc3 {The queen comes to c3.}
+Be6 {Black develops the bishop.}
+Na3 {Develop the knight.}
+Bd5 {Black protects the c6-pawn.}
+Bg5 {Develop the bishop.}
+h6 {Black hits your g5-bishop.}
+Bf4 {The bishop steps back.}
+e6 {Black opens the f8-bishop.}
+Nb5 {The knight comes to b5.}
+a6 {Black hits your b5-knight.}
+Nd6+ {Check.}
+Bxd6 {Black takes the checking piece.}
+exd6 {Take back.}
+Nf6 {Black develops the knight.}
+Bd3 {Develop the bishop.}
+O-O {Black castles.}
+O-O-O {Castle.}
+Nh5 {Black hits your f4-bishop.}
+Be3 {The bishop steps back.}
+Qxd6 {Black takes your d6-pawn.}
+Qd2 {The queen comes to d2.}
+f5 {Black takes space in the centre.}
+Be2 {Hit the h5-knight.}
+f4 {Black hits your e3-bishop.}
+Bb6 {The bishop steps away.}
 @lineplans 4-4 w: Bd3, Be3 and Nc3. || b: ...Nf6, ...a6 and ...g6.
-@lineplans 5-7 w: dxe5, Nc3 and Qe4. || b: ...c6, ...Be6 and ...g6.
-@idea The plan | Next come dxe5, Nc3 and Qe4.
+@lineplans 5-6 w: dxe5, Nc3 and Qe4. || b: ...c6, ...Be6 and ...g6.
+@lineplans 7-7 w: Ba5, Rde1 and Rhg1. || b: ...c5, ...Qe5 and ...Qf5.
+@idea 4-6 The plan | Next come dxe5, Nc3 and Qe4.
+@idea 7-7 The plan | Next come Ba5, Rde1 and Rhg1.
 
 @line [alekhine_w-5-bxd3] Alekhine: 5...Bxd3
 @level 5
@@ -497,9 +1167,36 @@ Qxd3 {Take back with the queen.}
 ^7
 e6 {Black opens the f8-bishop.}
 O-O {Castle.}
+Nb6 {Black's knight comes to b6.}
+a4 {Gain space.}
+a5 {Black gains space.}
+exd6 {Take the d6-pawn.}
+Bxd6 {Black takes back with the bishop.}
+Rd1 {The rook comes to the d-file.}
+N6d7 {Black's knight comes to d7.}
+c4 {Take space in the centre.}
+O-O {Black castles.}
+Qe2 {The queen comes to e2.}
+Na6 {Black develops the knight.}
+Nc3 {Develop the knight.}
+c6 {Black takes space in the centre.}
+Bg5 {Develop the bishop and hit the queen.}
+Be7 {Black offers a bishop trade.}
+Bf4 {The bishop comes to f4.}
+Nb4 {Black's knight comes to b4.}
+Rd2 {The rook comes to the d-file.}
+Re8 {Black's rook comes to the e-file.}
+Bg3 {The bishop comes to g3.}
+Nf8 {Black protects the e6-pawn.}
+h4 {Gain space.}
+Bd6 {Black offers a bishop trade.}
+Bxd6 {Take the bishop.}
+Qxd6 {Black takes back with the queen.}
+Ne4 {Hit the queen.}
 @lineplans 5-6 w: O-O, Rd1 and Qe2. || b: ...dxe5, ...Nd7 and ...e6.
-@lineplans 7-7 w: dxe5, Rd1 and Bg5. || b: ...dxe5, ...Nc6 and ...Qe7.
-@idea The plan | Next come dxe5, Rd1 and Bg5.
+@lineplans 7-7 w: g3, Nd6 and Ra3. || b: ...Qf4, ...Qg4 and ...Re7.
+@idea 5-6 The plan | Next come dxe5, Rd1 and Bg5.
+@idea 7-7 Gain time | Bg5 hits the queen and gains time.
 
 @line [alekhine_w-6-bg7] Alekhine: 6...Bg7
 @level 3
@@ -516,10 +1213,33 @@ Bg5 {Develop the bishop.}
 ^6
 Re8 {Black protects the e7-pawn.} [Bg4: Nbd2 {Develop the knight and protect the f3-knight.}] [Be6: Nbd2 {Develop the knight.}] [e6: Nbd2 {Develop the knight.}] [7+ Bf6: Bh6 {Hit the f8-rook.}]
 Nbd2 {Develop the knight.}
+^7
+Bg4 {Black pins your f3-knight to the queen.}
+Bb3 {Hit the d5-knight.}
+Nd7 {Black develops the knight.}
+c4 {Hit the d5-knight.}
+N5f6 {Black's knight steps back.}
+c5 {Hit the queen.}
+Bxf3 {Black takes your knight.}
+Nxf3 {Take back with the knight.}
+Qc7 {Black's queen steps back.}
+Bh4 {Hit the f6-knight.}
+e6 {Black takes space in the centre.}
+Bg3 {Hit the queen.}
+Qd8 {Black's queen steps back.}
+h3 {Stop ...Bg4 and ...Ng4.}
+Nd5 {Black's knight comes to d5.}
+Qc2 {Protect the c5-pawn.}
+Rc8 {Black's rook comes to the c-file.}
+Bc4 {Hit the d5-knight.}
+Ne7 {Black protects the g6-pawn.}
+Bh2 {The bishop comes to h2.}
 @lineplans 3-3 w: h3, Bf1 and Nc3. || b: ...O-O, ...Nb6 and ...c5.
 @lineplans 4-5 w: Nbd2, Ne4 and c3. || b: ...Bg4, ...e6 and ...Qc7.
-@lineplans 6-7 w: Bb3, Bh4 and c3. || b: ...Bg4, ...Nd7 and ...e6.
-@idea The plan | Next come Bb3, Bh4 and c3.
+@lineplans 6-6 w: Bb3, Bh4 and c3. || b: ...Bg4, ...Nd7 and ...e6.
+@lineplans 7-7 w: Qb3, Rad1 and cxb6. || b: ...a5, ...Nf5 and ...b5.
+@idea 3-6 The plan | Next come Bb3, Bh4 and c3.
+@idea 7-7 Gain time | c5 hits the queen and gains time.
 
 @line [alekhine_w-7-exd6] Alekhine: 7...exd6
 @level 6
@@ -528,8 +1248,35 @@ Nc7 {Black's knight steps back.}
 exd6 {Take the d6-pawn.}
 exd6 {Black takes back.} [7+ Qxd6: Nc3 {Develop the knight.}]
 O-O {Castle.}
-@lineplans w: Qb3, Be3 and Nc3. || b: ...Be7, ...Qc8 and ...O-O.
-@idea The plan | Next come Qb3, Be3 and Nc3.
+^7
+Nd7 {Black develops the knight.}
+Nc3 {Develop the knight.}
+Be7 {Black develops the bishop.}
+h3 {Hit the g4-bishop.}
+Bxf3 {Black takes your knight.}
+Bxf3 {Take back with the bishop.}
+O-O {Black castles.}
+Bf4 {Develop the bishop.}
+Nb6 {Black hits your c4-pawn.}
+d5 {Hit the c6-pawn.}
+Nxc4 {Black takes your c4-pawn.}
+dxc6 {Take the c6-pawn.}
+bxc6 {Black takes back.}
+Bxc6 {Take back with the bishop.}
+Rc8 {Black's rook steps away.}
+Qe2 {Hit the c4-knight.}
+Ne6 {Black hits your f4-bishop.}
+Qxc4 {Take the knight.}
+Nxf4 {Black takes your bishop.}
+Qxf4 {Take back with the queen.}
+Rxc6 {Black takes your bishop.}
+Qe4 {Hit the c6-rook.}
+Rc5 {Black's rook steps away.}
+Nd5 {Hit the e7-bishop.}
+@lineplans 6-6 w: Qb3, Be3 and Nc3. || b: ...Be7, ...Qc8 and ...O-O.
+@lineplans 7-7 w: b4, Rd1 and Rd4. || b: ...Bf6, ...Qc7 and ...Qc2.
+@idea 6-6 The plan | Next come Qb3, Be3 and Nc3.
+@idea 7-7 The plan | Next come b4, Rd1 and Rd4.
 
 @line [alekhine_w-7-bg7] Alekhine: 7...Bg7
 @level 4
@@ -538,8 +1285,35 @@ Be6 {Black develops the bishop and protects the f7-pawn and d5-knight.}
 O-O {Castle.}
 Bg7 {Black develops the bishop and hits your e5-knight.}
 Re1 {Protect the e5-knight.}
-@lineplans w: Nd2, Nef3 and c3. || b: ...c6, ...Nd7 and ...Nc7.
-@idea The plan | Next come Nd2, Nef3 and c3.
+^7
+O-O {Black castles.}
+Nd2 {Develop the knight.}
+c5 {Black hits your d4-pawn.}
+dxc5 {Take the c5-pawn.}
+Nd7 {Black develops the knight and hits your c5-pawn.}
+Nxd7 {Take the knight.}
+Qxd7 {Black takes back with the queen.}
+c3 {Take space in the centre.}
+Qc7 {Black hits your c5-pawn.}
+Rxe6 {Take the bishop.}
+fxe6 {Black takes back.}
+Ne4 {Protect the c5-pawn and c3-pawn.}
+Rf5 {Black protects the d5-knight.}
+Qe2 {Protect the f2-pawn.}
+Re5 {Black pins your e4-knight to the queen.}
+Bg5 {Develop the bishop.}
+Rf8 {Black's rook comes to the f-file.}
+g3 {Gain space.}
+h6 {Black hits your g5-bishop.}
+Bd2 {The bishop steps back and protects the c3-pawn.}
+Nf6 {Black offers a knight trade.}
+Nxf6+ {Take the knight with check.}
+exf6 {Black takes back.}
+Be3 {Protect the c5-pawn.}
+@lineplans 4-6 w: Nd2, Nef3 and c3. || b: ...c6, ...Nd7 and ...Nc7.
+@lineplans 7-7 w: Qf3, Bd3 and Bf4. || b: ...f5, ...Re4 and ...Re5.
+@idea 4-6 The plan | Next come Nd2, Nef3 and c3.
+@idea 7-7 The plan | Next come Qf3, Bd3 and Bf4.
 
 @line [alekhine_w-7-cxd6] Alekhine: 7...cxd6
 @level 5
@@ -548,8 +1322,35 @@ Nc6 {Black develops the knight.}
 exd6 {Take the d6-pawn.}
 cxd6 {Black takes back.} [6+ Qxd6: Nc3 {Develop the knight.}] [7+ exd6: O-O {Castle.}]
 d5 {Hit the c6-knight.}
-@lineplans w: Be3, c4 and c5. || b: ...Ne5, ...dxe5 and ...Bg7.
-@idea The plan | Next come Be3, c4 and c5.
+^7
+Na5 {Black's knight steps away and hits your b3-bishop.}
+Qd4 {Hit the h8-rook.}
+f6 {Black takes space in the centre.}
+Qb4 {Hit the a5-knight.}
+Nd7 {Black's knight comes to d7.}
+Nc3 {Develop the knight.}
+Bg7 {Black develops the bishop.}
+h4 {Gain space.}
+Qb6 {Black offers a queen trade.}
+Qa4 {The queen steps away and pins the d7-knight to the king.}
+O-O {Black castles.}
+h5 {Hit the g6-pawn.}
+Nxb3 {Black takes your bishop.}
+axb3 {Take back.}
+Ne5 {Black offers a knight trade.}
+Nxe5 {Take the knight.}
+fxe5 {Black takes back.}
+Be3 {Develop the bishop and hit the queen.}
+Qc7 {Black's queen steps back.}
+hxg6 {Take the g6-pawn.}
+hxg6 {Black takes back.}
+O-O-O {Castle.}
+Bf5 {Black develops the bishop.}
+Qh4 {The queen comes to h4.}
+@lineplans 5-6 w: Be3, c4 and c5. || b: ...Ne5, ...dxe5 and ...Bg7.
+@lineplans 7-7 w: g4, Qg3 and Qf3+. || b: ...Kf7, ...Rh8 and ...Bd7.
+@idea 5-6 The plan | Next come Be3, c4 and c5.
+@idea 7-7 Gain time | Be3 hits the queen and gains time.
 
 @line [alekhine_w-8-dxe5] Alekhine: 8...dxe5
 @level 6
@@ -558,8 +1359,33 @@ N8d7 {Black develops the knight.}
 O-O {Castle.}
 dxe5 {Black takes your e5-pawn.} [Bxf3: Nxf3 {Take back with the knight.}]
 Nxe5 {Take back with the knight.}
-@lineplans w: a4 and Nf3. || b: ...e6, ...a5 and ...Qc7.
-@idea The plan | Next come a4 and Nf3.
+^7
+Nxe5 {Black takes back with the knight.}
+dxe5 {Take back.}
+Bxe2 {Black takes your bishop.}
+Qxe2 {Take back with the queen.}
+e6 {Black opens the f8-bishop.}
+Rb1 {The rook comes to the b-file.}
+Be7 {Black develops the bishop.}
+b4 {Open your c1-bishop.}
+a5 {Black hits your b4-pawn.}
+bxa5 {Take the a5-pawn.}
+Rxa5 {Black takes back with the rook.}
+Ne4 {The knight comes to e4.}
+O-O {Black castles.}
+Be3 {Develop the bishop and hit the b6-knight.}
+Na4 {Black's knight comes to a4.}
+Rxb7 {Take the b7-pawn.}
+Rxe5 {Black takes your e5-pawn.}
+Rd1 {Hit the queen.}
+Qa8 {Black's queen steps away and hits your b7-rook.}
+Rxe7 {Take the bishop.}
+Rxe4 {Black takes your knight.}
+Qc2 {Hit the e4-rook.}
+@lineplans 6-6 w: a4 and Nf3. || b: ...e6, ...a5 and ...Qc7.
+@lineplans 7-7 w: Rb1, Rbb7 and f4. || b: ...c5, ...Rg4 and ...Qa6.
+@idea 6-6 The plan | Next come a4 and Nf3.
+@idea 7-7 Gain time | Rd1 hits the queen and gains time.
 
 @line [alekhine_w-8-nd4] Alekhine: 8...Nd4
 @level 5
@@ -573,9 +1399,30 @@ Qxd4 {Take back with the queen.}
 ^6
 e5 {Black hits your queen and opens the f8-bishop.}
 Qd1 {The queen steps back.}
+^7
+Be7 {Black develops the bishop.}
+Be3 {Develop the bishop and hit the b6-knight.}
+O-O {Black castles.}
+h4 {Gain space.}
+Nd7 {Black's knight comes to d7.}
+g3 {Protect the h4-pawn and open your f1-bishop.}
+c6 {Black hits your d5-pawn.}
+Be2 {Develop the bishop.}
+Kh8 {Black's king comes to h8.}
+g4 {Gain space.}
+cxd5 {Black takes your d5-pawn.}
+Qxd5 {Take back with the queen.}
+Nb6 {Black hits your queen.}
+Qe4 {The queen steps back and protects the g4-pawn.}
+Be6 {Black develops the bishop.}
+O-O-O {Castle.}
+Qc8 {Black protects the b7-pawn.}
+Bg5 {Hit the e7-bishop.}
 @lineplans 5-5 w: Qe4, Bd3 and Bc2. || b: ...e5, ...Be7 and ...Nd7.
-@lineplans 6-7 w: Qf3, Bd3 and Qe2. || b: ...Be7, ...Bf6 and ...O-O.
-@idea The plan | Next come Qf3, Bd3 and Qe2.
+@lineplans 6-6 w: Qf3, Bd3 and Qe2. || b: ...Be7, ...Bf6 and ...O-O.
+@lineplans 7-7 w: c5, Qe3 and cxb6. || b: ...Qd7, ...d5 and ...Rac8.
+@idea 5-6 The plan | Next come Qf3, Bd3 and Qe2.
+@idea 7-7 The plan | Next come c5, Qe3 and cxb6.
 
 @line [alekhine_w-8-bg7] Alekhine: 8...Bg7
 @level 6
@@ -584,8 +1431,33 @@ Nd7 {Black develops the knight and offers a knight trade.}
 Nf3 {The knight comes to f3.}
 Bg7 {Black develops the bishop.}
 Re1 {The rook comes to the e-file.}
-@lineplans w: a4, c3 and Nbd2. || b: ...a5, ...O-O and ...h6.
-@idea The plan | Next come a4, c3 and Nbd2.
+^7
+O-O {Black castles.}
+a4 {Gain space.}
+Re8 {Black protects the e7-pawn.}
+Bg5 {Develop the bishop.}
+h6 {Black hits your g5-bishop.}
+Bh4 {The bishop steps back.}
+N7f6 {Black protects the d5-knight.}
+c3 {Protect the d4-pawn.}
+Bf5 {Black develops the bishop and hits your b1-knight.}
+Nbd2 {Develop the knight.}
+g5 {Black hits your h4-bishop.}
+Bg3 {The bishop steps back.}
+Nh5 {Black hits your g3-bishop.}
+Ne5 {The knight comes to e5.}
+Nxg3 {Black takes your bishop.}
+hxg3 {Take back.}
+e6 {Black protects the d5-knight.}
+Qf3 {Protect the c3-pawn.}
+Qc7 {Black protects the f7-pawn and c6-pawn.}
+g4 {Hit the f5-bishop.}
+Bh7 {Black's bishop steps back.}
+Bd3 {Offer a bishop trade.}
+@lineplans 6-6 w: a4, c3 and Nbd2. || b: ...a5, ...O-O and ...h6.
+@lineplans 7-7 w: dxe5, Ne4 and a5. || b: ...e5, ...Rad8 and ...Re6.
+@idea 6-6 The plan | Next come a4, c3 and Nbd2.
+@idea 7-7 Trade pieces | Bd3 offers a bishop trade, and Black has to decide whether to take.
 
 @line [alekhine_w-8-f6] Alekhine: 8...f6
 @level 4
@@ -600,10 +1472,31 @@ c3 {Protect the d4-pawn.}
 ^6
 Bf5 {Black develops the bishop and hits your b1-knight.} [Bg4: O-O {Castle.}] [O-O: O-O {Castle.}]
 O-O {Castle.}
+^7
+e6 {Black protects the d5-pawn.}
+Qe2 {Protect the e5-pawn.}
+Qe7 {Black's queen comes to e7.}
+h3 {Stop ...Bg4 and ...Ng4.}
+Na5 {Black hits your b3-bishop.}
+Bd1 {The bishop comes to d1.}
+c5 {Black hits your d4-pawn.}
+dxc5 {Take the c5-pawn.}
+Qxc5+ {Black takes back with the queen with check.}
+Be3 {Block the check.}
+Qc7 {Black's queen steps back.}
+Nbd2 {Develop the knight.}
+O-O-O {Black castles.}
+Bd4 {Hit the b6-knight.}
+fxe5 {Black takes your e5-pawn.}
+Nxe5 {Take back with the knight.}
+Nbc4 {Black hits your b2-pawn.}
+Ndf3 {Protect the e5-knight.}
 @lineplans 4-4 w: h3, Nc3 and O-O. || b: ...O-O, ...Nc6 and ...Na5.
 @lineplans 5-5 w: O-O, fxe5 and Nbd2. || b: ...O-O, ...fxe5 and ...Na5.
-@lineplans 6-7 w: Nh4, Bc2 and Nd2. || b: ...Na5, ...Be4 and ...O-O.
-@idea The plan | Next come Nh4, Bc2 and Nd2.
+@lineplans 6-6 w: Nh4, Bc2 and Nd2. || b: ...Na5, ...Be4 and ...O-O.
+@lineplans 7-7 w: Qf2 and fxe5. || b: ...Nxe5 and ...Nc4.
+@idea 4-6 The plan | Next come Nh4, Bc2 and Nd2.
+@idea 7-7 The plan | Next come Qf2 and fxe5.
 
 @line [alekhine_w-9-o-o] Alekhine: 9...O-O
 @level 5
@@ -612,8 +1505,31 @@ Nd7 {Black develops the knight and offers a knight trade.}
 Nf3 {Protect the d4-pawn.}
 O-O {Black castles.} [7+ N7b6: Bf1 {The bishop steps back.}]
 Bb3 {Hit the d5-knight.}
-@lineplans w: Nc3, c3 and Qd3. || b: ...b5, ...cxd5 and ...Nf6.
+^7
+b5 {Black opens the c8-bishop.}
+Bxd5 {Take the knight.}
+cxd5 {Black takes back.}
+Nc3 {Develop the knight and hit the b5-pawn and d5-pawn.}
+Bb7 {Black develops the bishop and protects the d5-pawn.}
+Nxb5 {Take the b5-pawn.}
+a6 {Black hits your b5-knight.}
+Nc3 {The knight steps back.}
+Re8 {Black protects the e7-pawn.}
+Bf4 {Develop the bishop.}
+f6 {Black takes space in the centre.}
+a4 {Gain space.}
+e5 {Black hits your f4-bishop.}
+dxe5 {Take the e5-pawn.}
+d4 {Black hits your c3-knight.}
+exf6 {Take the f6-pawn.}
+Rxe1+ {Black takes your rook with check.}
+Qxe1 {Take back with the queen.}
+Qxf6 {Black takes your f6-pawn.}
+Ne2 {The knight steps back and protects the f4-bishop.}
+@lineplans 5-6 w: Nc3, c3 and Qd3. || b: ...b5, ...cxd5 and ...Nf6.
+@lineplans 7-7 w: gxf3, Qd2 and Re1. || b: ...Re8, ...Nc5 and ...Ne6.
 @idea The b3-bishop | Your bishop on b3 presses on d5 and f7. Develop with Nbd2 and c3, and keep the e-file for your rook.
+@idea 7-7 The plan | Next come gxf3, Qd2 and Re1.
 
 @line [alekhine_w-9-h6] Alekhine: 9...h6
 @level 6
@@ -622,8 +1538,31 @@ O-O {Black castles.}
 Qh3 {The queen comes to h3.}
 h6 {Black hits your g5-knight.}
 Nf3 {The knight steps back and protects the e5-pawn.}
-@lineplans w: dxe5, c3 and O-O. || b: ...dxe5, ...c5 and ...h5.
-@idea The plan | Next come dxe5, c3 and O-O.
+^7
+dxe5 {Black takes your e5-pawn.}
+dxe5 {Take back.}
+c5 {Black takes space in the centre.}
+c3 {Take space in the centre.}
+h5 {Black gains space.}
+O-O {Castle.}
+Nc6 {Black develops the knight.}
+Re1 {Protect the e5-pawn.}
+Qc7 {Black's queen comes to c7.}
+Qg3 {Protect the e5-pawn.}
+Ne7 {Black protects the g6-pawn.}
+Bc2 {The bishop comes to c2.}
+Nf5 {Black hits your queen.}
+Bxf5 {Take the knight.}
+exf5 {Black takes back.}
+Na3 {Develop the knight.}
+Bd7 {Black develops the bishop.}
+Bg5 {Develop the bishop.}
+Rfe8 {Black's rook comes to the e-file.}
+Rad1 {The rook comes to the d-file.}
+@lineplans 6-6 w: dxe5, c3 and O-O. || b: ...dxe5, ...c5 and ...h5.
+@lineplans 7-7 w: c4, Bf4 and e6. || b: ...a6, ...Bc6 and ...Qe7.
+@idea 6-6 The plan | Next come dxe5, c3 and O-O.
+@idea 7-7 The plan | Next come c4, Bf4 and e6.
 
 @line [alekhine_w-10-cxd6] Alekhine: 10...cxd6
 @level 6
@@ -634,8 +1573,27 @@ cxd6 {Black takes back.}
 b3 {Protect the c4-pawn.}
 Nf6 {Black's knight comes to f6.} [d5: c5 {Hit the b6-knight.}] [7+ Rc8: h3 {Hit the g4-bishop.}] [7+ f5: Qd2 {The queen comes to d2.}] [7+ a6: h3 {Hit the g4-bishop.}]
 h3 {Hit the g4-bishop.}
-@lineplans w: a4, Nb5 and Rc1. || b: ...Bh5, ...a5 and ...Nbd7.
-@idea The plan | Next come a4, Nb5 and Rc1.
+^7
+Bf5 {Black's bishop steps back.}
+a4 {Gain space.}
+a5 {Black gains space.}
+Rc1 {The rook comes to the c-file.}
+Nbd7 {Black's knight comes to d7.}
+Nb5 {The knight comes to b5.}
+Bg6 {Black's bishop comes to g6.}
+Bd3 {Offer a bishop trade.}
+Nb8 {Black's knight comes to b8.}
+Bxg6 {Take the bishop.}
+hxg6 {Black takes back.}
+d5 {Hit the e6-pawn.}
+e5 {Black takes space in the centre.}
+Nxe5 {Take the e5-pawn.}
+dxe5 {Black takes back.}
+d6 {Hit the e7-bishop.}
+@lineplans 6-6 w: a4, Nb5 and Rc1. || b: ...Bh5, ...a5 and ...Nbd7.
+@lineplans 7-7 w: dxe7, Bb6 and Qe2. || b: ...Na6, ...Nb4 and ...Rfc8.
+@idea 6-6 The plan | Next come a4, Nb5 and Rc1.
+@idea 7-7 Trade pieces | Bd3 offers a bishop trade, and Black has to decide whether to take.
 
 @line [alekhine_w-10-na6] Alekhine: 10...Na6
 @level 6
@@ -644,8 +1602,29 @@ a5 {Black gains space.}
 b3 {Protect the c4-pawn.}
 Na6 {Black develops the knight.} [d5: h3 {Hit the g4-bishop.}]
 exd6 {Take the d6-pawn.}
-@lineplans w: h3, Bf4 and Rc1. || b: ...cxd6, ...Bh5 and ...h6.
-@idea The plan | Next come h3, Bf4 and Rc1.
+^7
+cxd6 {Black takes back.}
+h3 {Hit the g4-bishop.}
+Bh5 {Black's bishop steps back and hits your f3-knight.}
+Re1 {The rook comes to the e-file.}
+Re8 {Black's rook comes to the e-file.}
+a3 {Stop ...Bb4 and ...Nb4.}
+Nd7 {Black's knight comes to d7.}
+Bf4 {The bishop comes to f4.}
+Nc7 {Black's knight comes to c7.}
+b4 {Hit the a5-pawn.}
+axb4 {Black takes your b4-pawn.}
+axb4 {Take back.}
+Rxa1 {Black takes your rook.}
+Qxa1 {Take back with the queen.}
+e5 {Black hits your f4-bishop.}
+Be3 {The bishop steps back and protects the d4-pawn.}
+exd4 {Black takes your d4-pawn.}
+Bxd4 {Take back with the bishop.}
+@lineplans 6-6 w: h3, Bf4 and Rc1. || b: ...cxd6, ...Bh5 and ...h6.
+@lineplans 7-7 w: Rd1, Qc1 and Qd2. || b: ...Bf6, ...Ne6 and ...h6.
+@idea 6-6 The plan | Next come h3, Bf4 and Rc1.
+@idea 7-7 The plan | Next come Rd1, Qc1 and Qd2.
 
 @line [alekhine_w-10-d5] Alekhine: 10...d5
 @level 6
@@ -654,8 +1633,29 @@ a6 {Black stops Bb5 and Nb5.}
 b3 {Protect the c4-pawn.}
 d5 {Black hits your c4-pawn.} [N8d7: h3 {Hit the g4-bishop.}]
 c5 {Hit the b6-knight.}
-@lineplans w: Ne1, Nd3 and Nef4. || b: ...N6d7, ...Nc6 and ...a5.
-@idea The plan | Next come Ne1, Nd3 and Nef4.
+^7
+N6d7 {Black's knight steps back.}
+Ne1 {The knight comes to e1.}
+Bxe2 {Black takes your bishop.}
+Nxe2 {Take back with the knight.}
+Nc6 {Black develops the knight.}
+Rc1 {Protect the c5-pawn.}
+a5 {Black gains space.}
+a3 {Stop ...Bb4 and ...Nb4.}
+Rb8 {Black's rook comes to the b-file.}
+Nf4 {The knight comes to f4.}
+Bg5 {Black hits your f4-knight.}
+Nf3 {Develop the knight and hit the g5-bishop.}
+Bxf4 {Black takes your knight.}
+Bxf4 {Take back with the bishop.}
+f5 {Black takes space in the centre.}
+exf6 {Take the f6-pawn.}
+Nxf6 {Black takes back with the knight.}
+Ne5 {Offer a knight trade.}
+@lineplans 6-6 w: Ne1, Nd3 and Nef4. || b: ...N6d7, ...Nc6 and ...a5.
+@lineplans 7-7 w: g3, a4 and c6. || b: ...Ne4, ...Qc8 and ...Qd8.
+@idea 6-6 The plan | Next come Ne1, Nd3 and Nef4.
+@idea 7-7 Trade pieces | Ne5 offers a knight trade, and Black has to decide whether to take.
 
 @line [alekhine_w-10-bxf3] Alekhine: 10...Bxf3
 @level 6
@@ -671,9 +1671,22 @@ Nc6 {Black develops the knight.} [f5: Kh1 {The king comes to h1.}] [Bh4: Bd3 {Th
 b4 {Protect the c5-pawn.}
 a6 {Black stops Bb5 and Nb5.} [Bh4: b5 {Hit the c6-knight.}] [f6: b5 {Hit the c6-knight.}]
 Rb1 {Protect the b4-pawn.}
+Bh4 {Black's bishop comes to h4.}
+Bd3 {The bishop comes to d3.}
+g6 {Black gains space.}
+Qg4 {The queen comes to g4.}
+f5 {Black hits your queen.}
+Qh3 {The queen steps back.}
+b5 {Black gains space.}
+a4 {Hit the b5-pawn.}
+bxa4 {Black takes your a4-pawn.}
+Nxa4 {Take back with the knight.}
+Be7 {Black's bishop comes to e7.}
+Nc3 {The knight comes to c3.}
 @lineplans 6-6 w: b4, Rb1 and Bd3. || b: ...Nc6, ...a6 and ...Bh4.
-@lineplans 7-7 w: Bd3, Kh1 and Qf3. || b: ...Bh4, ...f5 and ...Qe8.
-@idea The plan | Next come Bd3, Kh1 and Qf3.
+@lineplans 7-7 w: Na2, Rfd1 and Qf1. || b: ...Rb8, ...Ra8 and ...Kh8.
+@idea 6-6 The plan | Next come Bd3, Kh1 and Qf3.
+@idea 7-7 The plan | Next come Na2, Rfd1 and Qf1.
 
 @line [alekhine_w-10-b5] Alekhine: 10...b5
 @level 6
@@ -682,8 +1695,29 @@ Nd7 {Black develops the knight and offers a knight trade.}
 Nf3 {Protect the d4-pawn.}
 b5 {Black opens the c8-bishop.} [N7f6: h3 {Stop ...Bg4 and ...Ng4.}]
 a4 {Hit the b5-pawn.}
-@lineplans w: axb5, Qe2 and Ra5. || b: ...N7b6, ...cxb5 and ...b4.
-@idea The plan | Next come axb5, Qe2 and Ra5.
+^7
+N7b6 {Black protects the d5-knight.}
+a5 {Hit the b6-knight.}
+Nc4 {Black's knight steps away.}
+Bxc4 {Take the knight.}
+bxc4 {Black takes back.}
+Nbd2 {Develop the knight and hit the c4-pawn.}
+c3 {Black hits your d2-knight.}
+Nb3 {The knight steps away and protects the a5-pawn and d4-pawn.}
+Bg4 {Black pins your f3-knight to the queen.}
+h3 {Hit the g4-bishop.}
+cxb2 {Black takes your b2-pawn.}
+Bxb2 {Take back with the bishop.}
+Bxf3 {Black takes your knight.}
+Qxf3 {Take back with the queen.}
+Nb4 {Black hits your c2-pawn.}
+Qe2 {Protect the c2-pawn.}
+Nd5 {Black protects the e7-pawn.}
+Qd2 {Protect the a5-pawn and d4-pawn.}
+@lineplans 6-6 w: axb5, Qe2 and Ra5. || b: ...N7b6, ...cxb5 and ...b4.
+@lineplans 7-7 w: Qd3, Ba3 and Rad1. || b: ...Nc7, ...Ne6 and ...Re8.
+@idea 6-6 The plan | Next come axb5, Qe2 and Ra5.
+@idea 7-7 The plan | Next come Qd3, Ba3 and Rad1.
 
 @line [alekhine_w-12-ne5] Alekhine: 12...Ne5
 @level 7
@@ -694,5 +1728,89 @@ Ne5 {Black's knight steps away and hits your f3-bishop and c4-pawn.}
 dxe6 {Take the e6-pawn.}
 fxe6 {Black takes back.} [Nxf3+: Qxf3 {Take back with the queen.}]
 Bg4 {Hit the e6-pawn.}
-@lineplans w: Rad1 and Qe2. || b: ...Qc8, ...axb6 and ...Ra5.
-@idea The plan | Next come Rad1 and Qe2.
+Nxg4 {Black takes your bishop.}
+Qxg4 {Take back with the queen.}
+Qc8 {Black protects the e6-pawn.}
+Bxb6 {Take the knight.}
+axb6 {Black takes back.}
+Rad1 {The rook comes to the d-file.}
+Ra5 {Black's rook comes to the a-file.}
+Qe2 {Protect the f2-pawn.}
+Re5 {Black hits your queen.}
+Qd3 {The queen steps away.}
+Rc5 {Black's rook comes to the c-file.}
+Ne4 {Hit the c5-rook.}
+@lineplans w: Qe7, Qa3 and g3. || b: ...Rc6, ...Re8 and ...h6.
+@idea The plan | Next come Qe7, Qa3 and g3.
+
+
+@line [alekhine_w-9-bh5] Alekhine: 9...Bh5
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O h3
+Bh5 {Black's bishop steps back and hits your f3-knight.}
+Be3 {Develop the bishop.}
+d5 {Black hits your c4-pawn.} [Nc6: exd6 {Take the d6-pawn.}] [a6: b3 {Protect the c4-pawn.}] [a5: b3 {Protect the c4-pawn.}] [N8d7: exd6 {Take the d6-pawn.}] [dxe5: Nxe5 {Take back with the knight.}]
+c5 {Hit the b6-knight.}
+Bxf3 {Black takes your knight.} [N6d7: b4 {Protect the c5-pawn.}] [Nc8: g4 {Hit the h5-bishop.}] [Nc4: Bxc4 {Take the knight.}]
+gxf3 {Take back.}
+Nc8 {Black's knight steps back.} [N6d7: f4 {Protect the e5-pawn.}]
+f4 {Protect the e5-pawn.}
+Nc6 {Black develops the knight.} [Bh4: Bd3 {The bishop comes to d3.}] [f5: Kh2 {The king comes to h2.}] [c6: Bd3 {The bishop comes to d3.}] [g6: f5 {Hit the e6-pawn.}]
+b4 {Protect the c5-pawn.}
+@lineplans w: Rb1, a4 and b5. || b: ...a6, ...Bh4 and ...Kh8.
+@idea The plan | Next come Rb1, a4 and b5.
+
+@line [alekhine_w-12-nc7] Alekhine: 12...Nc7
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 g6 Bc4 c6 O-O Bg7 Re1 O-O Bb3 Be6 Nd2 Nd7 Ndf3 Nxe5 Nxe5
+Nc7 {Black protects the e6-bishop.} [Qc7: c4 {Hit the d5-knight.}]
+c3 {Protect the d4-pawn.}
+@lineplans w: h4, a4 and h5. || b: ...Qc8, ...a5 and ...Nd5.
+@idea The plan | Next come h4, a4 and h5.
+
+
+@line [alekhine_w-11-cxd6] Alekhine: 11...cxd6
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O h3 Bh5 Be3
+N8d7 {Black develops the knight.}
+exd6 {Take the d6-pawn.}
+cxd6 {Black takes back.}
+b3 {Protect the c4-pawn.}
+Nf6 {Black's knight comes to f6.} [d5: c5 {Hit the b6-knight.}] [Rc8: Rc1 {The rook comes to the c-file.}] [a6: Rc1 {The rook comes to the c-file.}]
+Rc1 {The rook comes to the c-file.}
+@lineplans w: Nh4, Re1 and Nf3. || b: ...Bg6, ...Be4 and ...h6.
+@idea The plan | Next come Nh4, Re1 and Nf3.
+
+@line [alekhine_w-11-cxd6-2] Alekhine: 11...cxd6
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O h3 Bh5 Be3
+Nc6 {Black develops the knight.}
+exd6 {Take the d6-pawn.}
+cxd6 {Black takes back.}
+d5 {Hit the c6-knight.}
+Bxf3 {Black takes your knight.} [exd5: Nxd5 {Take back with the knight.}]
+Bxf3 {Take back with the bishop.}
+Ne5 {Black's knight steps away and hits your f3-bishop and c4-pawn.}
+dxe6 {Take the e6-pawn.}
+@lineplans w: Bg4, Re1 and Re4. || b: ...fxe6, ...Qc8 and ...axb6.
+@idea The plan | Next come Bg4, Re1 and Re4.
+
+@line [alekhine_w-11-na6] Alekhine: 11...Na6
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O h3 Bh5 Be3
+a5 {Black gains space.}
+b3 {Protect the c4-pawn.}
+Na6 {Black develops the knight.} [d5: c5 {Hit the b6-knight.}]
+exd6 {Take the d6-pawn.}
+@lineplans w: Bf4, Re1 and a3. || b: ...cxd6, ...Nd7 and ...Re8.
+@idea The plan | Next come Bf4, Re1 and a3.
+
+@line [alekhine_w-11-d5] Alekhine: 11...d5
+@level 7
+e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O h3 Bh5 Be3
+a6 {Black stops Bb5 and Nb5.}
+b3 {Protect the c4-pawn.}
+d5 {Black hits your c4-pawn.} [N8d7: exd6 {Take the d6-pawn.}] [N6d7: exd6 {Take the d6-pawn.}]
+c5 {Hit the b6-knight.}
+@lineplans w: Ne1, Rc1 and Nf4. || b: ...N6d7, ...Nc6 and ...Rc8.
+@idea The plan | Next come Ne1, Rc1 and Nf4.

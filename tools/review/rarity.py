@@ -7,7 +7,7 @@ which emit_courses.py adds to the app data.  usage: python3 rarity.py <course> [
 import os, sys, json, chess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage, bandtree
-OUT = os.path.join(os.path.dirname(coverage.CJ), 'rarity.json')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'course-builder', 'rarity.json')
 data = json.load(open(OUT)) if os.path.exists(OUT) else {}
 cs = json.load(open(coverage.CJ))
 for cid in sys.argv[1:]:

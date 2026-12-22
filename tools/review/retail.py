@@ -24,7 +24,9 @@ while e < len(L) and not L[e].startswith('@line ') and not L[e].startswith('@cou
 while e > s and not L[e - 1].strip(): e -= 1
 blk = L[s:e]
 title = blk[0].split('] ', 1)[1]; oname, sub = (title.split(': ', 1) + [''])[:2]
-lvl_i = next(i for i, x in enumerate(blk) if x.startswith('@level'))
+lvl_i = next((i for i, x in enumerate(blk) if x.startswith('@level')), None)
+VIRT = lvl_i is None
+if VIRT: blk[1:1] = ['@level 1', '']; lvl_i = 1   # a hand-written main line: no level line and no prefix line
 pre_i = lvl_i + 1
 pre = blk[pre_i].split()
 side = None
@@ -106,7 +108,7 @@ else:
     skel = f"# fix\n@line [x-?] ?: {sub}\n@level {lv}\n{' '.join(pre)}\n" + '\n'.join(sk) + '\n'
     out = run_autonote(skel)
     o = [x for x in out if x.strip()]
-    ostart = next(i for i, x in enumerate(o) if x.startswith('@level')) + 2
+    ostart = next(i for i, x in enumerate(o) if x.startswith('@level')) + (2 if pre else 1)
     obody = []; q = ostart
     while q < len(o) and not o[q].startswith('@'): obody.append(o[q]); q += 1
     ometa = o[q:]
@@ -121,6 +123,7 @@ else:
     print('OLD:', ' '.join(x.split(' {')[0] for x in blk[pre_i + 1:] if x.strip() and not x.startswith('@'))[-200:])
     print('NEW:', ' '.join(x.split(' {')[0] for x in tail))
 new = blk[:pre_i + 1] + body + tailmeta
+if VIRT: new = new[:1] + new[3:]
 L[s:e] = new
 open(f, 'w').write('\n'.join(L))
 eng.quit()

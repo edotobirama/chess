@@ -92,8 +92,17 @@ outb = re.split(r'\n(?=@line )', r.stdout.strip())
 outb = [x for x in outb if x.startswith('@line')]
 assert len(outb) == len(jobs), (len(outb), len(jobs))
 
+LVT = r'(?:(\d)-(\d)|(\d)\+|-(\d))'
 def rng(x):
-    m = re.match(r'@(?:lineplans|idea) (\d+)-(\d+) ', x); return (int(m.group(1)), int(m.group(2))) if m else None
+    m = re.match(r'@(?:lineplans|idea) ' + LVT + r':? ', x)
+    if not m: return None
+    if m.group(1): return (int(m.group(1)), int(m.group(2)))
+    if m.group(3): return (int(m.group(3)), 7)
+    return (1, int(m.group(4)))
+def setrng(x, a, b):
+    k = '@lineplans' if x.startswith('@lineplans') else '@idea'
+    rest = re.sub(r'^@(?:lineplans|idea) (' + LVT + r':? )?', '', x)
+    return f'{k} {a}-{b} {rest}'
 
 # edit from the bottom up so line numbers stay valid
 for (s, e, lid, lvl, pre, body, meta, tail, has7), ob in sorted(zip(jobs, outb), key=lambda z: -z[0][0]):
@@ -124,17 +133,17 @@ for (s, e, lid, lvl, pre, body, meta, tail, has7), ob in sorted(zip(jobs, outb),
         x = L[i]
         if x.startswith('@lineplans'):
             rg = rng(x)
-            if rg is None: rg = (lvl, 7); x = re.sub(r'^@lineplans ', f'@lineplans {lvl}-7 ', x)
+            if rg is None: rg = (lvl, 7); x = setrng(x, lvl, 7)
             if rg[1] >= 7:
                 if rg[0] >= 7 or lvl >= 7: continue
-                x = re.sub(r'^@lineplans \d+-\d+ ', f'@lineplans {rg[0]}-6 ', x)
+                x = setrng(x, rg[0], 6)
             m2.append(x); continue
         if x.startswith('@idea'):
             rg = rng(x); auto = bool(AUTO.match(x)); demo = len(x.split('|')) > 2 and x.split('|')[2].strip()
-            if rg is None and (auto or demo): rg = (lvl, 7); x = re.sub(r'^@idea ', f'@idea {lvl}-7 ', x)
+            if rg is None and (auto or demo): rg = (lvl, 7); x = setrng(x, lvl, 7)
             if rg and rg[1] >= 7 and (auto or demo):
                 if rg[0] >= 7 or lvl >= 7: continue
-                x = re.sub(r'^@idea \d+-\d+ ', f'@idea {rg[0]}-6 ', x)
+                x = setrng(x, rg[0], 6)
             m2.append(x); continue
         m2.append(x)
     lastbody = max(body) if body else s + 1

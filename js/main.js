@@ -88,8 +88,8 @@ const Dashboard = {
       if (card) root.insertBefore(h('div', { class: 'card hero startcard' }, h('h3', {}, card[0] + ' ' + card[1]), h('p', { class: 'small' }, card[2]),
         h('button', { class: 'btn primary', onclick: () => { const l = Curriculum.lessonsOf(card[3]).find(x => !done[x.key]) || Curriculum.lessonsOf(card[3])[0]; Lessons.play({ ...l, unit: card[3] }); } }, '▶ ' + T('Start'))), root.children[0] || null);
     } catch (e) { console.warn(e); }
-    // your strengths and weekly plan, second on Home in every style
-    try { const c = Insights.card(); root.insertBefore(c, root.children[1] || null); } catch (e) { console.warn(e); }
+    // your strengths and weekly plan: second on Home once we know your username, otherwise near the end
+    try { const c = Insights.card(); if (Insights.me()) root.insertBefore(c, root.children[1] || null); else { const t = root.querySelector('.tiles'); root.insertBefore(c, t ? t.nextSibling : null); } } catch (e) { console.warn(e); }
   },
   renderHall(root) {
     const D = Store.data, P = D.profile, m = progressMetrics();
@@ -104,6 +104,7 @@ const Dashboard = {
     const startSession = () => { if (due) { Queue.session = true; Queue.next(); } else if (nextTask) nextTask.go(); else App.go('tactics'); };
     const tile = (page, label, sub) => h('a', { class: 'tile', href: '#' + page, onclick: e => { e.preventDefault(); App.resetPage(page); App.go(page); } }, svgIcon(PAGE[page].icon), h('div', {}, h('b', {}, T(label)), h('small', {}, sub)));
     const egSolved = Object.values(D.endgames).filter(x => x.solved).length;
+    let hasLeaks = false; try { hasLeaks = Premium.locked('mine') || Patterns.summary().total > 0; } catch (e) { }
     root.append(
       h('div', { class: 'hello' },
         h('div', {}, h('div', { class: 'who' }, T(stage.name))),
@@ -120,7 +121,7 @@ const Dashboard = {
         h('div', { class: 'card' }, h('h3', {}, T("Today's plan")),
           ...plan.map(t => h('div', { class: 'task ' + (t.done >= t.target ? 'done' : ''), onclick: t.go },
             h('span', { class: 'box' }, t.done >= t.target ? '✓' : ''), h('span', { class: 'grow' }, T(t.label)), h('span', { class: 'muted small' }, `${t.done}/${t.target} · ~${t.mins} min`)))),
-        h('div', { class: 'card' }, h('h3', {}, T('Goals for this stage')),
+        h('details', { class: 'card more goals' }, h('summary', {}, h('b', {}, T('Goals for this stage')), h('span', { class: 'pill' }, `${stage.goals.filter(gl => goalMet(m, gl)).length}/${stage.goals.length}`)),
           ...stage.goals.map(gl => h('div', { class: 'goal ' + (goalMet(m, gl) ? 'done' : '') }, (goalMet(m, gl) ? '✓ ' : '○ ') + T(gl[2]))),
           h('button', { class: 'link small', style: 'margin-top:8px', onclick: () => App.go('roadmap') }, T('See the full roadmap')))),
       h('div', { class: 'sectionlabel' }, T('Jump to')),
@@ -134,8 +135,8 @@ const Dashboard = {
         tile('calc', 'Calculation', `${T('Level')} ${D.calc.level}`),
         tile('rush', 'Puzzle Rush', `${T('Best')} ${D.records.rush || 0}`)),
       h('div', { class: 'homecols' },
-        h('div', { class: 'card' }, h('h3', {}, T('Your top leaks')), Patterns.card(3)),
-        h('div', { class: 'card' }, h('h3', {}, T('Last 14 days')),
+        hasLeaks ? h('div', { class: 'card' }, h('h3', {}, T('Your top leaks')), Patterns.card(3)) : '',
+        !week.some(w => w[1] + w[2]) ? '' : h('div', { class: 'card' }, h('h3', {}, T('Last 14 days')),
           h('div', { class: 'week' }, ...week.map(([d, a, b]) => h('div', { class: 'wk', title: d },
             h('div', { class: 'bar b2', style: `height:${b / max * 60}px` }), h('div', { class: 'bar b1', style: `height:${a / max * 60}px` }), h('span', {}, d.slice(3))))),
           h('p', { class: 'small muted' }, '▮ ' + T('puzzles') + '  ▮ ' + T('other training')))));

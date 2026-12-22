@@ -65,10 +65,19 @@ PREV={l['id']:l for cc in (json.load(open(os.environ['PREV'])) if os.environ.get
 for c in courses:
     side = chess.WHITE if c['side']=='w' else chess.BLACK
     for li,l in enumerate(c['lines']):
-        if ONLYLINES and l['id'] not in ONLYLINES and l['id'] in PREV and PREV[l['id']]['moves']==l['moves']:
+        def _same_side(P, l):   # the same alternatives and why-nots (by their moves) as the earlier check
+            ka=lambda d: sorted((k, a[0], a[1]) for k, v in d.items() for a in v)
+            kw=lambda d: sorted((k, w[0]) for k, w0 in d.items() for w in w0)
+            return ka(P.get('alts', {}))==ka(l['alts']) and kw(P.get('whynot', {}))==kw(l['whynot'])
+        if ONLYLINES and l['id'] not in ONLYLINES and l['id'] in PREV and PREV[l['id']]['moves']==l['moves'] and _same_side(PREV[l['id']], l):
             o=dict(PREV[l['id']])
-            for k in ('ideas','idealv','plans','plansx','name','depth','fixedid','master'):
+            for k in ('ideas','idealv','plans','plansx','name','depth','fixedid','master','why','whyx','altlv','wnlv','trap'):
                 if k in l: o[k]=l[k]
+                elif k in ('whyx','altlv','wnlv','trap','idealv','plansx','master'): o.pop(k, None)
+            # today's texts (a blank note takes the shared one for that position, as below), the earlier engine data
+            o['why']=[w if (w or str(i) in l.get('whyx',{})) else (pathwhy.get((c['side'],' '.join(l['moves'][:i+1]))) or pathwhy.get(('any',' '.join(l['moves'][:i+1])),'')) for i,w in enumerate(l['why'])]
+            o['alts']={k: [[a[0], a[1], next(b[2] for b in l['alts'][k] if b[0]==a[0] and b[1]==a[1])] + list(a[3:]) for a in v] for k, v in PREV[l['id']]['alts'].items()}
+            o['whynot']={k: [[w[0], next(b[1] for b in l['whynot'][k] if b[0]==w[0])] + list(w[2:]) for w in v] for k, v in PREV[l['id']]['whynot'].items()}
             c['lines'][li]=o; continue
         # a line that only grew at its end (same moves first): keep the earlier check for those, and for the new
         # moves (Stockfish's own continuation) record the evaluation only
@@ -82,9 +91,9 @@ for c in courses:
                 if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
                 pa={a[0]:a for a in P['alts'].get(str(i),[])}; la=l['alts'].get(str(i),[])
                 if all(a[0] in pa and pa[a[0]][1]==a[1] and len(pa[a[0]])>len(a) for a in la):
-                    l['alts'][str(i)]=[pa[a[0]] for a in la]
+                    l['alts'][str(i)]=[a[:3]+list(pa[a[0]][3:]) for a in la]
                     pw={w[0]:w for w in P['whynot'].get(str(i),[])}
-                    if all(w[0] in pw for w in l['whynot'].get(str(i),[])): l['whynot'][str(i)]=[pw[w[0]] for w in l['whynot'].get(str(i),[])]
+                    if all(w[0] in pw for w in l['whynot'].get(str(i),[])): l['whynot'][str(i)]=[w[:2]+list(pw[w[0]][2:]) for w in l['whynot'].get(str(i),[])]
                     if str(i) in (P.get('auto') or {}): l['auto'][str(i)]=P['auto'][str(i)]
                     b.push_san(san); l['evals'].append(P['evals'][i]); continue
             if P and i>=K:

@@ -13,7 +13,7 @@ import json, os, sys, chess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bandtree
 HERE = os.path.dirname(os.path.abspath(__file__))
-CJ = os.path.join(HERE, '..', 'course-builder', 'courses.json')
+CJ = os.environ.get('CJ') or os.path.join(HERE, '..', 'course-builder', 'courses.json')
 # a reply must have this share of the games at its position, and reach this share of all the course's games
 TH = {1: (0.10, 0.030), 2: (0.06, 0.015), 3: (0.05, 0.008), 4: (0.04, 0.005), 5: (0.03, 0.003), 6: (0.02, 0.002), 7: (0.015, 0.001)}
 MIN_GAMES = {1: 60, 2: 60, 3: 50, 4: 40, 5: 30, 6: 25, 7: 25}

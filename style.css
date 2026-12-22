@@ -800,3 +800,6 @@ details.more { margin: 6px 0 10px; } details.more summary { cursor: pointer; col
 .gameover .conf { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; opacity: .9; animation: confFall 1.8s ease-in forwards; pointer-events: none; }
 @keyframes confFall { to { top: 105%; opacity: .2; transform: rotate(540deg) translateX(30px); } }
 @media (prefers-reduced-motion: reduce) { .gameover .conf { display: none; } .gameover { animation: none; } }
+details.card.goals { margin: 0; } details.card.goals summary { display: flex; justify-content: space-between; align-items: center; color: inherit; font-size: 16px; list-style: none; }
+details.card.goals summary::-webkit-details-marker { display: none; } details.card.goals summary::after { content: '▾'; color: var(--brass); margin-left: 8px; } details.card.goals[open] summary { margin-bottom: 8px; } details.card.goals[open] summary::after { content: '▴'; }
+details.card.goals summary .pill { margin-left: auto; }
