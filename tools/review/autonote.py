@@ -238,7 +238,10 @@ for bl in blocks:
     k += 1
     if k < lo or k > hi: continue
     L = [x for x in bl.split('\n') if x.strip()]
-    title = L[1].split('?: ')[1]; lvl = int(L[2].split()[1]); pre = L[3].split()
+    title = L[1].split('?: ')[1]; lvl = int(L[2].split()[1])
+    # an empty prefix (course root '-') leaves no prefix line
+    if '{' in L[3] or L[3].startswith('^'): pre = []; L.insert(3, '')
+    else: pre = L[3].split()
     slug = re.sub(r'[^a-z0-9]+', '-', title.lower().replace('...', '-')).strip('-')
     lid = f"{pfx}-{slug}"; n = 2
     while lid in used: lid = f"{pfx}-{slug}-{n}"; n += 1
