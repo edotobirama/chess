@@ -62,7 +62,7 @@ d3 {Solid: protect e4 and free the c1-bishop.}
 Ne7 {The knight heads for g6.} [Qc7: O-O {Castle; then b3, Bb2 or Nbd2-c4.}]
 Qe2 {Support e4-e5 and keep options for O-O or O-O-O.}
 Ng6 {The knight eyes e5 and f4.} [Qc7: b3 {Prepare Bb2 and e5 ideas.}] [d5: b3 {Prepare Bb2 or Ba3: Black's c5-pawn and dark squares are targets.}]
-h4 {Hit the g6-knight: Black's kingside is now a target.}
+h4 {Threaten h5, which hits the g6-knight: Black's kingside is now a target.}
 @lineplans w: h5 to chase the knight, e5 to cramp Black, Nbd2-c4 against the doubled c-pawns. || b: ...h5 to stop the pawn, ...e5 and ...d6, the bishop pair.
 @idea h5: chase the knight | The h-pawn drives the g6-knight away from e5 and f4. | h5 e5 d5 b3 Be7 g3
 @idea e5: cramp Black | A pawn on e5 takes d6 and f6 away from Black's pieces and makes the c8-bishop bad.
@@ -153,7 +153,7 @@ Bc5 {Black hits the d4-knight.} [Nf6: O-O {Castle; then c4 or Qe2.}] [Qc7: O-O {
 Nb3 {Hit the bishop.}
 Be7 {Black retreats.} [Ba7: Qe2 {Develop and prepare c4 or Be3.}]
 Qg4 {Hit g7: Black must weaken the kingside.}
-g6 {Black protects g7.}
+g6 {Black moves the g-pawn out of the queen's attack.}
 Qe2 {The queen goes back; Black's dark squares are weaker after ...g6.}
 d6 {Black solidifies.}
 O-O {Castle.}
@@ -405,7 +405,7 @@ cxd4 {Take the d4-pawn.}
 O-O {Black castles.}
 O-O {Castle.}
 ^6
-Bg4 {Black pins your f3-knight to the queen.} [7+ Nf5: Bg5 {The bishop comes to g5.}]
+Bg4 {Black pins your f3-knight to the queen.} [7+ Nf5: Qb3 {Protect the e3-bishop.}]
 Bxh6 {Take the knight.}
 Bxh6 {Black takes back with the bishop.}
 Re1 {Hit the queen.}
@@ -2811,3 +2811,26 @@ Qe5+ {Black gives check.}
 Be3 {Block the check.}
 @lineplans w: f4, Qf3 and Rc1. || b: ...Qh2, ...Bd7 and ...bxc6.
 @idea Gain time | Bg2 hits the queen and gains time.
+
+
+@line [sicilian_w-8-nxf3] Sicilian: 8...Nxf3+
+@level 6
+e4 c5 Nf3 Nc6 Bb5 Nf6 Nc3 Qc7 O-O Nd4 Re1 a6 Bf1 Ng4 e5
+Nxf3+ {Black takes your knight with check.}
+Qxf3 {Take back with the queen.}
+Nxe5 {Black takes your e5-pawn.}
+Qh5 {The queen steps away.}
+@lineplans w: f4, Qh4 and Nd5. || b: ...d6, ...g6 and ...Nc6.
+@idea The plan | Next come f4, Qh4 and Nd5.
+
+@line [sicilian_w-8-nc6-2] Sicilian: 8...Nc6
+@level 7
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 g4 h6 h4 Be7 Qf3
+Nc6 {Black develops the knight and hits your d4-knight.}
+Nxc6 {Take the knight.}
+bxc6 {Black takes back.}
+g5 {Hit the f6-knight.}
+Nd7 {Black's knight steps back.}
+gxh6 {Take the h6-pawn.}
+@lineplans w: Bd2, Qf4 and O-O-O. || b: ...gxh6, ...Be7 and ...Bb7.
+@idea The plan | Next come Bd2, Qf4 and O-O-O.

@@ -53,7 +53,7 @@ h6 {Ask the g5-bishop where it is going.}
 @lineplans 7-7 w: Bh4, Rad1 and Bg3. || b: ...Bd8, ...O-O and ...d5.
 @idea 5-5 Trade queens | You won the e4-pawn. ...Qg4 offers a queen trade: in the endgame your extra pawn counts more. | Qxf3 Nf6 c4 Qg4
 @idea 6-6 ...e5 and ...fxe6 | After dxe6 fxe6 your centre pawns are solid and the f-file is yours. | dxe6 fxe6 Bg5 Be7
-@idea 7-7 Castle and keep the pawn | Castle, then ...d5 turns your extra pawn into a strong centre. | Bh4 O-O Rad1 d5
+@idea 7-7 Castle and trade | Castle, then ...Nd5 offers trades: every trade makes your extra pawn count for more. | Bh4 O-O Rad1 Nd5
 @idea ...g6 and ...Bg7 | Develop and castle short.
 @idea Watch e7 | White's rook on e1 hits e7. Keep it protected.
 @idea Your extra pawn | You are a pawn up for activity. Consolidate first.
@@ -466,20 +466,26 @@ Nb6 {The knight steps back and hits the c4-bishop.}
 Bb3 {White's bishop steps back.}
 c4 {Hit the b3-bishop.}
 Bc2 {White's bishop steps back.}
-Qc7 {The queen comes to c7.}
-Qe2 {White protects the e5-pawn.} [5+ O-O: Nxe5 {Take the e5-pawn.}]
-g5 {Open your f8-bishop.}
+d6 {Hit the e5-pawn and open your c8-bishop.}
+exd6 {White takes your d6-pawn.}
+e5 {Open your f8-bishop.}
 ^5
-h3 {White stops ...Bg4 and ...Ng4.} [e6: dxe6 {Take the e6-pawn.}] [Na3: g4 {Hit the f3-knight.}]
-Bg7 {Develop the bishop.}
-^6
 O-O {White castles.}
-Nxe5 {Take the e5-pawn.}
-Nxg5 {White takes your g5-pawn.}
-d5 {Protect the c4-pawn and open your c8-bishop.}
+Bxd6 {Take the d6-pawn.}
+^6
+d3 {White hits your c4-pawn and opens the c1-bishop.}
+cxd3 {Take the d3-pawn.}
+Qxd3 {White takes back with the queen.}
+Bc7 {Protect the d8-queen.}
 ^7
-a4 {White gains space.} [Re1: h6 {Hit the g5-knight.}]
-h6 {Hit the g5-knight.}
+Qxd8+ {White takes your queen with check.}
+Bxd8 {Take back with the bishop.}
+@lineplans 3-3 w: d4, cxd4 and Bc4. || b: ...cxd4, ...d6 and ...Nb6.
+@lineplans 4-4 w: d4, O-O and Rd1. || b: ...cxd3, ...Be6 and ...Be7.
+@lineplans 5-5 w: d4, h3 and cxd4. || b: ...Bg4, ...exd4 and ...O-O.
+@lineplans 6-6 w: a4, a5 and Rd1. || b: ...Nd5, ...f6 and ...Nc7.
+@lineplans 7-7 w: a4, Re1 and Nd4. || b: ...Nd5, ...f6 and ...O-O.
+@idea The plan | Next come ...Nd5, ...f6 and ...O-O.
 @lineplans 3-3 w: d4, cxd4 and Bc4. || b: ...cxd4, ...d6 and ...Nb6.
 @lineplans 4-4 w: Na3, Nb5 and Nh4. || b: ...g4, ...Qb8 and ...d6.
 @lineplans 5-5 w: O-O, e6 and Ne4. || b: ...h5, ...dxe6 and ...Qe5.

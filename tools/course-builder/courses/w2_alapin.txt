@@ -411,7 +411,7 @@ cxd4 {Take the d4-pawn.}
 O-O {Black castles.}
 O-O {Castle.}
 ^6
-Bg4 {Black pins your f3-knight to the queen.} [Nf5: Bg5 {The bishop comes to g5.}]
+Bg4 {Black pins your f3-knight to the queen.} [Nf5: Qb3 {Protect the e3-bishop.}]
 Bxh6 {Take the knight.}
 Bxh6 {Black takes back with the bishop.}
 Re1 {Hit the queen.}
@@ -1668,3 +1668,16 @@ O-O {Black castles.}
 Rc1 {Protect the c3-pawn.}
 @lineplans w: h4, Qh5 and f4. || b: ...Rac8, ...dxe5 and ...Bd6.
 @idea The plan | Next come h4, Qh5 and f4.
+
+
+@line [alapin-5-ne5-2] Alapin: 5...Ne5
+@level 1
+e4 c5 c3 Nc6 d4 cxd4 cxd4 d6 d5
+Ne5 {Black's knight steps away.}
+f4 {Hit the e5-knight.}
+^2
+Ng6 {Black's knight steps back.} [3+ Nd7: Nc3 {Develop the knight.}]
+Nc3 {Develop the knight.}
+@lineplans 1-1 w: Nc3, Qe2 and Be3. || b: ...Nd7, ...Qb6 and ...a6.
+@lineplans 2-7 w: Nf3, dxe6 and Ng5. || b: ...Nf6, ...e5 and ...fxe6.
+@idea The plan | Next come Nf3, dxe6 and Ng5.

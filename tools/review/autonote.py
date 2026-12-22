@@ -154,9 +154,26 @@ def note(b, mv, prev, prev_cap=False):
             head = say(f"The {nm} comes to {sqn(mv.to_square)}", f"{OPP}'s {nm} comes to {sqn(mv.to_square)}")
     s_ = head + (' and ' + ' and '.join(tail) if tail else '')
     return s_[0].upper() + s_[1:] + '.'
+PREF = set(c.get('prefer', []))
+def steered(b, n=10):
+    # the engine's line, but at your turns a move of your system when it is within 35 cp of the best
+    bb = b.copy(); out = []
+    for _ in range(n):
+        if bb.is_game_over(): break
+        sf = res.ev(bb, 12, 4 if bb.turn == ME else 1)
+        if not sf or not sf[0][1]: break
+        mv = chess.Move.from_uci(sf[0][1][0])
+        if bb.turn == ME:
+            sg = 1 if ME == chess.WHITE else -1
+            for sc_, pv in sf:
+                if pv and sc_ is not None and sf[0][0] is not None and sg * (sf[0][0] - sc_) <= 35 and bb.san(chess.Move.from_uci(pv[0])).rstrip('+#') in PREF:
+                    mv = chess.Move.from_uci(pv[0]); break
+        out.append(mv.uci()); bb.push(mv)
+    return out
 def plans(b):
     sf = res.ev(b, 14, 1)
     if not sf or not sf[0][1]: return None
+    if PREF: sf = [(sf[0][0], steered(b))]
     def side_lists(skip):
         bb = b.copy(); w, bl = [], []
         for u in sf[0][1][:10]:

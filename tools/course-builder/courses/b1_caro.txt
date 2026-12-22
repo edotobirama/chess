@@ -1207,12 +1207,15 @@ e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5
 Be3 {White develops the bishop and protects the d4-pawn.}
 Nc6 {Develop the knight.}
 dxc5 {White takes your c5-pawn.}
-Nxe5 {Take the e5-pawn.}
+h5 {Hit the g4-pawn.}
 ^6
-Nd4 {White protects the c2-pawn.} [7+ Nf4: Ne7 {Develop the knight and protect the g6-bishop and d5-pawn.}]
-Nd7 {Hit the c5-pawn.}
-b4 {White protects the c5-pawn.} [7+ f4: Bxc5 {Take the c5-pawn.}]
-Be7 {Develop the bishop.}
+Nd4 {White offers a knight trade.}
+hxg4 {Take the g4-pawn.}
+Bb5 {White pins your c6-knight to the king.}
+Ne7 {Develop the knight and protect the c6-knight and d5-pawn.}
+@lineplans 5-5 w: Nf4, Nb5 and c4. || b: ...Bh7, ...hxg4 and ...Nf3+.
+@lineplans 6-7 w: Qg3 and a3. || b: ...Bh5, ...Qa5 and ...O-O-O.
+@idea The plan | Next come ...Bh5, ...Qa5 and ...O-O-O.
 @lineplans 5-5 w: Nf4, Bb5 and Qe2. || b: ...Nc6, ...Qc7 and ...O-O-O.
 @lineplans 6-7 w: h4, h5 and Bb5. || b: ...h6, ...Bh7 and ...a6.
 @idea The plan | Next come ...h6, ...Bh7 and ...a6.
@@ -1221,18 +1224,19 @@ Be7 {Develop the bishop.}
 @level 5
 e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7
 Bg5 {White pins your e7-knight to the queen.}
-dxc4 {Take the c4-pawn.}
-Bxc4 {White takes back with the bishop.}
-Nd7 {Develop the knight.}
+Qb6 {Hit the b2-pawn.}
+Na4 {White hits your queen.}
+Qa5+ {Check.}
 ^6
-Nge2 {White develops the knight.}
-f6 {Hit the g5-bishop.}
-exf6 {White takes your f6-pawn.}
-gxf6 {Take back.}
-Be3 {White's bishop steps back.} [7+ Bf4: Nb6 {Hit the c4-bishop.}]
-Nb6 {Hit the c4-bishop.}
-Bb3 {White's bishop steps back.} [7+ Bd3: Qd7 {The queen comes to d7.}]
-Ned5 {Hit the e3-bishop.}
+b4 {White blocks the check.}
+Qxb4+ {Take the b4-pawn with check.}
+Bd2 {White blocks the check.}
+Qa3 {The queen steps away.}
+Bc1 {White hits your queen.}
+Qb4+ {Check again: you are a pawn up and White's king is still in the centre.}
+@lineplans 5-5 w: Bd2, Rc1 and Nc3. || b: ...Qc7, ...Nd7 and ...Qb6.
+@lineplans 6-7 w: Bd2 and Bc1. || b: ...Qa3 and ...Qb4+.
+@idea The plan | Next come ...Qa3 and ...Qb4+.
 @lineplans 5-5 w: Nf3, Bd2 and O-O. || b: ...f6, ...fxe5 and ...Nd5.
 @lineplans 6-7 w: Bd2, O-O and a4. || b: ...Bd6, ...Qc7 and ...a5.
 @idea The plan | Next come ...Bd6, ...Qc7 and ...a5.
@@ -1417,7 +1421,13 @@ e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7
 Bg5 {White pins your e7-knight to the queen.}
 Qa5+ {Check.}
 Nc3 {White blocks the check.}
-Bg6 {The bishop comes to g6.}
+Nbc6 {Develop the knight and hit the e5-pawn.}
+Nb3 {White hits your queen.}
+Qc7 {The queen steps back and hits the e5-pawn.}
+g4 {White hits your f5-bishop.}
+Be4 {The bishop steps away and hits the h1-rook.}
+@lineplans w: Qd6, Be3 and fxe3. || b: ...dxe4, ...Qb6 and ...Nd5.
+@idea The plan | Next come ...dxe4, ...Qb6 and ...Nd5.
 @lineplans w: Nb3, Nb5 and a4. || b: ...Qb6, ...Nec6 and ...Qc6.
 @idea The plan | Next come ...Qb6, ...Nec6 and ...Qc6.
 
@@ -1429,18 +1439,21 @@ O-O {Castle.}
 O-O {White castles.}
 Nc6 {Develop the knight.}
 Re1 {White's rook comes to the e-file.}
-Nxc3 {Take the knight.}
-bxc3 {White takes back.}
-b6 {Open your c8-bishop.}
-Bd3 {White's bishop comes to d3.}
-Bb7 {Develop the bishop.}
-^7
-h4 {White gains space.}
 Bf6 {The bishop comes to f6.}
-Ng5 {White's knight comes to g5.}
-g6 {Gain space.}
-Qg4 {White protects the g5-knight and d4-pawn.}
-h5 {Hit the queen.}
+Bb3 {White hits your d5-knight.}
+a5 {Gain space.}
+a3 {White stops ...Bb4 and ...Nb4.}
+Nde7 {The knight comes to e7.}
+^7
+Be3 {White develops the bishop and protects the d4-pawn.}
+Nf5 {Hit the e3-bishop.}
+d5 {White hits your c6-knight.}
+Nxe3 {Take the bishop.}
+Rxe3 {White takes back with the rook.}
+exd5 {Take the d5-pawn.}
+@lineplans 6-6 w: Be3, d5 and Ra2. || b: ...Nf5, ...exd5 and ...a4.
+@lineplans 7-7 w: Ra2, Bc4 and Rd2. || b: ...a4, ...Bf6 and ...Be6.
+@idea The plan | Next come ...a4, ...Bf6 and ...Be6.
 @lineplans 6-6 w: Qc2, Bh6 and Qd2. || b: ...g6, ...Re8 and ...Rc8.
 @lineplans 7-7 w: Qg3, Ba3 and Rad1. || b: ...Ne7, ...Qd7 and ...Rfc8.
 @idea Gain time | ...h5 hits the queen and gains time.
@@ -1505,7 +1518,7 @@ Nc6 {Develop the knight and hit the e5-pawn.}
 ^6
 Nxd4 {White takes your d4-pawn.}
 Nge7 {Develop the knight and protect the c6-knight.}
-c3 {White protects the d4-knight.} [7+ Bg5: Qb6 {Hit the b2-pawn.}] [7+ Bb5: Qc7 {Hit the e5-pawn.}]
+c3 {White protects the d4-knight.} [7+ Bg5: Qc7 {Hit the e5-pawn.}] [7+ Bb5: Qc7 {Hit the e5-pawn.}]
 a6 {Stop Bb5 and Nb5.}
 ^7
 Bg5 {White pins your e7-knight to the queen.} [Rh3: Nxe5 {Take the e5-pawn.}] [Bf4: Qb6 {Hit the b2-pawn.}] [Bg2: Nxd4 {Take the knight.}]
@@ -2198,3 +2211,37 @@ a4 {White gains space.} [7+ Nc3: h5 {Gain space.}]
 h5 {Gain space.}
 @lineplans w: Nc3, f4 and gxf3. || b: ...g4, ...gxf3 and ...Be6.
 @idea The plan | Next come ...g4, ...gxf3 and ...Be6.
+
+
+@line [caro-8-qd2] Caro-Kann: 8.Qd2
+@level 6
+e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Bg5 Qb6
+Qd2 {White protects the b2-pawn.}
+Nd7 {Develop the knight.}
+Nf3 {White develops the knight and protects the e5-pawn and d4-pawn.} [7+ Nge2: dxc4 {Take the c4-pawn.}]
+Bg4 {Hit the f3-knight.}
+@lineplans w: cxd5, Na4 and Qa5. || b: ...cxd5, ...Qc6 and ...Qc8.
+@idea The plan | Next come ...cxd5, ...Qc6 and ...Qc8.
+
+@line [caro-11-ne4] Caro-Kann: 11.Ne4
+@level 6
+e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bc4 O-O O-O Nc6 Re1 Bf6
+Ne4 {White hits your f6-bishop.}
+b6 {Open your c8-bishop.}
+Bxd5 {White takes your knight.}
+exd5 {Take back.}
+Nxf6+ {White takes your bishop with check.}
+Qxf6 {Take back with the queen.}
+@lineplans w: Ne5, Bd2 and Bc3. || b: ...Re8, ...Qg6 and ...Bf5.
+@idea The plan | Next come ...Re8, ...Qg6 and ...Bf5.
+@lineplans w: a3, Qd3 and Ba2. || b: ...b6, ...Bb7 and ...Re8.
+@idea The plan | Next come ...b6, ...Bb7 and ...Re8.
+
+
+@line [caro-12-nxf6] Caro-Kann: 12.Nxf6+
+@level 6
+e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bc4 O-O O-O Nc6 Re1 Bf6 Ne4 b6
+Nxf6+ {White takes your bishop with check.} [a3: Bb7 {Develop the bishop.}]
+Nxf6 {Take back with the knight.}
+@lineplans w: Bg5, d5 and Bf1. || b: ...h6, ...Na5 and ...Rd8.
+@idea The plan | Next come ...h6, ...Na5 and ...Rd8.

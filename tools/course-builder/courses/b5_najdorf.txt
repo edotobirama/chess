@@ -537,9 +537,16 @@ Rxb4 {Take back with the rook.}
 Kb1 {White's king comes to b1.}
 Bb7 {Develop the bishop.}
 Qh3 {White's queen comes to h3.}
-Nc5 {Hit the d3-bishop.}
-Nxc5 {White takes your knight.}
-Qxc5 {Take back with the queen.}
+e5 {Hit the f4-pawn.}
+Na2 {White hits your b4-rook.}
+Ra4 {The rook steps away and protects the a6-pawn.}
+@lineplans 2-2 w: Qe2, O-O-O and bxc3. || b: ...Qe3+ and ...Ke7.
+@lineplans 3-3 w: O-O-O, g4 and g5. || b: ...Qc7, ...b5 and ...Nd7.
+@lineplans 4-4 w: g4, g5 and a3. || b: ...b5, ...Nd7 and ...O-O.
+@lineplans 5-5 w: Bh4, axb4 and g4. || b: ...b4, ...Nc5 and ...dxc5.
+@lineplans 6-6 w: Kb1, Bh4 and g4. || b: ...h6, ...O-O and ...Bb7.
+@lineplans 7-7 w: Nc3, Na2 and fxe5. || b: ...Rb4, ...Rb6 and ...Bc8.
+@idea The plan | Next come ...Rb4, ...Rb6 and ...Bc8.
 @lineplans 2-2 w: Qe2, O-O-O and bxc3. || b: ...Qe3+ and ...Ke7.
 @lineplans 3-3 w: O-O-O, g4 and g5. || b: ...Qc7, ...b5 and ...Nd7.
 @lineplans 4-4 w: g4, g5 and a3. || b: ...b5, ...Nd7 and ...O-O.
@@ -1360,12 +1367,15 @@ h6 {Stop Bg5 and Ng5.}
 O-O-O {White castles.}
 Rc8 {The rook comes to the c-file.}
 Nd5 {White hits your e7-bishop.}
-Bxd5 {Take the knight.}
+Nf8 {The knight comes to f8.}
 ^6
-exd5 {White takes back.}
-Nb6 {The knight comes to b6.}
 Kb1 {White's king comes to b1.}
-e4 {Hit the queen.}
+Ng6 {Develop the knight and protect the e7-bishop.}
+h4 {White gains space.}
+Nxg4 {Take the g4-pawn.}
+@lineplans 5-5 w: Kb1, exd5 and Nd2. || b: ...Bd7, ...Ng6 and ...O-O.
+@lineplans 6-7 w: Bb6, h5 and Nd4. || b: ...Qd7, ...Nf4 and ...exf4.
+@idea The plan | Next come ...Qd7, ...Nf4 and ...exf4.
 @lineplans 5-5 w: exd5, Kb1 and Bd3. || b: ...Nh7, ...Bg5 and ...Nhf6.
 @lineplans 6-7 w: Qe2, Bc1 and a3. || b: ...Nb4 and ...Qb6.
 @idea Gain time | ...e4 hits the queen and gains time.
@@ -1408,11 +1418,13 @@ e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Nb3 Be7
 Be2 {White develops the bishop.}
 Nbd7 {Develop the knight and protect the f6-knight.}
 Qd2 {White's queen comes to d2.}
-h6 {Hit the g5-bishop.}
-Bxf6 {White takes your knight.}
-Nxf6 {Take back with the knight.}
-O-O-O {White castles.}
 Qc7 {The queen comes to c7.}
+O-O-O {White castles.}
+b5 {Open your c8-bishop.}
+a3 {White stops ...Bb4 and ...Nb4.}
+O-O {Castle.}
+@lineplans w: f5, Rhf1 and fxe6. || b: ...Rb8, ...Bb7 and ...fxe6.
+@idea The plan | Next come ...Rb8, ...Bb7 and ...fxe6.
 @lineplans w: g4, a3 and Bf3. || b: ...b5, ...Bb7 and ...g5.
 @idea The plan | Next come ...b5, ...Bb7 and ...g5.
 
@@ -2009,3 +2021,28 @@ Qxe3 {White takes back with the queen.}
 Bxf1 {Take the bishop.}
 @lineplans w: Qg3, Nd2 and Nd5. || b: ...g6, ...Nf6 and ...Kh8.
 @idea The plan | Next come ...g6, ...Nf6 and ...Kh8.
+
+
+@line [najdorf-11-bf3] Najdorf: 11.Bf3
+@level 7
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Nb3 Be7 Be2 Nbd7 Qd2 Qc7
+Bf3 {White protects the e4-pawn.}
+Rb8 {The rook comes to the b-file.}
+@lineplans w: Qf2, Bh4 and a3. || b: ...h6, ...b5 and ...O-O.
+@idea The plan | Next come ...h6, ...b5 and ...O-O.
+
+@line [najdorf-14-c3] Najdorf: 14.c3
+@level 6
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 h3 Be7 Qf3 Nbd7 g4 h6 O-O-O Rc8 Nd5 Nf8 Kb1 Ng6
+c3 {White takes space in the centre.} [7+ Rg1: Nh7 {The knight comes to h7.}]
+Nd7 {The knight comes to d7.}
+@lineplans w: Bd3 and g5. || b: ...Nf6, ...hxg5 and ...Qc7.
+@idea The plan | Next come ...Nf6, ...hxg5 and ...Qc7.
+
+@line [najdorf-17-g4] Najdorf: 17.g4
+@level 7
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Nb3 Be7 Qf3 Nbd7 O-O-O Qc7 Bd3 b5 a3 Rb8 Rhe1 b4 axb4 Rxb4 Kb1 Bb7 Qh3 e5
+g4 {White gains space.}
+O-O {Castle.}
+@lineplans w: f5, Na2 and Nc3. || b: ...Rc8, ...Ba8 and ...Nb6.
+@idea The plan | Next come ...Rc8, ...Ba8 and ...Nb6.

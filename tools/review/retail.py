@@ -31,6 +31,16 @@ side = None
 for x in open(f).read().split('\n'):
     if x.startswith('@course'): side = x.split('|')[2].strip()
 ME = chess.WHITE if side == 'w' else chess.BLACK
+PREF = set()
+for x in open(f).read().split('\n'):
+    if x.startswith('@prefer'): PREF = set(x.split()[1:])
+def bestmove(bd):
+    r = eng.analyse(bd, chess.engine.Limit(depth=20), multipv=4)
+    top = r[0]['score'].pov(bd.turn).score(mate_score=10000)
+    for x in r:
+        if PREF and x.get('pv') and bd.san(x['pv'][0]).rstrip('+#') in PREF and top - x['score'].pov(bd.turn).score(mate_score=10000) <= 35:
+            return x['pv']
+    return r[0]['pv']
 # body: move lines and ^ marks up to the first @ line after the prefix
 body = []; j = pre_i + 1
 while j < len(blk) and not blk[j].startswith('@'): body.append(blk[j]); j += 1
@@ -54,7 +64,8 @@ if mode == 'alt':
     amove = extra
     line_i = mv_idx[bad_k]
     b2 = b.copy(); b2.push_san(amove)
-    best = eng.analyse(b2, chess.engine.Limit(depth=20))['pv'][0]; bsan = b2.san(best)
+    if len(sys.argv) > 6: bsan = sys.argv[6]   # the answer to use, e.g. the one validate prefers
+    else: best = bestmove(b2)[0]; bsan = b2.san(best)
     # skel: the position before the alt, main move with the alt
     msan = body[line_i].split(' {')[0].split()[0]
     pmoves = pre + [body[i].split(' {')[0].split()[0] for i in mv_idx[:bad_k]]
@@ -71,8 +82,9 @@ if mode == 'alt':
 else:
     n_old = len(mv_idx) - bad_k
     n = int(extra) if extra else max(n_old, 6)
-    info = eng.analyse(b, chess.engine.Limit(depth=20))
-    pv = info['pv'][:n]
+    first = bestmove(b)
+    b1 = b.copy(); b1.push(first[0])
+    pv = ([first[0]] + eng.analyse(b1, chess.engine.Limit(depth=20))['pv'])[:n]
     # end on our own move
     bb = b.copy(); sans = []
     for m in pv: sans.append(bb.san(m)); bb.push(m)

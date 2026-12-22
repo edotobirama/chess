@@ -8,6 +8,7 @@ import coverage, bandtree, res
 cid = sys.argv[1]; a, b = ((sys.argv[2] if len(sys.argv) > 2 else '6-7').split('-') + ['7'])[:2]
 LV = list(range(int(a), int(b) + 1))
 cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid); side = c['side']
+PREF = set(c.get('prefer', []))
 root = [x for x in (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split() if x != '-']
 t = bandtree.build(root, side, exclude=[tuple(x.split()) for x in c.get('exclude', [])])
 LIM = {n: len(coverage.line_at(c['lines'][0], n)[0]) for n in LV}
@@ -58,6 +59,8 @@ def pick(path, n):
     for m in sc:
         if m not in ok and sg * (best - sc[m]) <= 35: ok.append(m)
     mv = ok[0] if ok else bd.san(chess.Move.from_uci(sf[0][1][0]))
+    pref = [m for m in ok if m.rstrip('+#') in PREF]
+    if pref: mv = pref[0]
     # a move that brings the game back into the course, now or after the opponent's usual replies, saves a lesson
     bestt = 0
     for m in ok:

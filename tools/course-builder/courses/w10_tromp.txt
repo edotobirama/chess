@@ -1,6 +1,7 @@
 @course tromp | Trompowsky Attack | w | White · 1.d4 Nf6
 @levels
 @root d4 Nf6 Bg5
+@prefer Bg5 e3 Bxf6 Nd2 c3
 @summary 1.d4 Nf6 2.Bg5: pin and pressure the knight before Black can play his favourite system. Little theory, clear ideas, and a favourite of Hodgson and Carlsen.
 @intro 2.Bg5 attacks the knight on f6. You are happy to give the bishop for the knight if it doubles Black's pawns or wins time; in return you get a solid centre with e3, c3 and d4.
 @intro It avoids the King's Indian, the Grünfeld and the Nimzo-Indian at one stroke. Black has to think from move two.
@@ -91,3 +92,1095 @@ Nc3 {Develop; then Nge2 and O-O.}
 @idea Nge2 and the light squares | Black's pawn on f5 or f6 leaves e5 and e6 weak. Your knights aim at e5 and f4.
 @idea Qc2 and Bd3 | The queen and bishop battery hits h7 and f5.
 @idea Black's bishop pair | Black's compensation for the doubled pawns is the two bishops. Keep the position closed and the pieces on until your structure pays off.
+
+
+@line [tromp-2-g6] Trompowsky: 2...g6
+@level 1
+d4 Nf6 Bg5
+g6 {Black opens the f8-bishop.}
+Nc3 {Develop the knight.}
+Bg7 {Black develops the bishop and protects the f6-knight.} [3+ d5: Qd2 {The queen comes to d2.}] [5+ d6: e4 {Open your f1-bishop.}]
+e4 {Open your f1-bishop.}
+d6 {Black opens the c8-bishop.} [O-O: e5 {Hit the f6-knight.}] [4+ d5: Bxf6 {Take the knight.}] [5+ h6: Be3 {The bishop steps back.}]
+Qd2 {The queen comes to d2.}
+h6 {Black hits your g5-bishop.} [c6: f4 {Take space in the centre.}] [3+ O-O: O-O-O {Castle.}]
+Bh4 {The bishop steps back and hits the f6-knight.}
+^2
+g5 {Black hits your h4-bishop.} [3+ Nbd7: O-O-O {Castle.}] [4+ c6: f4 {Take space in the centre.}]
+Bg3 {The bishop steps back.}
+^3
+Nh5 {Black hits your g3-bishop.}
+O-O-O {Castle.}
+^4
+Nc6 {Black develops the knight.} [Nd7: e5 {Hit the d6-pawn.}]
+Qe3 {Protect the d4-pawn and g3-bishop.}
+^7
+e6 {Black takes space in the centre.} [Bd7: Be2 {Develop the bishop and hit the h5-knight.}]
+Nge2 {Develop the knight and protect the d4-pawn and g3-bishop.}
+@lineplans 1-1 w: Bg3, O-O-O and f4. || b: ...g5, ...Nh5 and ...a6.
+@lineplans 2-2 w: O-O-O, f4 and Nf3. || b: ...Nh5, ...a6 and ...gxf4.
+@lineplans 3-3 w: Nge2, d5 and Nd4. || b: ...Nc6, ...Bd7 and ...Na5.
+@lineplans 4-6 w: dxe5, hxg3 and Qd2. || b: ...e5, ...c6 and ...Ng4.
+@lineplans 7-7 w: Be2, Kb1 and Nf1. || b: ...h5, ...g4 and ...h4.
+@idea The plan | Next come Be2, Kb1 and Nf1.
+
+@line [tromp-2-h6] Trompowsky: 2...h6
+@level 1
+d4 Nf6 Bg5
+h6 {Black hits your g5-bishop.}
+Bxf6 {Take the knight.}
+exf6 {Black takes back.} [gxf6: e3 {Protect the d4-pawn and open your f1-bishop.}]
+e3 {Protect the d4-pawn and open your f1-bishop.}
+^2
+d5 {Black opens the c8-bishop.}
+c4 {Hit the d5-pawn.}
+@lineplans 1-1 w: c4, Nd2 and dxc5. || b: ...d5, ...Bb4+ and ...c5.
+@lineplans 2-7 w: Qc2, Nc3 and Bb3. || b: ...dxc4, ...Bd6 and ...Nd7.
+@idea The plan | Next come Qc2, Nc3 and Bb3.
+
+@line [tromp-2-d6] Trompowsky: 2...d6
+@level 2
+d4 Nf6 Bg5
+d6 {Black opens the c8-bishop.}
+Nc3 {Develop the knight.}
+Nbd7 {Black develops the knight and protects the f6-knight.} [3+ g6: e4 {Open your f1-bishop.}]
+e4 {Open your f1-bishop.}
+e5 {Black hits your d4-pawn and opens the f8-bishop.}
+Nf3 {Develop the knight and protect the d4-pawn.}
+Be7 {Black develops the bishop.}
+Bc4 {Develop the bishop.}
+@lineplans w: a4, O-O and h3. || b: ...c6, ...O-O and ...exd4.
+@idea The plan | Next come a4, O-O and h3.
+
+@line [tromp-3-g5] Trompowsky: 3...g5
+@level 2
+d4 Nf6 Bg5 Ne4 Bf4
+g5 {Black hits your f4-bishop and opens the f8-bishop.}
+Bc1 {The bishop steps back.}
+^3
+h6 {Black protects the g5-pawn.} [Bg7: f3 {Hit the e4-knight.}]
+f3 {Hit the e4-knight.}
+@lineplans 2-2 w: f3 and Nc3. || b: ...d5, ...Nd6 and ...Bg7.
+@lineplans 3-7 w: e4, e5 and g4. || b: ...Nf6, ...d5 and ...Nh5.
+@idea The plan | Next come e4, e5 and g4.
+
+@line [tromp-3-d6] Trompowsky: 3...d6
+@level 2
+d4 Nf6 Bg5 Ne4 Bf4
+d6 {Black opens the c8-bishop.}
+f3 {Hit the e4-knight.}
+Nf6 {Black's knight steps back.}
+e4 {Open your f1-bishop.}
+^3
+Nbd7 {Black develops the knight.} [7+ g6: Nc3 {Develop the knight and protect the e4-pawn.}] [7+ e5: dxe5 {Take the e5-pawn.}]
+Nc3 {Develop the knight and protect the e4-pawn.}
+^6
+e5 {Black hits your f4-bishop and opens the f8-bishop.}
+Be3 {The bishop steps back and protects the d4-pawn.}
+c6 {Black takes space in the centre.} [Be7: Qd2 {The queen comes to d2.}]
+Qd2 {The queen comes to d2.}
+^7
+Be7 {Black develops the bishop.}
+O-O-O {Castle.}
+@lineplans 2-2 w: Be3, d5 and c4. || b: ...Nbd7, ...e5 and ...Be7.
+@lineplans 3-5 w: Be3, Nge2 and Ng3. || b: ...e5, ...Be7 and ...c6.
+@lineplans 6-6 w: Nge2, Ng3 and Nf5. || b: ...Be7, ...O-O and ...b5.
+@lineplans 7-7 w: Kb1, g4 and dxe5. || b: ...b5, ...O-O and ...Nb6.
+@idea The plan | Next come Kb1, g4 and dxe5.
+
+@line [tromp-3-g6] Trompowsky: 3...g6
+@level 3
+d4 Nf6 Bg5 Ne4 Bf4
+g6 {Black opens the f8-bishop.}
+f3 {Hit the e4-knight.}
+Nf6 {Black's knight steps back.}
+e4 {Open your f1-bishop.}
+^4
+d6 {Black opens the c8-bishop.} [Bg7: Nc3 {Develop the knight and protect the e4-pawn.}]
+Nc3 {Develop the knight and protect the e4-pawn.}
+@lineplans 3-3 w: Qd2, Nc3 and Bd3. || b: ...c6, ...d6 and ...b5.
+@lineplans 4-7 w: Qd2, h4 and Bh6. || b: ...c6, ...b5 and ...Bg7.
+@idea The plan | Next come Qd2, h4 and Bh6.
+
+@line [tromp-3-e6] Trompowsky: 3...e6
+@level 6
+d4 Nf6 Bg5 Ne4 Bf4
+e6 {Black opens the f8-bishop.}
+Nd2 {Develop the knight and hit the e4-knight.}
+Nxd2 {Black takes your knight.} [d5: Nxe4 {Take the knight.}]
+Qxd2 {Take back with the queen.}
+d5 {Black opens the c8-bishop.}
+e3 {Protect the d4-pawn and open your f1-bishop.}
+^7
+Bd6 {Black develops the bishop and offers a bishop trade.}
+Nf3 {Develop the knight.}
+@lineplans 6-6 w: Nf3, Bd3 and h4. || b: ...Bd7, ...Bd6 and ...Nc6.
+@lineplans 7-7 w: c3, Bd3 and a4. || b: ...Bd7, ...h6 and ...Bc6.
+@idea The plan | Next come c3, Bd3 and a4.
+
+@line [tromp-3-gxf6] Trompowsky: 3...gxf6
+@level 3
+d4 Nf6 Bg5
+c5 {Black hits your d4-pawn.}
+Bxf6 {Take the knight.}
+gxf6 {Black takes back.}
+d5 {Take space in the centre.}
+^4
+Qb6 {Black hits your b2-pawn.} [d6: e3 {Open your f1-bishop.}] [e6: e4 {Protect the d5-pawn and open your f1-bishop.}] [f5: c3 {Take space in the centre.}] [5+ b5: e4 {Protect the d5-pawn and open your f1-bishop.}] [7+ Bg7: c3 {Take space in the centre.}]
+Qc1 {Protect the b2-pawn.}
+f5 {Black takes space in the centre.} [5+ Bh6: e3 {Open your f1-bishop.}] [5+ Bg7: c4 {Protect the d5-pawn.}] [5+ d6: e3 {Open your f1-bishop.}] [7+ e6: c4 {Protect the d5-pawn.}]
+c4 {Protect the d5-pawn.}
+Bg7 {Black develops the bishop.} [5+ d6: Nc3 {Develop the knight.}] [5+ Bh6: e3 {Open your f1-bishop.}] [6+ Qb4+: Nd2 {Block the check.}] [7+ Qh6: e3 {Open your f1-bishop.}] [7+ e5: Nc3 {Develop the knight.}]
+Nc3 {Develop the knight.}
+d6 {Black opens the c8-bishop.} [7+ O-O: e3 {Open your f1-bishop.}] [7+ Qa5: e3 {Open your f1-bishop.}]
+e3 {Open your f1-bishop.}
+Nd7 {Black develops the knight.}
+Qc2 {Hit the f5-pawn.}
+^5
+Nf6 {Black's knight comes to f6.} [Ne5: Nh3 {Develop the knight.}] [Qa5: Nf3 {Develop the knight.}] [7+ e5: Rb1 {Protect the b2-pawn.}]
+Bd3 {Develop the bishop.}
+^6
+e6 {Black hits your d5-pawn.} [e5: Rb1 {Protect the b2-pawn.}] [Ne4: Nge2 {Develop the knight and protect the c3-knight.}] [Bd7: Nge2 {Develop the knight.}]
+Nge2 {Develop the knight.}
+@lineplans 3-3 w: Nd2, c3 and e4. || b: ...f5, ...Bg7 and ...d6.
+@lineplans 4-4 w: a3, bxc3 and Bd3. || b: ...Qb4, ...Qa5 and ...Ne5.
+@lineplans 5-5 w: Nh3, O-O and Be2. || b: ...e5, ...h5 and ...e4.
+@lineplans 6-7 w: h3, a4 and g4. || b: ...Bd7, ...a6 and ...Rb8.
+@idea The plan | Next come h3, a4 and g4.
+
+@line [tromp-3-exf6] Trompowsky: 3...exf6
+@level 3
+d4 Nf6 Bg5
+c5 {Black hits your d4-pawn.}
+Bxf6 {Take the knight.}
+exf6 {Black takes back.}
+c3 {Protect the d4-pawn.}
+^4
+d5 {Black opens the c8-bishop.} [Qb6: Qc2 {Protect the b2-pawn.}] [5+ cxd4: cxd4 {Take back.}]
+e3 {Protect the d4-pawn and open your f1-bishop.}
+^5
+Nc6 {Black develops the knight.} [7+ Qb6: Qb3 {Hit the d5-pawn.}]
+Ne2 {Develop the knight and protect the d4-pawn.}
+@lineplans 3-3 w: e3, Ne2 and cxd4. || b: ...d5, ...Nc6 and ...cxd4.
+@lineplans 4-4 w: Ne2, dxc5 and Nd2. || b: ...Nc6, ...Be6 and ...Qe7.
+@lineplans 5-7 w: dxc5, Nf4 and Nd2. || b: ...Be6, ...Qd6 and ...O-O-O.
+@idea The plan | Next come dxc5, Nf4 and Nd2.
+
+@line [tromp-3-be7] Trompowsky: 3...Be7
+@level 1
+d4 Nf6 Bg5 e6 e4
+Be7 {Black develops the bishop.}
+e5 {Hit the f6-knight.}
+Nd5 {Black's knight steps away and protects the e7-bishop.} [2+ Ne4: Be3 {The bishop steps back and protects the f2-pawn.}] [3+ Ng8: Bd2 {The bishop steps back.}]
+Bxe7 {Take the bishop.}
+Qxe7 {Black takes back with the queen.} [Nxe7: Bd3 {Develop the bishop.}]
+c4 {Hit the d5-knight.}
+^2
+Nb6 {Black's knight steps back.} [Qb4+: Nd2 {Block the check.}] [5+ Nf4: h4 {Gain space.}]
+Nc3 {Develop the knight.}
+^7
+d6 {Black hits your e5-pawn and opens the c8-bishop.}
+Nf3 {Develop the knight and protect the e5-pawn.}
+@lineplans 1-1 w: Nf3, Nc3 and exd6. || b: ...Nb6, ...Nc6 and ...d6.
+@lineplans 2-6 w: exd6, Be2 and Nf3. || b: ...d6, ...cxd6 and ...e5.
+@lineplans 7-7 w: Bd3, Qh5+ and Ne4. || b: ...dxe5, ...O-O and ...c5.
+@idea The plan | Next come Bd3, Qh5+ and Ne4.
+
+@line [tromp-3-d5] Trompowsky: 3...d5
+@level 2
+d4 Nf6 Bg5 e6 e4
+d5 {Black hits your e4-pawn and opens the c8-bishop.}
+e5 {Hit the f6-knight.}
+h6 {Black hits your g5-bishop.}
+Be3 {The bishop steps back.}
+^4
+Nfd7 {Black's knight steps back.}
+c3 {Protect the d4-pawn.}
+@lineplans 2-3 w: a3, c3 and Nd2. || b: ...Nfd7, ...c5 and ...c4.
+@lineplans 4-7 w: a3, g3 and Ne2. || b: ...c5, ...c4 and ...b5.
+@idea The plan | Next come a3, g3 and Ne2.
+
+@line [tromp-3-c5] Trompowsky: 3...c5
+@level 5
+d4 Nf6 Bg5 e6 e4
+c5 {Black hits your d4-pawn.}
+d5 {Hit the e6-pawn.}
+d6 {Black opens the c8-bishop.} [6+ h6: Bxf6 {Take the knight.}] [6+ Qb6: Bxf6 {Take the knight.}]
+Nc3 {Develop the knight and protect the d5-pawn and e4-pawn.}
+^6
+Be7 {Black develops the bishop.} [7+ a6: Nf3 {Develop the knight.}] [7+ e5: Nf3 {Develop the knight.}]
+Bb5+ {Check.}
+Bd7 {Black blocks the check.}
+dxe6 {Take the e6-pawn.}
+@lineplans 5-5 w: Bb5+, Nf3 and Bh4. || b: ...Be7, ...Bd7 and ...h6.
+@lineplans 6-7 w: e5, Qh5+ and Qg4. || b: ...fxe6, ...dxe5 and ...g6.
+@idea The plan | Next come e5, Qh5+ and Qg4.
+
+@line [tromp-3-d6-2] Trompowsky: 3...d6
+@level 2
+d4 Nf6 Bg5 e6 e4
+d6 {Black opens the c8-bishop.}
+Nc3 {Develop the knight and protect the e4-pawn.}
+^3
+Be7 {Black develops the bishop.} [5+ h6: Be3 {The bishop steps back.}]
+Nf3 {Develop the knight.}
+@lineplans 2-2 w: e5 and dxe5. || b: ...c6 and ...dxe5.
+@lineplans 3-7 w: Bf4, Bd3 and dxc5. || b: ...h6, ...a6 and ...c5.
+@idea The plan | Next come Bf4, Bd3 and dxc5.
+
+@line [tromp-4-qa5] Trompowsky: 4...Qa5+
+@level 3
+d4 Nf6 Bg5 Ne4 Bf4
+c5 {Black hits your d4-pawn.}
+f3 {Hit the e4-knight.}
+Qa5+ {Black gives check.} [4+ g5: Bxb8 {Take the knight.}]
+c3 {Block the check.}
+^4
+Nf6 {Black's knight steps back.}
+d5 {Take space in the centre.}
+Qb6 {Black hits your b2-pawn.} [5+ e6: e4 {Protect the d5-pawn and open your f1-bishop.}] [5+ d6: e4 {Protect the d5-pawn and open your f1-bishop.}] [7+ g6: e4 {Protect the d5-pawn and open your f1-bishop.}]
+Bc1 {Protect the b2-pawn.}
+e6 {Black hits your d5-pawn and opens the f8-bishop.} [5+ g6: e4 {Protect the d5-pawn and open your f1-bishop.}] [6+ d6: e4 {Protect the d5-pawn and open your f1-bishop.}]
+e4 {Protect the d5-pawn and open your f1-bishop.}
+exd5 {Black takes your d5-pawn.} [6+ d6: c4 {Protect the d5-pawn.}] [7+ Bd6: Na3 {Develop the knight.}]
+exd5 {Take back.}
+^5
+Bd6 {Black develops the bishop.} [d6: c4 {Protect the d5-pawn.}] [Be7: c4 {Protect the d5-pawn.}] [6+ c4: Bxc4 {Take the c4-pawn.}] [7+ Qc7: c4 {Protect the d5-pawn.}]
+Na3 {Develop the knight.}
+^6
+O-O {Black castles.}
+Nc4 {Hit the queen and d6-bishop.}
+@lineplans 3-3 w: d5, e4 and exd5. || b: ...Nf6, ...e6 and ...exd5.
+@lineplans 4-4 w: a4, Bd3 and c4. || b: ...d6, ...Qd8 and ...Nbd7.
+@lineplans 5-5 w: Nc4, Kf2 and Ne2. || b: ...O-O, ...Re8+ and ...Qc7.
+@lineplans 6-7 w: Kf2, a4 and g4. || b: ...Re8+, ...Qc7 and ...b6.
+@idea Gain time | Nc4 hits the queen and gains time.
+
+@line [tromp-4-nf6] Trompowsky: 4...Nf6
+@level 3
+d4 Nf6 Bg5 Ne4 Bf4
+c5 {Black hits your d4-pawn.}
+f3 {Hit the e4-knight.}
+Nf6 {Black's knight steps back.}
+dxc5 {Take the c5-pawn.}
+^4
+Qa5+ {Black gives check.} [b6: e4 {Open your f1-bishop.}] [5+ Na6: e4 {Open your f1-bishop.}] [6+ e5: Bxe5 {Take the e5-pawn.}] [7+ Nc6: e4 {Open your f1-bishop.}]
+Nc3 {Block the check.}
+Qxc5 {Black takes your c5-pawn.} [7+ Nc6: a3 {Stop ...Bb4 and ...Nb4.}]
+e4 {Open your f1-bishop.}
+d6 {Black opens the c8-bishop.} [7+ g6: Qd2 {Protect the c3-knight.}]
+Qd2 {Protect the c3-knight.}
+^5
+a6 {Black stops Bb5 and Nb5.} [g6: O-O-O {Castle.}] [7+ Nc6: O-O-O {Castle.}] [7+ Be6: O-O-O {Castle.}]
+O-O-O {Castle.}
+Nbd7 {Black develops the knight.} [7+ e5: Be3 {The bishop steps back and hits the queen.}]
+g4 {Open your f1-bishop.}
+@lineplans 3-3 w: Bd6, Qd6+ and cxb6. || b: ...e6, ...b6 and ...Qe7.
+@lineplans 4-4 w: O-O-O, Kb1 and Nge2. || b: ...Qa5, ...Nc6 and ...Be6.
+@lineplans 5-7 w: h4, Nh3 and Na4. || b: ...h6, ...b5 and ...b4.
+@idea The plan | Next come h4, Nh3 and Na4.
+
+@line [tromp-4-bf5] Trompowsky: 4...Bf5
+@level 3
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3
+Bf5 {Black develops the bishop.} [5+ g5: Be5 {The bishop steps away and hits the h8-rook.}] [6+ Nc6: Bd3 {Develop the bishop and hit the e4-knight.}] [6+ Nd7: Bd3 {Develop the bishop and hit the e4-knight.}]
+Nd2 {Develop the knight and offer a knight trade.}
+e6 {Black protects the d5-pawn and opens the f8-bishop.} [4+ Nxd2: Qxd2 {Take back with the queen.}] [7+ c5: Nxe4 {Take the knight.}]
+Bd3 {Develop the bishop and hit the e4-knight.}
+^4
+Nxd2 {Black takes your knight.} [5+ Nd7: Bxe4 {Take the knight.}] [5+ Bd6: Bxe4 {Take the knight.}]
+Qxd2 {Take back with the queen.}
+Bxd3 {Black takes your bishop.}
+Qxd3 {Take back with the queen.}
+c6 {Black protects the d5-pawn.} [7+ Nd7: Nf3 {Develop the knight.}]
+Nf3 {Develop the knight.}
+@lineplans 3-3 w: Nf3, Qb5 and exf4. || b: ...Nd7 and ...Bd6.
+@lineplans 4-7 w: h4, c3 and g4. || b: ...Nd7, ...Be7 and ...Qa5.
+@idea Trade pieces | Nd2 offers a knight trade, and Black has to decide whether to take.
+
+@line [tromp-4-e6] Trompowsky: 4...e6
+@level 3
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+Bd3 {Develop the bishop and hit the e4-knight.}
+^4
+Bd6 {Black develops the bishop and offers a bishop trade.} [5+ Nf6: Nf3 {Develop the knight.}] [6+ b6: Ne2 {Develop the knight.}] [7+ c5: Bxe4 {Take the knight.}]
+Bxe4 {Take the knight.}
+^5
+Bxf4 {Black takes your bishop.} [dxe4: Nc3 {Develop the knight and hit the e4-pawn.}]
+exf4 {Take back.}
+@lineplans 3-3 w: Ne2, c4 and Nbc3. || b: ...b6, ...Bb7 and ...dxe4.
+@lineplans 4-4 w: exf4, Nc3 and Nge2. || b: ...dxe4, ...Nc6 and ...b6.
+@lineplans 5-7 w: Nc3, Nge2 and f3. || b: ...dxe4, ...Nc6 and ...b6.
+@idea The plan | Next come Nc3, Nge2 and f3.
+
+@line [tromp-4-g6] Trompowsky: 4...g6
+@level 4
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3
+g6 {Black opens the f8-bishop.}
+Bd3 {Develop the bishop and hit the e4-knight.}
+Bg7 {Black develops the bishop.} [5+ Nd6: Nf3 {Develop the knight.}]
+Bxe4 {Take the knight.}
+@lineplans w: Ne2, c4 and Nd2. || b: ...dxe4, ...b6 and ...O-O.
+@idea The plan | Next come Ne2, c4 and Nd2.
+
+@line [tromp-4-c6] Trompowsky: 4...c6
+@level 4
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3
+c6 {Black protects the d5-pawn.}
+Bd3 {Develop the bishop and hit the e4-knight.}
+Qb6 {Black hits your b2-pawn.} [7+ Nd6: Nd2 {Develop the knight.}]
+Qc1 {Protect the b2-pawn.}
+@lineplans w: Be5, h4 and Ne2. || b: ...g5, ...f6 and ...g4.
+@idea The plan | Next come Be5, h4 and Ne2.
+
+@line [tromp-4-be6] Trompowsky: 4...Be6
+@level 2
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3
+Be6 {Black develops the bishop.} [Nc6: Nf3 {Develop the knight and protect the d4-pawn.}] [Bb4+: Nd2 {Block the check.}] [7+ f5: c4 {Hit the d5-pawn.}] [7+ Nd7: c4 {Hit the d5-pawn.}]
+Nd2 {Develop the knight.}
+^5
+c6 {Black protects the d5-pawn.} [6+ c5: dxc5 {Take the c5-pawn.}] [6+ Nd7: Bd3 {Develop the bishop.}] [6+ f5: Bd3 {Develop the bishop.}] [6+ Bd6: c4 {Hit the d5-pawn.}] [7+ Be7: Ne2 {Develop the knight.}]
+Bd3 {Develop the bishop.}
+^6
+Nd7 {Black develops the knight.} [Bd6: Ne2 {Develop the knight.}] [7+ f5: Ne2 {Develop the knight.}]
+Ne2 {Develop the knight.}
+@lineplans 2-4 w: Bd3, Ne2 and c4. || b: ...c6, ...Nd7 and ...Bd6.
+@lineplans 5-5 w: Ne2, c4 and Rc1. || b: ...Nd7, ...Bd6 and ...dxc4.
+@lineplans 6-7 w: c4, Qc2 and a4. || b: ...Bd6, ...dxc4 and ...Qe7.
+@idea The plan | Next come c4, Qc2 and a4.
+
+@line [tromp-4-c5] Trompowsky: 4...c5
+@level 3
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3
+c5 {Black hits your d4-pawn.}
+Nc3 {Develop the knight.}
+^4
+Nc6 {Black develops the knight.} [Be6: Nge2 {Develop the knight and protect the d4-pawn.}]
+Nge2 {Develop the knight and protect the d4-pawn.}
+Be6 {Black develops the bishop and protects the d5-pawn.}
+g3 {Open your f1-bishop.}
+cxd4 {Black takes your d4-pawn.}
+exd4 {Take back.}
+@lineplans 3-3 w: Nge2, a3 and Qd2. || b: ...Nc6, ...Be6 and ...cxd4.
+@lineplans 4-7 w: Bg2, Qd2 and Nf4. || b: ...Qb6, ...O-O-O and ...h5.
+@idea The plan | Next come Bg2, Qd2 and Nf4.
+
+@line [tromp-4-bf5-2] Trompowsky: 4...Bf5
+@level 3
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3
+Bf5 {Black develops the bishop.}
+Bd3 {Develop the bishop and hit the f5-bishop.}
+^6
+Bxd3 {Black takes your bishop.} [7+ Qd7: Ne2 {Develop the knight.}]
+Qxd3 {Take back with the queen.}
+@lineplans 3-5 w: h4, Nd2 and c4. || b: ...c6, ...h5 and ...g6.
+@lineplans 6-7 w: Nf3, O-O and c4. || b: ...c6, ...Nd7 and ...g6.
+@idea The plan | Next come Nf3, O-O and c4.
+
+@line [tromp-4-g6-2] Trompowsky: 4...g6
+@level 6
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3
+g6 {Black opens the f8-bishop.}
+c4 {Hit the d5-pawn.}
+dxc4 {Black takes your c4-pawn.}
+Bxc4 {Take back with the bishop.}
+Bd6 {Black develops the bishop.} [7+ Bg7: Nc3 {Develop the knight.}]
+Nc3 {Develop the knight.}
+^7
+O-O {Black castles.}
+Nf3 {Develop the knight and protect the h2-pawn.}
+@lineplans 6-6 w: Nf3, O-O and e4. || b: ...Nd7, ...O-O and ...f5.
+@lineplans 7-7 w: O-O, e4 and Bb3. || b: ...Nd7, ...f5 and ...fxe4.
+@idea The plan | Next come O-O, e4 and Bb3.
+
+@line [tromp-4-dxc4] Trompowsky: 4...dxc4
+@level 2
+d4 Nf6 Bg5 d5 Bxf6
+gxf6 {Black takes back.}
+c4 {Hit the d5-pawn.}
+dxc4 {Black takes your c4-pawn.} [4+ c5: cxd5 {Take the d5-pawn.}] [7+ e6: cxd5 {Take the d5-pawn.}]
+e3 {Protect the d4-pawn and open your f1-bishop.}
+c5 {Black hits your d4-pawn.} [6+ Be6: Ne2 {Develop the knight and protect the d4-pawn.}] [7+ Rg8: Nc3 {Develop the knight.}] [7+ e6: Bxc4 {Take the c4-pawn.}]
+Bxc4 {Take the c4-pawn.}
+cxd4 {Black takes your d4-pawn.} [7+ Nc6: Qb3 {The queen comes to b3.}] [7+ e6: d5 {Hit the e6-pawn.}]
+exd4 {Take back.}
+^3
+Bg7 {Black develops the bishop.} [5+ Nc6: Ne2 {Develop the knight and protect the d4-pawn.}]
+Nc3 {Develop the knight.}
+^6
+O-O {Black castles.} [Nc6: Nge2 {Develop the knight and protect the d4-pawn.}]
+Nge2 {Develop the knight and protect the d4-pawn.}
+Nc6 {Black develops the knight.} [f5: O-O {Castle.}]
+O-O {Castle.}
+f5 {Black takes space in the centre.} [7+ Bg4: d5 {Hit the c6-knight.}] [7+ Bf5: d5 {Hit the c6-knight.}]
+d5 {Hit the c6-knight.}
+Ne5 {Black's knight steps away and hits your c4-bishop.}
+Bb3 {The bishop steps back.}
+^7
+Qd6 {Black's queen comes to d6.} [Qb6: Qd2 {The queen comes to d2.}] [a6: Bc2 {The bishop comes to c2.}]
+h3 {Stop ...Bg4 and ...Ng4.}
+@lineplans 2-2 w: Nf3, d5 and Bb5+. || b: ...Nc6, ...Bg7 and ...Ne5.
+@lineplans 3-5 w: d5, Bb5+ and Nf3. || b: ...Nc6, ...Ne5 and ...Kf8.
+@lineplans 6-6 w: Nd4, Qd2 and Rfe1. || b: ...Qd6, ...Kh8 and ...Bd7.
+@lineplans 7-7 w: Qd2, f4 and Ng3. || b: ...Kh8, ...Bd7 and ...Ng6.
+@idea The plan | Next come Qd2, f4 and Ng3.
+
+@line [tromp-4-e5] Trompowsky: 4...e5
+@level 4
+d4 Nf6 Bg5 d5 Bxf6
+gxf6 {Black takes back.}
+c4 {Hit the d5-pawn.}
+e5 {Black hits your d4-pawn and opens the f8-bishop.}
+e3 {Protect the d4-pawn and open your f1-bishop.}
+^5
+exd4 {Black takes your d4-pawn.} [6+ Nc6: cxd5 {Take the d5-pawn.}] [7+ c6: Nc3 {Develop the knight.}]
+Qxd4 {Take back with the queen.}
+@lineplans 4-4 w: exd4, Be2 and Nf3. || b: ...exd4, ...Qe7+ and ...dxc4.
+@lineplans 5-7 w: cxd5, Na3 and Nf3. || b: ...Nc6, ...Nb4 and ...a6.
+@idea The plan | Next come cxd5, Na3 and Nf3.
+
+@line [tromp-4-c6-2] Trompowsky: 4...c6
+@level 4
+d4 Nf6 Bg5 d5 Bxf6
+gxf6 {Black takes back.}
+c4 {Hit the d5-pawn.}
+c6 {Black protects the d5-pawn.}
+e3 {Protect the d4-pawn and open your f1-bishop.}
+^5
+Bf5 {Black develops the bishop and hits your b1-knight.} [6+ e6: Nc3 {Develop the knight.}] [7+ Qb6: Qd2 {Protect the b2-pawn.}] [7+ e5: Nc3 {Develop the knight.}]
+Nc3 {Develop the knight.}
+^6
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+cxd5 {Take the d5-pawn.}
+@lineplans 4-4 w: Nc3, Bd3 and cxd5. || b: ...Bf5, ...e6 and ...Bg6.
+@lineplans 5-5 w: Rc1, Nf3 and O-O. || b: ...e6, ...dxc4 and ...Nd7.
+@lineplans 6-7 w: Bd3, a3 and Nf3. || b: ...cxd5, ...Nc6 and ...Bd6.
+@idea The plan | Next come Bd3, a3 and Nf3.
+
+@line [tromp-4-gxf6] Trompowsky: 4...gxf6
+@level 5
+d4 Nf6 Bg5 e6 e4 h6 Bxf6
+gxf6 {Black takes back.}
+Nc3 {Develop the knight.}
+@lineplans w: Qf3, O-O-O and Bd3. || b: ...c6, ...d5 and ...Nd7.
+@idea The plan | Next come Qf3, O-O-O and Bd3.
+
+@line [tromp-5-cxd4] Trompowsky: 5...cxd4
+@level 4
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3
+cxd4 {Black takes your d4-pawn.} [7+ e6: Bxe4 {Take the knight.}]
+exd4 {Take back.}
+Nc6 {Black develops the knight and hits your d4-pawn.} [7+ Qb6: Nc3 {Develop the knight and hit the d5-pawn.}]
+Bxe4 {Take the knight.}
+@lineplans w: Ne2, dxe5 and Ke1. || b: ...dxe4, ...e5 and ...Bd7.
+@idea The plan | Next come Ne2, dxe5 and Ke1.
+
+@line [tromp-5-nc6] Trompowsky: 5...Nc6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3
+Nc6 {Black develops the knight.}
+Bxe4 {Take the knight.}
+dxe4 {Black takes back.}
+d5 {Hit the c6-knight.}
+Nb4 {Black's knight steps away.} [7+ g5: Bxg5 {Take the g5-pawn.}] [7+ e5: Bg3 {The bishop steps back.}]
+Nc3 {Develop the knight and hit the e4-pawn.}
+e6 {Black hits your d5-pawn and opens the f8-bishop.}
+d6 {Take space in the centre.}
+@lineplans w: Bg5, Qe2 and Nc3. || b: ...Nc6, ...e5 and ...Qd7.
+@idea The plan | Next come Bg5, Qe2 and Nc3.
+
+@line [tromp-5-dxc4] Trompowsky: 5...dxc4
+@level 4
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3
+c6 {Black protects the d5-pawn.}
+c4 {Hit the d5-pawn.}
+dxc4 {Black takes your c4-pawn.} [6+ Bb4+: Nc3 {Block the check.}] [6+ Be6: cxd5 {Take the d5-pawn.}] [6+ Qb6: Qd2 {Protect the b2-pawn.}]
+Bxc4 {Take back with the bishop.}
+Bd6 {Black develops the bishop.}
+Nc3 {Develop the knight.}
+O-O {Black castles.} [6+ f5: Nf3 {Develop the knight and protect the h2-pawn.}]
+Nf3 {Develop the knight and protect the h2-pawn.}
+^5
+Nd7 {Black develops the knight.} [f5: O-O {Castle.}] [7+ Bg4: h3 {Hit the g4-bishop.}]
+O-O {Castle.}
+^6
+f5 {Black takes space in the centre.} [7+ Nb6: Bb3 {The bishop steps back.}]
+Qc2 {Hit the f5-pawn.}
+Nf6 {Black's knight comes to f6.}
+Rfd1 {The rook comes to the d-file.}
+Qe7 {Black protects the f7-pawn.} [7+ g6: a4 {Gain space.}]
+a4 {Gain space.}
+@lineplans 4-4 w: O-O, Re1 and Qc2. || b: ...Nd7, ...f5 and ...Nf6.
+@lineplans 5-5 w: d5, Re1 and e4. || b: ...f5, ...c5 and ...Re8.
+@lineplans 6-7 w: d5, Qb3 and dxc6. || b: ...Bd7, ...Rac8 and ...Rb8.
+@idea The plan | Next come d5, Qb3 and dxc6.
+
+@line [tromp-5-b6] Trompowsky: 5...b6
+@level 4
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3
+b6 {Black opens the c8-bishop.} [Qd8: f4 {Take space in the centre.}] [c5: e5 {Hit the queen.}] [7+ a6: Qd2 {Protect the f2-pawn.}]
+e5 {Hit the queen.}
+@lineplans w: f4, a3 and Bb5+. || b: ...Qe7, ...Bb7 and ...d6.
+@idea Gain time | e5 hits the queen and gains time.
+
+@line [tromp-5-d5] Trompowsky: 5...d5
+@level 4
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3
+d5 {Black hits your e4-pawn and opens the c8-bishop.}
+exd5 {Take the d5-pawn.}
+Bb4 {Black pins your c3-knight to the king.}
+Bb5+ {Check.}
+@lineplans w: dxe6, Qe2 and bxc3. || b: ...Bd7, ...Nxd7 and ...Qxe6+.
+@idea The plan | Next come dxe6, Qe2 and bxc3.
+
+@line [tromp-6-qb6] Trompowsky: 6...Qb6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3
+Qb6 {Black hits your b2-pawn.}
+Qc2 {Protect the b2-pawn.}
+@lineplans w: dxc5, Nf3 and Be5. || b: ...Nc6, ...Nh5 and ...e6.
+@idea The plan | Next come dxc5, Nf3 and Be5.
+
+@line [tromp-6-dxe4] Trompowsky: 6...dxe4
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3
+Qb6 {Black hits your b2-pawn.}
+Bxe4 {Take the knight.}
+dxe4 {Black takes back.}
+Nc3 {Develop the knight and hit the e4-pawn.}
+^7
+Qxb2 {Black takes your b2-pawn.} [cxd4: Qxd4 {Take back with the queen.}]
+Nge2 {Develop the knight and protect the d4-pawn and c3-knight.}
+@lineplans 5-6 w: Bc7, Nge2 and a3. || b: ...cxd4, ...Nc6 and ...axb6.
+@lineplans 7-7 w: Qd3, cxd3 and Rhc1. || b: ...Bg4, ...Qb5+ and ...cxd4.
+@idea The plan | Next come Qd3, cxd3 and Rhc1.
+
+@line [tromp-6-f5] Trompowsky: 6...f5
+@level 5
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4
+f5 {Black takes space in the centre.}
+Nc3 {Develop the knight.}
+^6
+O-O {Black castles.} [Nd7: Nf3 {Develop the knight and protect the h2-pawn.}] [c6: Nf3 {Develop the knight and protect the h2-pawn.}]
+Nf3 {Develop the knight and protect the h2-pawn.}
+Nd7 {Black develops the knight.}
+O-O {Castle.}
+Nf6 {Black's knight comes to f6.}
+Qc2 {The queen comes to c2.}
+^7
+c6 {Black takes space in the centre.}
+Rfd1 {The rook comes to the d-file.}
+Qe7 {Black protects the f7-pawn.}
+a4 {Gain space.}
+@lineplans 5-5 w: Nf3, O-O and e4. || b: ...Nd7, ...O-O and ...c6.
+@lineplans 6-6 w: g3, Be2 and Ne5. || b: ...a6, ...b5 and ...Re8.
+@lineplans 7-7 w: d5, Qb3 and dxc6. || b: ...Bd7, ...Rac8 and ...Rb8.
+@idea The plan | Next come d5, Qb3 and dxc6.
+
+@line [tromp-6-nd7] Trompowsky: 6...Nd7
+@level 5
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4
+Nd7 {Black develops the knight.}
+Nc3 {Develop the knight.}
+^6
+f5 {Black takes space in the centre.} [7+ O-O: Nf3 {Develop the knight and protect the h2-pawn.}]
+Nf3 {Develop the knight and protect the h2-pawn.}
+@lineplans 5-5 w: Nf3, O-O and Nb5. || b: ...O-O, ...f5 and ...Nf6.
+@lineplans 6-7 w: O-O, Nb5 and Nc3. || b: ...O-O, ...Nf6 and ...Be7.
+@idea The plan | Next come O-O, Nb5 and Nc3.
+
+@line [tromp-6-c6] Trompowsky: 6...c6
+@level 6
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4
+c6 {Black takes space in the centre.}
+Nc3 {Develop the knight.}
+^7
+O-O {Black castles.}
+Nf3 {Develop the knight and protect the h2-pawn.}
+@lineplans 6-6 w: Nf3, O-O and h3. || b: ...Nd7, ...f5 and ...O-O.
+@lineplans 7-7 w: O-O, d5 and Re1. || b: ...Nd7, ...f5 and ...Qe7.
+@idea The plan | Next come O-O, d5 and Re1.
+
+@line [tromp-6-d5] Trompowsky: 6...d5
+@level 4
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3
+Bb4 {Black pins your c3-knight to the king.}
+Qd3 {Protect the c3-knight.}
+d5 {Black hits your e4-pawn and opens the c8-bishop.} [5+ d6: O-O-O {Castle.}] [5+ Nc6: O-O-O {Castle.}] [5+ c5: e5 {Hit the queen.}] [5+ O-O: e5 {Hit the queen.}] [6+ b6: Ne2 {Develop the knight and protect the d4-pawn and c3-knight.}] [6+ e5: dxe5 {Take the e5-pawn.}]
+O-O-O {Castle.}
+@lineplans w: Kb1, exd5 and bxc3. || b: ...O-O, ...c5 and ...cxd4.
+@idea The plan | Next come Kb1, exd5 and bxc3.
+
+@line [tromp-6-g5] Trompowsky: 6...g5
+@level 4
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2
+g5 {Black opens the f8-bishop.}
+O-O-O {Castle.}
+^5
+Bg7 {Black develops the bishop.} [6+ a6: g3 {Open your f1-bishop.}] [7+ Nc6: Nb5 {Hit the c7-pawn.}]
+e5 {Hit the queen.}
+@lineplans 4-4 w: g3, d5 and Nb5. || b: ...Bd7, ...Nc6 and ...Ne7.
+@lineplans 5-7 w: dxe5, f4 and Nf3. || b: ...dxe5, ...Qe7 and ...gxf4.
+@idea Gain time | e5 hits the queen and gains time.
+
+@line [tromp-6-nd7-2] Trompowsky: 6...Nd7
+@level 5
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2
+Nd7 {Black develops the knight.}
+O-O-O {Castle.}
+^6
+a6 {Black stops Bb5 and Nb5.} [7+ Qd8: f4 {Take space in the centre.}] [7+ c6: f4 {Take space in the centre.}]
+f4 {Take space in the centre.}
+@lineplans 5-5 w: f4, e5 and Nf3. || b: ...a6, ...b5 and ...Qe7.
+@lineplans 6-7 w: e5, Bd3 and Nf3. || b: ...b5, ...Qe7 and ...Bb7.
+@idea The plan | Next come e5, Bd3 and Nf3.
+
+@line [tromp-6-a6] Trompowsky: 6...a6
+@level 5
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2
+a6 {Black stops Bb5 and Nb5.}
+O-O-O {Castle.}
+^6
+Nd7 {Black develops the knight.} [b5: f4 {Take space in the centre.}] [7+ g6: f4 {Take space in the centre.}]
+f4 {Take space in the centre.}
+@lineplans 5-5 w: f4, e5 and Nf3. || b: ...Nd7, ...b5 and ...Qe7.
+@lineplans 6-7 w: e5, Bd3 and Nf3. || b: ...b5, ...Qe7 and ...Bb7.
+@idea The plan | Next come e5, Bd3 and Nf3.
+
+@line [tromp-7-qb6] Trompowsky: 7...Qb6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Nc6 Nd2
+Qb6 {Black hits your b2-pawn.} [6+ g6: Ngf3 {Develop the knight and protect the d4-pawn.}]
+Rb1 {Protect the b2-pawn.}
+@lineplans w: h3, b4 and cxb4. || b: ...g6, ...Bg7 and ...cxb4.
+@idea The plan | Next come h3, b4 and cxb4.
+
+@line [tromp-7-e6] Trompowsky: 7...e6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Nc6 Nd2
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+Ngf3 {Develop the knight and protect the d4-pawn.}
+^6
+Bd6 {Black develops the bishop and offers a bishop trade.}
+Bg3 {Offer a bishop trade.}
+@lineplans 5-5 w: Ne5, Ndf3 and O-O. || b: ...Bd6, ...Qc7 and ...Nd7.
+@lineplans 6-7 w: Qe2, a3 and O-O-O. || b: ...a5, ...a4 and ...O-O.
+@idea Trade pieces | Bg3 offers a bishop trade, and Black has to decide whether to take.
+
+@line [tromp-7-f5] Trompowsky: 7...f5
+@level 4
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3
+f5 {Black takes space in the centre.} [5+ c5: dxc5 {Take the c5-pawn.}] [6+ a6: Nf3 {Develop the knight and protect the h2-pawn.}]
+Nf3 {Develop the knight and protect the h2-pawn.}
+Nd7 {Black develops the knight.} [6+ c6: O-O {Castle.}]
+O-O {Castle.}
+^5
+Nf6 {Black's knight comes to f6.} [c6: Qc2 {Hit the f5-pawn.}]
+Qc2 {The queen comes to c2.}
+^6
+c6 {Black takes space in the centre.} [a6: Rac1 {The rook comes to the c-file.}]
+Rfd1 {The rook comes to the d-file.}
+Qe7 {Black protects the f7-pawn.} [g6: a4 {Gain space.}]
+a4 {Gain space.}
+@lineplans 4-4 w: Nb5, Nc3 and Qc2. || b: ...Nf6, ...Be7 and ...c6.
+@lineplans 5-5 w: g3, Nd5 and Rfd1. || b: ...a6, ...g6 and ...Re8.
+@lineplans 6-7 w: d5, Qb3 and dxc6. || b: ...Bd7, ...Rac8 and ...Rb8.
+@idea The plan | Next come d5, Qb3 and dxc6.
+
+@line [tromp-7-nd7] Trompowsky: 7...Nd7
+@level 5
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3
+Nd7 {Black develops the knight.}
+Nf3 {Develop the knight and protect the h2-pawn.}
+f5 {Black takes space in the centre.} [6+ c6: O-O {Castle.}] [7+ Nb6: Bb3 {The bishop steps back.}]
+O-O {Castle.}
+Nf6 {Black's knight comes to f6.} [6+ c6: Qc2 {Hit the f5-pawn.}]
+Qc2 {The queen comes to c2.}
+^6
+c6 {Black takes space in the centre.} [7+ a6: Rac1 {The rook comes to the c-file.}]
+Rfd1 {The rook comes to the d-file.}
+Qe7 {Black protects the f7-pawn.} [g6: a4 {Gain space.}]
+a4 {Gain space.}
+@lineplans 5-5 w: Rfd1, Nd5 and Bc4. || b: ...a6, ...g6 and ...c6.
+@lineplans 6-7 w: d5, Qb3 and dxc6. || b: ...Bd7, ...Rac8 and ...Rb8.
+@idea The plan | Next come d5, Qb3 and dxc6.
+
+@line [tromp-7-c6] Trompowsky: 7...c6
+@level 5
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3
+c6 {Black takes space in the centre.}
+Nf3 {Develop the knight and protect the h2-pawn.}
+Nd7 {Black develops the knight.} [f5: O-O {Castle.}] [7+ Bg4: h3 {Hit the g4-bishop.}]
+O-O {Castle.}
+^6
+f5 {Black takes space in the centre.} [7+ Nb6: Bb3 {The bishop steps back.}]
+Qc2 {Hit the f5-pawn.}
+Nf6 {Black's knight comes to f6.}
+Rfd1 {The rook comes to the d-file.}
+Qe7 {Black protects the f7-pawn.} [7+ g6: a4 {Gain space.}]
+a4 {Gain space.}
+@lineplans 5-5 w: d5, Qc2 and Rad1. || b: ...f5, ...Qe7 and ...g6.
+@lineplans 6-7 w: d5, Qb3 and dxc6. || b: ...Bd7, ...Rac8 and ...Rb8.
+@idea The plan | Next come d5, Qb3 and dxc6.
+
+@line [tromp-7-e5] Trompowsky: 7...e5
+@level 5
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2
+c6 {Black takes space in the centre.}
+O-O-O {Castle.}
+e5 {Black hits your d4-pawn.} [6+ Nd7: g3 {Open your f1-bishop.}]
+Nf3 {Develop the knight and protect the d4-pawn.}
+^6
+Be7 {Black develops the bishop.} [Nd7: dxe5 {Take the e5-pawn.}] [Bg4: Be2 {Develop the bishop and protect the f3-knight.}]
+Kb1 {The king comes to b1.}
+@lineplans 5-5 w: d5, Be2 and h4. || b: ...Be7, ...Nd7 and ...Qg6.
+@lineplans 6-7 w: d5, Rg1 and Be2. || b: ...O-O, ...Nd7 and ...Nb6.
+@idea The plan | Next come d5, Rg1 and Be2.
+
+@line [tromp-9-be7] Trompowsky: 9...Be7
+@level 7
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Nc6 Nd2 Bg4 Ngf3 e6 O-O
+Be7 {Black develops the bishop.} [Bd6: Qb3 {Hit the b7-pawn.}]
+Qb3 {Hit the b7-pawn.}
+@lineplans w: dxc5, Ne5 and Bb5. || b: ...Qb6, ...Bh5 and ...Rc8.
+@idea The plan | Next come dxc5, Ne5 and Bb5.
+
+
+@line [tromp-4-c6-3] Trompowsky: 4...c6
+@level 7
+d4 Nf6 Bg5 d6 Nc3 Nbd7 e4
+c6 {Black takes space in the centre.}
+Nf3 {Develop the knight.}
+@lineplans w: h3, Be3 and a4. || b: ...e5, ...h6 and ...Be7.
+@idea The plan | Next come h3, Be3 and a4.
+
+@line [tromp-4-bg7] Trompowsky: 4...Bg7
+@level 4
+d4 Nf6 Bg5 g6 Nc3
+d5 {Black opens the c8-bishop.}
+Qd2 {The queen comes to d2.}
+Bg7 {Black develops the bishop and protects the f6-knight.} [5+ h6: Bf4 {The bishop steps back.}] [5+ Nbd7: f3 {Take space in the centre.}] [7+ c6: f3 {Take space in the centre.}]
+Bh6 {Hit the g7-bishop.}
+O-O {Black castles.} [5+ Bxh6: Qxh6 {Take back with the queen.}]
+Bxg7 {Take the bishop.}
+Kxg7 {Black takes back with the king.}
+O-O-O {Castle.}
+^5
+c5 {Black hits your d4-pawn.} [c6: f3 {Take space in the centre.}]
+e3 {Protect the d4-pawn and open your f1-bishop.}
+@lineplans 4-4 w: dxc5, h4 and e3. || b: ...c5, ...Qa5 and ...Nc6.
+@lineplans 5-7 w: a3, f3 and dxc5. || b: ...Qa5, ...Rd8 and ...a6.
+@idea The plan | Next come a3, f3 and dxc5.
+
+@line [tromp-5-d6] Trompowsky: 5...d6
+@level 6
+d4 Nf6 Bg5 c5 Bxf6 gxf6 d5
+f5 {Black takes space in the centre.}
+c3 {Take space in the centre.}
+d6 {Black opens the c8-bishop.} [Bg7: e3 {Open your f1-bishop.}] [7+ Qb6: Qc2 {Hit the f5-pawn.}] [7+ e5: g3 {Open your f1-bishop.}]
+g3 {Open your f1-bishop.}
+@lineplans w: e3, a4 and Na3. || b: ...Nd7, ...Bg7 and ...O-O.
+@idea The plan | Next come e3, a4 and Na3.
+
+@line [tromp-5-c6] Trompowsky: 5...c6
+@level 5
+d4 Nf6 Bg5 d6 Nc3 Nbd7 e4 e5 Nf3
+c6 {Black takes space in the centre.}
+a4 {Gain space.}
+@lineplans w: Bd3, Be3 and O-O. || b: ...Be7, ...h6 and ...O-O.
+@idea The plan | Next come Bd3, Be3 and O-O.
+
+@line [tromp-5-qxf6] Trompowsky: 5...Qxf6
+@level 6
+d4 Nf6 Bg5 e6 e4 c5 d5
+h6 {Black hits your g5-bishop.}
+Bxf6 {Take the knight.}
+Qxf6 {Black takes back with the queen.}
+Nc3 {Develop the knight and protect the d5-pawn.}
+a6 {Black stops Bb5 and Nb5.} [d6: Nf3 {Develop the knight.}]
+Nf3 {Develop the knight.}
+d6 {Black opens the c8-bishop.} [7+ e5: a4 {Gain space.}]
+a4 {Gain space.}
+@lineplans w: Be2, a5 and O-O. || b: ...Nd7, ...g5 and ...Be7.
+@idea The plan | Next come Be2, a5 and O-O.
+
+@line [tromp-6-nxc5] Trompowsky: 6...Nxc5
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Nf6 dxc5
+Na6 {Black develops the knight and hits your c5-pawn.}
+e4 {Open your f1-bishop.}
+Nxc5 {Black takes your c5-pawn.}
+Nc3 {Develop the knight and protect the e4-pawn.}
+d6 {Black opens the c8-bishop.}
+Qd2 {The queen comes to d2.}
+@lineplans w: O-O-O, Kb1 and a3. || b: ...a6, ...Qa5 and ...b5.
+@idea The plan | Next come O-O-O, Kb1 and a3.
+
+@line [tromp-6-bxc5] Trompowsky: 6...bxc5
+@level 4
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Nf6 dxc5
+b6 {Black hits your c5-pawn and opens the c8-bishop.}
+e4 {Open your f1-bishop.}
+bxc5 {Black takes your c5-pawn.} [7+ Nc6: Bb5 {Develop the bishop and hit the c6-knight.}]
+Nc3 {Develop the knight and protect the e4-pawn.}
+^5
+Nc6 {Black develops the knight.}
+Bc4 {Develop the bishop.}
+@lineplans 4-4 w: Bb5, e5 and Be3. || b: ...Nc6, ...Qb6 and ...Nh5.
+@lineplans 5-7 w: Nge2, e5 and Bg3. || b: ...d6, ...g6 and ...dxe5.
+@idea The plan | Next come Nge2, e5 and Bg3.
+
+@line [tromp-6-e6] Trompowsky: 6...e6
+@level 4
+d4 Nf6 Bg5 Ne4 Bf4 d5 e3 Bf5 Nd2
+Nxd2 {Black takes your knight.}
+Qxd2 {Take back with the queen.}
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+Bd3 {Develop the bishop and offer a bishop trade: this is the same position as in the lesson "Trompowsky: 4...Bf5".}
+@idea Same position, other order | This move order reaches a position taught in the lesson "Trompowsky: 4...Bf5". The plans are the same.
+
+@line [tromp-6-f5-2] Trompowsky: 6...f5
+@level 5
+d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1
+Bh6 {Black develops the bishop and hits your queen.}
+e3 {Open your f1-bishop.}
+f5 {Black takes space in the centre.} [6+ d6: c4 {Protect the d5-pawn.}]
+g3 {Open your f1-bishop.}
+^6
+Bg7 {Black's bishop comes to g7.} [7+ d6: Bg2 {Develop the bishop.}] [7+ e5: Nc3 {Develop the knight.}]
+c3 {Take space in the centre.}
+@lineplans 5-5 w: a4, a5 and Nf3. || b: ...d6, ...Nd7 and ...Qd8.
+@lineplans 6-7 w: a4, Ne2 and Nf4. || b: ...d6, ...Nd7 and ...O-O.
+@idea The plan | Next come a4, Ne2 and Nf4.
+
+@line [tromp-6-f5-3] Trompowsky: 6...f5
+@level 7
+d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1
+d6 {Black opens the c8-bishop.}
+e3 {Open your f1-bishop.}
+f5 {Black takes space in the centre.} [Nd7: Nf3 {Develop the knight.}]
+c4 {Protect the d5-pawn.}
+@lineplans w: Nc3, Nf3 and Be2. || b: ...Bg7, ...Nd7 and ...Ne5.
+@idea The plan | Next come Nc3, Nf3 and Be2.
+
+@line [tromp-6-nd7-3] Trompowsky: 6...Nd7
+@level 6
+d4 Nf6 Bg5 d5 Bxf6 gxf6 c4 c6 e3
+e6 {Black protects the d5-pawn and opens the f8-bishop.}
+Nc3 {Develop the knight.}
+Nd7 {Black develops the knight.}
+Bd3 {Develop the bishop.}
+@lineplans w: Nf3, O-O and Bd3. || b: ...dxc4, ...Bg7 and ...O-O.
+@idea The plan | Next come Nf3, O-O and Bd3.
+
+@line [tromp-6-o-o] Trompowsky: 6...O-O
+@level 5
+d4 Nf6 Bg5 d6 Nc3 Nbd7 e4 e5 Nf3 Be7 Bc4
+O-O {Black castles.} [c6: a4 {Gain space.}]
+O-O {Castle.}
+c6 {Black takes space in the centre.}
+a4 {Gain space.}
+^7
+h6 {Black hits your g5-bishop.}
+Bh4 {The bishop steps back and hits the f6-knight.}
+@lineplans 5-6 w: h3, Qe3 and Ne2. || b: ...exd4, ...Qc7 and ...Ne5.
+@lineplans 7-7 w: Re1, Bf1 and h3. || b: ...Nh5, ...Nf4 and ...a5.
+@idea The plan | Next come Re1, Bf1 and h3.
+
+@line [tromp-6-c6-2] Trompowsky: 6...c6
+@level 7
+d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Qd2
+O-O {Black castles.}
+O-O-O {Castle.}
+c6 {Black takes space in the centre.}
+f3 {Protect the e4-pawn.}
+@lineplans w: h4, Nce2 and Bh6. || b: ...b5, ...b4 and ...c5.
+@idea The plan | Next come h4, Nce2 and Bh6.
+
+@line [tromp-6-o-o-2] Trompowsky: 6...O-O
+@level 2
+d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Qd2
+c6 {Black takes space in the centre.}
+f4 {Take space in the centre.}
+O-O {Black castles.}
+Bd3 {Develop the bishop and protect the e4-pawn.}
+^3
+b5 {Black opens the c8-bishop.}
+Nf3 {Develop the knight.}
+^4
+Bg4 {Black develops the bishop and hits your f3-knight.}
+O-O {Castle.}
+@lineplans 2-2 w: Nf3, e5 and O-O-O. || b: ...Qb6, ...Bg4 and ...Nd5.
+@lineplans 3-3 w: f5, Bh6 and gxf3. || b: ...Bg4, ...Nbd7 and ...Qb6.
+@lineplans 4-7 w: Ne2, a4 and a5. || b: ...Qb6, ...Nbd7 and ...Qc7.
+@idea The plan | Next come Ne2, a4 and a5.
+
+@line [tromp-6-b5] Trompowsky: 6...b5
+@level 2
+d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Qd2
+c6 {Black takes space in the centre.}
+f4 {Take space in the centre.}
+b5 {Black opens the c8-bishop.}
+Bd3 {Develop the bishop and protect the e4-pawn.}
+^3
+O-O {Black castles.}
+Nf3 {Develop the knight.}
+^4
+Bg4 {Black develops the bishop and hits your f3-knight.}
+O-O {Castle.}
+^7
+Qb6 {Black protects the b5-pawn.}
+Ne2 {Protect the d4-pawn.}
+@lineplans 2-2 w: Nce2, e5 and dxc5. || b: ...b4, ...d5 and ...Ne4.
+@lineplans 3-3 w: a4, Ne2 and e5. || b: ...Bg4, ...b4 and ...d5.
+@lineplans 4-6 w: Ne2, c3 and Kh1. || b: ...Qb6, ...Nbd7 and ...c5.
+@lineplans 7-7 w: c3, e5 and Qe3. || b: ...Nbd7, ...d5 and ...Ne4.
+@idea The plan | Next come c3, e5 and Qe3.
+
+@line [tromp-7-g6] Trompowsky: 7...g6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5
+d6 {Black opens the c8-bishop.}
+e4 {Protect the d5-pawn and open your f1-bishop.}
+g6 {Black opens the f8-bishop.} [6+ Nbd7: a4 {Gain space.}]
+Na3 {Develop the knight.}
+Bg7 {Black develops the bishop.} [6+ Nbd7: Nc4 {Hit the queen.}]
+Nc4 {Hit the queen.}
+Qd8 {Black's queen steps back and protects the d6-pawn.}
+a4 {Gain space.}
+^6
+O-O {Black castles.} [7+ Nbd7: Qd2 {The queen comes to d2.}]
+Qd2 {The queen comes to d2.}
+Nbd7 {Black develops the knight.} [Re8: Ne2 {Develop the knight.}] [7+ Na6: g4 {Open your f1-bishop.}] [7+ b6: Bd3 {Develop the bishop and protect the e4-pawn.}]
+g4 {Open your f1-bishop.}
+@lineplans 5-5 w: g4, Qd2 and h4. || b: ...Nbd7, ...O-O and ...a6.
+@lineplans 6-7 w: h4, h5 and Ne3. || b: ...a6, ...Rb8 and ...b5.
+@idea Gain time | Nc4 hits the queen and gains time.
+
+@line [tromp-7-exd5] Trompowsky: 7...exd5
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5
+e6 {Black hits your d5-pawn and opens the f8-bishop.}
+e4 {Protect the d5-pawn and open your f1-bishop.}
+exd5 {Black takes your d5-pawn.} [6+ d6: dxe6 {Take the e6-pawn.}] [7+ Qb6: Na3 {Develop the knight.}]
+exd5 {Take back.}
+d6 {Black opens the c8-bishop.}
+Qd2 {Protect the c3-pawn.}
+Be7 {Black develops the bishop.} [7+ Nbd7: c4 {Protect the d5-pawn.}]
+c4 {Protect the d5-pawn.}
+^6
+Qxd2+ {Black takes your queen with check.} [Qd8: Nc3 {Develop the knight and protect the d5-pawn.}]
+Kxd2 {Take back with the king.}
+@lineplans 5-5 w: Be3, O-O-O and Re1. || b: ...Nh5, ...f5 and ...O-O.
+@lineplans 6-7 w: Na3, Ne2 and Nc3. || b: ...b5, ...bxc4 and ...Nbd7.
+@idea The plan | Next come Na3, Ne2 and Nc3.
+
+@line [tromp-7-f4] Trompowsky: 7...f4
+@level 5
+d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1 f5 c4
+Bh6 {Black develops the bishop and hits your queen.}
+e3 {Open your f1-bishop.}
+f4 {Black hits your e3-pawn.} [7+ d6: Nc3 {Develop the knight.}]
+exf4 {Take the f4-pawn.}
+^6
+Bxf4 {Black takes back with the bishop.}
+Qxf4 {Take back with the queen.}
+@lineplans 5-5 w: Qc3, Kd1 and Bd3. || b: ...Qb4, ...d6 and ...Kd8.
+@lineplans 6-7 w: Ne2, Nec3 and Qd2. || b: ...d6, ...Rg8 and ...a6.
+@idea The plan | Next come Ne2, Nec3 and Qd2.
+
+@line [tromp-7-nd7-2] Trompowsky: 7...Nd7
+@level 5
+d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1 f5 c4
+d6 {Black opens the c8-bishop.}
+Nc3 {Develop the knight.}
+Nd7 {Black develops the knight.}
+e3 {Open your f1-bishop.}
+^6
+Nf6 {Black's knight comes to f6.} [7+ Ne5: Qc2 {The queen comes to c2.}]
+Qc2 {The queen comes to c2.}
+@lineplans 5-5 w: Nf3, Nd2 and Qc2. || b: ...Bg7, ...Ne5 and ...Bd7.
+@lineplans 6-7 w: Bd3, dxe6 and a4. || b: ...Bg7, ...e5 and ...fxe6.
+@idea The plan | Next come Bd3, dxe6 and a4.
+
+@line [tromp-7-o-o] Trompowsky: 7...O-O
+@level 7
+d4 Nf6 Bg5 d5 Bxf6 exf6 e3 g6 c4 dxc4 Bxc4
+Bg7 {Black develops the bishop.}
+Nc3 {Develop the knight.}
+O-O {Black castles.}
+Nge2 {Develop the knight and protect the d4-pawn.}
+@lineplans w: h4, dxc5 and h5. || b: ...f5, ...c5 and ...Nd7.
+@idea The plan | Next come h4, dxc5 and h5.
+
+@line [tromp-7-g5] Trompowsky: 7...g5
+@level 7
+d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Qd2 h6 Bh4
+Nbd7 {Black develops the knight and protects the f6-knight.}
+O-O-O {Castle.}
+g5 {Black hits your h4-bishop.}
+Bg3 {The bishop steps back.}
+@lineplans w: e5, Qe3 and Nge2. || b: ...Nh5, ...Nb6 and ...Bf5.
+@idea The plan | Next come e5, Qe3 and Nge2.
+
+@line [tromp-8-d6] Trompowsky: 8...d6
+@level 5
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1
+g6 {Black opens the f8-bishop.}
+e4 {Protect the d5-pawn and open your f1-bishop.}
+d6 {Black opens the c8-bishop.}
+a4 {Gain space.}
+@lineplans w: Ne2, Na3 and Nf4. || b: ...Bg7, ...O-O and ...Qd8.
+@idea The plan | Next come Ne2, Na3 and Nf4.
+
+@line [tromp-9-g6] Trompowsky: 9...g6
+@level 6
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4
+d6 {Black opens the c8-bishop.}
+c4 {Protect the d5-pawn.}
+g6 {Black opens the f8-bishop.} [7+ Be7: Nc3 {Develop the knight and protect the d5-pawn and e4-pawn.}]
+Ne2 {Develop the knight.}
+@lineplans w: Nec3, Be2 and h4. || b: ...Bg7, ...O-O and ...Ne8.
+@idea The plan | Next come Nec3, Be2 and h4.
+
+@line [tromp-9-dxe5] Trompowsky: 9...dxe5
+@level 6
+d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 c6 O-O-O e5 Nf3
+Nd7 {Black develops the knight and protects the e5-pawn.}
+dxe5 {Take the e5-pawn.}
+dxe5 {Black takes back.} [7+ Nxe5: Nxe5 {Take back with the knight.}]
+Nb5 {The knight comes to b5.}
+@lineplans w: Qa5+, Qc3 and b4. || b: ...Kd8, ...b6 and ...Bc5.
+@idea The plan | Next come Qa5+, Qc3 and b4.
+
+@line [tromp-10-o-o] Trompowsky: 10...O-O
+@level 6
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4 exd5 exd5
+Be7 {Black develops the bishop.}
+c4 {Protect the d5-pawn.}
+O-O {Black castles.} [d6: Bd3 {Develop the bishop.}]
+Bd3 {Develop the bishop.}
+@lineplans w: Ne2, f4 and a3. || b: ...d6, ...Nfd7 and ...Na6.
+@idea The plan | Next come Ne2, f4 and a3.
+
+@line [tromp-10-be7] Trompowsky: 10...Be7
+@level 6
+d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4 exd5 exd5
+d6 {Black opens the c8-bishop.}
+c4 {Protect the d5-pawn.}
+Be7 {Black develops the bishop.} [g6: Qe2+ {Check.}]
+Bd3 {Develop the bishop.}
+@lineplans w: Nc3, f4 and Kf1. || b: ...O-O, ...Nfd7 and ...Bh4+.
+@idea The plan | Next come Nc3, f4 and Kf1.
+
+
+@line [tromp-6-c5] Trompowsky: 6...c5
+@level 5
+d4 Nf6 Bg5 g6 Nc3 d5 Qd2 Bg7 Bh6
+Bxh6 {Black takes your bishop.}
+Qxh6 {Take back with the queen.}
+c5 {Black hits your d4-pawn.} [7+ Bf5: O-O-O {Castle.}]
+dxc5 {Take the c5-pawn.}
+@lineplans w: e3, Nf3 and O-O-O. || b: ...Qa5, ...a6 and ...Nc6.
+@idea The plan | Next come e3, Nf3 and O-O-O.

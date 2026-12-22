@@ -84,6 +84,7 @@ def parse(text):
             elif key=='summary': cur['summary']=rest.strip()
             elif key=='root': cur['root']=rest.strip()   # the position the coverage check starts from
             elif key=='exclude': cur.setdefault('exclude',[]).append(rest.strip())   # a line another course covers: the coverage check skips it
+            elif key=='prefer': cur['prefer']=rest.split()   # your system's moves: when one of them is as good as the best (35 cp), new lines take it
             elif key=='also': cur.setdefault('also',[]).extend(rest.split())   # courses of the same repertoire: a transposition into them counts as taught
             elif key=='intro':
                 lv,txt=split_lv(rest.strip())
