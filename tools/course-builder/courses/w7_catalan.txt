@@ -2181,11 +2181,11 @@ Qg5 {Hit the g7-pawn.}
 f6 {Black hits your queen.}
 exf6 {Take the f6-pawn.}
 O-O-O {Black castles.}
-f7 {Take space in the centre.}
-c3 {Black takes space in the centre.}
-Qxg7 {Take the g7-pawn.}
+fxg7 {Take the g7-pawn.}
+Rhg8 {Black's rook steps away.}
+Qe3 {Hit the e6-pawn and a7-pawn.}
 @lineplans 4-6 w: O-O, Nc2 and a4. || b: ...Nd5, ...Bb7 and ...a6.
-@lineplans 7-7 w: Bf4, Bf1 and Bg2. || b: ...Qd2, ...Qd3 and ...Qf3.
+@lineplans 7-7 w: Qxa7, Bxc6 and Qxf2. || b: ...Rxg7, ...Rf8 and ...Qxf2+.
 @idea 4-6 Gain time | Bd6 hits the queen and gains time.
 @idea 7-7 Gain time | Bd6 hits the queen and gains time.
 
@@ -2277,12 +2277,13 @@ Bxd5 {Take back with the bishop.}
 Nxd5 {Black takes back with the knight.}
 Qf5 {Protect the e5-knight.}
 N7f6 {Black protects the h7-pawn.}
-Ndf3 {Protect the d4-pawn.}
+Ne4 {Offer a knight trade.}
+Qc7 {Black protects the c8-rook.}
+Nxf7 {Take the f7-pawn.}
 g6 {Black hits your queen.}
-Qh3 {The queen steps back.}
-cxd4 {Black takes your d4-pawn.}
-@lineplans w: Nexf7, Rxe8+ and Nh6+. || b: ...Bb4, ...Qd7 and ...Kg7.
-@idea Trade pieces | Ne5 offers a knight trade, and Black has to decide whether to take.
+Nh6+ {Check.}
+@lineplans w: Qg5, Qf7+ and d5. || b: ...Kg7 and ...Bd6.
+@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
 
 @line [catalan-10-bb7] Catalan: 10...Bb7
 @level 5

@@ -281,35 +281,35 @@ Bb5+ {Check.}
 Bd7 {Black blocks the check.}
 a4 {Protect the b5-bishop.}
 Na6 {Black develops the knight.}
-Nxe5 {Take the e5-pawn.}
-dxe5 {Black takes back.}
-Nc4 {Hit the e5-pawn.}
-Nc7 {Black hits your b5-bishop.}
-d6 {Hit the c7-knight and e7-bishop.}
-Nxb5 {Black takes your bishop.}
-dxe7 {Take the bishop.}
-Nxe7 {Black takes back with the knight.}
-axb5 {Take the knight.}
-O-O {Black castles.}
-Bg5 {Pin the e7-knight to the queen.}
-Be6 {Black hits your c4-knight.}
-Qxd8 {Take the queen.}
-Rfxd8 {Black takes back with the rook.}
-Bxe7 {Take the knight.}
-Re8 {Black's rook steps away and hits your e7-bishop.}
-Nd6 {The knight steps away and hits the e8-rook and b7-pawn.}
-Rxe7 {Black takes your bishop.}
-Nxf5 {Take the f5-pawn.}
-Rd7 {Black's rook steps away.}
-Ke2 {The king comes to e2.}
-Rad8 {Black's rook comes to the d-file.}
-Ne3 {The knight comes to e3.}
-Rd2+ {Black gives check.}
-Ke1 {The king steps out of check.}
+exf5 {Take the f5-pawn.}
+Nc7 {Black hits your b5-bishop and d5-pawn.}
+Bxd7+ {Take the bishop with check.}
+Qxd7 {Black takes back with the queen.}
+Ne4 {The knight comes to e4.}
+Qxf5 {Black takes your f5-pawn.}
+Ng3 {The knight steps back and hits the queen.}
+Qg4 {Black's queen steps away.}
+O-O {Castle.}
+Nf6 {Black develops the knight.}
+h3 {Hit the queen.}
+Qc4 {Black's queen steps away.}
+Nf5 {Hit the e7-bishop and g7-pawn.}
+Qxd5 {Black takes your d5-pawn.}
+Nxg7+ {Take the g7-pawn with check.}
+Kf7 {Black's king steps out of check.}
+Nf5 {The knight steps back and hits the e7-bishop.}
+Ke6 {Black hits your f5-knight.}
+Ng7+ {Check.}
+Kf7 {Black's king steps out of check.}
+Nf5 {The knight steps back and hits the e7-bishop.}
+Ke6 {Black hits your f5-knight.}
+N3h4 {Protect the f5-knight and g2-pawn.}
+Qxd1 {Black takes your queen.}
+Rxd1 {Take back with the rook.}
 @lineplans 4-6 w: h3, c3 and e4. || b: ...Be7, ...Nh6 and ...f5.
-@lineplans 7-7 w: Ke2, Ne3 and Rb7. || b: ...R8d4, ...Bc4 and ...Rd1+.
+@lineplans 7-7 w: f4, f5+ and g4. || b: ...Nfd5, ...Nc6 and ...Kd7.
 @idea 4-6 The plan | Next come h3, c3 and e4.
-@idea 7-7 The pin | Bg5 pins the e7-knight to the queen: that piece cannot move without losing more.
+@idea 7-7 Gain time | Ng3 hits the queen and gains time.
 
 @line [london_w-1-d6] London: 1...d6
 @level 4
@@ -1669,18 +1669,18 @@ e4 {Hit the d5-pawn.}
 Bg4 {Black pins your f3-knight to the queen.}
 Bxc6 {Take the knight.}
 bxc6 {Black takes back.}
-Rc1 {Hit the c6-pawn.}
-Nf4 {Black protects the d5-pawn.}
-Bxf4 {Take the knight.}
-Rxf4 {Black takes back with the rook.}
-Re1 {Protect the e4-pawn.}
-Bxf3 {Black takes your knight.}
-Nxf3 {Take back with the knight.}
-Rxe4 {Black takes your e4-pawn.}
-Rxe4 {Take back with the rook.}
+Qc2 {Hit the c6-pawn.}
+Nxg3 {Black takes your bishop.}
+hxg3 {Take back.}
+Rc8 {Black protects the c6-pawn.}
+Rac1 {The rook comes to the c-file.}
+Qb6 {Black protects the c6-pawn.}
+b3 {Gain space.}
+Rfe8 {Black protects the e5-pawn.}
+Rfe1 {Protect the e4-pawn.}
 @lineplans 5-5 w: c3, h3 and Nbd2. || b: ...c5, ...Nc6 and ...b6.
 @lineplans 6-6 w: dxc5, cxd4 and exf4. || b: ...Nh5 and ...d4.
-@lineplans 7-7 w: Ng5 and g3. || b: ...dxe4 and ...Rd2.
+@lineplans 7-7 w: Qb2, Qb1 and Rc2. || b: ...Bh6 and ...Bg7.
 @idea 5-6 The plan | Next come dxc5, cxd4 and exf4.
 @idea 7-7 Trade pieces | Be5 offers a bishop trade, and Black has to decide whether to take.
 
@@ -2813,27 +2813,27 @@ c4 {Take space in the centre.}
 Qa5+ {Black gives check.}
 Nd2 {Block the check.}
 Qb6 {Black protects the d6-pawn.}
-b4 {Hit the c5-pawn.}
-cxb4 {Black takes your b4-pawn.}
-a3 {Hit the b4-pawn.}
-a5 {Black protects the b4-pawn.}
-g4 {Open your f1-bishop.}
-Qc6 {Black hits your h1-rook.}
-d5 {Hit the queen.}
+d5 {Hit the e6-pawn.}
 exd5 {Black takes your d5-pawn.}
-Bg2 {Develop the bishop.}
-Nc5 {Black's knight comes to c5.}
+Be2 {Develop the bishop.}
+dxc4 {Black takes your c4-pawn.}
+Nxc4 {Take back with the knight.}
+Qc6 {Black's queen steps away and hits your g2-pawn.}
+Nxd6+ {Take the d6-pawn with check.}
+Bxd6 {Black takes back with the bishop.}
+Bxd6 {Take back with the bishop.}
+Rd8 {Black's rook comes to the d-file.}
+Bf3 {Hit the queen.}
+Ne4 {Black hits your d6-bishop.}
+Qc2 {Protect the f2-pawn.}
+f5 {Black protects the e4-knight.}
+Bf4 {The bishop steps back.}
+O-O {Black castles.}
 O-O {Castle.}
-bxa3 {Black takes your a3-pawn.}
-g5 {Hit the f6-knight.}
-Nfd7 {Black's knight steps back.}
-Bxd5 {Take the d5-pawn.}
-Qc8 {Black's queen steps back.}
-Ne4 {Offer a knight trade.}
-Nxe4 {Black takes your knight.}
-Bxe4 {Take back with the bishop.}
-@lineplans w: Qf3, Rb5 and Bd5. || b: ...Nc5, ...Ra7 and ...Be7.
-@idea Gain time | d5 hits the queen and gains time.
+Ndf6 {Black protects the e4-knight.}
+Rfd1 {Offer a rook trade.}
+@lineplans w: Be5, a4 and Ra1. || b: ...b5, ...c4 and ...a6.
+@idea Gain time | Bf3 hits the queen and gains time.
 
 @line [london_w-4-c5-2] London: 4...c5
 @level 5
@@ -3587,19 +3587,19 @@ Qc5+ {Check.}
 Kg7 {Black's king steps out of check.}
 Qxa7 {Take the a7-pawn.}
 Rf8 {Black protects the f7-pawn.}
-Bd3 {Develop the bishop and offer a bishop trade.}
-Ra8 {Black hits your queen.}
-Qc5 {The queen steps back.}
-Ne4 {Black hits your queen.}
-Qb4 {The queen steps back.}
-Rb8 {Black hits your queen.}
-Bb5 {The bishop comes to b5.}
-g5 {Black gains space.}
-h3 {Stop ...Bg4 and ...Ng4.}
-h5 {Black gains space.}
-g3 {Hit the f4-bishop.}
-@lineplans w: a4, Nd3 and Nc5. || b: ...Rb7 and ...f6.
-@idea Trade pieces | Bd3 offers a bishop trade, and Black has to decide whether to take.
+Nc6 {Hit the queen and b8-rook.}
+Qd6 {Black's queen steps away and hits your c6-knight.}
+Nxb8 {Take the rook.}
+Rxb8 {Black takes back with the rook.}
+Ne5 {The knight comes to e5.}
+Bxe5 {Black takes your knight.}
+dxe5 {Take back.}
+Qxe5+ {Black takes back with the queen with check.}
+Qe3 {Block the check.}
+Qxe3+ {Black takes your queen with check.}
+fxe3 {Take back.}
+@lineplans w: h3, a4 and exd4. || b: ...Be4, ...d4 and ...Nd5.
+@idea An extra pawn | At the end of this line you are 2 pawns up. Finish your development and keep it.
 
 @line [london_w-6-bxc5] London: 6...Bxc5
 @level 7

@@ -41,22 +41,22 @@ Qc5+ {Check: the queen comes to c5 with gain of time.}
 Kh1 {White's king steps out of check.}
 Qd4 {Hit the a1-rook.}
 Bf3 {White hits your e4-knight.}
-Bb7 {The bishop comes to b7.}
-Qxe4 {White takes your knight.}
 Qxa1 {Take the rook.}
+Qxe4 {White takes your knight.}
+Bb7 {Protect the c6-pawn.}
 Qc2 {White protects the a2-pawn.}
-Qd4 {The queen comes to d4.}
-Bb2 {White develops the bishop and hits your queen.}
-Qe3 {The queen steps away and hits the f4-pawn.}
-Bxe5 {White takes your e5-pawn.}
-Rg8 {The rook steps away and protects the g6-pawn.}
+Bc5 {Develop the bishop.}
+Bb2 {White develops the bishop and hits your queen and e5-pawn.}
+Qxa2 {Take the a2-pawn.}
+Nc3 {White develops the knight and hits your queen.}
+Qa5 {The queen steps back.}
 @lineplans 1-1 w: Qe2 to protect e5, then c4. || b: ...Nd5, ...Ba6 and ...g6.
 @lineplans 2-2 w: c4 to chase the knight. || b: ...Ba6 or ...Nb6.
 @lineplans 3-3 w: b3, g3 and Bb2. || b: ...g6, ...Bg7 and ...O-O.
 @lineplans 4-4 w: f4, g3 or Ba3. || b: ...d6 or ...Bg7, then ...O-O-O.
 @lineplans 5-5 w: Qf2 and Be2. || b: ...Nf6 or ...Nb6, then ...dxe5.
 @lineplans 6-6 w: O-O and fxe5. || b: ...Ne4, ...O-O-O and ...Qc5.
-@lineplans 7-7 w: f5, Bg3 and Bh5. || b: ...Bb4, ...Qe7 and ...gxf5.
+@lineplans 7-7 w: Ra1 and Na4. || b: ...Qb6 and ...Qa5.
 @idea Attack the e5-pawn | ...Bg7, ...d6 and ...f6 all hit e5. If it falls, your bishops are free and White's centre is gone.
 @idea 3-7 ...Nb6 against c4 | The knight on b6 and the a6-bishop hit c4. White must keep it protected, which ties White's pieces down.
 @idea 5-7 Castle long | With pawns on g6 and d6, your king is often safest on the queenside after ...O-O-O, with the rook straight on the d-file.
@@ -856,25 +856,25 @@ d6 {Open your c8-bishop.}
 Bg5 {White develops the bishop and offers a bishop trade.}
 Bxg5 {Take the bishop.}
 Nxg5 {White takes back with the knight.}
-h6 {Hit the g5-knight.}
-Qa4+ {White gives check.}
-Bd7 {Block the check.}
-Qb3 {White's queen steps back and hits your b7-pawn.}
 O-O {Castle.}
-Rae1 {White's rook comes to the e-file.}
-Re8 {Protect the e7-knight.}
-Nf3 {White's knight steps back.}
-b6 {The b-pawn steps out of the attack.}
-Ba6 {White's bishop comes to a6.}
-c5 {Take space in the centre.}
-dxc6 {White takes your c6-pawn.}
-Bxc6 {Take back with the bishop.}
-R4e2 {White's rook steps back.}
-Ng6 {The knight comes to g6.}
+Nxh7 {White takes your h7-pawn.}
+Kxh7 {Take back with the king.}
+Qh5+ {White gives check.}
+Kg8 {The king steps out of check.}
+Rh4 {White's rook comes to the h-file.}
+f6 {Take space in the centre.}
+Bd3 {White's bishop comes to d3.}
+f5 {Take space in the centre.}
+Rh3 {White's rook comes to the h-file.}
+Bd7 {Develop the bishop.}
+Be2 {White's bishop comes to e2.}
+Rf6 {The rook comes to the f-file.}
+Qh7+ {White gives check.}
+Kf8 {The king steps out of check.}
 @lineplans 2-6 w: Re1, Rxe4 and Bg5. || b: ...Ne7, ...O-O and ...Bxg5.
-@lineplans 7-7 w: Qd5 and Rd1. || b: ...Rb8, ...Kf8 and ...Ke7.
+@lineplans 7-7 w: Rg3, Qh6+ and Rh3. || b: ...g6, ...Kg8 and ...Kf7.
 @idea Know the Møller | After d5, keep the bishop with ...Bf6, then ...Ne7 and ...O-O. Your extra pawn and safe king matter.
-@idea 7-7 The plan | Next come ...Rb8, ...Kf8 and ...Ke7.
+@idea 7-7 The plan | Next come ...g6, ...Kg8 and ...Kf7.
 
 @line [scotch_b-9-nc3] Scotch: 9.Nc3
 @level 5
@@ -2200,24 +2200,6 @@ f5 {Take space in the centre.}
 @idea Hit the pawn chain | ...a5 attacks b4 at once, and the a-file can open for your rook.
 @idea Gain time | ...Re4 hits the queen and gains time.
 
-
-@line [scotch_b-14-qe2] Scotch: 14.Qe2
-@level 7
-e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 Nf6 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6 Re1 Ne7 Rxe4 d6 Bg5 Bxg5 Nxg5 h6
-Qe2 {White's queen comes to e2.}
-hxg5 {Take the knight.}
-Re1 {White's rook comes to the e-file.}
-Be6 {Develop the bishop.}
-dxe6 {White takes your bishop.}
-f6 {Take space in the centre.}
-Re3 {White's rook comes to the e-file.}
-c6 {Take space in the centre.}
-Rh3 {White hits your h8-rook.}
-Rxh3 {Take the rook.}
-gxh3 {White takes back.}
-g6 {Gain space.}
-@lineplans w: h4, h5 and hxg6. || b: ...Qa5, ...O-O-O and ...Re8.
-@idea An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
 
 @line [scotch_b-15-nc3] Scotch: 15.Nc3
 @level 7

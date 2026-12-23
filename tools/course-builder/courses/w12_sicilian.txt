@@ -105,7 +105,7 @@ Rxd2 {Take back with the rook.}
 @lineplans 7-7 w: Qd1, Re1 and Rde2. || b: ...hxg4, ...Qd5 and ...cxd4.
 @idea 1-6 h5: chase the knight | The h-pawn drives the g6-knight away from e5 and f4. | h5 e5 d5 b3 Be7 g3
 @idea e5: cramp Black | A pawn on e5 takes d6 and f6 away from Black's pieces and makes the c8-bishop bad.
-@idea Nbd2-c4 | The knight on c4 hits the c5- and a5-squares and the doubled pawns.
+@idea Nbd2-c4 | A knight on c4 stands in front of the doubled c-pawns and watches a5, b6 and d6.
 @idea Black's bishop pair | Black has two bishops. Keep the position closed with e5 or with pawns on d3 and e4.
 @idea 7-7 Gain time | Ne3 hits the queen and gains time.
 
@@ -4690,7 +4690,6 @@ Qc5 {The queen steps back.}
 Nf5 {Black hits your d6-bishop.}
 Bf4 {The bishop comes to f4.}
 h6 {Black stops Bg5 and Ng5.}
-Bd2 {The bishop comes to d2.}
 @lineplans 3-3 w: cxd4, Nc3 and Be3. || b: ...cxd4, ...exd4 and ...Rb8.
 @lineplans 4-4 w: Nc3, Bg5 and Bf4. || b: ...exd4, ...O-O and ...Re8.
 @lineplans 5-6 w: Nc3, Nb3 and Bf4. || b: ...O-O, ...Rb8 and ...d5.
@@ -5500,17 +5499,17 @@ Ne4 {Hit the c5-bishop.}
 d6 {Black protects the c5-bishop and opens the c8-bishop.}
 exd6 {Take the d6-pawn.}
 Bd7 {Black develops the bishop.}
-Bd3 {The bishop comes to d3.}
-Bd4 {Black's bishop comes to d4.}
-Qf5 {The queen comes to f5.}
-g6 {Black hits your queen.}
-Nf6+ {Check.}
-Kg7 {Black's king steps out of check.}
-Nxd7 {Take the bishop.}
-Qxd6 {Black takes your d6-pawn.}
-Qh3 {The queen steps back and protects the h2-pawn.}
-@lineplans w: Bh6+, c3 and Kc2. || b: ...Kg8, ...Be5 and ...Qa4+.
-@idea An extra pawn | At the end of this line you are 2 pawns up. Finish your development and keep it.
+Nxc5 {Take the bishop.}
+Nxc5 {Black takes back with the knight.}
+Be3 {Pin the c5-knight to the queen.}
+Be6 {Black hits your queen.}
+Qxc5 {Take the knight.}
+Qxc5 {Black takes back with the queen.}
+Bxc5 {Take back with the bishop.}
+Bxc4 {Black takes your bishop.}
+Re1 {The rook steps away.}
+@lineplans w: Ba3, b3 and Re5. || b: ...Rfc8, ...Be6 and ...Rab8.
+@idea The pin | Be3 pins the c5-knight to the queen: that piece cannot move without losing more.
 
 @line [sicilian_w-9-nxg4] Sicilian: 9...Nxg4
 @level 5

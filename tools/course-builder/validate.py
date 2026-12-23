@@ -109,7 +109,11 @@ for c in courses:
                 if len(l['evals'])>1 and sg*(l['evals'][-1]-l['evals'][-2]) < (-50 if mine else -120):
                     top=an(b,1,18)[0]; b.push(mv); after=10000 if b.is_checkmate() else 0 if b.is_game_over() else -an(b,1,18)[0][0]
                     if top[0]-after >= (50 if mine else 120): problems.append(f"TAILLOSS {top[0]-after} {l['id']} ply{i} {san}")
-                else: b.push(mv)
+                else:
+                    if i-1>=K and sg*(l['evals'][-1]-l['evals'][-2]) > (120 if mine else 50):   # the turn shows up only after the reply: look at the move before
+                        rp=b.pop(); w=b.turn; top=an(b,1,18)[0]; b.push(rp); lo=top[0]+an(b,1,18)[0][0]
+                        if lo >= (120 if mine else 50): problems.append(f"TAILLOSS {lo} {l['id']} ply{i-1} {l['moves'][i-1]}")
+                    b.push(mv)
                 continue
             path=' '.join(l['moves'][:i+1])
             if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')

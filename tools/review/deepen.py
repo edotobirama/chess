@@ -51,7 +51,7 @@ def pv_from(b, n):
     # Stockfish's line, two plies per search: the end of one long PV is played at a much lower depth and can blunder
     out = []; bb = b.copy()
     while len(out) < n and not bb.is_game_over():
-        pv = eng.analyse(bb, chess.engine.Limit(depth=18)).get('pv', [])
+        pv = eng.analyse(bb, chess.engine.Limit(depth=int(os.environ.get('DEEPD', '18')))).get('pv', [])
         if not pv: break
         for m in pv[:2]:
             if len(out) >= n or bb.is_game_over(): break

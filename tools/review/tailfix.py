@@ -26,7 +26,7 @@ def loss_at(moves, i):
 cand = {}
 if AT is not None:
     for lid, ply in AT:
-        if lid in CM and lid in base and ply >= base[lid]: cand.setdefault(lid, []).append(ply)
+        if lid in CM and lid in base and (ply >= base[lid] or os.environ.get('FORCE')): cand.setdefault(lid, []).append(ply)
 else:
     src = f'/tmp/partial_v_{cid}.json'
     if not os.path.exists(src): src = os.path.join(CB, 'courses.checked.json')
@@ -37,9 +37,10 @@ else:
         for i in range(k, len(l['moves'])):
             mine = (i % 2 == 0) == (side == 'w'); d = ev[i] - ev[i - 1]
             if (mine and d < -50) or (not mine and d > 120): cand.setdefault(l['id'], []).append(i)
+            if i - 1 >= k and ((not mine and d < -50) or (mine and d > 120)): cand.setdefault(l['id'], []).append(i - 1)   # seen only after the reply
 fixes = []
 for lid, plies in cand.items():
-    for i in sorted(plies):
+    for i in sorted(set(plies)):
         mine = (i % 2 == 0) == (side == 'w'); lo = 999 if os.environ.get('FORCE') else loss_at(CM[lid], i)   # FORCE: places a deeper check already found
         if lo >= (50 if mine else 120): fixes.append((lid, i, lo)); break
 eng.quit()

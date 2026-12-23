@@ -1,4 +1,5 @@
 import asyncio, json, sys
+import os
 PREFIX = sys.argv[1] if len(sys.argv) > 1 else "rep-italian"  # the lessons to dump, e.g. rep-ruy
 from playwright.async_api import async_playwright
 JS = r"""async () => {
@@ -41,7 +42,7 @@ async def main():
       keys = [x.strip() for x in open(PREFIX[1:]) if x.strip()]
       js = JS.replace('(l.key === "__PREFIX__" || l.key.startsWith("__PREFIX__-"))', json.dumps(keys) + '.includes(l.key)')
     else: js = JS.replace("__PREFIX__", PREFIX)
-    r = await pg.evaluate(js)
+    r = await pg.evaluate(js.replace("[1,2,3,4,5,6,7]", "[" + os.environ.get("LEVELS", "1,2,3,4,5,6,7") + "]"))
     json.dump(r, open('/tmp/rv/inputs_it.json','w'), ensure_ascii=False)
     lines = []
     for x in r:
