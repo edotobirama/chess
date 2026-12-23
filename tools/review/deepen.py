@@ -2,7 +2,8 @@
 Stockfish's line (level 7 only), with notes, plans and an idea for the new end from autonote.py.
 usage: python3 deepen.py <course> [target plies, default 40] [line ids...]
 The course file is edited in place. Lines that end in a known position ("Same position" idea) or a finished game stay."""
-import os, sys, re, glob, subprocess, tempfile, chess, chess.engine
+import os, sys, re, glob, subprocess, tempfile, traceback, chess, chess.engine
+sys.excepthook = lambda *a: (traceback.print_exception(*a), sys.stderr.flush(), os._exit(1))   # the engine thread would keep a failed run alive
 HERE = os.path.dirname(os.path.abspath(__file__))
 CDIR = os.path.join(HERE, '..', 'course-builder', 'courses')
 cid = sys.argv[1]; T = int(sys.argv[2]) if len(sys.argv) > 2 else 40; ONLY = set(sys.argv[3:])
@@ -15,15 +16,19 @@ oname = L[c0].split('|')[1].strip().split(':')[0]
 eng = chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Hash': 128, 'Threads': 1})
 AUTO = re.compile(r'@idea( \d+-\d+)? (The plan|What comes next|An extra|Won material|A piece for|The pin|Gain time|Trade pieces)\b')
 
+AUTOID = {}
 def blocks():
     st = [i for i in range(c0, c1) if L[i].startswith('@line ')]
+    n = 0
+    for i in st:      # a line without an id gets course-N, as in parse_courses.py
+        if not re.match(r'@line \[[\w-]+\]', L[i]): n += 1; AUTOID[i] = f'{cid}-{n}'
     for k, s in enumerate(st):
         e = st[k + 1] if k + 1 < len(st) else c1
         while e > s and not L[e - 1].strip(): e -= 1
         yield s, e
 
 def parse(s, e):
-    lid = re.match(r'@line \[([\w-]+)\]', L[s]); lid = lid.group(1) if lid else None
+    lid = re.match(r'@line \[([\w-]+)\]', L[s]); lid = lid.group(1) if lid else AUTOID.get(s)
     lvl = 1; pre = []; body = []; meta = []; i = s + 1
     while i < e and L[i].startswith('@') and not L[i].startswith(('@lineplans', '@idea', '@trap')):
         if L[i].startswith('@level'): lvl = int(L[i].split()[1])
@@ -43,15 +48,14 @@ def mvs(lines):
     return [L[i].split(' {')[0].split('[')[0].split('<')[0].split()[0] for i in lines if not L[i].startswith('^')]
 
 def pv_from(b, n):
+    # Stockfish's line, two plies per search: the end of one long PV is played at a much lower depth and can blunder
     out = []; bb = b.copy()
     while len(out) < n and not bb.is_game_over():
-        r = eng.analyse(bb, chess.engine.Limit(depth=18))
-        pv = r.get('pv', [])
+        pv = eng.analyse(bb, chess.engine.Limit(depth=18)).get('pv', [])
         if not pv: break
-        for m in pv:
+        for m in pv[:2]:
             if len(out) >= n or bb.is_game_over(): break
             out.append(bb.san(m)); bb.push(m)
-        if len(pv) < 2: break
     return out
 
 jobs = []

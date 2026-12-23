@@ -53,8 +53,8 @@ Rxe6 {Take the e6-pawn.}
 @lineplans 7-7 w: Re2, Rde1 and a3. || b: ...Qf5, ...Rae8 and ...Re4.
 @idea 1-1 Opposite sides | If both sides castle on opposite wings, pawns can run at the enemy king without exposing your own. That is why you plan to castle long here.
 @idea 2-2 Opposite castling | With the kings on opposite wings, the side that opens lines first usually wins. Bring every piece towards Black's king before you push the pawns.
-@idea 1-6 Rhe1 and the e-file | Put the last rook on e1. It supports Bg5 and Qf4 and makes the e-file yours. | Rhe1 Be6
-@idea 1-6 Bg5 and Qf4 | Bg5 pins the f6-knight, and Qf4 brings the queen to the kingside, where your attack is. | Bg5 Be6 Qf4
+@idea 3-6 Rhe1 and the e-file | Put the last rook on e1. It supports Bg5 and Qf4 and makes the e-file yours. | Rhe1 Be6
+@idea 3-6 Bg5 and Qf4 | Bg5 pins the f6-knight, and Qf4 brings the queen to the kingside, where your attack is. | Bg5 Be6 Qf4
 @idea The pawn storm | With opposite castling, the side that opens lines first usually wins. h4, g4 and g5 drive away the f6-knight. Remember that your g-pawn is a battering ram, not a weakness.
 @idea Kb1 at the right moment | When Black prepares ...c4 and ...Qa5, a single Kb1 takes the king off the c1-h6 diagonal and the c-file. Make the move before Black's attack arrives, not after.
 @idea Do not fear ...c4 | If Black chases the bishop with ...c4, retreat with Bf1 or Be2: the bishop is not in danger, and Black's queenside pawns can become targets.
@@ -175,23 +175,23 @@ Re1 {Pin the e4-knight to the queen.}
 O-O-O {Black castles.}
 Nbd2 {Develop the knight and offer a knight trade.}
 Kb8 {Black's king comes to b8.}
-Nxe4 {Take the knight.}
-Bxe4 {Black takes back with the bishop.}
-Bg5 {Develop the bishop and hit the queen.}
-Bxf3 {Black takes your knight.}
-Bxe7 {Take the queen.}
-Bxd1 {Black takes your queen.}
-Bxd8 {Take the rook.}
-Ba4 {Black's bishop steps back.}
-b3 {Hit the a4-bishop.}
-Nxd8 {Black takes your bishop.}
-bxa4 {Take the bishop.}
-Bb4 {Black develops the bishop and hits your e1-rook.}
-Re3 {The rook steps away.}
-a5 {Black gains space.}
-Rb1 {The rook comes to the b-file.}
+a3 {Stop ...Bb4 and ...Nb4.}
+Bg6 {Black protects the f7-pawn.}
+b4 {Open your c1-bishop.}
+Nxd2 {Black takes your knight.}
+Bxd2 {Take back with the bishop.}
+Qd6 {Black's queen steps away.}
+d5 {Hit the c6-knight.}
+Ne7 {Black's knight steps back.}
+Qb3 {Protect the b4-pawn.}
+Nc8 {Black's knight comes to c8.}
+Be3 {The bishop comes to e3.}
+Be7 {Black develops the bishop.}
+Bd4 {Hit the g7-pawn.}
+Qf4 {Black's queen comes to f4.}
+Bxg7 {Take the g7-pawn.}
 @lineplans 1-6 w: Re1, c4 and Nc3: use the lead in development. || b: ...Nc6 and ...O-O-O.
-@lineplans 7-7 w: a3, Bd5 and Kf1. || b: ...Nc6, ...Bd6 and ...Nd8.
+@lineplans 7-7 w: Be5, Bf1 and Kh2. || b: ...Rhg8, ...Qh6 and ...Bf5.
 @idea The queen in the way | With the queen on e7, Black's f8-bishop cannot come out, so his king stays in the centre for a long time.
 @idea 7-7 The pin | Re1 pins the e4-knight to the queen: that piece cannot move without losing more.
 
@@ -558,15 +558,15 @@ Bxe4 {Take the e4-pawn.}
 Be6 {Black develops the bishop.}
 c4 {Take space in the centre.}
 Qb4 {Black's queen comes to b4.}
-c3 {Hit the queen.}
-Qxc4 {Black takes your c4-pawn.}
-Qxc4 {Take back with the queen.}
-Bxc4 {Black takes back with the bishop.}
-Rd7 {Hit the b7-pawn.}
+Bd3 {The bishop comes to d3.}
 Bf6 {Black's bishop comes to f6.}
-f3 {Protect the e4-bishop.}
+c3 {Hit the queen.}
+Qa5 {Black's queen steps back and protects the a7-pawn.}
+g4 {Gain space.}
+b5 {Black hits your c4-pawn.}
+a3 {Stop ...Bb4 and ...Nb4.}
 @lineplans 4-6 w: Nxe5, Bd3, h5 and g4. || b: ...Re8, ...Qa5 and ...b5.
-@lineplans 7-7 w: h5, a4 and Kc2. || b: ...Re7, ...Be6 and ...a6.
+@lineplans 7-7 w: gxh5 and Rd2. || b: ...h5, ...bxc4 and ...Rab8.
 @idea Kb1 first | Before you storm, step to b1: the king leaves the c-file, where Black's queen and rooks will soon arrive.
 @idea 7-7 Gain time | c3 hits the queen and gains time.
 
@@ -678,17 +678,17 @@ cxd5 {Take the d5-pawn.}
 c4 {Black hits your d3-bishop.}
 Bxh7+ {Take the h7-pawn with check.}
 Nxh7 {Black takes back with the knight.}
+Nxh7 {Take back with the knight.}
+Kxh7 {Black takes back with the king.}
 d6 {Hit the e7-bishop.}
-Bxg5 {Black takes your knight.}
-hxg5 {Take back.}
-Bf5 {Black develops the bishop and protects the h7-knight.}
-Rh4 {The rook comes to the h-file.}
-Nf8 {Black's knight comes to f8.}
-g4 {Hit the f5-bishop.}
+Bg4 {Black develops the bishop and hits your d1-rook.}
+f3 {Hit the g4-bishop.}
+Bxf3 {Black takes your f3-pawn.}
+dxe7 {Take the bishop.}
 @lineplans 4-6 w: Bd3, h5 and g4. || b: ...Re8, ...Nf6 and ...Bd6.
-@lineplans 7-7 w: Rh3, Rg3 and bxc3. || b: ...Be4, ...Bg2 and ...c3.
+@lineplans 7-7 w: Bg5, gxf3 and a4. || b: ...f6, ...fxg5 and ...bxa4.
 @idea Kb1 first | Before you storm, step to b1: the king leaves the c-file, where Black's queen and rooks will soon arrive.
-@idea 7-7 The plan | Next come Rh3, Rg3 and bxc3.
+@idea 7-7 The plan | Next come Bg5, gxf3 and a4.
 
 @line [petrov-qe7-qxe4] Petrov Defence: 5...Qxe4+
 @level 3
@@ -909,7 +909,6 @@ Qd1 {The queen steps back.}
 a5 {Black gains space.}
 Qf3 {The queen comes to f3.}
 Ra7 {Black's rook comes to the a-file.}
-Rad1 {The rook comes to the d-file.}
 @lineplans 5-6 w: Nc3, Re1 and cxd5. || b: ...Nc6 and ...O-O-O.
 @lineplans 7-7 w: Bb1, Ne4 and Qf3. || b: ...Bd6, ...Re8 and ...f5.
 @idea Hit the centre | When Black's knight stands on e4 supported by d5, c4 and Nc3 attack that support.
@@ -974,20 +973,20 @@ Nxd4 {Black takes your knight.}
 Bxd4 {Take back with the bishop.}
 Qa4 {Black hits your a2-pawn.}
 Bxf6 {Take the bishop.}
-Qxa2 {Black takes your a2-pawn.}
-Qd4 {Protect the f6-bishop.}
-gxf6 {Black takes your bishop.}
-Qxf6 {Take back with the queen.}
-Bh7 {Black's bishop steps back.}
-Bd3 {Offer a bishop trade.}
-Bxd3 {Black takes your bishop.}
-cxd3 {Take back.}
-Rde8 {Black offers a rook trade.}
-Kc2 {The king comes to c2.}
+gxf6 {Black takes back.}
+Kb1 {Protect the a2-pawn.}
+Rde8 {Black's rook comes to the e-file.}
+b3 {Hit the queen.}
+Qd7 {Black's queen steps back and protects the d6-pawn.}
+Qd4 {Hit the f6-pawn and a7-pawn.}
+Kb8 {Black protects the a7-pawn.}
+Kb2 {The king comes to b2.}
+Re6 {Black protects the f6-pawn and d6-pawn.}
+Bc4 {Hit the e6-rook.}
 @lineplans 5-6 w: O-O-O, Kb1 and h4. || b: ...Qd7 and ...O-O-O.
-@lineplans 7-7 w: Kb1, Qf5+ and Rc1. || b: ...Qa4+, ...Qb3 and ...Kb8.
+@lineplans 7-7 w: f4, Qd2 and Bd5. || b: ...Re5, ...c5 and ...Be6.
 @idea Same plan, any order | Be3, Qd2 and castling long work against almost every Black set-up here.
-@idea 7-7 Trade pieces | Bd3 offers a bishop trade, and Black has to decide whether to take.
+@idea 7-7 Gain time | b3 hits the queen and gains time.
 
 @line [petrov-bh5] Petrov Defence: 8...Bh5
 @level 5
@@ -1006,21 +1005,21 @@ Qe2 {Pin the e7-bishop to the king.}
 O-O {Black castles.}
 h4 {Protect the g5-pawn.}
 Nb6 {Black's knight comes to b6.}
-Bd2 {Develop the bishop.}
-d5 {Black takes space in the centre.}
-h5 {Hit the g6-pawn.}
-Qe8 {Black protects the g6-pawn.}
-hxg6 {Take the g6-pawn.}
-Qxg6 {Black takes back with the queen.}
-Ne5 {Hit the queen.}
-Qf5 {Black's queen steps away and hits your c2-pawn.}
-g6 {Hit the h7-pawn.}
-h6 {Black stops Bg5 and Ng5.}
+a4 {Gain space.}
+a5 {Black gains space.}
+d5 {Take space in the centre.}
+Qe8 {Black's queen comes to e8.}
+Be3 {Develop the bishop and hit the b6-knight.}
+N8d7 {Black develops the knight and protects the b6-knight.}
 O-O-O {Castle.}
-Bf6 {Black hits your e5-knight.}
-Nf7 {The knight comes to f7.}
+Nc5 {Black's knight comes to c5.}
+Kb1 {The king comes to b1.}
+Nbxa4 {Black takes your a4-pawn.}
+Nxa4 {Take back with the knight.}
+Nxa4 {Black takes back with the knight.}
+h5 {Hit the g6-pawn.}
 @lineplans 5-6 w: g5 and Bxg6, or Be3 and Qe2. || b: ...Bg6 and ...O-O.
-@lineplans 7-7 w: gxf7+, Rh5 and Be3. || b: ...Nc6, ...g5 and ...Re8.
+@lineplans 7-7 w: Nd4, Ne6 and Rhe1. || b: ...gxh5, ...g6 and ...Qd7.
 @idea Break the pin with pawns | h3 and g4 chase the bishop away. Your king has not castled yet, so the pawns do not weaken it.
 @idea 7-7 The pin | Qe2 pins the e7-bishop to the king: that piece cannot move without losing more.
 
@@ -1314,3 +1313,16 @@ Bd7 {Black develops the bishop.}
 Ne4 {The knight steps back and offers a knight trade.}
 @lineplans w: f3, Qf2 and h5. || b: ...Bf8, ...Bc6 and ...a6.
 @idea The plan | Next come f3, Qf2 and h5.
+
+
+@line [petrov_w-13-be6] Petrov: 13...Be6
+@level 7
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6 Bd3 Re8 Rhe1 Bg4 Bg5
+c6 {Black takes space in the centre.}
+Qf4 {Protect the f3-knight.}
+Be6 {Black hits your a2-pawn.}
+h4 {Gain space.}
+h6 {Black hits your g5-bishop.}
+Rxe6 {Take the bishop.}
+@lineplans w: Qg3, hxg5 and Qh4. || b: ...fxe6, ...hxg5 and ...Nd7.
+@idea The plan | Next come Qg3, hxg5 and Qh4.

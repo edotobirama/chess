@@ -123,19 +123,19 @@ d3 {Hit the e4-pawn and open your c1-bishop.}
 exd3 {Black takes your d3-pawn.}
 Be3 {Develop the bishop.}
 Bxa3 {Black takes your knight.}
-bxa3 {Take back.}
-d2+ {Black gives check.}
-Bxd2 {Take the checking piece.}
-Nd4+ {Black gives check.}
-Kd1 {The king steps out of check.}
-Nf5 {Black's knight steps back and hits your queen.}
-Qg5 {The queen steps away.}
-Nd6 {Black's knight comes to d6.}
-f3 {Take space in the centre.}
-Be6 {Black develops the bishop and protects the d5-pawn.}
-Qe5 {The queen comes to e5.}
+Qa4+ {Check.}
+b5 {Black blocks the check.}
+Qxa3 {Take the bishop.}
+b4 {Black hits your queen.}
+Qxb4 {Take the b4-pawn.}
+c5 {Black hits your queen.}
+Qb5+ {Check.}
+Bd7 {Black blocks the check.}
+Qxd3 {Take the d3-pawn.}
+Rb8 {Black hits your b2-pawn.}
+O-O-O {Castle.}
 @lineplans 1-6 w: d3, Nc3 and Bf4: bring the pieces out before the h8-knight is caught. || b: ...Nc6 and ...d6: chase your queen and trap the knight.
-@lineplans 7-7 w: Be2 and Bg5. || b: ...O-O-O, ...Nd7 and ...Rg8.
+@lineplans 7-7 w: Qf5, Be2 and Bh5+. || b: ...a5, ...c4 and ...d4.
 @idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
 @idea 7-7 Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
 
@@ -170,17 +170,17 @@ O-O {Castle.}
 cxb5 {Black takes your bishop.}
 Nxb5 {Take back with the knight.}
 Nbd5 {Black hits your e3-bishop.}
-Nxd6+ {Take the d6-pawn with check.}
-Ke7 {Black's king steps out of check.}
-Nc4 {The knight steps back and hits the queen.}
-Qe2 {Black's queen steps away and hits your a2-pawn.}
-Qg3 {Hit the g7-bishop.}
-Ne8 {Black protects the g7-bishop.}
-Bg5+ {Check.}
+Nc7+ {Check.}
+Kd7 {Black's king steps out of check.}
+Nxa8 {Take the rook.}
+Qe2 {Black hits your a2-pawn.}
+Bg5 {Hit the f6-knight.}
+Qh5 {Black offers a queen trade.}
+Bxf6 {Take the knight.}
 @lineplans 2-6 w: Nxg6, Be3 and Nc3. || b: ...g6 and ...Qxe4+ to win a pawn back.
-@lineplans 7-7 w: Qa3, Rfe1 and Nf7. || b: ...Kd7 and ...Rc8.
+@lineplans 7-7 w: Rfe1, Kh1 and Re2. || b: ...Bc5 and ...Nb4.
 @idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
-@idea 7-7 An extra piece | At the end of this line you are a piece up. Bring your king to safety and trade pieces.
+@idea 7-7 Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
 
 @line [latvian-nc6] Latvian Gambit: 4...Nc6
 @level 2
@@ -238,25 +238,25 @@ Ncxd5 {Take the d5-pawn.}
 Qd6 {Black's queen steps away.}
 Nc3 {The knight steps back.}
 Nf6 {Black develops the knight and protects the e4-pawn.}
-d5 {Hit the c6-pawn.}
-Be7 {Black develops the bishop.}
-Kh1 {The king comes to h1.}
-Nbd7 {Black develops the knight.}
-dxc6 {Take the c6-pawn.}
-bxc6 {Black takes back.}
-Qxd6 {Take the queen.}
-Bxd6 {Black takes back with the bishop.}
-Be6 {Hit the d7-knight.}
-Nc5 {Black hits your e6-bishop.}
-Bh3 {The bishop steps back.}
-Bc7 {Black's bishop comes to c7.}
-b3 {Open your c1-bishop.}
-Kf7 {Black's king comes to f7.}
-Ba3 {Develop the bishop and hit the c5-knight.}
-Be5 {Black hits your c3-knight.}
-Bxc5 {Take the knight.}
+Bb3 {The bishop comes to b3.}
+Na6 {Black develops the knight.}
+Nc4 {Hit the queen.}
+Qc7 {Black's queen steps back.}
+Ne2 {The knight comes to e2.}
+Bd6 {Black develops the bishop.}
+Nxd6+ {Take the bishop with check.}
+Qxd6 {Black takes back with the queen.}
+Bf4 {Develop the bishop and hit the queen.}
+Qe7 {Black's queen steps back.}
+h3 {Stop ...Bg4 and ...Ng4.}
+Rd8 {Black's rook comes to the d-file.}
+Qe1 {The queen comes to e1.}
+Bf7 {Black offers a bishop trade.}
+Ng3 {The knight comes to g3.}
+O-O {Black castles.}
+Be5 {Hit the f6-knight.}
 @lineplans 3-6 w: Nxf5, Nxe4 and Bd3. || b: ...Bg6 and ...c6.
-@lineplans 7-7 w: Rad1, Rd1 and Kg1. || b: ...Rhd8, ...Nd5 and ...a5.
+@lineplans 7-7 w: axb3, Rd1 and Qe2. || b: ...c5, ...Nb4 and ...Nd7.
 @idea Attack the defender | The f5-bishop protects e4. Hit the bishop, and the pawn loses its guard.
 @idea 7-7 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
 
@@ -286,12 +286,12 @@ Nd7 {Black develops the knight.}
 Nf5 {Hit the queen and e7-bishop.}
 Qf6 {Black's queen steps back and protects the g7-pawn.}
 Re1 {The rook comes to the e-file.}
-Rf8 {Black's rook comes to the f-file.}
-Nxe7+ {Take the bishop with check.}
-Qxe7 {Black takes back with the queen.}
-Bf5 {Offer a bishop trade.}
+Nf8 {Black protects the e6-bishop.}
+Qf4 {Protect the d4-pawn.}
+Bxf5 {Black takes your knight.}
+Bxf5 {Take back with the bishop.}
 @lineplans 5-6 w: O-O, f3 and Bd3. || b: ...Nf6, ...Be7 and ...d5.
-@lineplans 7-7 w: Qe2, dxe5 and Qf2. || b: ...Ne5 and ...Rf5.
+@lineplans 7-7 w: a4, Rf1 and Bd3. || b: ...Qf7, ...d5 and ...Bf6.
 @idea Open the f-file | After you castle, f3 hits Black's e4-pawn and opens the f-file towards his king.
 @idea 7-7 Gain time | Bd3 hits the queen and gains time.
 
@@ -353,21 +353,21 @@ f3 {Take space in the centre.}
 O-O-O {Black castles.}
 Nc3 {Develop the knight.}
 Re8 {Black's rook comes to the e-file.}
-Qf2 {The queen comes to f2.}
-Qb4 {Black pins your c3-knight to the king.}
-a3 {Hit the queen.}
-Qb6 {Black's queen steps back.}
 Bd2 {Develop the bishop.}
-Bd7 {Black's bishop comes to d7.}
-O-O-O {Castle.}
 c5 {Black hits your d4-pawn.}
-Be3 {Protect the d4-pawn.}
-Qe6 {Black protects the d5-pawn.}
-Bf4 {The bishop comes to f4.}
-g5 {Black hits your f4-bishop.}
-Bd2 {The bishop steps back.}
+dxc5 {Take the c5-pawn.}
+Rd8 {Black protects the d5-pawn.}
+Qd4 {Protect the c5-pawn.}
+Nd7 {Black's knight comes to d7.}
+c6 {Hit the d7-knight.}
+bxc6 {Black takes your c6-pawn.}
+Qxa7 {Take the a7-pawn.}
+Nc5 {Black's knight comes to c5.}
+Ba6+ {Check.}
+Nxa6 {Black takes the checking piece.}
+Qxa6+ {Take back with the queen with check.}
 @lineplans 3-6 w: Nxh8 or Nxf8, then d3 and Nc3. || b: ...Rg8 and ...d5.
-@lineplans 7-7 w: Bf1, h4 and Na2. || b: ...Qb6, ...Kb8 and ...cxd4.
+@lineplans 7-7 w: Ne2, Bg5 and h4. || b: ...Qb7, ...Ne5 and ...Ra8.
 @idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
 @idea 7-7 An extra piece | At the end of this line you are a piece up. Bring your king to safety and trade pieces.
 
@@ -407,13 +407,13 @@ O-O-O {Castle.}
 a5 {Black gains space.}
 Kb1 {The king comes to b1.}
 b4 {Black gains space.}
-Ng3 {Protect the e4-pawn.}
-Rf7 {Black's rook comes to the f-file.}
-Bxd4 {Take the knight.}
+f3 {Protect the e4-pawn.}
+Rc8 {Black's rook comes to the c-file.}
+Nxd4 {Take the knight.}
 @lineplans 3-6 w: Nxh8 or Nxf8, then d3 and Nc3. || b: ...Rg8 and ...fxe4.
-@lineplans 7-7 w: exf5, Be2 and c3. || b: ...Nf6, ...a4 and ...bxc3.
+@lineplans 7-7 w: Bf4, Rc1 and axb3. || b: ...cxd4, ...Rgc7 and ...b3.
 @idea Qh5+ and Nxg6 | When Black's king is on e8 and his f-pawn has gone, Qh5+ g6 Nxg6 hits the h8-rook. If ...hxg6, the queen takes the rook.
-@idea 7-7 Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
+@idea 7-7 An extra pawn | At the end of this line you are 2 pawns up. Finish your development and keep it.
 
 @line [latvian-nf6-qe7] Latvian Gambit: 4...Qe7
 @level 3
@@ -479,20 +479,20 @@ Ne7 {Black develops the knight and protects the g6-pawn and d5-pawn.}
 Bg5 {Pin the e7-knight to the queen.}
 Qe8 {Black's queen comes to e8.}
 Bxe7 {Take the knight.}
-Bg4 {Black develops the bishop.}
-Nxd5 {Take the d5-pawn.}
-Qa4 {Black protects the g4-bishop.}
-Nc3 {Hit the queen.}
-Qd7 {Black's queen steps back and hits your e7-bishop.}
-Qf4+ {Check.}
-Kxe7 {Black takes the checking piece.}
-d4 {Hit the e5-knight.}
-Re8 {Black's rook comes to the e-file.}
-Bb5 {Develop the bishop and hit the queen.}
-Qxb5 {Black takes your bishop.}
-Qxe5+ {Take the knight with check.}
+Qxe7 {Black takes back with the queen.}
+Be2 {Develop the bishop.}
+d4 {Black hits your c3-knight.}
+Ne4 {The knight steps away.}
+Qb4+ {Black gives check.}
+Nd2 {Block the check.}
+Bf5 {Black develops the bishop and protects the g6-pawn.}
+Rd1 {Protect the d2-knight.}
+Re8 {Black protects the e5-knight.}
+O-O {Castle.}
+Qxb2 {Black takes your b2-pawn.}
+f4 {Hit the e5-knight.}
 @lineplans 4-6 w: Nc3, d3 and Bc4+. || b: ...Bg7 and ...Nf6.
-@lineplans 7-7 w: dxe5, O-O and Rae1. || b: ...c5, ...Kf7 and ...Bd7.
+@lineplans 7-7 w: Bg4, Nf3 and Qh3. || b: ...Nd7, ...Re3 and ...gxf5.
 @idea Get the queen out | After Qxh8 your queen is deep in Black's camp. Bring it back with checks before Black shuts it in.
 @idea 7-7 The pin | Bg5 pins the e7-knight to the queen: that piece cannot move without losing more.
 
@@ -521,15 +521,15 @@ Ng6 {Hit the queen and f4-bishop.}
 hxg6 {Black takes your knight.}
 Qxg6+ {Take back with the queen with check.}
 Kd8 {Black's king steps out of check.}
-Nxe6+ {Take the knight with check.}
-Bxe6 {Black takes back with the bishop.}
-d4 {Open your c1-bishop.}
-exd3 {Black takes your d3-pawn.}
-Qxd3 {Take back with the queen.}
+Nf5 {Hit the queen.}
+Qf8 {Black's queen steps back.}
+g3 {Hit the f4-bishop and open your f1-bishop.}
+Bd7 {Black develops the bishop.}
+gxf4 {Take the bishop.}
 @lineplans 5-6 w: d3, Nc3 and Be2. || b: ...d5 and ...Bf8 to catch the h8-knight.
-@lineplans 7-7 w: Qe3, f3 and Kf2. || b: ...Bf5+, ...Qg7 and ...Kd7.
+@lineplans 7-7 w: Qg5, Ne3 and b3. || b: ...Nd3+, ...exd3 and ...Kc8.
 @idea The knight in the corner | Your h8-knight has won a rook. It may be lost later, but you stay ahead: develop the other pieces first.
-@idea 7-7 An extra piece | At the end of this line you are a piece up. Bring your king to safety and trade pieces.
+@idea 7-7 Won material | At the end of this line you are well up in material. Bring your king to safety and trade pieces.
 
 
 @line [latvian_w-10-d5] Latvian: 10...d5

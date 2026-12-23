@@ -151,18 +151,18 @@ Ree8 {Black's rook steps back.}
 Nxd5 {Take the d5-pawn.}
 Nxd5 {Black takes back with the knight.}
 Rxd5 {Take back with the rook.}
-Rxe2 {Black takes your e2-pawn.}
-Rxd7 {Take the queen.}
-Rxc2 {Black takes your queen.}
-Rxb7 {Take the b7-pawn.}
+Qe6 {Black's queen steps away and protects the h6-pawn.}
+Rd2 {The rook comes to the d-file.}
+Bb4 {Black develops the bishop and hits your d2-rook.}
+Nc5 {Hit the queen and b7-pawn.}
 @lineplans 1-1 w: Ne5, Qa4 and Ne7+. || b: ...c4, ...Bd6 and ...O-O.
 @lineplans 2-2 w: Ne5, Bg5 and e3. || b: ...c4, ...O-O and ...Be6.
 @lineplans 3-3 w: Ne5, b3 and Na4. || b: ...c4, ...Be6 and ...bxc6.
 @lineplans 4-4 w: Rc1, Bf4 and Be3. || b: ...Re8, ...h6 and ...Qb6.
 @lineplans 5-6 w: Rc1, a3 and Bf4. || b: ...Re8, ...Bf8 and ...Na5.
-@lineplans 7-7 w: h3 and Be3. || b: ...Ne5, ...Be6 and ...Nd3.
+@lineplans 7-7 w: Rd5, Qb3 and Be3. || b: ...Qc8, ...Re7 and ...Qd7.
 @idea 1-6 The plan | Next come Rc1, a3 and Bf4.
-@idea 7-7 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+@idea 7-7 Gain time | Nc5 hits the queen and gains time.
 
 @line [catalan-4-b6] Catalan: 4...b6
 @level 2
@@ -700,11 +700,11 @@ Qc2 {The queen steps back and protects the a4-pawn.}
 Qe7 {Black's queen comes to e7.}
 Rd4 {The rook comes to the d-file.}
 h6 {Black stops Bg5 and Ng5.}
-Rad1 {The rook comes to the d-file.}
-c5 {Black hits your d4-rook.}
-R4d2 {The rook steps back.}
+Bxh6 {Take the h6-pawn.}
+gxh6 {Black takes back.}
+Rxd5 {Take the knight.}
 @lineplans 6-6 w: Qc2, Ne5 and dxe5. || b: ...a5, ...b5 and ...Nd5.
-@lineplans 7-7 w: Nd6, exd6 and Be5. || b: ...Qc7, ...Qc6 and ...Bd7.
+@lineplans 7-7 w: Rd3, Rad1 and Nd6. || b: ...Bg7, ...Rf8 and ...Kg7.
 @idea 4-6 The plan | Next come Ne5, dxe5 and axb5.
 @idea 7-7 Trade pieces | Ne5 offers a knight trade, and Black has to decide whether to take.
 
@@ -1216,15 +1216,15 @@ Bxe7 {Take the bishop.}
 Qxe7 {Black takes back with the queen.}
 b4 {Gain space.}
 a5 {Black hits your b4-pawn.}
-Qc3 {Protect the b4-pawn and f3-knight.}
-axb4 {Black takes your b4-pawn.}
-axb4 {Take back.}
-Rfd8 {Black's rook comes to the d-file.}
-Ra7 {Pin the d7-knight to the queen.}
+bxa5 {Take the a5-pawn.}
+Ra8 {Black hits your a5-pawn.}
+Qb1 {The queen comes to b1.}
+Rxa5 {Black takes your a5-pawn.}
+e4 {Hit the d5-bishop.}
 @lineplans 6-6 w: Rd1, Nc3 and Re1. || b: ...c6, ...Bd5 and ...Bb3.
-@lineplans 7-7 w: Qa3, Ra1 and Nb3. || b: ...Nd5, ...cxd5 and ...Qe8.
+@lineplans 7-7 w: Qb7 and Ne5. || b: ...Bc4, ...bxc4 and ...Qd6.
 @idea 6-6 The plan | Next come Rd1, Nc3 and Re1.
-@idea 7-7 The pin | Ra7 pins the d7-knight to the queen: that piece cannot move without losing more.
+@idea 7-7 Trade pieces | Bb4 offers a bishop trade, and Black has to decide whether to take.
 
 @line [catalan-11-nbd7] Catalan: 11...Nbd7
 @level 6
@@ -1247,11 +1247,11 @@ dxc5 {Take the c5-pawn.}
 a5 {Black gains space.}
 Qd2 {The queen comes to d2.}
 Be7 {Black's bishop steps back.}
-Qxa5 {Take the a5-pawn.}
-Qxa5 {Black takes back with the queen.}
-Nxa5 {Take back with the knight.}
+Nxa5 {Take the a5-pawn.}
+Bxc5 {Black takes your c5-pawn.}
+Nb7 {Hit the queen and c5-bishop.}
 @lineplans 6-6 w: Nb3, Qc3 and Nc5. || b: ...Be4, ...Nd7 and ...Be7.
-@lineplans 7-7 w: Nb3, Rad1 and Rd2. || b: ...Bf6, ...Nc3 and ...Na4.
+@lineplans 7-7 w: Rfc1, a3 and Bf1. || b: ...Qe7, ...Rfc8 and ...h6.
 @idea 6-6 The pin | Bg5 pins the f6-knight to the queen: that piece cannot move without losing more.
 @idea 7-7 The pin | Bg5 pins the f6-knight to the queen: that piece cannot move without losing more.
 
@@ -1598,22 +1598,22 @@ Nb4 {Black's knight steps away and hits your queen.}
 Qb3 {The queen steps away and hits the b4-knight.}
 a5 {Black protects the b4-knight.}
 Nc4 {The knight comes to c4.}
-bxc5 {Black takes your c5-pawn.}
-Nfe5 {Offer a knight trade.}
-a4 {Black hits your queen.}
-Qc3 {The queen steps away and protects the e5-knight.}
-Nxe5 {Black takes your knight.}
+Bxe4 {Black takes your e4-pawn.}
+Nxb6 {Take the b6-pawn.}
+Bc2 {Black hits your queen and d1-rook.}
+Rxd7 {Take the knight.}
+Bxb3 {Black takes your queen.}
 Rxd8 {Take the queen.}
 Raxd8 {Black takes back with the rook.}
-Bh6 {Develop the bishop.}
-Nbc6 {Black protects the e5-knight.}
-Nxe5 {Take the knight.}
-gxh6 {Black takes your bishop.}
-Nxc6 {Take the knight.}
+axb3 {Take the bishop.}
+Rd1+ {Black gives check.}
+Bf1 {Block the check.}
+Bxc5 {Black takes your c5-pawn.}
+Na4 {The knight steps back and hits the c5-bishop.}
 @lineplans 3-6 w: Nbd2, e4 and e5. || b: ...b6, ...O-O and ...dxc4.
-@lineplans 7-7 w: e5, Re1 and Qc2. || b: ...Rd4, ...Rb8 and ...Kg7.
+@lineplans 7-7 w: Kg2, Ne4 and Ned2. || b: ...Nd3, ...Rc8 and ...Rc2.
 @idea 3-6 The plan | Next come Nbd2, e4 and e5.
-@idea 7-7 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+@idea 7-7 The plan | Next come Kg2, Ne4 and Ned2.
 
 @line [catalan-7-nbd7-2] Catalan: 7...Nbd7
 @level 6
@@ -1755,16 +1755,16 @@ bxc3 {Take the c3-pawn.}
 a5 {Black protects the b4-pawn.}
 Ke2 {The king comes to e2.}
 Rfc8 {Black's rook comes to the c-file.}
-cxb4 {Take the b4-pawn.}
-axb4 {Black takes back.}
-Rc2 {Protect the a2-pawn.}
-Bd5 {Black hits your g2-bishop.}
-Bxd5 {Take the bishop.}
+c4 {Take space in the centre.}
+Rab8 {Black's rook comes to the b-file.}
+h3 {Stop ...Bg4 and ...Ng4.}
+a4 {Black gains space.}
+g4 {Gain space.}
 @lineplans 5-5 w: O-O, dxc6 and Nd2. || b: ...b5, ...bxc4 and ...Be6.
 @lineplans 6-6 w: Nd2, bxc3 and Nb1. || b: ...bxc4, ...c3 and ...bxc3.
-@lineplans 7-7 w: Rc5, Kf3 and Ne4. || b: ...Nc3+ and ...b3.
+@lineplans 7-7 w: Rhd1, c5 and Ra1. || b: ...Kf8, ...Ng8 and ...Be6.
 @idea 5-6 The plan | Next come Nd2, bxc3 and Nb1.
-@idea 7-7 The plan | Next come Rc5, Kf3 and Ne4.
+@idea 7-7 The plan | Next come Rhd1, c5 and Ra1.
 
 @line [catalan-7-a6] Catalan: 7...a6
 @level 7
@@ -1898,22 +1898,22 @@ Qh3 {The queen steps back and protects the g2-bishop.}
 Ra7 {Black's rook comes to the a-file.}
 Bxd5 {Take the bishop.}
 Qxd5 {Black takes back with the queen.}
-Bh6 {Develop the bishop and offer a bishop trade.}
+Qh4 {Protect the d4-pawn.}
+Be7 {Black develops the bishop and hits your queen.}
+Bg5 {Develop the bishop and offer a bishop trade.}
+Bxg5 {Black takes your bishop.}
+Qxg5 {Take back with the queen.}
+c5 {Black hits your d4-pawn.}
+Qf4 {Protect the d4-pawn.}
 Qxd4 {Black takes your d4-pawn.}
-Re1 {Protect the e5-knight.}
-Bxh6 {Black takes your bishop.}
-Qxh6 {Take back with the queen.}
-c6 {Black takes space in the centre.}
-Ra2 {Protect the f2-pawn.}
-Rd7 {Black's rook comes to the d-file.}
-Nxd7 {Take the rook.}
-Nxd7 {Black takes back with the knight.}
-Qe3 {Offer a queen trade.}
+Nxg6 {Take the g6-pawn.}
+Qxf4 {Black takes your queen.}
+Nxf4 {Take back with the knight.}
 @lineplans 5-5 w: axb5, e4 and d5. || b: ...cxb3, ...axb5 and ...c6.
 @lineplans 6-6 w: exd5, Be3 and Ra2. || b: ...b4, ...Be7 and ...O-O.
-@lineplans 7-7 w: b4 and bxa5. || b: ...Ke7, ...bxc3 and ...a5.
+@lineplans 7-7 w: Rac1 and Nd3. || b: ...Ke7, ...bxc3 and ...Nd7.
 @idea 5-6 The plan | Next come exd5, Be3 and Ra2.
-@idea 7-7 An extra pawn | At the end of this line you are 2 pawns up. Finish your development and keep it.
+@idea 7-7 Trade pieces | Bg5 offers a bishop trade, and Black has to decide whether to take.
 
 @line [catalan-7-c6-3] Catalan: 7...c6
 @level 7
@@ -2182,10 +2182,10 @@ f6 {Black hits your queen.}
 exf6 {Take the f6-pawn.}
 O-O-O {Black castles.}
 f7 {Take space in the centre.}
-c5 {Black takes space in the centre.}
-Bxb7+ {Take the bishop with check.}
+c3 {Black takes space in the centre.}
+Qxg7 {Take the g7-pawn.}
 @lineplans 4-6 w: O-O, Nc2 and a4. || b: ...Nd5, ...Bb7 and ...a6.
-@lineplans 7-7 w: Qe3, Nb1 and Rb1. || b: ...Ka8, ...c3 and ...Qd5.
+@lineplans 7-7 w: Bf4, Bf1 and Bg2. || b: ...Qd2, ...Qd3 and ...Qf3.
 @idea 4-6 Gain time | Bd6 hits the queen and gains time.
 @idea 7-7 Gain time | Bd6 hits the queen and gains time.
 
@@ -2281,7 +2281,6 @@ Ndf3 {Protect the d4-pawn.}
 g6 {Black hits your queen.}
 Qh3 {The queen steps back.}
 cxd4 {Black takes your d4-pawn.}
-Ng5 {The knight comes to g5.}
 @lineplans w: Nexf7, Rxe8+ and Nh6+. || b: ...Bb4, ...Qd7 and ...Kg7.
 @idea Trade pieces | Ne5 offers a knight trade, and Black has to decide whether to take.
 
@@ -2888,7 +2887,6 @@ Rad1 {The rook comes to the d-file.}
 Na7 {Black's knight comes to a7.}
 f3 {Hit the e4-pawn.}
 exf3 {Black takes your f3-pawn.}
-Qxf3 {Take back with the queen.}
 @lineplans 6-6 w: dxe5 and Nd5. || b: ...e5 and ...Be6.
 @lineplans 7-7 w: axb4, Qf3 and Ra1. || b: ...a5, ...axb4 and ...Reb8.
 @idea 6-6 The plan | Next come dxe5 and Nd5.
@@ -2945,11 +2943,11 @@ Qf5 {Protect the e5-pawn.}
 Ndf8 {Black protects the h7-pawn and e6-knight.}
 Qh5 {Protect the h4-pawn.}
 Rc7 {Black's rook comes to the c-file.}
-dxc5 {Take the c5-pawn.}
-bxc5 {Black takes back.}
 Ng5 {Offer a knight trade.}
+Nxg5 {Black takes your knight.}
+hxg5 {Take back.}
 @lineplans 4-6 w: Qb3, h4 and Nf1. || b: ...cxd5, ...a5 and ...Ba6.
-@lineplans 7-7 w: hxg5, f4 and Nf2. || b: ...d4 and ...Qc8.
+@lineplans 7-7 w: Bf1, Bd3 and a3. || b: ...cxd4, ...Bc8 and ...g6.
 @idea 4-6 The plan | Next come Qb3, h4 and Nf1.
 @idea 7-7 Trade pieces | Ng5 offers a knight trade, and Black has to decide whether to take.
 
@@ -3017,64 +3015,88 @@ a4 {Gain space.}
 @idea The plan | Next come a5, h4 and Bd6.
 
 
-@line [catalan-9-ne4] Catalan: 9...Ne4
-@level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Bd6 Nf3 O-O O-O Nbd7 Qc2 c6 Rd1
-Ne4 {Black hits your d2-bishop.}
-Ne1 {The knight comes to e1.}
-@lineplans w: Nd3, a4 and Bf4. || b: ...Re8, ...Qe7 and ...a5.
-@idea The plan | Next come Nd3, a4 and Bf4.
 
-@line [catalan-16-d4] Catalan: 16...d4
+@line [catalan-13-qe8] Catalan: 13...Qe8
 @level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 b5 a4 b4 Nfd2 Nd5 Nxc4 c5 dxc5 Ba6 Ne3 Nd7 Nxd5 exd5 c6 Rc8 Bf4 Nc5 Rd1
-d4 {Black takes space in the centre.}
-Be5 {The bishop comes to e5.}
-@lineplans w: exd3, Qd2 and Qc2. || b: ...d3, ...Ba6 and ...b3.
-@idea The plan | Next come exd3, Qd2 and Qc2.
-
-@line [catalan-16-ba6] Catalan: 16...Ba6
-@level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 b5 a4 b4 Nfd2 c6 Nxc4 Qxd4 Rd1 Qc5 Be3 Qh5 Nbd2 Ng4 Nf3 Nxe3 Nxe3 a5 Nd4
-Ba6 {Black develops the bishop.}
+d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4
+Nbd7 {Black develops the knight.}
+Ne5 {Offer a knight trade.}
+Nh5 {Black hits your f4-bishop.}
+Bd2 {The bishop comes to d2.}
+Nhf6 {Black protects the h7-pawn and d7-knight.}
+cxd5 {Take the d5-pawn.}
+cxd5 {Black takes back.}
+Nc6 {Hit the queen and e7-bishop.}
+Qe8 {Black's queen steps away.}
+Nxe7+ {Take the bishop with check.}
+Qxe7 {Black takes back with the queen.}
+Nc3 {Develop the knight.}
+Rfc8 {Black pins your c3-knight to the queen.}
 Rac1 {The rook comes to the c-file.}
-Rc8 {Black protects the c6-pawn.}
-Bf3 {Hit the queen.}
-@lineplans w: Be4, Kg2 and h4. || b: ...Qg6, ...Qh5 and ...Ra7.
-@idea Gain time | Bf3 hits the queen and gains time.
+Ne4 {Black hits your d2-bishop.}
+Qd3 {Protect the g3-pawn and c3-knight.}
+@lineplans w: Be1, Bf1 and f3. || b: ...Ndf6, ...h6 and ...Ne4.
+@idea Gain time | Nc6 hits the queen and gains time.
 
-@line [catalan-16-bb5] Catalan: 16...Bb5
+@line [catalan-14-rc8-2] Catalan: 14...Rc8
 @level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Bd7 Qe2 Bd6 Qxc4 O-O Rd1 Rb8 Nbd2 Qe7 Qe2 e5 dxe5 Nxe5 Nxe5 Bxe5 Nc4 Ba4 Rd2
-Bb5 {Black pins your c4-knight to the queen.}
-a4 {Hit the b5-bishop.}
-@lineplans w: Qc2, Rb1 and b3. || b: ...h5, ...b5 and ...c5.
-@idea The plan | Next come Qc2, Rb1 and b3.
+d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4
+Nbd7 {Black develops the knight.}
+Ne5 {Offer a knight trade.}
+Nh5 {Black hits your f4-bishop.}
+Bd2 {The bishop comes to d2.}
+Nhf6 {Black protects the h7-pawn and d7-knight.}
+cxd5 {Take the d5-pawn.}
+cxd5 {Black takes back.}
+Nc6 {Hit the queen and e7-bishop.}
+Bxc6 {Black takes your knight.}
+Qxc6 {Take back with the queen.}
+Rc8 {Black hits your queen.}
+Qb5 {The queen steps back.}
+Ne8 {Black's knight comes to e8.}
+Qa4 {Hit the a7-pawn.}
+Nd6 {Black develops the knight.} [Rc4: Qxa7 {Take the a7-pawn.}]
+Na3 {Develop the knight.}
+Qc7 {Black protects the a7-pawn.}
+e3 {Protect the d4-pawn.}
+Qb7 {Black protects the d5-pawn.}
+Bf1 {The bishop comes to f1.}
+a5 {Black gains space.}
+Rdc1 {Offer a rook trade.}
+@lineplans w: Be1, h4 and Nb5. || b: ...Nf6, ...h5 and ...Ng4.
+@idea Gain time | Nc6 hits the queen and gains time.
 
-@line [catalan-17-bb5] Catalan: 17...Bb5
+@line [catalan-14-a6] Catalan: 14...a6
 @level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Bd7 Qe2 Bd6 Qxc4 O-O Rd1 Rb8 Nbd2 Qe7 Qe2 e5 dxe5 Nxe5 Nxe5 Bxe5 Nc4 Ba4 Rd2 Rfd8 Rb1
-Bb5 {Black pins your c4-knight to the queen.}
-b3 {Protect the c4-knight and open your c1-bishop.}
-Bxc4 {Black takes your knight.}
-Qxc4 {Take back with the queen.}
-@lineplans w: Qa4 and Bb2. || b: ...c6, ...Nd5 and ...cxd5.
-@idea The plan | Next come Qa4 and Bb2.
+d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4
+Nbd7 {Black develops the knight.}
+Ne5 {Offer a knight trade.}
+Nh5 {Black hits your f4-bishop.}
+Bd2 {The bishop comes to d2.}
+Nhf6 {Black protects the h7-pawn and d7-knight.}
+cxd5 {Take the d5-pawn.}
+cxd5 {Black takes back.}
+Nc6 {Hit the queen and e7-bishop.}
+Bxc6 {Black takes your knight.}
+Qxc6 {Take back with the queen.}
+a6 {Black stops Bb5 and Nb5.}
+e3 {Protect the d4-pawn.}
+b5 {Black gains space.}
+Qc2 {The queen comes to c2.}
+@lineplans w: Qb3, Ba5 and Nd2. || b: ...Rc8, ...Nb6 and ...Rc6.
+@idea Gain time | Nc6 hits the queen and gains time.
 
-@line [catalan-18-rxd4] Catalan: 18...Rxd4
+
+@line [catalan-17-rxd4] Catalan: 17...Rxd4
 @level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Nc6 Qa4 Bb4+ Bd2 Nd5 Bxb4 Nxb4 O-O Rb8 Na3 O-O Qb5 b6 Qxc4 Ba6 Nb5 Qd5 Qxd5 Nxd5 a4 Na5 Ne5 Rbd8 Nxa7 Nb4 Rac1
+d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4 Nbd7 Ne5 Nh5 Bd2 Nhf6 cxd5 cxd5 Nc6 Bxc6 Qxc6 Rc8 Qb5 Ne8 Qa4
+Rc4 {Black hits your queen and d4-pawn.}
+Qxa7 {Take the a7-pawn.}
 Rxd4 {Black takes your d4-pawn.}
-Rxc7 {Take the c7-pawn.}
-Bxe2 {Black takes your e2-pawn.}
-Rfc1 {The rook steps away.}
-@lineplans w: Nec6 and h3. || b: ...f6, ...Rfd8 and ...Rb4.
-@idea The plan | Next come Nec6 and h3.
-
-@line [catalan-18-rfc8] Catalan: 18...Rfc8
-@level 7
-d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 dxc5 Qxd1 Rxd1 Bxc5 Nbd2 c3 bxc3 O-O Nb3 Be7 Nfd4 Nxd4 cxd4 Nd5 Bd2 f5 Na5 b6 Nc6 Bf6 e3 Bb7 Nb4
-Rfc8 {Black's rook comes to the c-file.} [Rfd8: a4 {Gain space.}] [Rab8: a4 {Gain space.}]
-a4 {Gain space.}
-@lineplans w: a5, h4 and Bd6. || b: ...Rab8, ...Rb7 and ...Kf7.
-@idea The plan | Next come a5, h4 and Bd6.
+Nc3 {Develop the knight.}
+Rc4 {Black's rook comes to the c-file.}
+e4 {Hit the d5-pawn.}
+d4 {Black hits your c3-knight.}
+Nb5 {The knight steps away.}
+@lineplans w: Rac1, Qa4 and Bd2. || b: ...Nd6, ...Qc8 and ...e5.
+@idea The plan | Next come Rac1, Qa4 and Bd2.

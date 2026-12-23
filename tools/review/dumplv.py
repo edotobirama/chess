@@ -37,7 +37,11 @@ async def main():
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page()
     await pg.route('**/data/cloud-config.js', lambda r: r.fulfill(body='window.CLOUD_CONFIG={};', content_type='text/javascript'))
     await pg.goto('http://localhost:8811/?p=7'); await pg.wait_for_timeout(2500)
-    r = await pg.evaluate(JS.replace("__PREFIX__", PREFIX))
+    if PREFIX.startswith('@'):   # @file: exactly the lesson keys listed in the file (one per line)
+      keys = [x.strip() for x in open(PREFIX[1:]) if x.strip()]
+      js = JS.replace('(l.key === "__PREFIX__" || l.key.startsWith("__PREFIX__-"))', json.dumps(keys) + '.includes(l.key)')
+    else: js = JS.replace("__PREFIX__", PREFIX)
+    r = await pg.evaluate(js)
     json.dump(r, open('/tmp/rv/inputs_it.json','w'), ensure_ascii=False)
     lines = []
     for x in r:

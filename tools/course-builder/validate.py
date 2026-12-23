@@ -103,7 +103,14 @@ for c in courses:
                 except Exception as e:
                     problems.append(f"ILLEGAL {l['id']} ply{i} {san} in {' '.join(l['moves'][:i])}"); break
                 ev=an(b,1,TAILD)[0][0] if not b.is_game_over() else 0
-                l['evals'].append(int(ev if b.turn==chess.WHITE else -ev)); continue
+                l['evals'].append(int(ev if b.turn==chess.WHITE else -ev))
+                # a sudden drop: look deeper at that move (yours from 50 cp, the opponent's from 120)
+                mv=b.pop(); mine=b.turn==side; sg=1 if b.turn==chess.WHITE else -1
+                if len(l['evals'])>1 and sg*(l['evals'][-1]-l['evals'][-2]) < (-50 if mine else -120):
+                    top=an(b,1,18)[0]; b.push(mv); after=10000 if b.is_checkmate() else 0 if b.is_game_over() else -an(b,1,18)[0][0]
+                    if top[0]-after >= (50 if mine else 120): problems.append(f"TAILLOSS {top[0]-after} {l['id']} ply{i} {san}")
+                else: b.push(mv)
+                continue
             path=' '.join(l['moves'][:i+1])
             if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
             try: mv=b.parse_san(san)

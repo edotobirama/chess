@@ -5,7 +5,8 @@ usage:
   python3 retail.py <course> <line id> alt <ply> <alt move> replace the answer to <alt move> at <ply> with the engine's best
 The course file is edited in place. Ideas that showed the old ending ("Next come", material, pins) are replaced by the new one;
 run ideacheck.py / fixidealv.py afterwards for demos."""
-import os, sys, re, glob, json, subprocess, tempfile, chess, chess.engine
+import os, sys, re, glob, json, subprocess, tempfile, traceback, chess, chess.engine
+sys.excepthook = lambda *a: (traceback.print_exception(*a), sys.stderr.flush(), os._exit(1))   # the engine thread would keep a failed run alive
 HERE = os.path.dirname(os.path.abspath(__file__))
 CDIR = os.path.join(HERE, '..', 'course-builder', 'courses')
 cid, lid, mode, ply = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
@@ -26,7 +27,8 @@ blk = L[s:e]
 title = blk[0].split('] ', 1)[1]; oname, sub = (title.split(': ', 1) + [''])[:2]
 lvl_i = next((i for i, x in enumerate(blk) if x.startswith('@level')), None)
 VIRT = lvl_i is None
-if VIRT: blk[1:1] = ['@level 1', '']; lvl_i = 1   # a hand-written main line: no level line and no prefix line
+VPRE = VIRT and '{' not in blk[1] and not blk[1].startswith('^') and len(blk[1].split()) > 1   # it has a prefix line of its own
+if VIRT: blk[1:1] = ['@level 1'] if VPRE else ['@level 1', '']; lvl_i = 1   # a hand-written line without a level line
 pre_i = lvl_i + 1
 pre = blk[pre_i].split()
 side = None
@@ -86,7 +88,13 @@ else:
     n = int(extra) if extra else max(n_old, 6)
     first = bestmove(b)
     b1 = b.copy(); b1.push(first[0])
-    pv = ([first[0]] + eng.analyse(b1, chess.engine.Limit(depth=20))['pv'])[:n]
+    pv = [first[0]]; bx = b1.copy()     # then two plies per search (a long PV's end is played at low depth)
+    while len(pv) < n and not bx.is_game_over():
+        r = eng.analyse(bx, chess.engine.Limit(depth=18)).get('pv', [])
+        if not r: break
+        for m in r[:2]:
+            if len(pv) >= n or bx.is_game_over(): break
+            pv.append(m); bx.push(m)
     # end on our own move
     bb = b.copy(); sans = []
     for m in pv: sans.append(bb.san(m)); bb.push(m)
@@ -123,7 +131,7 @@ else:
     print('OLD:', ' '.join(x.split(' {')[0] for x in blk[pre_i + 1:] if x.strip() and not x.startswith('@'))[-200:])
     print('NEW:', ' '.join(x.split(' {')[0] for x in tail))
 new = blk[:pre_i + 1] + body + tailmeta
-if VIRT: new = new[:1] + new[3:]
+if VIRT: new = new[:1] + (new[2:] if VPRE else new[3:])
 L[s:e] = new
 open(f, 'w').write('\n'.join(L))
 eng.quit()
