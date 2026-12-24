@@ -27,7 +27,7 @@ const Review = {
       h('div', { class: 'card' }, h('h3', {}, `Analysed games (${A.length})`),
         A.length ? h('table', { class: 'tbl games' }, h('tr', {}, ...['Game', 'Result', 'Accuracy', '??', '?', ''].map(x => h('th', {}, x))),
           ...A.map(g => h('tr', {},
-            h('td', { class: 'who' }, h('div', {}, `${g.opp} (${g.oppRating || '?'})`),
+            h('td', { class: 'who' }, h('div', {}, g.opp + (g.oppRating ? ` (${g.oppRating})` : '')),
               h('div', { class: 'small muted' }, new Date(g.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + (g.opening ? ' · ' + g.opening : ''))),
             h('td', { class: g.result === 'win' ? 'good' : g.result === 'loss' ? 'bad' : '' }, g.result),
             h('td', {}, g.accuracy + '%'), h('td', {}, g.counts.blunder), h('td', {}, g.counts.mistake),

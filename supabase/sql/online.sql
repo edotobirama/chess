@@ -130,6 +130,7 @@ returns jsonb language plpgsql security definer set search_path = public as $$
 declare g online_games; me uuid := auth.uid(); flip boolean := random() < 0.5;
 begin
   if me is null then raise exception 'sign in first'; end if;
+  p_rated := false; -- friendly games only, until the server itself can check who won
   if p_initial < 60 or p_initial > 7200 or p_increment < 0 or p_increment > 180 then raise exception 'bad clock'; end if;
   select * into g from online_games where status = 'active' and (white = me or black = me) and updated_at > now() - interval '3 hours' order by created_at desc limit 1;
   if found then return og_json(g); end if;
@@ -158,6 +159,7 @@ returns jsonb language plpgsql security definer set search_path = public as $$
 declare g online_games; me uuid := auth.uid(); c text := coalesce(p_color, case when random() < 0.5 then 'w' else 'b' end);
 begin
   if me is null then raise exception 'sign in first'; end if;
+  p_rated := false; -- friendly games only, until the server itself can check who won
   if p_initial < 60 or p_initial > 7200 or p_increment < 0 or p_increment > 180 then raise exception 'bad clock'; end if;
   delete from online_games where created_by = me and status = 'invite' and created_at < now() - interval '1 day';
   insert into online_games (variant, initial_fen, white, white_name, black, black_name, clock_initial, clock_increment, status, rated, creator_color)

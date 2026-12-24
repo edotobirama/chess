@@ -1,5 +1,5 @@
-/* Play online: against other ChessLearner players (Supabase: quick match, invite links, server clocks, ratings,
-   any variant) and on Lichess (your Lichess account through the Board API: seeks, challenges, Lichess ratings).
+/* Play online: against other ChessLearner players (Supabase: quick match, invite links, server clocks,
+   any variant; friendly games, no ratings) and on Lichess (your Lichess account through the Board API: seeks, challenges, Lichess ratings).
    Server side: supabase/sql/online.sql. */
 'use strict';
 
@@ -180,14 +180,13 @@ const Online = {
       h('select', { onchange: e => { this.variant = e.target.value; } }, ...Object.entries(VChess.VARIANTS).filter(([, v]) => !v.local).map(([k, v]) => h('option', { value: k, selected: k === this.variant }, T(v.name)))),
       h('div', { class: 'small muted', style: 'margin-top:10px' }, T('Time (minutes + seconds per move)')),
       seg(this.tc, this.TCS.map(t => [t, t]), k => this.tc = k),
-      h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: this.rated, onchange: e => this.rated = e.target.checked }), ' ' + T('Rated')),
+      h('p', { class: 'small muted' }, T('Friendly games: no rating is won or lost.')),
       this.seeking ? h('div', { class: 'note' }, h('p', {}, '⏳ ' + T('Looking for an opponent…') + ` (${T(VChess.VARIANTS[this.seeking.variant].name)}, ${this.seeking.tc})`), h('button', { class: 'btn', onclick: () => this.cancelSeek() }, T('Cancel')))
         : h('div', { class: 'row gap wrap', style: 'margin-top:10px' },
           h('button', { class: 'btn primary', onclick: () => this.quick() }, T('Quick match')),
           h('button', { class: 'btn', onclick: () => this.invite() }, T('Invite a friend (link)'))),
-      h('h3', {}, T('Your games')), h('div', { id: 'olMine', class: 'small muted' }, T('Loading…')),
-      h('h3', {}, T('Leaderboard')), h('div', { id: 'olTop', class: 'small muted' }, T('Loading…')));
-    this.loadMine(); this.loadTop();
+      h('h3', { style: 'margin-top:18px' }, T('Your games')), h('div', { id: 'olMine', class: 'small muted' }, T('Loading…')));
+    this.loadMine();
     return box;
   },
   async loadMine() {
@@ -206,13 +205,6 @@ const Online = {
         g.status === 'active' || g.status === 'finished' ? h('button', { class: 'btn tiny', onclick: () => this.openGame(g) }, g.status === 'active' ? T('Play') : T('View')) : '');
     })) : T('No games yet.'));
   },
-  async loadTop() {
-    const el = $('#olTop'); if (!el) return;
-    try {
-      const rows = await Cloud.api(`/rest/v1/online_ratings?variant=eq.${this.variant}&games=gte.1&order=rating.desc&limit=10&select=name,rating,games`);
-      el.replaceChildren(rows.length ? h('ol', {}, ...rows.map(r => h('li', {}, `${r.name || '?'} · ${r.rating} (${r.games} ${T('games')})`))) : T('No rated games in this variant yet.'));
-    } catch (e) { el.textContent = ''; }
-  },
   clock() { const [m, s] = this.tc.split('+').map(Number); return { initial: Math.round(m * 60), inc: s }; },
   startFen(variant) { return variant === 'chess960' ? VChess.chess960Fen().fen : variant === 'elemental' ? VChess.elementalFen() : null; },
   async quick() {
@@ -220,7 +212,7 @@ const Online = {
     if (initial < 60) return toast(T('Choose at least 1 minute.'));
     this.seeking = { variant: this.variant, tc: this.tc }; this.refreshLobby();
     try {
-      const g = await this.rpc('og_quick', { p_variant: this.variant, p_initial: initial, p_increment: inc, p_name: this.name(), p_fen: this.startFen(this.variant), p_rated: this.rated });
+      const g = await this.rpc('og_quick', { p_variant: this.variant, p_initial: initial, p_increment: inc, p_name: this.name(), p_fen: this.startFen(this.variant), p_rated: false });
       if (g.status === 'active') { this.seeking = null; return this.openGame(g); }
       this.seeking.id = g.id;
       // wait for someone to take the seek: live update, with polling as a fallback
@@ -234,7 +226,7 @@ const Online = {
   async invite() {
     const { initial, inc } = this.clock();
     try {
-      const g = await this.rpc('og_invite', { p_variant: this.variant, p_initial: initial, p_increment: inc, p_color: null, p_name: this.name(), p_fen: this.startFen(this.variant), p_rated: this.rated });
+      const g = await this.rpc('og_invite', { p_variant: this.variant, p_initial: initial, p_increment: inc, p_color: null, p_name: this.name(), p_fen: this.startFen(this.variant), p_rated: false });
       this.share(g.id); this.loadMine();
       // open the game as soon as the friend joins
       this.waitForFriend(g.id);
@@ -334,7 +326,7 @@ const Online = {
     const g = this.game, me = this.myColor(), vg = this.vg;
     const bottomC = this.board.orientation, topC = bottomC === 'w' ? 'b' : 'w';
     const line = c => h('div', { class: 'vside' }, h('span', { class: 'tag ' + c }, (c === 'w' ? g.white_name : g.black_name) || '…'),
-      h('span', { class: 'muted small' }, (c === 'w' ? g.white_rating : g.black_rating) || ''),
+      h('span', { class: 'muted small' }, (g.rated && (c === 'w' ? g.white_rating : g.black_rating)) || ''),
       h('span', { class: 'oclk' + (g.status === 'active' && (g.ply % 2 === 0 ? 'w' : 'b') === c ? ' run' : ''), id: 'oClk' + c }, this.fmt(this.left(c))),
       vg.R.checks ? h('span', { class: 'pill' }, `${'✚'.repeat(vg.checksGiven[c])} ${T('checks')}`) : '',
       pocketBar(this.board, c, g.status === 'active' && c === me));
@@ -368,7 +360,7 @@ const Online = {
       btn('Flip board', () => { this.board.flip(); this.updGame(); }),
       !active ? btn('Back to lobby', () => this.leave()) : null,
       g.status === 'finished' && g.variant === 'standard' && me && hist.length >= 4 ? btn('🔊 Review with voice', () => GameEnd.review({ id: 'cl:' + g.id, pgn: GameEnd.pgn(hist, { White: g.white_name || 'White', Black: g.black_name || 'Black', Result: g.result || '*' }), color: me,
-        opp: (me === 'w' ? g.black_name : g.white_name) || T('Opponent'), oppRating: me === 'w' ? g.black_rating : g.white_rating, result: g.result === '1/2-1/2' ? 'draw' : g.result === (me === 'w' ? '1-0' : '0-1') ? 'win' : 'loss', date: Date.now(), tc: `${g.clock_initial / 60}+${g.clock_increment}` }, $('#oStatus')), 'primary') : null,
+        opp: (me === 'w' ? g.black_name : g.white_name) || T('Opponent'), oppRating: g.rated ? (me === 'w' ? g.black_rating : g.white_rating) : null, rated: !!g.rated, result: g.result === '1/2-1/2' ? 'draw' : g.result === (me === 'w' ? '1-0' : '0-1') ? 'win' : 'loss', date: Date.now(), tc: `${g.clock_initial / 60}+${g.clock_increment}` }, $('#oStatus')), 'primary') : null,
       g.status === 'finished' ? btn('⚔ New game', () => { this.leave(); this.quick(); }) : null,
       g.status === 'finished' ? btn('Copy PGN', () => { navigator.clipboard && navigator.clipboard.writeText(vg.pgn({ White: g.white_name, Black: g.black_name, Result: g.result || '*' })); toast(T('PGN copied')); }) : null
     ].filter(Boolean));
