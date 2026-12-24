@@ -136,7 +136,13 @@ const Online = {
   tab: 'cl', variant: 'standard', tc: '5+3', rated: true, ltc: '10+5', lvariant: 'standard', game: null, view: 'lobby',
   TCS: ['1+0', '3+0', '3+2', '5+0', '5+3', '10+0', '10+5', '15+10', '30+0'],
   LTCS_SEEK: ['10+0', '10+5', '15+10', '30+0', '30+20'], LTCS_CHAL: ['3+2', '5+0', '5+3', '10+0', '10+5', '15+10', '30+0'],
-  name() { return (Store.data.profile.name || (Cloud.user && Cloud.user.email || 'Player').split('@')[0]).slice(0, 40); },
+  // the name other players see: the profile name, or "Player" and a number. Never any part of the email address.
+  name() {
+    const n = String(Store.data.profile.name || '').trim();
+    if (n && !n.includes('@')) return n.slice(0, 40);
+    let x = 7; for (const c of (Cloud.user && Cloud.user.id) || '') x = (x * 31 + c.charCodeAt(0)) % 9000;
+    return 'Player ' + (1000 + x);
+  },
   rpc(fn, body) { return Cloud.ensureFresh().then(() => Cloud.api('/rest/v1/rpc/' + fn, { method: 'POST', body: body || {} })); },
   inviteLink(id) { return location.origin + location.pathname + '#online&join=' + id; },
   render(root, args = {}) {
