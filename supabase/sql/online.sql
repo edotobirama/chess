@@ -96,6 +96,23 @@ begin
   return g;
 end $$;
 
+-- a player deleted their account (the seat becomes empty): their name goes too, and a game that was not finished stops
+create or replace function public.og_forget() returns trigger language plpgsql set search_path = public as $$
+begin
+  if old.white is not null and new.white is null then
+    new.white_name := 'Deleted player'; if new.created_by = old.white then new.created_by := null; end if;
+  end if;
+  if old.black is not null and new.black is null then
+    new.black_name := 'Deleted player'; if new.created_by = old.black then new.created_by := null; end if;
+  end if;
+  if new.status in ('waiting', 'invite', 'active') and ((old.white is not null and new.white is null) or (old.black is not null and new.black is null)) then
+    new.status := 'aborted'; new.reason := 'player left'; new.draw_offer := null; new.updated_at := now();
+  end if;
+  return new;
+end $$;
+drop trigger if exists og_forget on public.online_games;
+create trigger og_forget before update on public.online_games for each row execute function public.og_forget();
+
 -- the player's colour in a game, or null
 create or replace function public.og_color(g public.online_games) returns text language sql stable set search_path = public as $$
   select case when g.white = auth.uid() then 'w' when g.black = auth.uid() then 'b' else null end;
@@ -253,7 +270,7 @@ create or replace function public.og_mine() returns jsonb language sql security 
 $$;
 
 -- only signed-in players can call the game functions; the helpers are for the functions themselves
-revoke all on function public.og_finish(uuid, text, text), public.og_json(public.online_games), public.og_color(public.online_games), public.og_left(public.online_games),
+revoke all on function public.og_forget(), public.og_finish(uuid, text, text), public.og_json(public.online_games), public.og_color(public.online_games), public.og_left(public.online_games),
   public.og_rating(uuid, text), public.og_quick(text, int, int, text, text, boolean), public.og_invite(text, int, int, text, text, text, boolean), public.og_join(uuid, text),
   public.og_get(uuid), public.og_move(uuid, int, text, text, text), public.og_resign(uuid), public.og_draw(uuid), public.og_decline_draw(uuid),
   public.og_cancel(uuid), public.og_mine() from public, anon, authenticated;
