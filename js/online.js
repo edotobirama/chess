@@ -236,8 +236,23 @@ const Online = {
       const g = await this.rpc('og_invite', { p_variant: this.variant, p_initial: initial, p_increment: inc, p_color: null, p_name: this.name(), p_fen: this.startFen(this.variant), p_rated: this.rated });
       this.share(g.id); this.loadMine();
       // open the game as soon as the friend joins
-      Live.watch(g.id, row => { if (row && row.status === 'active' && this.view !== 'game') { Live.unwatch(g.id); this.rpc('og_get', { p_id: g.id }).then(x => this.openGame(x)); } });
+      this.waitForFriend(g.id);
     } catch (e) { toast(e.message, 6000); }
+  },
+  // live update when the friend joins, with a check every few seconds in case the live connection is down (for an hour at most)
+  waitForFriend(id) {
+    const until = Date.now() + 3600000; let timer = null, done = false;
+    const start = async () => { if (done || this.view === 'game') return; done = true; clearTimeout(timer); Live.unwatch(id); Sound.move(); this.openGame(await this.rpc('og_get', { p_id: id })); };
+    Live.watch(id, row => { if (row && row.status === 'active') start().catch(() => { done = false; }); });
+    const poll = async () => {
+      if (done || Date.now() > until) return;
+      if (this.view !== 'game' && !document.hidden) {
+        try { const x = await this.rpc('og_get', { p_id: id }); if (x.status === 'active') return await start(); if (x.status !== 'invite') { done = true; Live.unwatch(id); return; } }
+        catch (e) { done = false; if (/game not found/.test(e.message)) { done = true; Live.unwatch(id); return; } }
+      }
+      timer = setTimeout(poll, 4000);
+    };
+    timer = setTimeout(poll, 4000);
   },
   share(id) {
     const link = this.inviteLink(id), text = T('Play me at chess on ChessLearner:') + ' ' + link;
@@ -268,7 +283,7 @@ const Online = {
     this.sync(g, true);
     Live.watch(g.id, row => { if (row && row.id === this.game.id) this.sync(row); });
     clearInterval(this.tick); this.tick = setInterval(() => this.drawClocks(), 200);
-    clearTimeout(this.pollT); const poll = async () => { if (this.view !== 'game' || !this.game || App.page !== 'online') return; if (this.game.status === 'active' && (!Live.live(this.game.id) || Date.now() - (this.lastSync || 0) > 15000)) { try { this.sync(await this.rpc('og_get', { p_id: this.game.id })); } catch (e) { } } this.pollT = setTimeout(poll, Live.live(this.game.id) ? 8000 : 2000); }; this.pollT = setTimeout(poll, 2000);
+    clearTimeout(this.pollT); const poll = async () => { if (this.view !== 'game' || !this.game || App.page !== 'online') return; if (this.game.status === 'active' && (!Live.live(this.game.id) || Date.now() - (this.lastSync || 0) > 5000) && !this.sending) { const n = this.sent; try { const r = await this.rpc('og_get', { p_id: this.game.id }); if (!this.sending && n === this.sent && this.game) this.sync(r); } catch (e) { } } this.pollT = setTimeout(poll, Live.live(this.game.id) ? 4000 : 2000); }; this.pollT = setTimeout(poll, 2000);
   },
   // bring the board in line with the server's copy of the game
   sync(row, first) {
@@ -294,7 +309,7 @@ const Online = {
     const m = this.board.play(mv); if (!m) return false;
     this.updGame();
     const st = this.vg.status();
-    this.sending = true;
+    this.sending = true; this.sent = (this.sent || 0) + 1; // a check that started before this move must not undo it on the board
     try { const row = await this.rpc('og_move', { p_id: g.id, p_ply: ply, p_uci: m.uci, p_result: st.over ? st.result : null, p_reason: st.over ? st.reason : null }); this.sending = false; this.sync(row); }
     catch (e) { this.sending = false; toast(T('Move not sent: ') + e.message, 5000); try { this.sync(await this.rpc('og_get', { p_id: g.id })); } catch (x) { } }
     return true;

@@ -44,18 +44,24 @@ create table if not exists public.online_ratings (
 
 alter table public.online_games enable row level security;
 alter table public.online_ratings enable row level security;
+-- a player reads only their own games (needed for the live updates of the game screen)
 drop policy if exists "read games" on public.online_games;
-create policy "read games" on public.online_games for select to authenticated using (true);
+drop policy if exists "read own games" on public.online_games;
+create policy "read own games" on public.online_games for select to authenticated
+  using ((select auth.uid()) in (white, black, created_by));
 drop policy if exists "read ratings" on public.online_ratings;
 create policy "read ratings" on public.online_ratings for select to authenticated using (true);
--- no insert/update/delete policies: every change goes through the functions below
+-- no insert/update/delete: every change goes through the functions below. The leaderboard does not show user ids.
+revoke all on public.online_games, public.online_ratings from public, anon, authenticated;
+grant select on public.online_games to authenticated;
+grant select (variant, name, rating, games, wins, draws, losses) on public.online_ratings to authenticated;
 
 -- live updates for the game screen
 do $$ begin
   alter publication supabase_realtime add table public.online_games;
 exception when duplicate_object then null; when undefined_object then null; end $$;
 
-create or replace function public.og_json(g public.online_games) returns jsonb language sql stable as $$
+create or replace function public.og_json(g public.online_games) returns jsonb language sql stable set search_path = public as $$
   select to_jsonb(g) || jsonb_build_object('server_now', now());
 $$;
 
@@ -91,12 +97,12 @@ begin
 end $$;
 
 -- the player's colour in a game, or null
-create or replace function public.og_color(g public.online_games) returns text language sql stable as $$
+create or replace function public.og_color(g public.online_games) returns text language sql stable set search_path = public as $$
   select case when g.white = auth.uid() then 'w' when g.black = auth.uid() then 'b' else null end;
 $$;
 
 -- remaining time of the side to move, now
-create or replace function public.og_left(g public.online_games) returns bigint language sql stable as $$
+create or replace function public.og_left(g public.online_games) returns bigint language sql stable set search_path = public as $$
   select case when g.ply < 2 or g.last_move_at is null then (case when g.ply % 2 = 0 then g.white_ms else g.black_ms end)
     else (case when g.ply % 2 = 0 then g.white_ms else g.black_ms end) - (extract(epoch from (now() - g.last_move_at)) * 1000)::bigint end;
 $$;
@@ -147,9 +153,12 @@ end $$;
 create or replace function public.og_join(p_id uuid, p_name text) returns jsonb language plpgsql security definer set search_path = public as $$
 declare g online_games; me uuid := auth.uid();
 begin
+  if me is null then raise exception 'sign in first'; end if;
   select * into g from online_games where id = p_id for update;
-  if not found then raise exception 'game not found'; end if;
-  if g.white = me or g.black = me or g.status <> 'invite' then return og_json(g); end if;
+  if not found or g.status = 'waiting' then raise exception 'game not found'; end if;
+  if g.white = me or g.black = me then return og_json(g); end if;
+  -- an invite works for one friend only; nobody else can look into the game with the same link
+  if g.status <> 'invite' then raise exception 'this invite was already used, ask your friend for a new link'; end if;
   update online_games set
     white = coalesce(white, me), white_name = coalesce(white_name, left(p_name, 40)),
     black = coalesce(black, case when white is null then black else me end),
@@ -161,10 +170,10 @@ begin
 end $$;
 
 create or replace function public.og_get(p_id uuid) returns jsonb language plpgsql security definer set search_path = public as $$
-declare g online_games;
+declare g online_games; me uuid := auth.uid();
 begin
   select * into g from online_games where id = p_id;
-  if not found then raise exception 'game not found'; end if;
+  if not found or me is null or not coalesce(me = g.white or me = g.black or me = g.created_by, false) then raise exception 'game not found'; end if;
   -- the side to move ran out of time: end the game for both players
   -- nobody made the first move within 2 minutes: the game is aborted (no rating change)
   if g.status = 'active' and g.ply < 2 and g.last_move_at < now() - interval '2 minutes' then
@@ -243,7 +252,11 @@ create or replace function public.og_mine() returns jsonb language sql security 
       and (status in ('active', 'invite', 'waiting') or updated_at > now() - interval '2 days') order by created_at desc limit 20) g;
 $$;
 
-revoke all on function public.og_finish(uuid, text, text) from public, anon, authenticated;
+-- only signed-in players can call the game functions; the helpers are for the functions themselves
+revoke all on function public.og_finish(uuid, text, text), public.og_json(public.online_games), public.og_color(public.online_games), public.og_left(public.online_games),
+  public.og_rating(uuid, text), public.og_quick(text, int, int, text, text, boolean), public.og_invite(text, int, int, text, text, text, boolean), public.og_join(uuid, text),
+  public.og_get(uuid), public.og_move(uuid, int, text, text, text), public.og_resign(uuid), public.og_draw(uuid), public.og_decline_draw(uuid),
+  public.og_cancel(uuid), public.og_mine() from public, anon, authenticated;
 grant execute on function public.og_quick(text, int, int, text, text, boolean), public.og_invite(text, int, int, text, text, text, boolean), public.og_join(uuid, text),
   public.og_get(uuid), public.og_move(uuid, int, text, text, text), public.og_resign(uuid), public.og_draw(uuid), public.og_decline_draw(uuid),
   public.og_cancel(uuid), public.og_mine() to authenticated;
