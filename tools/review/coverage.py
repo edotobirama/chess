@@ -18,6 +18,16 @@ CJ = os.environ.get('CJ') or os.path.join(HERE, '..', 'course-builder', 'courses
 TH = {1: (0.10, 0.030), 2: (0.06, 0.015), 3: (0.05, 0.008), 4: (0.04, 0.005), 5: (0.03, 0.003), 6: (0.02, 0.002), 7: (0.015, 0.001)}
 MIN_GAMES = {1: 60, 2: 60, 3: 50, 4: 40, 5: 30, 6: 25, 7: 25}
 
+def slim(cid):
+    """work with this course and the ones it names in @also only: loading every course takes over a gigabyte"""
+    global CJ
+    import gc
+    cs = json.load(open(CJ)); cs = cs if isinstance(cs, list) else list(cs.values())
+    c = next(x for x in cs if x['id'] == cid); keep = [x for x in cs if x['id'] == cid or x['id'] in c.get('also', [])]
+    CJ = f'/tmp/cj_{cid}_{os.getpid()}.json'; json.dump(keep, open(CJ, 'w')); del cs; gc.collect()
+    import atexit; atexit.register(lambda p=CJ: os.path.exists(p) and os.remove(p))
+    return keep
+
 def k4(b): return ' '.join(b.fen().split(' ')[:4])
 def in_range(lv, n): return lv is None or (lv[0] <= n <= lv[1])
 def line_at(l, n):

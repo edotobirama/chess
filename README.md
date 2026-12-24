@@ -51,7 +51,6 @@ Folders added: `lib/pdfjs` (PDF reading), `lib/tesseract` (OCR), `lib/jszip.min.
 | **Scout:** opening tree from anyone's chess.com or Lichess games: your real repertoire and weak spots, or opponent prep | Games → Scout |
 | **Endgame academy:** 16 → 50 positions, including 21 practical conversions from real games, all tablebase-verified | Train → Endgames |
 | **Pawn structures course:** 9 narrated lessons (IQP, Carlsbad, hanging pawns, chains, KID, Maróczy, Hedgehog, Stonewall, d5 hole) | Learn → Lessons |
-| **Second interactive book:** Edward Lasker's *Chess Strategy* (1915), with 48 master games playable | Learn → Books |
 | **Books:** threats and ideas mentioned in the text show as orange arrows; read-aloud plays every move it mentions | Learn → Books |
 | **Video maker:** export any lesson and turn it into an MP4 (YouTube, or vertical for Shorts/Reels) | Lesson → Video script, then `tools/make_video.py` |
 | **Achievements** (24 badges) | Home → Achievements |

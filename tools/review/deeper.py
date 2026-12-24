@@ -4,7 +4,7 @@ import os, sys, io, json, contextlib, chess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage
 cid = sys.argv[1]; a, b = ((sys.argv[2] if len(sys.argv) > 2 else '1-7').split('-') + ['7'])[:2]
-cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid)
+cs = coverage.slim(cid); c = next(x for x in cs if x['id'] == cid)
 with contextlib.redirect_stdout(io.StringIO()): out = coverage.run(cid, list(range(int(a), int(b) + 1)), quiet=True)
 # every place a position (after the opponent's move) is reached in the course, with the level it needs
 where = {}

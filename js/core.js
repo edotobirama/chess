@@ -136,7 +136,7 @@ const SRS = {
 
 /* ---------------- Lazy loading of big data files ---------------- */
 const Lazy = {
-  files: { courses: 'data/courses.js', puzzles_easy: 'data/puzzles_easy.js', puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
+  files: { courses: 'data/courses.js', practice: 'data/practice.js', puzzles_easy: 'data/puzzles_easy.js', puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
   done: {}, pending: {},
   need(names) {
     if (names.includes('puzzles')) return Promise.all([this.puzzles(), this.load(names.filter(n => n !== 'puzzles'))]);
@@ -284,9 +284,21 @@ class Board {
     this.grid.addEventListener('contextmenu', e => e.preventDefault());
     this.render();
   }
-  setFen(fen, lastMove = null) { this.displayChess = null; this.chess.load(fen); this.lastMove = lastMove; this.selected = null; this.marks = {}; this.arrows = []; this.render(); this.drawArrows(); }
+  setFen(fen, lastMove = null) {
+    const step = this.stepTo(fen, lastMove);
+    if (this.fx) PieceFx.clear(this); this.displayChess = null; this.chess.load(fen); this.lastMove = lastMove; this.selected = null; this.marks = {}; this.arrows = []; this.render(); this.drawArrows();
+    if (step) PieceFx.move(this, step.m, false, step.back);
+  }
+  // is the new position one move further than the one on the board, or one move back? then it is shown as a move
+  stepTo(fen, lastMove) {
+    if (Board.reduced() || !this.el.isConnected) return null;
+    const men = f => f.split(' ')[0], prev = this.chess.fen(), old = this.lastMove; if (men(prev) === men(fen)) return null;
+    const go = (a, mv, z) => { if (!mv || !mv.from || mv.from === '@') return null; for (const promotion of [undefined, 'q', 'n', 'r', 'b']) { try { const c = new Chess(a), m = c.move({ from: mv.from, to: mv.to, promotion }); if (m && men(c.fen()) === men(z)) return m; } catch (e) { } } return null; };
+    const f = go(prev, lastMove, fen); if (f) return { m: f };
+    const b = go(fen, old, prev); return b ? { m: { ...b, from: b.to, to: b.from }, back: true } : null;
+  }
   fen() { return this.chess.fen(); }
-  flip(o) { this.orientation = o || (this.orientation === 'w' ? 'b' : 'w'); this.render(); }
+  flip(o) { if (this.fx) PieceFx.clear(this); this.orientation = o || (this.orientation === 'w' ? 'b' : 'w'); this.render(); }
   squares() {
     const files = 'abcdefgh', out = [];
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
@@ -311,8 +323,15 @@ class Board {
       if (this.marks[sq]) d.classList.add(this.marks[sq]);
       const p = this.hidePieces ? null : disp.get(sq);
       if (p) {
-        if (inCheck && p.type === 'k' && p.color === turn) d.classList.add('check');
-        d.append(h('img', { class: 'pc', src: pieceSrc(p.color, p.type), draggable: 'false', alt: p.color + p.type }));
+        const img = h('img', { class: 'pc', src: pieceSrc(p.color, p.type), draggable: 'false', alt: p.color + p.type });
+        if (inCheck && p.type === 'k' && p.color === turn) {
+          d.classList.add('check');
+          // checkmate: the king falls over
+          let mate = false; try { mate = disp.isCheckmate(); } catch (e) { }
+          if (mate && PieceFx.set().extras && !Board.reduced()) { const f = disp.fen(); img.classList.add('fallen'); if (this._fell !== f) img.classList.add('falling'); this._fell = f; }
+        }
+        if (this.fxHide && this.fxHide.has(sq)) img.style.opacity = 0; // its copy is still on the way
+        d.append(img);
       }
       if (dests.includes(sq)) d.append(h('span', { class: p ? 'cap' : 'dot' }));
       if (i % 8 === 0) d.append(h('span', { class: 'coord rank' }, sq[1]));
@@ -423,18 +442,29 @@ class Board {
     const legal = this.chess.moves({ square: from, verbose: true }).filter(m => m.to === to);
     if (!legal.length) { this.render(); return; }
     let promotion;
-    if (legal[0].promotion) { promotion = await this.askPromotion(this.chess.get(from).color); if (!promotion) { this.render(); return; } }
+    if (legal[0].promotion) { promotion = await this.askPromotion(this.chess.get(from).color, to); if (!promotion) { this.render(); return; } }
     const mv = { from, to, promotion };
     if (this.opts.onUserMove) {
       const res = this.opts.onUserMove(mv, this);
       if (res === false) { this.render(); return; }
     } else this.play(mv);
   }
-  askPromotion(color) {
+  /* which piece: a column of buttons at the promotion square, like the pawn would stand there. The tap that moved the
+     pawn ends on this layer too, so only a tap that also begins here counts (else the choice closed at once). */
+  askPromotion(color, to, kinds = ['q', 'n', 'r', 'b']) {
+    if ((Store.data.settings || {}).autoQueen && kinds.length === 4) return Promise.resolve('q');
+    const NM = { q: 'Queen', n: 'Knight', r: 'Rook', b: 'Bishop', k: 'King' };
     return new Promise(res => {
-      const ov = h('div', { class: 'promo' }, ...['q', 'r', 'b', 'n'].map(p =>
-        h('img', { src: pieceSrc(color, p), onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
-      ov.addEventListener('click', () => { ov.remove(); res(null); });
+      let armed = false; const old = this.el.querySelector('.promo'); if (old) old.remove();
+      const done = v => { if (!ov.isConnected) return; ov.remove(); document.removeEventListener('keydown', key); res(v); };
+      const key = e => { const k = e.key.toLowerCase(); if (e.key === 'Escape') done(null); else if (kinds.includes(k)) done(k); };
+      const [x, y] = to ? this.sqCenter(to) : [450, 50], col = Math.min(7, Math.max(0, (x - 50) / 100)), top = y < 400;
+      const ov = h('div', { class: 'promo', role: 'dialog', 'aria-label': T('Choose a piece') },
+        h('div', { class: 'promobox', style: `left:${col * 12.5}%;${top ? 'top:0;' : 'bottom:0;flex-direction:column-reverse;'}` }, ...kinds.map(p =>
+          h('button', { type: 'button', 'aria-label': T(NM[p]), title: T(NM[p]), onclick: ev => { ev.stopPropagation(); if (armed || ev.detail === 0) done(p); } }, h('img', { src: pieceSrc(color, p), alt: '', draggable: 'false' })))));
+      ov.addEventListener('pointerdown', ev => { armed = true; ev.stopPropagation(); }, true);
+      ov.addEventListener('click', () => { if (armed) done(null); });
+      document.addEventListener('keydown', key);
       this.el.append(ov);
     });
   }
@@ -457,32 +487,8 @@ class Board {
     return m;
   }
   squareRects() { const r = {}; this.grid.querySelectorAll('.sq').forEach(d => { r[d.dataset.sq] = d.getBoundingClientRect(); }); return r; }
-  /* slide the moved piece (and the castling rook) from its old square; fade out a captured piece */
-  animate(m, before, dropped, back) {
-    if (Board.reduced() || !before[m.from] || !before[m.to]) return;
-    const dur = Math.round(Math.min(320, 140 + 45 * Math.hypot(m.from.charCodeAt(0) - m.to.charCodeAt(0), m.from[1] - m.to[1])));
-    const slide = (from, to) => {
-      const img = this.grid.querySelector(`[data-sq="${to}"] .pc`); if (!img || !before[from]) return;
-      const a = before[from], b = before[to]; const dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy) return;
-      img.style.transition = 'none'; img.style.transform = `translate(${dx}px, ${dy}px)`; img.style.zIndex = 5;
-      img.getBoundingClientRect();
-      img.style.transition = `transform ${dur}ms cubic-bezier(.25,.8,.3,1)`; img.style.transform = '';
-      setTimeout(() => { img.style.transition = ''; img.style.zIndex = ''; }, dur + 30);
-    };
-    if (!dropped) slide(m.from, m.to);
-    // castling: the rook moves too
-    if (m.flags && (m.flags.includes('k') || m.flags.includes('q'))) {
-      const r = m.to[1], king = m.flags.includes('k');
-      const rf = (king ? 'h' : 'a') + r, rt = (king ? 'f' : 'd') + r;
-      setTimeout(() => back ? slide(rt, rf) : slide(rf, rt), 0);
-    }
-    if (m.captured && !back) {
-      const capSq = m.flags && m.flags.includes('e') ? m.to[0] + m.from[1] : m.to;
-      const holder = this.grid.querySelector(`[data-sq="${capSq}"]`); if (!holder) return;
-      const ghost = h('img', { class: 'pc captured', src: pieceSrc(m.color === 'w' ? 'b' : 'w', m.captured), alt: '' });
-      holder.append(ghost); setTimeout(() => ghost.remove(), dur + 200);
-    }
-  }
+  /* the moved piece, the castling rook and a captured piece: js/anim.js draws them in the style the player chose */
+  animate(m, before, dropped, back) { if (!Board.reduced()) PieceFx.move(this, m, dropped, back); }
   static reduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches || (typeof Store !== 'undefined' && Store.data && Store.data.settings.animate === false); }
 }
 const uciToMove = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });

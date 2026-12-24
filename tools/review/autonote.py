@@ -11,7 +11,7 @@ cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid); ME
 OPP = 'Black' if ME == chess.WHITE else 'White'
 NAME = {1: 'pawn', 2: 'knight', 3: 'bishop', 4: 'rook', 5: 'queen', 6: 'king'}
 VAL = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 100}
-used = {l['id'] for x in cs for l in x['lines']}
+used = {l['id'] for x in cs for l in x['lines']}; del cs; import gc; gc.collect()
 # every position of the course -> lesson name, for transposition notes
 pos = {}
 for l in c['lines']:

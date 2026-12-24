@@ -32,38 +32,55 @@ def cfile(cid):
         if re.search(r'^@course ' + re.escape(cid) + r'\b', open(p).read(), re.M): return p
 def push(qfile, lock, line, top=False):
     sh(f"flock {lock} bash -c '" + (f'(echo "{line}"; cat {qfile}) > {qfile}.n && mv {qfile}.n {qfile}' if top else f'echo "{line}" >> {qfile}') + "'")
+import threading
+SLOTS = threading.Semaphore(4); LOCK = threading.Lock(); busy = set()
+def done(tag):
+    with LOCK: seen.add(tag); open(SEEN, 'a').write(tag + '\n')
+def after(cid, r, f):
+    """the new lines are in the course file: give them their levels, then the next round, or deepening and validation"""
+    sh('python3 parse_courses.py', CB)
+    out = sh(f'/tmp/heavy.sh timeout 1800 python3 lowerlv.py {cid} {f}', RV).strip().split('\n')[-1]
+    sh('python3 parse_courses.py', CB)
+    g = re.match(r'(\d+) gaps', out)
+    n = int(g.group(1)) if g else -1
+    log(cid, 'after round', r, ':', out)
+    if n > 0: push('/tmp/gqueue.txt', '/tmp/gqueue.lock', f'{cid} {r + 1}', top=True)
+    elif n == 0:
+        dp = sh(f'/tmp/heavy.sh timeout 3000 python3 deeper.py {cid} 1-7', RV)
+        k = dp.count('NEW'); log(cid, 'deeper NEW', k)
+        deep = open('/tmp/deepened.txt').read().split() if os.path.exists('/tmp/deepened.txt') else []
+        new = open('/tmp/newcourses.txt').read().split() if os.path.exists('/tmp/newcourses.txt') else []
+        if cid in new and cid not in deep:   # a new course: first every line to 20 moves, then one validation for all of it
+            push('/tmp/deepq.txt', '/tmp/deepq.lock', cid); open('/tmp/deepened.txt', 'a').write(cid + '\n'); log(cid, 'queued for deepening')
+        elif k == 0:
+            if os.path.exists(f'/tmp/force_{cid}.txt') and os.path.exists(f'/tmp/partial_v_{cid}.json'):
+                push('/tmp/vqueue.txt', '/tmp/vqueue.lock', f"v_{cid} {cid} {open(f'/tmp/force_{cid}.txt').read().strip()} /tmp/partial_v_{cid}.json")
+            else: push('/tmp/vqueue.txt', '/tmp/vqueue.lock', f'v_{cid} {cid}')
+        else: open(f'/tmp/deep_{cid}.txt', 'w').write(dp)
+def work(tag, cid, r, d):
+    try:
+        with SLOTS:
+            if not open(d).read().startswith('done 0'): log('grow failed', tag); return
+            f = cfile(cid); at = f'{cid}_r{r}'
+            sh(f'/tmp/proc.sh {cid} {r} "{NAMES[cid]}" {at}')
+            auto = open(f'/tmp/auto_{at}.txt').read()
+            ideas = [x for x in auto.split('\n') if x.startswith('@idea') and 'The plan |' not in x and 'Same position' not in x]
+            log(cid, r, 'lessons', auto.count('@line'), '| ideas:', '; '.join(sorted(set(i[6:70] for i in ideas)))[:600])
+            with open(f, 'a') as o: o.write('\n' + auto)
+            done(tag); after(cid, r, f)
+    except Exception as e: log('ERROR', tag, repr(e)[:200])
+    finally:
+        if tag not in seen: done(tag)
+        busy.discard(tag)
+if len(os.sys.argv) == 3: after(os.sys.argv[1], int(os.sys.argv[2]), cfile(os.sys.argv[1])); raise SystemExit   # one step by hand: autoloop.py <course> <round>
 while True:
     NAMES.update({k: v for k, v in all_names().items() if k not in NAMES})
     for d in sorted(glob.glob('/tmp/grow_*.done'), key=os.path.getmtime):
         tag = os.path.basename(d)[5:-5]
-        if tag in seen: continue
-        m = re.match(r'(.+?)(\d)$', tag); cid, r = None, None
+        if tag in seen or tag in busy: continue
+        cid, r = None, None
         for k in sorted(NAMES, key=len, reverse=True):
             if tag.startswith(k) and re.fullmatch(r'\d{1,2}', tag[len(k):]): cid, r = k, int(tag[len(k):]); break
-        if not cid or os.path.getmtime(d) < float(open('/tmp/autoloop_start').read()):
-            continue
-        if not open(d).read().startswith('done 0'):
-            log('grow failed', tag); seen.add(tag); open(SEEN, 'a').write(tag + '\n'); continue
-        f = cfile(cid); at = f'{cid}_r{r}'
-        sh(f'/tmp/proc.sh {cid} {r} "{NAMES[cid]}" {at}')
-        auto = open(f'/tmp/auto_{at}.txt').read()
-        ideas = [x for x in auto.split('\n') if x.startswith('@idea') and 'The plan |' not in x and 'Same position' not in x]
-        log(cid, r, 'lessons', auto.count('@line'), '| ideas:', '; '.join(sorted(set(i[6:70] for i in ideas)))[:600])
-        with open(f, 'a') as o: o.write('\n' + auto)
-        sh('python3 parse_courses.py', CB)
-        out = sh(f'/tmp/heavy.sh timeout 1800 python3 lowerlv.py {cid} {f}', RV).strip().split('\n')[-1]
-        sh('python3 parse_courses.py', CB)
-        g = re.match(r'(\d+) gaps', out)
-        n = int(g.group(1)) if g else -1
-        log(cid, 'after round', r, ':', out)
-        if n > 0: push('/tmp/gqueue.txt', '/tmp/gqueue.lock', f'{cid} {r + 1}', top=True)
-        elif n == 0:
-            dp = sh(f'/tmp/heavy.sh timeout 3000 python3 deeper.py {cid} 1-7', RV)
-            k = dp.count('NEW'); log(cid, 'deeper NEW', k)
-            if k == 0:
-                if os.path.exists(f'/tmp/force_{cid}.txt') and os.path.exists(f'/tmp/partial_v_{cid}.json'):
-                    push('/tmp/vqueue.txt', '/tmp/vqueue.lock', f"v_{cid} {cid} {open(f'/tmp/force_{cid}.txt').read().strip()} /tmp/partial_v_{cid}.json")
-                else: push('/tmp/vqueue.txt', '/tmp/vqueue.lock', f'v_{cid} {cid}')
-            else: open(f'/tmp/deep_{cid}.txt', 'w').write(dp)
-        seen.add(tag); open(SEEN, 'a').write(tag + '\n')
-    time.sleep(60)
+        if not cid or os.path.getmtime(d) < float(open('/tmp/autoloop_start').read()): continue
+        busy.add(tag); threading.Thread(target=work, args=(tag, cid, r, d), daemon=True).start()
+    time.sleep(20)

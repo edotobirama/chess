@@ -82,7 +82,7 @@ while True:
                 if lid in mainfix or lid in tailfixed or abs(int(p.split()[1])) < 100: continue
                 o = sh(f'python3 /tmp/dq2.py {cid} {lid} 22'); log(' end check', p, '->', o.strip()[-80:])   # a deeper look at the end
                 m = re.search(r'EVAL (-?\d+)', o)
-                if m and int(m.group(1)) > (-150 if cid in ('dutch', 'benko') else -130 if cc.get('side') == 'b' else -100): continue   # a sharp Black line may end a pawn's worth behind
+                if m and int(m.group(1)) > (-150 if cid in ('dutch', 'benko', 'benoni_b', 'stonewall_b') else -190 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w') else -130 if cc.get('side') == 'b' else -100): continue   # a sharp Black line may end a pawn's worth behind
             manual.append(p)
         for lid, ply in mainfix.items():
             if lid in orphans: continue

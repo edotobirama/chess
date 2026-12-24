@@ -49,15 +49,7 @@ class VBoard extends Board {
     }
     super._down(e);
   }
-  askPromotion(color) {
-    if (!this.R.promoteKing) return super.askPromotion(color);
-    return new Promise(res => {
-      const ov = h('div', { class: 'promo' }, ...['q', 'r', 'b', 'n', 'k'].map(p =>
-        h('img', { src: pieceSrc(color, p), onclick: ev => { ev.stopPropagation(); ov.remove(); res(p); } })));
-      ov.addEventListener('click', () => { ov.remove(); res(null); });
-      this.el.append(ov);
-    });
-  }
+  askPromotion(color, to) { return super.askPromotion(color, to, this.R.promoteKing ? ['q', 'n', 'r', 'b', 'k'] : undefined); }
   play(mv) {
     let m; const before = this.squareRects();
     try { m = this.chess.move(mv); } catch (e) { return null; }

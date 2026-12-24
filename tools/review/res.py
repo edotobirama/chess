@@ -1,44 +1,62 @@
-import json, sys, os, pickle, time, urllib.request, urllib.parse, chess, chess.engine
-def _load(p):
-    for _ in range(20):
-        try: return pickle.load(open(p,'rb')) if os.path.exists(p) else {}
-        except Exception: time.sleep(0.5)   # another process may be writing it
-    return {}
-import atexit
-_dirty = {}; _last = {}
-def _flush(obj, p):
-    disk = _load(p); disk.update(obj); obj.update(disk)   # keep what other processes added meanwhile
-    tmp = p + '.%d.tmp' % os.getpid(); pickle.dump(obj, open(tmp, 'wb')); os.replace(tmp, p)   # atomic: readers never see half a file
-    _dirty[p] = 0; _last[p] = time.time()
-def _save(obj, p):
-    # the caches are large: write them every 25 new entries or 60 s, and once more at exit
-    _dirty[p] = _dirty.get(p, 0) + 1
-    if _dirty[p] >= 25 or time.time() - _last.get(p, 0) > 60: _flush(obj, p)
-def _atexit():
-    for obj, p in ((mc, MC), (ec, EC)):
-        if _dirty.get(p): _flush(obj, p)
-atexit.register(_atexit)
-MC='/tmp/res/masters.pkl'; mc=_load(MC)
-EC='/tmp/res/evals.pkl'; ec=_load(EC)
+import json, sys, os, pickle, time, urllib.request, urllib.parse, urllib.error, chess, chess.engine
+import sqlite3, zlib
+# results of the masters database and of Stockfish, shared by every tool: one row per question (a big pickle was read and
+# written in full by every process, which cost a gigabyte of memory each)
+DB = os.environ.get('RESDB', '/tmp/res/cache.db')
+class Cache:
+    def __init__(self, table):
+        os.makedirs(os.path.dirname(DB), exist_ok=True)
+        self.t = table; self.c = sqlite3.connect(DB, timeout=120, isolation_level=None)
+        self.c.execute('pragma journal_mode=wal'); self.c.execute('pragma synchronous=off')
+        self.c.execute(f'create table if not exists {table} (k text primary key, v blob)'); self.last = {}
+    def key(self, k): return '|'.join(str(x) for x in k)
+    def __contains__(self, k):
+        k = self.key(k)
+        if k in self.last: return True
+        r = self.c.execute(f'select v from {self.t} where k=?', (k,)).fetchone()
+        if r is None: return False
+        if len(self.last) > 20000: self.last.clear()
+        self.last[k] = pickle.loads(zlib.decompress(r[0])); return True
+    def __getitem__(self, k):
+        if k not in self: raise KeyError(k)
+        return self.last[self.key(k)]
+    def __setitem__(self, k, v):
+        self.last[self.key(k)] = v
+        for _ in range(5):
+            try: self.c.execute(f'insert or replace into {self.t} values (?,?)', (self.key(k), zlib.compress(pickle.dumps(v), 1))); return
+            except sqlite3.OperationalError: time.sleep(1)
+def _save(obj, p): pass
+MC = EC = None; mc = Cache('masters'); ec = Cache('evals')
 eng=None
 def engine():
     global eng
     if eng is None:
-        eng=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads':2,'Hash':96})
+        eng=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads':1,'Hash':96})
     return eng
+def _turn(gap=0.2):
+    # all processes together ask at most five questions a second
+    import fcntl
+    with open('/tmp/res/turn','a+') as f:
+        fcntl.flock(f, fcntl.LOCK_EX); f.seek(0); x=f.read().strip(); w=(float(x) if x else 0)+gap-time.time()
+        if 0<w<5: time.sleep(w)
+        f.seek(0); f.truncate(); f.write(str(time.time()))
 def masters(ucis, db='masters'):
     k=(db,','.join(ucis))
     if k not in mc:
         if db=='masters': url='https://explorer.lichess.ovh/masters?'+urllib.parse.urlencode({'play':','.join(ucis),'moves':12,'topGames':6})
         else: url='https://explorer.lichess.ovh/lichess?'+urllib.parse.urlencode({'play':','.join(ucis),'moves':12,'topGames':0,'recentGames':0,'speeds':'blitz,rapid,classical','ratings':db})
         d=None
-        for _ in range(4):
+        for t in range(8):
+            _turn()
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'ChessLearner course research'}), timeout=25) as r: d=json.load(r); break
+            except urllib.error.HTTPError as e: time.sleep(65 if e.code==429 else 3)
             except Exception as e: time.sleep(3)
-        mc[k]=d; _save(mc,MC); time.sleep(0.15)
+        if d is None: return None   # not kept: asked again next time
+        mc[k]=d
     return mc[k]
 def ev(board, depth=20, multipv=4):
+    depth=min(depth, int(os.environ.get('RESD', '99')))   # a quicker look while a course is growing; validate.py looks again at the end
     k=(board.fen(),depth,multipv)
     if k not in ec:
         r=engine().analyse(board, chess.engine.Limit(depth=depth), multipv=multipv)

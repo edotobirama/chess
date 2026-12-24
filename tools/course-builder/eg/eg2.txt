@@ -1,0 +1,190 @@
+@into 2. King and pawn endings
+@lesson corresponding | The trébuchet: whoever moves, loses | 8/8/8/1K1p4/3P1k2/8/8/8 w - - 0 1 | win | 3
+@concept Two pawns block each other, and each king attacks the enemy pawn. The side that has to move must give up its own pawn. So the whole question is: who arrives in time to make the other side move?
+@rule When both kings attack the blocked pawns, the side to move loses.
+@rule Do not step next to your target too early. Come from the side, so that the enemy has to move first.
+@hint Go to c6, not to c5.
+Kc6 {Wait one square behind. After Kc5 at once, Black answers ...Ke4, and you would have to move and lose your pawn.}
+Ke4
+Kc5 {Now it is the other way round: both kings attack a pawn, and it is Black's turn.}
+Kf5 {Black must leave the pawn.}
+Kxd5 {You win the pawn, and your king stands in front of your own.}
+Kf6
+Kd6 {The king leads, the pawn follows.}
+Kf7
+d5
+Ke8
+Kc7 {The king guards the road to d8. The pawn walks to the end.}
+
+@lesson shoulder | The shoulder: block the enemy king | 8/8/8/8/1p3K2/8/P7/6k1 w - - 0 1 | win | 3
+@concept A king can do two things at once: walk to its goal and stand in the way of the other king. This is called the shoulder. On a chessboard a diagonal step is as fast as a straight one, so choose the path that blocks.
+@rule Two paths of the same length are not the same: take the one that keeps the enemy king away.
+@rule The kings may never touch, so your king guards every square around it.
+@hint Walk along the third rank, between the black king and the pawns.
+Ke3 {Not Kf3 or Kg3. From e3 your king guards e2, d2 and f2, so the black king has to go the long way.}
+Kf1
+Kd3 {Keep your king between the black king and the pawns.}
+Kf2
+Kc4 {Now go for the pawn.}
+Ke3
+Kxb4 {You win the pawn, and Black's king is still outside.}
+Kd4
+a4 {The a-pawn runs with the king next to it.}
+Kd5
+Kb5 {The shoulder once more: the black king cannot get in front of the pawn.}
+
+@into 3. Rook endings
+@lesson rr_behind | The rook belongs behind the passed pawn | 8/r7/P5k1/8/8/5K2/8/R7 w - - 0 1 | win | 2
+@concept Put your rook behind your passed pawn. With every step of the pawn your rook gets more room, and the enemy rook in front of it gets less. Tarrasch made this rule famous.
+@rule Your rook goes behind passed pawns, your own and the enemy's.
+@rule A rook that blocks a pawn cannot move. Bring your king, and it must leave.
+@hint Leave the rook on a1 and walk with the king.
+Ke4 {The rook already stands well. Now the king comes. The black rook cannot leave the a-file.}
+Kf6
+Kd5
+Ke7
+Kc6
+Kd8
+Kb6 {Your king attacks the rook that blocks the pawn.}
+Rd7 {It has to leave.}
+a7 {One more step. Black has only checks left.}
+Rd6+
+Kb7
+Rd7+
+Ka6 {The checks are over, and the pawn queens.}
+
+@lesson rr_side | Checks from the side: the short-side defence | 8/3K2k1/4P3/8/8/8/4R3/r7 b - - 0 1 | draw | 3
+@concept When the pawn has come too far for Philidor's defence, there is a second one. Put your king on the short side of the pawn and your rook on the long side. Then the rook gives checks from the side, and the enemy king finds no shelter.
+@rule King to the short side, rook to the long side.
+@rule Your rook needs at least three files between itself and the pawn, or the king comes too close.
+@hint Give checks along the ranks.
+Ra7+ {The only move that holds. There are three files between your rook and the pawn, so the checks work.}
+Kd6
+Ra6+
+Ke5
+Ra5+
+Kd4
+Kf8 {White's king has run away from its pawn, so your king goes in front of it. This is a draw.}
+
+@lesson rr_king | Checks from the front | 2r5/8/4k3/8/2P5/2K5/8/3R4 b - - 0 1 | draw | 4
+@concept Your king is cut off from the pawn by a rook on the next file. If the pawn has not crossed the middle, you still hold: your rook stands in front of the pawn, far away, and gives checks when the king comes forward.
+@rule The rook in front needs distance: three empty ranks between it and the pawn.
+@rule Check when the king comes to protect the pawn on its way. Otherwise wait.
+@hint Wait, then check from the eighth rank.
+Rh8 {A quiet waiting move. The rook stays on the eighth rank, ready to give checks from the front.}
+Kb4 {The king comes forward to help the pawn.}
+Rb8+ {Check from the front.}
+Kc5
+Rc8+ {And again. The king cannot protect its pawn and hide at the same time.}
+Kb5
+Rb8+
+Kc6
+Rc8+
+Kb5
+Rb8+ {It is a draw: White cannot push the pawn.}
+
+@lesson r2p | Two connected pawns beat a rook | 8/8/5PP1/8/8/2k5/1r6/5K2 w - - 0 1 | win | 3
+@concept Two connected passed pawns on the sixth rank are stronger than a rook. The rook can stop one of them, but then the other one queens.
+@rule Two connected pawns on the sixth rank beat a lone rook.
+@rule If they are only on the fifth rank, the rook can usually stop them. One step can decide the game.
+@hint Push. Step out of the checks towards the centre.
+f7 {Push. The rook cannot stop both pawns.}
+Rb1+
+Ke2 {Step out of the check, and keep your king away from the g-file.}
+Rb2+
+Ke3
+Rb8 {The rook guards f8.}
+g7 {Now the second pawn comes. Both squares, f8 and g8, are threatened.}
+Kc4
+f8=Q {A new queen. If the rook takes it, the other pawn takes back and becomes a queen.}
+
+@into 4. Minor piece endings
+@lesson bvn | The bishop dominates the knight | 8/6k1/8/n2B4/6P1/2K5/8/8 w - - 0 1 | win | 3
+@concept A knight on the edge of the board can be locked in by a bishop. The bishop stands three squares away on the same rank or file and covers every square the knight could jump to.
+@rule A bishop three squares away from a knight on the edge takes away all its moves.
+@rule First take away the squares. Then come with the king and collect the knight.
+@hint Your d5-bishop covers b7, c6, c4 and b3. What is left?
+Kb4 {The d5-bishop covers b7, c6, c4 and b3, so the knight on a5 has no safe move. Your king simply walks up and attacks it.}
+Kf6
+Kxa5 {The knight is lost.}
+Kg5
+Bf3 {Protect the pawn. With an extra piece and a pawn the win is easy: bring your king.}
+
+@lesson nvn | Knights hate the rook's pawn | 8/1n3k2/8/P7/8/2N5/3K4/8 w - - 0 1 | win | 3
+@concept A knight is slow. A passed pawn far away from the other pieces is very hard for it to stop, and the a- and h-pawns are the worst, because the knight can attack them from one side only.
+@rule In knight endings an outside passed pawn is worth almost a piece.
+@rule Botvinnik said: knight endings are like pawn endings.
+@hint Do not protect the a5-pawn. Push it.
+a6 {The only winning move. Protecting the pawn is too slow; pushing it gives the knight a problem.}
+Na5
+a7 {One step more.}
+Nc4+
+Kd3 {Attack the knight. It has only one way to stop the pawn.}
+Nb6
+Nd5 {Offer your knight. If Black takes it, the pawn queens; if not, your knight and king chase the last guard away.}
+
+@lesson samebishops | Bishops of the same colour: change the diagonal | 2K5/1P6/2k5/8/3B4/8/7b/8 w - - 0 1 | win | 4
+@concept Your pawn needs one more step, but the black bishop guards the queening square. Your bishop can offer itself on that diagonal. If Black takes, the pawn queens. The enemy bishop must find another line, and one of his diagonals is too short.
+@rule Block the diagonal with your bishop. If it is taken, the pawn goes through.
+@rule The defender survives only when he has enough room on both diagonals.
+@hint Drive the bishop away from the long diagonal, then from the short one.
+Ba7 {Plan: Bb8, to drive the black bishop from the long diagonal h2-b8.}
+Bg3
+Bb8 {Now the black bishop must leave this diagonal, because you threaten to take it.}
+Bf2 {It wants to stop the pawn from a7.}
+Bf4 {A waiting move. Your bishop is on its way to e3.}
+Ba7 {Black guards b8 from the short diagonal.}
+Be3 {The point: on the short diagonal the black bishop has no safe square to wait.}
+Bxe3
+b8=Q {The pawn queens.}
+
+@into 5. Queen endings
+@lesson qp_check | The queen is in her own pawn's way | 1Q6/1P1K4/8/8/8/8/1q6/k7 w - - 0 1 | win | 3
+@concept Your pawn is one step from queening, but your own queen stands on that square. If you move her quietly, Black gives checks for ever. So move her with check, and queen on the next move.
+@rule In queen endings every tempo counts: move with check when you can.
+@rule Hide your king near the enemy king. Then a queen check can often be answered with a trade or with a check of your own.
+@hint Move the queen away with check.
+Qa7+ {Out of the way with check. A quiet queen move is only a draw, because Black starts to give checks.}
+Kb1
+b8=Q {Now the pawn queens. Your queen on a7 protects the new one.}
+Qxb8
+Qxb8+ {And you are left with an extra queen.}
+
+@lesson fortress_q | Rook and pawn hold against the queen | 3k4/3p4/2r5/8/3Q4/8/8/4K3 b - - 0 1 | draw | 4
+@concept A queen is much stronger than a rook, but one pawn can save the game. The rook stands on the third rank, protected by the pawn, and moves between two safe squares. The enemy king can never cross the line.
+@rule Pawn on its starting square, king behind it, rook protected on the third rank.
+@rule Then move the rook between the two protected squares, and nothing can happen.
+@hint Move the rook between c6 and e6.
+Re6+ {The rook moves between e6 and c6. On both squares the d7-pawn protects it.}
+Kf2
+Rc6 {White's king cannot cross the sixth rank.}
+Qh8+
+Kc7 {The king stays close to the pawn.}
+Qa8
+Re6 {White cannot make progress. This is a fortress.}
+
+@into 6. Rook against bishop or knight | Rook against a minor piece without pawns is a draw, when the defender knows where to put his king.
+@lesson r_b | Rook against bishop: the right corner | 7k/8/6K1/8/2b5/8/8/1R6 b - - 0 1 | draw | 3
+@concept With no pawns on the board, a rook does not beat a bishop, if the king goes to the right corner: the corner that does not have the colour of your bishop. In the wrong corner you are mated.
+@rule Run to the corner that your bishop cannot stand on.
+@rule In that corner the bishop goes next to the king when the rook gives check, and it is stalemate or a draw.
+@hint Your bishop goes to g8 when the rook gives check.
+Bd5 {Your king stands on h8, a dark square, and your bishop runs on the light squares. This is the right corner.}
+Rb8+
+Bg8 {The bishop steps in between. White cannot win: if he waits, you have no moves, and that is stalemate.}
+Kh6 {Now it is stalemate. A draw.}
+
+@lesson r_n | Rook against knight: stay together | 3k4/3n4/3K4/8/8/8/8/7R b - - 0 1 | draw | 3
+@concept A knight holds the draw against a rook when it stays close to its king. The knight that runs away gets lost.
+@rule Keep the king and the knight side by side.
+@rule Stay out of the corner. In the corner the knight loses its squares.
+@hint Keep the knight near the king.
+Nf8 {The knight stays near the king.}
+Rf1
+Ke8 {The king comes next to the knight. This is the only move.}
+Ke5
+Ke7 {Side by side, they protect each other.}
+Rf5
+Nd7+ {A check in between, and the knight is safe again.}
+Kd5
+Kd8 {The two stand together, and White cannot make progress.}

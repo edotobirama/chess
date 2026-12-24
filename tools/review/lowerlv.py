@@ -5,7 +5,7 @@ import os, sys, io, re, json, contextlib, chess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage
 cid, cf = sys.argv[1], sys.argv[2]; a, b = ((sys.argv[3] if len(sys.argv) > 3 else '1-7').split('-') + ['7'])[:2]
-cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid)
+cs = coverage.slim(cid); c = next(x for x in cs if x['id'] == cid)
 with contextlib.redirect_stdout(io.StringIO()): out = coverage.run(cid, list(range(int(a), int(b) + 1)), quiet=True)
 where = {}
 for l in c['lines']:

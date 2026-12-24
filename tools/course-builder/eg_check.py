@@ -48,6 +48,8 @@ def parse(text):
             flush(); key,_,rest=l[1:].partition(' ')
             if key=='chapter':
                 p=[x.strip() for x in rest.split('|')]; ch={'title':p[0],'intro':p[1] if len(p)>1 else '','lessons':[]}; chs.append(ch); ls=None
+            elif key=='into':   # more lessons for a chapter that another file starts (or a new chapter)
+                p=[x.strip() for x in rest.split('|')]; ch={'title':p[0],'intro':p[1] if len(p)>1 else '','lessons':[],'into':1}; chs.append(ch); ls=None
             elif key=='lesson':
                 p=[x.strip() for x in rest.split('|')]
                 ls={'id':p[0],'title':p[1],'fen':p[2],'goal':p[3],'level':int(p[4]) if len(p)>4 and p[4] else 2,'concept':'','rules':[],'hint':'','line':[]}; ch['lessons'].append(ls)
@@ -108,6 +110,12 @@ if __name__=='__main__':
     import glob
     chs=[]
     for f in sorted(glob.glob('eg/*.txt')): chs+=parse(open(f).read())
+    out=[]
+    for c in chs:
+        o=next((x for x in out if x['title']==c['title']),None) if c.pop('into',0) else None
+        if o: o['lessons']+=c['lessons']
+        else: out.append(c)
+    chs=out
     p=check(chs)
     json.dump(chs,open('egcourse.json','w'),indent=1)
     print('\n'.join(p)); print(len(p),'problems', sum(len(c['lessons']) for c in chs),'lessons')

@@ -22,7 +22,7 @@ const Endgames = {
         h('div', { class: 'mini', html: miniBoard(e.fen), onclick: () => App.go('endgames', { id: e.id }) }),
         h('div', {}, h('b', {}, T(e.title)), h('div', { class: 'small muted' }, (e.goal === 'win' ? T('Win it') : T('Hold the draw')) + (s.solved ? ` · ✓ ×${s.solved}` : s.tries ? ` · ${s.tries} ${T('tries')}` : '')),
           h('div', { class: 'row gap', style: 'margin-top:6px' },
-            LessonLib.egLesson(e.id) ? h('button', { class: 'btn tiny', onclick: ev => { ev.stopPropagation(); if (Curriculum.lockedEntry('eg-' + e.id) && !Premium.gate('lessons')) return; Lessons.open(LessonLib.endgame(e)); Lessons.lesson.key = 'eg-' + e.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); } }, '▶ ' + T('Lesson')) : '',
+            LessonLib.egLesson(e.id) ? h('button', { class: 'btn tiny', onclick: ev => { ev.stopPropagation(); if (Curriculum.lockedEntry('eg-' + e.id) && !Premium.gate('lessons')) return; Lessons.ready(() => { Lessons.open(LessonLib.endgame(e)); Lessons.lesson.key = 'eg-' + e.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); }); } }, '▶ ' + T('Lesson')) : '',
             h('button', { class: 'btn tiny primary', onclick: () => App.go('endgames', { id: e.id }) }, '♟ ' + T('Practice')))));
     };
     root.append(h('div', { class: 'card' },

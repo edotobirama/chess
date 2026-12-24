@@ -1,0 +1,103 @@
+# New strategy lessons, and the deeper parts of the old ones. Examples and practice come from master games (mine.py, check.py).
+# say: the idea, for everyone; deep: (from depth, to depth, text); mine: the themes its examples and practice come from
+STRATEGY = [
+dict(id='st_weakpawn', title='Weak pawns: attack what cannot be protected', mine=['st_weakpawn'], say=[
+ 'A pawn is weak when no other pawn can protect it. An isolated pawn has no pawn on the files next to it. A backward pawn has stayed behind its neighbours and cannot move forward safely.',
+ 'A weak pawn must be protected by pieces. That is the real problem: a rook that guards a pawn is not playing.',
+ 'The plan has three steps. First stop the pawn, so it cannot run away. Then attack it with more pieces than the enemy can use to protect it. Last, take it, or switch to another target while the enemy pieces are tied up.'],
+ deep=[(1,2,'Before you attack a pawn, count: how many pieces attack it, and how many protect it? You win it when you have one attacker more.'),
+ (3,5,'Trade minor pieces and keep the rooks. With fewer pieces the defender has less counterplay, and the weak pawn matters more.'),
+ (6,7,'The threat to win the pawn is often worth more than the pawn itself: use the time the defender loses to open a second front.')]),
+dict(id='st_blockade', title='The blockade: put a piece in front of the pawn', mine=['st_blockade'], say=[
+ 'A passed pawn wants to run. An isolated pawn wants to be traded with a push. The answer to both is the same: put a piece on the square right in front of it. This is called a blockade.',
+ 'The knight is the best blocker. It loses nothing by standing still, because it still jumps over the pawn, and no enemy pawn can chase it away. The queen and the rook are poor blockers: they are too valuable to stand guard.',
+ 'After the pawn is stopped, it becomes a target. First blockade, then attack, then take: these were the three steps Nimzowitsch taught.'],
+ deep=[(4,5,'Prepare the blockade before the pawn becomes strong. If you wait until it has crossed the middle, the blocker may arrive too late.'),
+ (6,7,'The attacker tries to trade or chase the blocker. So keep a second piece ready to take its place, and trade the enemy bishop that can attack the blocking square.')]),
+dict(id='st_exchange', title='The exchange sacrifice: a rook for a better position', mine=['st_exchange'], say=[
+ 'A rook is worth about five pawns, a knight or bishop about three. Giving a rook for a minor piece is called an exchange sacrifice. It costs about two pawns, so you need something in return.',
+ 'Good reasons are: the piece you take was holding the enemy position together, the enemy pawns get broken, your minor piece gets a square nobody can take from it, or the enemy king loses its cover.',
+ 'The world champion Tigran Petrosian was famous for this. He gave up rooks quietly, not for mate, but because his knight or bishop was simply stronger than the enemy rook.'],
+ deep=[(3,5,'Ask one question: does the enemy rook have an open file? If all files are closed, the extra rook has nothing to do, and your minor piece can be the stronger one.'),
+ (6,7,'The exchange sacrifice works best when the queens or the attackers stay on and the compensation is lasting: a dominant minor piece, dark-square control or a crippled structure, not one tempo.')]),
+dict(id='st_rooklift', title='The rook lift: attack without an open file', mine=['st_rooklift'], say=[
+ 'Rooks need open lines, but an open file is not the only way to the enemy king. Move the rook up to the third or fourth rank, and then sideways to the g- or h-file. This is the rook lift.',
+ 'It works when your own pawns do not block the third rank and the enemy cannot attack the rook there.',
+ 'A rook on g3 or h3 together with a queen is often enough for mate, because the defender has only pawns and a king on that side.'],
+ deep=[(3,5,'Check the bishops first. A bishop on the long diagonal or on the d6-h2 line often hits the rook on its way and costs you time.'),
+ (6,7,'A lifted rook belongs to a real attack. If the attack stops, the rook on the third rank is often badly placed, so make sure your other pieces can follow.')]),
+dict(id='st_central', title='Centralise: the strongest squares are in the middle', mine=['st_central'], say=[
+ 'A piece in the middle of the board reaches both sides quickly. A knight in the centre reaches eight squares, in the corner only two. A queen in the centre reaches almost half of the board.',
+ 'So when you do not know what to do, look at your pieces and ask: can one of them go to a safe square in the centre?',
+ 'The word "safe" is important. A piece in the centre is strong only when no enemy pawn or smaller piece can chase it away.'],
+ deep=[(3,5,'The queen belongs in the centre mainly in the endgame or when most minor pieces are gone. Early in the game she is chased there and you lose time.'),
+ (6,7,'Centralising is also the best defence. When you do not see how the enemy will continue, a centralised piece is ready for every plan.')]),
+dict(id='st_weakcolour', title='Weak squares: trade the bishop that guards them', mine=['st_weakcolour'], say=[
+ 'When a player castles behind a fianchetto, with a pawn on g6 and a bishop on g7, the bishop is the most important defender. The pawns stand on light squares, so only the bishop guards the dark squares f6, g7 and h6.',
+ 'Trade that bishop, and the dark squares around the king are open. Then your queen and knights can come in, and pawns can never chase them away.',
+ 'The usual way is simple: put the queen on d2 and the bishop on e3, then play Bh6. Against a white fianchetto Black does the same with ...Bh3.'],
+ deep=[(3,5,'After the trade, keep your pieces that can use the weak squares: the queen and a knight. A bishop of the other colour cannot help there.'),
+ (6,7,'The defender avoids the trade with ...Bh8 after moving the rook away. Then decide: win the exchange, or keep the initiative because the rook has left the king.')]),
+dict(id='st_king', title='Use your king when the queens are gone', mine=['st_king'], say=[
+ 'While the queens are on the board, the king hides. When the queens are gone, the danger is over and the king becomes a fighting piece. In the endgame it is worth about four pawns.',
+ 'So walk with your king to the centre early. From there it helps your own pawns, attacks enemy pawns, and stops the enemy king from coming in.',
+ 'Many players forget this and leave the king at home until it is too late. The player whose king arrives first is often the one who wins.'],
+ deep=[(3,5,'Look for the path before you start. A king walks to weak pawns and to squares that enemy pawns cannot guard.'),
+ (6,7,'With rooks on the board, the king still comes out, but choose a file where your own pawns hide it from checks from behind.')]),
+dict(id='st_simplify', title='Simplify into a won ending', mine=['st_simplify'], say=[
+ 'When you are ahead, trades help you. The last trade is the most important one: the step into a pawn ending. There is no way back from it, so count first.',
+ 'Before you trade the last pieces, look at three things: whose king is closer to the pawns, who has the move, and whether one side has a passed pawn or can make one.',
+ 'If the counting is clear, trade without fear. A pawn ending with an extra pawn is the easiest kind of ending to win.'],
+ deep=[(3,5,'An outside passed pawn wins most of these endings: it pulls the enemy king to one side while your king eats the pawns on the other.'),
+ (6,7,'Watch the tempo moves. Spare pawn moves decide who must give way, so count them on both sides before the last trade.')]),
+dict(id='st_double', title='Double your rooks on the open file', mine=['st_double'], say=[
+ 'One rook on an open file is good. Two rooks on the same file are more than twice as good, because the second protects the first when it moves forward.',
+ 'Usually the rooks double like this: one rook goes to the second or third rank, and the other comes behind it. A queen can stand behind the rooks too; this is called Alekhine\'s gun.',
+ 'The goal of the file is not the file itself. The goal is the way in: the seventh and the eighth rank.'],
+ deep=[(3,5,'If the enemy also puts a rook on the file, do not trade at once. Often you can cover the entry square with a minor piece and then decide who trades.'),
+ (6,7,'When the file has no way in, because the enemy guards every entry square, doubled rooks do nothing. Then open a second file first.')]),
+dict(id='st_openking', title='The king is still in the middle: open the centre', mine=['st_openking'], say=[
+ 'When your king is castled and the enemy king is still in the middle, you have an advantage that disappears with one move: castling. So act now.',
+ 'Open the centre with a pawn. Every file and diagonal that opens leads to the enemy king, and your rooks use it first.',
+ 'It is often worth a pawn. Time is more valuable than material while the enemy king has no safe place.'],
+ deep=[(3,5,'Look for the file with the king on it first. A rook on that file pins everything between it and the king.'),
+ (6,7,'If the enemy can castle next move, compare the forcing moves: a check that takes away castling can be worth more than winning a pawn.')]),
+dict(id='st_plan', title='How to make a plan', mine=['st_outpost','st_breaks','st_weakpawn','st_seventh','st_worst','st_passed','st_double','st_blockade','st_space','st_bishop'], say=[
+ 'A plan is not a list of twenty moves. It is an answer to one question: what is the most useful thing my position needs next?',
+ 'Look at the position in this order. First, danger: is there a check, a capture or a threat? Second, the kings: is one of them unsafe? Third, the pawns: where are the weak ones, and where can you open lines? Last, your worst piece: where would it like to stand?',
+ 'The answer to the last question is often your next move. Put your worst piece on a better square, and you never play a move without a reason.',
+ 'In the practice, nobody tells you the theme. It can be an outpost, a pawn break, an open file or a weak pawn. Find what the position needs.'],
+ deep=[(3,5,'Play on the side where you have more space or more pieces. Your pawns show the direction: a pawn chain points at the wing where you should attack.'),
+ (6,7,'Strong players make short plans of three or four moves and check them against the enemy\'s best plan. If the enemy is faster, stop him first.')]),
+dict(id='st_convert', title='Convert an advantage: win won games', mine=['st_trades','st_simplify','st_passed','st_king'], say=[
+ 'Winning a won game is a skill of its own. Most lost points come from relaxing too early.',
+ 'There are three good habits. Trade pieces, not pawns: with fewer pieces the enemy has fewer tricks. Remove counterplay before you take a second pawn. And give your king a safe square.',
+ 'You do not have to find the fastest win. A slow and safe win counts exactly the same.'],
+ deep=[(1,3,'Before each move ask: what does my opponent want? If he has one good threat, stop it, even if it costs you a move.'),
+ (4,7,'When the enemy only defends, do not hurry. Improve every piece first, then open a second front. A defender can hold one weakness, rarely two.')]),
+dict(id='st_twoweak', title='Two weaknesses: stretch the defender', mine=['st_weakpawn','st_king','st_majority','st_passed'], say=[
+ 'One weakness can usually be held. The defender puts all his pieces around it and waits. So create a second one, far away from the first.',
+ 'Your pieces have more space, so they change sides faster than the enemy pieces. Attack the first weakness, then switch. Sooner or later the defender comes one move late.',
+ 'The second weakness does not have to be a pawn. It can be an open file, a passed pawn on the other wing, or an unsafe king.'],
+ deep=[(3,5,'Before you switch, tie the enemy down: every enemy piece must have a job at the first weakness.'),
+ (6,7,'Pawn moves on the second wing need timing. Fix the enemy pawns first with your own pawns, so they stay targets, and only then open the position.')]),
+]
+DEEP = {
+'st_outpost': dict(mine=['st_outpost'], deep=[(1,2,'You do not need an open file or a big attack to use an outpost. Just bring the knight there: it annoys the enemy for the rest of the game.'),(3,5,'At your level nobody gives you an outpost for free. Make one: trade the pawn or the piece that guards the square, and only then send the knight.'),(6,7,'An outpost is worth most when the enemy cannot trade the knight. Look for the minor piece that could take it, and remove that one first.')]),
+'st_seventh': dict(mine=['st_seventh'], deep=[(3,5,'The rook on the seventh rank attacks pawns from the side and keeps the enemy king on the back rank. Two rooks there often give at least a draw by perpetual check.'),(6,7,'Before you give the file away, count the entry squares. A file without an entry square is worth little; a quiet move that opens one can be worth a pawn.')]),
+'st_minority': dict(mine=['st_minority'], deep=[(3,5,'Put your pieces ready before you push: a rook on the b-file, the queen near c2. When the pawns are traded, you want to attack the weak pawn at once.'),(6,7,'The other side attacks the king while you play on the queenside. Compare the speed of both plans before every pawn move, and keep one knight near your king.')]),
+'st_passed': dict(mine=['st_passed'], deep=[(3,5,'Rooks belong behind passed pawns, your own and the enemy\'s. Behind your own pawn the rook gets stronger with each step.'),(6,7,'A passed pawn is also a decoy. You often win not by queening it, but because the enemy pieces must run to stop it while you attack on the other side.')]),
+'st_majority': dict(mine=['st_majority'], deep=[(3,5,'The candidate goes first: push the pawn that has no enemy pawn in front of it, and support it with the others.'),(6,7,'Do not make the passed pawn too early. While the pieces are still on, a majority that can move at any time is a stronger threat than a pawn that is already blocked.')]),
+'st_bishop': dict(mine=['st_bishop'], deep=[(1,2,'A quick rule: put your pawns on the other colour than your bishop. Then the bishop is free and the two work together.'),(3,5,'A bad bishop is not always a poor piece. Outside the pawn chain it can still be active, and inside it can protect important pawns.'),(6,7,'Choose which minor pieces to trade by the pawn structure, not by habit. Ask which bishop the ending would need, and keep that one.')]),
+'st_opposite': dict(mine=['st_opposite'], deep=[(3,5,'Count tempi. In a race one move decides, so do not spend moves on protection unless there is a real threat.'),(6,7,'A pawn sacrifice that opens a file near the king is often better than two quiet pawn moves. Files matter more than pawns in this kind of position.')]),
+'st_prophylaxis': dict(mine=['st_prophylaxis'], deep=[(1,2,'Ask one question before every move: what would my opponent play if it were his turn again?'),(3,5,'Prophylaxis is not passive. Stop the plan in a way that also helps yours, and the enemy has to start again from nothing.'),(6,7,'The strongest waiting move is one that improves you a little and gives the enemy no target. In better positions this pressure alone often wins.')]),
+'st_trades': dict(mine=['st_trades'], deep=[(3,5,'Trade the piece that defends the most, not the one that is easiest to trade. One good trade can make a whole position fall.'),(6,7,'When you are worse, the rule turns around: trade pawns and keep pieces, because fewer pawns mean more drawn endings.')]),
+'st_bishoppair': dict(mine=['st_bishoppair'], deep=[(3,5,'Two bishops need open lines. After you win them, look for pawn breaks and avoid closed centres.'),(6,7,'The bishop pair is also an option for later: you can trade one bishop at the right moment and reach an ending with the better minor piece.')]),
+'st_knightbishop': dict(mine=['st_knightbishop'], deep=[(3,5,'Fix the enemy pawns on the colour of his bishop. Then the bishop has no targets, and your knight walks around on the other colour.'),(6,7,'Keep the pawns on one wing or keep the centre closed. With pawns on both wings and open lines, the bishop is usually faster.')]),
+'st_breaks': dict(mine=['st_breaks'], deep=[(1,2,'If you do not know what to do, look at your pawns: is there one that can attack an enemy pawn? That is usually the right break.'),(3,5,'Prepare the break first: put your rooks on the files that will open, and check that your king is safe.'),(6,7,'The threat of a break is often stronger than the break. Keep the tension until your pieces stand better than the enemy\'s.')]),
+'st_space': dict(mine=['st_space'], deep=[(3,5,'With more space, avoid trades. With less space, trade: every exchange gives the cramped side more air.'),(6,7,'Every pawn that moves forward leaves squares behind it. Take space only when you can cover those squares with pieces.')]),
+'st_worst': dict(mine=['st_worst'], deep=[(3,5,'A knight often needs two or three moves to reach a good square. In a closed position you have that time.'),(6,7,'The retreat is the move strong players miss most often. Look at squares behind your pieces too, not only in front of them.')]),
+'st_hypermodern': dict(mine=['st_fight_centre'], deep=[(3,5,'Do not wait too long. The big centre is weakest right after it has been built, before the pieces stand behind it.'),(6,7,'Your aim is to force the centre pawns to move. A pawn that has moved cannot guard the squares it left behind.')]),
+'st_doubled': dict(mine=['st_doubled'], deep=[(3,5,'Doubled pawns are weak when they are fixed and on an open or half-open file. If they can still be traded off, they may be no problem.'),(6,7,'The price is usually your bishop. Make sure that the position stays closed enough, so that the two enemy bishops do not become stronger than the pawns are weak.')]),
+'st_bishopout': dict(mine=['st_bishop'], deep=[(3,7,'The same question decides many openings: the Caro-Kann and the Slav bring the bishop out before ...e6, the French does not and has to solve the problem later with ...b6 or ...Bd7.')]),
+}

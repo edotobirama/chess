@@ -215,12 +215,39 @@ const Appearance = {
           }))),
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Move sounds')),
           seg(S.sound === false ? 'off' : (S.soundStyle || 'wood'), [['wood', 'Wood'], ['soft', 'Soft'], ['retro', 'Retro'], ['off', 'Off']], v => { if (v === 'off') S.sound = false; else { S.sound = true; S.soundStyle = v; } Store.save(); draw(); if (v !== 'off') { Sound.play('move'); setTimeout(() => Sound.play('capture'), 380); setTimeout(() => Sound.play('check'), 800); } })),
-        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Piece animation')),
-          seg(S.animate === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']], v => { S.animate = v === 'on'; Store.save(); draw(); })),
+        this.animSection(S, seg, draw),
+        h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('When a pawn reaches the last rank')),
+          seg(S.autoQueen ? 'queen' : 'ask', [['ask', 'Let me choose'], ['queen', 'Always a queen']], v => { S.autoQueen = v === 'queen'; Store.save(); draw(); })),
         h('div', { class: 'apsec' }, h('div', { class: 'aplabel' }, T('Book text size')),
           seg(S.bookSize || 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']], v => { S.bookSize = v; Store.save(); Shell.applyTheme(); draw(); })));
     };
     draw(); return box;
+  },
+  /* how pieces move and what happens to a captured one, with a small board that shows the choice at once */
+  animSection(S, seg, draw) {
+    const off = S.animate === false, cur = PieceFx.set();
+    const DEMO = [['6k1/8/8/3n4/8/8/8/3Q2K1 w - - 0 1', 'Qxd5'], ['6k1/8/2r5/8/3N4/8/8/6K1 w - - 0 1', 'Nxc6'], ['6k1/1b6/8/8/8/5R2/8/6K1 b - - 0 1', 'Bxf3'], ['6k1/8/8/8/2n5/8/3B4/2R3K1 w - - 0 1', 'Rxc4']];
+    const holder = h('div', { class: 'animdemo' });
+    let bd = null;
+    const show = () => {
+      if (off) return; const [fen, san] = DEMO[this._demo = ((this._demo || 0) + 1) % DEMO.length]; clearTimeout(this._dt);
+      if (!bd) bd = new Board(holder, { interactive: false, movable: 'none', fen });
+      bd.setFen(fen); this._dt = setTimeout(() => { if (holder.isConnected) bd.play(san); }, 420);
+    };
+    const pick = (list, key, on) => h('div', { class: 'animpick' }, ...list.map(([id, name, icon, desc]) => h('button', { class: on === id ? 'on' : '', title: T(desc), 'aria-pressed': String(on === id), onclick: () => { S[key] = id; S.animate = true; Store.save(); draw(); } }, h('span', {}, icon), T(name))));
+    const box = h('details', { class: 'apsec animsec' }, h('summary', { class: 'aplabel' }, T('Piece animations'), h('small', { class: 'muted' }, ' · ' + (off ? T('Off') : T((MOVE_ANIMS.find(x => x[0] === cur.move) || [])[1]) + ' + ' + T((CAP_ANIMS.find(x => x[0] === cur.cap) || [])[1])))),
+      h('div', { class: 'animgrid' },
+        h('div', {}, holder, off ? '' : h('button', { class: 'btn tiny', style: 'margin-top:6px;width:100%', onclick: show }, '▶ ' + T('Show again'))),
+        h('div', {},
+          h('small', { class: 'muted' }, T('How a piece moves')), pick(MOVE_ANIMS, 'moveAnim', off ? '' : cur.move),
+          h('small', { class: 'muted' }, T('When a piece is captured')), pick(CAP_ANIMS, 'capAnim', off ? '' : cur.cap))),
+      h('div', { class: 'row gap wrap', style: 'align-items:center' },
+        seg(off ? 'off' : (S.animSpeed || 'normal'), [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['off', 'Off']], v => { S.animate = v !== 'off'; if (v !== 'off') S.animSpeed = v; Store.save(); draw(); }),
+        h('label', { class: 'chk', style: 'margin:0' }, h('input', { type: 'checkbox', checked: S.animExtras !== false, onchange: e => { S.animExtras = e.target.checked; Store.save(); } }), ' ' + T('Extras: a sparkle for a new queen, and the king falls at checkmate'))));
+    box.open = !!this._animOpen;
+    box.addEventListener('toggle', () => { this._animOpen = box.open; if (box.open) show(); });
+    if (off) holder.append(h('p', { class: 'small muted', style: 'padding:14px 8px;text-align:center' }, T('Animations are off. Choose one to turn them on.')));
+    return box;
   },
   open(anchor) {
     this.close();
@@ -275,9 +302,9 @@ const Palette = {
     for (const e of ENDGAMES) it.push({ t: T(e.title), k: T('Endgame'), icon: 'king', w: 1, go: () => App.go('endgames', { id: e.id }) });
     for (const l of REPERTOIRE) it.push({ t: l.name, k: T('My repertoire'), icon: 'list', w: 1, go: () => Openings.startQueue([l], Openings.card(l.id) ? 'drill' : 'study') });
     for (const c of Openings.courses()) it.push({ t: c.name, k: T('Opening course'), icon: 'learn', w: 2, go: () => App.go('openings', { course: c.id }) });
-    for (const ch of (window.EGCOURSE || [])) for (const l of ch.lessons) it.push({ t: T(l.title), k: T('Endgame lesson'), icon: 'play', w: 1, go: () => { Lessons.open(LessonLib.endgame(l)); Lessons.lesson.key = 'eg-' + l.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); } });
-    for (const l of ((window.CURRICULUM || {}).concept || [])) it.push({ t: T(l.title), k: T('Lesson'), icon: 'play', w: 1, go: () => { Lessons.open(LessonLib.concept(l)); Lessons.lesson.key = 'c-' + l.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); } });
-    for (const s of (window.STRUCTURES || [])) it.push({ t: s.title, k: T('Lessons'), icon: 'play', w: 1, go: () => { Lessons.open(LessonLib.structure(s)); Lessons.playing = true; App.go('lessons', { view: 'player' }); } });
+    for (const ch of (window.EGCOURSE || [])) for (const l of ch.lessons) it.push({ t: T(l.title), k: T('Endgame lesson'), icon: 'play', w: 1, go: () => Lessons.ready(() => { Lessons.open(LessonLib.endgame(l)); Lessons.lesson.key = 'eg-' + l.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); }) });
+    for (const l of ((window.CURRICULUM || {}).concept || [])) it.push({ t: T(l.title), k: T('Lesson'), icon: 'play', w: 1, go: () => Lessons.ready(() => { Lessons.open(LessonLib.concept(l)); Lessons.lesson.key = 'c-' + l.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); }) });
+    for (const s of (window.STRUCTURES || [])) it.push({ t: s.title, k: T('Lessons'), icon: 'play', w: 1, go: () => Lessons.ready(() => { Lessons.open(LessonLib.structure(s)); Lessons.playing = true; App.go('lessons', { view: 'player' }); }) });
     if (window.OTREE) { const seen = new Set(); OTREE.nodes.forEach((n, i) => { if (n[1] < 0) return; const nm = OTREE.names[n[1]].split('|')[1]; if (seen.has(nm)) return; seen.add(nm); it.push({ t: nm, k: T('Opening'), icon: 'tree', w: 0, go: () => { App.go('explorer'); setTimeout(() => Explorer.go(i), 50); } }); }); }
     this.items = it;
   },

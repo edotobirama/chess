@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage, bandtree, res
 cid = sys.argv[1]; a, b = ((sys.argv[2] if len(sys.argv) > 2 else '6-7').split('-') + ['7'])[:2]
 LV = list(range(int(a), int(b) + 1))
-cs = json.load(open(coverage.CJ)); c = next(x for x in cs if x['id'] == cid); side = c['side']
+cs = coverage.slim(cid); c = next(x for x in cs if x['id'] == cid); side = c['side']
 PREF = set(c.get('prefer', []))
 root = [x for x in (c.get('root') or ' '.join(c['lines'][0]['moves'][:5 if side == 'w' else 6])).split() if x != '-']
 t = bandtree.build(root, side, exclude=[tuple(x.split()) for x in c.get('exclude', [])])

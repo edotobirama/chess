@@ -292,6 +292,7 @@ const Openings = {
         h('div', { class: 'row gap wrap' },
           h('button', { class: 'btn primary', onclick: () => this.watch(c.lines[0]) }, '▶ ' + T('Start')),
           h('button', { class: 'btn', title: T('Every line of this opening, in random order; the opponent only varies inside this opening'), onclick: () => this.drillCourse(c.id) }, '🎯 ' + T('Drill')),
+          c.id === 'damiano_w' ? '' : h('button', { class: 'btn', title: T('Positions from real games with this opening, at your depth'), onclick: () => Lessons.ready(() => { Lessons.from = c.id; Lessons.play({ key: 'o-' + c.id, title: c.name, build: lv => LessonLib.openingTactics(c, lv) }); }) }, '🧩 ' + T('Tactics')),
           h('button', { class: 'btn', title: T('Every variation played through in order, automatically or step by step'), onclick: () => RepTree.open({ course: c.id }, 'revise') }, '⚡ ' + T('Revise all')),
           h('button', { class: 'btn', title: T('All lines as one tree'), onclick: () => RepTree.open({ course: c.id }) }, '🌳 ' + T('Tree')),
           h('button', { class: 'btn', title: T('Recall the whole course'), onclick: () => RepTree.open({ course: c.id }, 'recall') }, '🧠 ' + T('Recall')),
@@ -316,7 +317,7 @@ const Openings = {
       this.showDeep ? T('Hide the lessons for deeper levels') : `${T('Show the lessons for deeper levels')} (${deeper})`));
     return rows;
   },
-  watch(l) { if (!this.isFree(l) && !Premium.gate('courses')) return; const c = this.courseById(l.course); Lessons.open(LessonLib.courseLine(c, l)); Lessons.playing = true; App.go('lessons', { view: 'player' }); },
+  watch(l) { if (!this.isFree(l) && !Premium.gate('courses')) return; const c = this.courseById(l.course); if (App.page !== 'lessons') Lessons.from = this.view === 'course' ? c.id : null; else if (Lessons.from) Lessons.from = c.id; Lessons.open(LessonLib.courseLine(c, l)); Lessons.lastKey = 'rep-' + l.id; Lessons.playing = true; App.go('lessons', { view: 'player' }); },
   /* ---------- trainer: study (explanations shown) and drill (find the moves, opponent varies) ---------- */
   startQueue(lines, mode = 'drill') {
     if (mode === true) mode = 'study';
