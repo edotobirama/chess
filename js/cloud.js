@@ -132,7 +132,7 @@ const Cloud = {
     } catch (e) { return toast(T('Could not delete the account: ') + e.message + ' ' + T('Email us from Settings → About → Contact and we will delete it within 7 days.'), 9000); }
     try { localStorage.removeItem(Store.KEY); } catch (e) { }
     Store.data = null; Store.normalise(); Store.save(true);
-    this.session = null; this.user = null; this.saveSession();
+    this.forgetConnections(); this.session = null; this.user = null; this.saveSession();
     toast(T('Your account has been deleted.'), 6000);
     if (this.required()) Gate.show(); else App.go('dashboard');
   },
@@ -158,7 +158,22 @@ const Cloud = {
     const j = await this.api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, noAuth: true });
     this.setSession(j); await this.signedIn();
   },
-  signOut() { this.session = null; this.user = null; this.saveSession(); if ((Store.data.premium || {}).provider === 'owner') { delete Store.data.premium; Store.save(); } toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
+  // end the sign-in on the server too, so a copied token stops working (refreshed first if it is about to run out)
+  async endSession(s) {
+    if (!s || !this.configured()) return;
+    const c = this.cfg(), head = { apikey: c.key, 'Content-Type': 'application/json' };
+    try {
+      let at = s.access_token;
+      if ((s.expires_at || 0) - Date.now() < 30e3) { const r = await fetch(c.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: head, body: JSON.stringify({ refresh_token: s.refresh_token }), keepalive: true }); if (!r.ok) return; at = (await r.json()).access_token; }
+      await fetch(c.url + '/auth/v1/logout?scope=local', { method: 'POST', headers: { ...head, Authorization: 'Bearer ' + at }, keepalive: true });
+    } catch (e) { } // offline: this device has forgotten the sign-in anyway
+  },
+  // nothing of the account stays usable on this device: the Lichess connection and the live game connection end too
+  forgetConnections() {
+    try { if (Lichess.token()) Lichess.disconnect(); } catch (e) { }
+    try { localStorage.removeItem('lichess.pkce'); localStorage.removeItem('online.join'); Online.stop(); Live.close(); } catch (e) { }
+  },
+  signOut() { this.endSession(this.session); this.forgetConnections(); this.session = null; this.user = null; this.saveSession(); if ((Store.data.premium || {}).provider === 'owner') { delete Store.data.premium; Store.save(); } toast(T('Signed out')); if (this.required()) Gate.show(); else App.go('settings'); },
   /* Sync without losing anything: the app keeps a copy of what it last agreed with the server (the "base").
      Changes made on this device since then and changes made on the other device are merged field by field
      (see Sync.merge), then written back with a check that nobody wrote in between. */

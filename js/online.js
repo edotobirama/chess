@@ -25,7 +25,8 @@ const Live = {
   },
   watch(id, f) { const topic = 'realtime:og-' + id; this.handlers[topic] = f; this.open(); if (this.ws && this.ws.readyState === 1) this._join(topic); },
   unwatch(id) { const topic = 'realtime:og-' + id; if (this.handlers[topic]) { delete this.handlers[topic]; this.send({ topic, event: 'phx_leave', payload: {} }); delete this.joined[topic]; } },
-  live(id) { return !!this.joined['realtime:og-' + id]; }
+  live(id) { return !!this.joined['realtime:og-' + id]; },
+  close() { this.handlers = {}; this.joined = {}; clearInterval(this.hb); if (this.ws) { try { this.ws.close(); } catch (e) { } this.ws = null; } }
 };
 
 
@@ -381,6 +382,8 @@ const Online = {
       }));
     }
   },
+  // signed out: forget the open game and any search
+  stop() { clearInterval(this.tick); clearTimeout(this.pollT); clearTimeout(this.seekTimer); this.game = null; this.seeking = null; this.view = 'lobby'; },
   leave() { if (this.game) Live.unwatch(this.game.id); clearInterval(this.tick); clearTimeout(this.pollT); this.game = null; this.view = 'lobby'; App.go('online'); },
 
   /* ---------- Lichess ---------- */
