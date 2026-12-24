@@ -4120,13 +4120,13 @@ g5 {Gain space.}
 b4 {White protects the c5-pawn.}
 Qe8 {The queen comes to e8.}
 Nf3 {White hits your g5-pawn.}
-Ne4 {Hit the c3-bishop.}
-Bb2 {White's bishop steps back.}
-Rf6 {The rook comes to the f-file.}
-Ra3 {White's rook comes to the a-file.}
-Rh6 {The rook comes to the h-file.}
-@lineplans w: Ne5, Bc1 and h3. || b: ...Bf6, ...Qh5 and ...Rf8.
-@idea The plan | Next come ...Bf6, ...Qh5 and ...Rf8.
+Nd7 {The knight comes to d7.}
+Bd2 {White's bishop comes to d2.}
+h6 {Protect the g5-pawn.}
+Qc1 {White protects the c5-pawn.}
+Qg6 {Protect the g5-pawn.}
+@lineplans w: h4, Ne5 and dxe5. || b: ...g4, ...Kh7 and ...Rf7.
+@idea The plan | Next come ...g4, ...Kh7 and ...Rf7.
 
 @line [nimzo2-14-qxc4] Nimzo-Indian: 14.Qxc4
 @level 7
@@ -5067,3 +5067,178 @@ Ngxe5 {Take the e5-pawn.}
 @lineplans 7-7 w: Rc1, Ne2 and Nf4. || b: ...Qd8, ...Re7 and ...Nc5.
 @idea 6-6 The plan | Next come ...exd5, ...a6 and ...Re8.
 @idea 7-7 The plan | Next come ...Qd8, ...Re7 and ...Nc5.
+
+
+@line [nimzo2-10-nf3] Nimzo-Indian: 10.Nf3
+@level 7
+d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5 Qc2 Qe7
+Nf3 {White develops the knight.}
+Nbd7 {Develop the knight and protect the f6-knight and e5-pawn.}
+Nd2 {White's knight comes to d2.}
+Kd8 {The king comes to d8.}
+Bd3 {White develops the bishop.}
+g5 {Hit the h4-bishop.}
+Bg3 {White's bishop steps back.}
+Kc7 {The king comes to c7.}
+@lineplans w: Rb1, f3 and a4. || b: ...b6, ...Bb7 and ...a5.
+@idea The plan | Next come ...b6, ...Bb7 and ...a5.
+
+@line [nimzo2-13-a4] Nimzo-Indian: 13.a4
+@level 7
+d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O O-O f5
+a4 {White gains space.} [e3: Nf6 {Protect the d5-pawn.}] [Qc2: Nf6 {Protect the d5-pawn.}]
+Rc8 {The rook comes to the c-file.}
+Qc2 {White's queen comes to c2.} [a5: b5 {Hit the c4-pawn.}] [e3: Nf6 {Protect the d5-pawn.}] [Bb2: Nf6 {Protect the d5-pawn.}]
+Nf6 {Protect the d5-pawn.}
+Rfd1 {White's rook comes to the d-file.} [a5: b5 {Hit the c4-pawn.}] [e3: h5 {Gain space.}]
+Qe8 {The queen comes to e8.}
+@lineplans w: Bb2, Nf3 and Ba3. || b: ...Ne4, ...h5 and ...c5.
+@idea The plan | Next come ...Ne4, ...h5 and ...c5.
+
+@line [nimzo2-13-rc1] Nimzo-Indian: 13.Rc1
+@level 7
+d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O O-O f5
+Rc1 {White's rook comes to the c-file.}
+Rc8 {The rook comes to the c-file.}
+Rc2 {White's rook comes to the c-file.}
+Nf6 {Protect the d5-pawn.}
+@lineplans w: Bb2, Nf3 and Ne5. || b: ...Bd6, ...Qe7 and ...Ne4.
+@idea The plan | Next come ...Bd6, ...Qe7 and ...Ne4.
+
+@line [nimzo2-15-qd2] Nimzo-Indian: 15.Qd2
+@level 7
+d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 e3 O-O Bd3 b6 Ne2 Ba6 O-O Re8 Ng3 Bxd3 Qxd3 Nc6 Bb2 c4
+Qd2 {White's queen steps back.}
+h5 {Gain space.}
+@lineplans w: Qf2, Nf5 and e4. || b: ...h4, ...Qd7 and ...dxe4.
+@idea The plan | Next come ...h4, ...Qd7 and ...dxe4.
+
+@line [nimzo2-15-kxg2] Nimzo-Indian: 15.Kxg2
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bf4 Bd6 Qc1 a5 Nc3 Na6 Rd1 Nb4
+Ne1 {White protects the g2-bishop.}
+Bxg2 {Take the bishop.}
+Kxg2 {White takes back with the king.}
+Nfd5 {Hit the f4-bishop.}
+@lineplans w: Qd2, e4 and Nd3. || b: ...cxd6, ...Qd7 and ...Nf6.
+@idea The plan | Next come ...cxd6, ...Qd7 and ...Nf6.
+
+@line [nimzo2-15-nxf3] Nimzo-Indian: 15.Nxf3
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5 Bd5 Qc2 Be4 Qc1 h6 Bxf6 Bxf6
+Nbd2 {White develops the knight and hits your e4-bishop.}
+Bxf3 {Take the knight.}
+Nxf3 {White takes back with the knight.}
+a5 {Gain space.}
+@lineplans w: e3, h4 and Rd1. || b: ...c6, ...Na6 and ...Qc7.
+@idea The plan | Next come ...c6, ...Na6 and ...Qc7.
+
+@line [nimzo2-15-bxf3] Nimzo-Indian: 15.Bxf3
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5 Bd5 Qc2 Be4 Qc1 h6 Bxf6 Bxf6
+Nc3 {White develops the knight and hits your e4-bishop.}
+Bxf3 {Take the knight.}
+Bxf3 {White takes back with the bishop.}
+c6 {Take space in the centre.}
+e3 {White protects the d4-pawn.}
+a5 {Gain space.}
+@lineplans w: h4, Qc2 and Qb3. || b: ...Na6, ...Nb4 and ...g6.
+@idea The plan | Next come ...Na6, ...Nb4 and ...g6.
+
+@line [nimzo2-15-nbd2] Nimzo-Indian: 15.Nbd2
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5 Bd5 Qc2 Be4 Qd1 c5 dxc5 Bxc5
+Qxd8 {White takes your queen.}
+Rxd8 {Take back with the rook.}
+Nbd2 {White develops the knight and hits your e4-bishop.}
+Bc6 {Hit the f3-knight.}
+@lineplans w: Rfc1, Nc4 and Bf4. || b: ...Bb4, ...Nbd7 and ...a5.
+@idea The plan | Next come ...Bb4, ...Nbd7 and ...a5.
+
+@line [nimzo2-15-kxg2-2] Nimzo-Indian: 15.Kxg2
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5 Bd5 Qd3 c5 Nc3 Bc6 Rfd1 cxd4 Nxd4 Bxg2
+Kxg2 {White takes back with the king.}
+Nbd7 {Develop the knight and protect the f6-knight.}
+Qf3 {White hits your b7-pawn.}
+Rb8 {Protect the b7-pawn.}
+@lineplans w: Ne4, a5 and Nb3. || b: ...Qb6, ...Rbd8 and ...Qe5.
+@idea The plan | Next come ...Qb6, ...Rbd8 and ...Qe5.
+
+@line [nimzo2-15-na2] Nimzo-Indian: 15.Na2
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Rd1 Bc6 Nc3
+Bxf3 {Take the knight.}
+Bxf3 {White takes back with the bishop.}
+Nc6 {Develop the knight.}
+Bxc6 {White takes your knight.}
+bxc6 {Take back.}
+a5 {White gains space.}
+Rb8 {The rook comes to the b-file.}
+Ra4 {White hits your c4-pawn.}
+Rb4 {Offer a rook trade.}
+Na2 {White hits your b4-rook.}
+Rxa4 {Take the rook.}
+Qxa4 {White takes back with the queen.}
+Qb8 {The queen comes to b8.}
+@lineplans w: b4, Bg5 and Rc1. || b: ...Qb7, ...Qb5 and ...cxb5.
+@idea Trade pieces | ...Rb4 offers a rook trade, and White has to decide whether to take.
+
+@line [nimzo2-16-qc2] Nimzo-Indian: 16.Qc2
+@level 7
+d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O O-O Rc8 e4 b5 Re1 dxc4 bxc4 bxc4
+Qc2 {White's queen comes to c2.}
+Re8 {The rook comes to the e-file.}
+@lineplans w: Red1, e5 and Ne4. || b: ...Bf6, ...Be7 and ...Nb6.
+@idea The plan | Next come ...Bf6, ...Be7 and ...Nb6.
+
+@line [nimzo2-16-qc2-2] Nimzo-Indian: 16.Qc2
+@level 7
+d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4 Nbd7 Ne5 Nh5 Bd2 Nhf6 cxd5 cxd5 Nc6 Bxc6 Qxc6 Qb8
+Qc2 {White's queen comes to c2.}
+b5 {Gain space.}
+@lineplans w: Qd3, Be1 and Nd2. || b: ...Qb6, ...a5 and ...h6.
+@idea The plan | Next come ...Qb6, ...a5 and ...h6.
+
+@line [nimzo2-17-ba3] Nimzo-Indian: 17.Ba3
+@level 7
+d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 a4 Bd7 Ne5 Bc6 Nxc6 Nxc6 e3 Na5 Nd2 c5 dxc5 Rc8 b4 cxb3 Nxb3 Nxb3 Qxb3 Nd7
+Ba3 {White develops the bishop and protects the c5-pawn.}
+Nxc5 {Take the c5-pawn.}
+Bxc5 {White takes back with the bishop.}
+Bxc5 {Take back with the bishop.}
+@lineplans w: Rfd1, Rac1 and Qc6. || b: ...Qf6, ...a5 and ...Rb8.
+@idea The plan | Next come ...Qf6, ...a5 and ...Rb8.
+
+@line [nimzo2-17-qd3] Nimzo-Indian: 17.Qd3
+@level 7
+d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4 Nbd7 Ne5 Nh5 Bd2 Nhf6 cxd5 cxd5 Nc6 Bxc6 Qxc6 Rc8 Qb5 Ne8
+Qd3 {White's queen comes to d3.}
+Nd6 {Develop the knight.}
+Nc3 {White develops the knight.}
+Nf6 {Protect the h7-pawn and d5-pawn.}
+b3 {White gains space.}
+Qd7 {The queen comes to d7.}
+@lineplans w: Rac1, Bf4 and e3. || b: ...h5, ...Nf5 and ...Bb4.
+@idea The plan | Next come ...h5, ...Nf5 and ...Bb4.
+
+@line [nimzo2-17-qa4] Nimzo-Indian: 17.Qa4
+@level 7
+d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Be7 Nf3 O-O O-O c6 Qc2 b6 Rd1 Bb7 Bf4 Nbd7 Ne5 Nh5 Bd2 Nhf6 cxd5 cxd5 Nc6 Bxc6 Qxc6 Rc8 Qb5 Ne8
+Qa4 {White hits your a7-pawn.}
+Nd6 {Develop the knight.}
+Na3 {White develops the knight.}
+Nf6 {Protect the d5-pawn.}
+@lineplans w: Rac1, Qa6 and Bf4. || b: ...Ra8, ...Qd7 and ...Rfc8.
+@idea The plan | Next come ...Ra8, ...Qd7 and ...Rfc8.
+
+
+@line [nimzo2-15-qe2] Nimzo-Indian: 15.Qe2
+@level 7
+d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O O-O f5 a4 Rc8
+e3 {White protects the d4-pawn.}
+Nf6 {Protect the d5-pawn.}
+Qe2 {White protects the c4-pawn.}
+Qd7 {The queen comes to d7.}
+@lineplans w: Bb2, Rfc1 and Rc2. || b: ...Ne4, ...h6 and ...Kh7.
+@idea The plan | Next come ...Ne4, ...h6 and ...Kh7.

@@ -12,6 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); CB = os.path.join(HERE, '..',
 cid = sys.argv[1]; AT = None
 if '--at' in sys.argv: AT = [(x.rsplit(':', 1)[0], int(x.rsplit(':', 1)[1])) for x in sys.argv[sys.argv.index('--at') + 1].split(',') if x]
 base = {l['id']: len(l['moves']) for c in json.load(open('/tmp/pub_candidate.json')) for l in c['lines']}
+if os.environ.get('FORCE') and os.path.exists('/tmp/pubC.json'):   # courses written after the baseline
+    for c in json.load(open('/tmp/pubC.json')):
+        for l in c['lines']: base.setdefault(l['id'], len(l['moves']))
 subprocess.run(['python3', 'parse_courses.py'], cwd=CB, capture_output=True, check=True)
 cur = next(c for c in json.load(open(os.path.join(CB, 'courses.json'))) if c['id'] == cid)
 CM = {l['id']: l['moves'] for l in cur['lines']}; side = cur['side']; sg = 1 if side == 'w' else -1
