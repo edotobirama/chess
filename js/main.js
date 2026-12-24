@@ -88,6 +88,19 @@ const Dashboard = {
       if (card) root.insertBefore(h('div', { class: 'card hero startcard' }, h('h3', {}, card[0] + ' ' + card[1]), h('p', { class: 'small' }, card[2]),
         h('button', { class: 'btn primary', onclick: () => { const l = Curriculum.lessonsOf(card[3]).find(x => !done[x.key]) || Curriculum.lessonsOf(card[3])[0]; Lessons.play({ ...l, unit: card[3] }); } }, '▶ ' + T('Start'))), root.children[0] || null);
     } catch (e) { console.warn(e); }
+    // a changed privacy policy is announced once to people who already used the app
+    try {
+      const V = '2026-12-25', S = Store.data.settings;
+      if (S.policySeen !== V) {
+        if (!Object.keys(Store.data.log || {}).length) { S.policySeen = V; Store.save(); }
+        else {
+          const ok = () => { S.policySeen = V; Store.save(); note.remove(); };
+          const note = h('div', { class: 'card policynote', role: 'status' }, h('p', { class: 'small', style: 'margin:0 0 8px' }, T('Our privacy policy has changed. It now explains online games, Google sign-in, invites and reports in plain words.')),
+            h('div', { class: 'row gap wrap' }, h('a', { class: 'btn tiny', href: 'legal/privacy.html', target: '_blank', rel: 'noopener', onclick: ok }, T('Read it')), h('button', { class: 'btn tiny', onclick: ok }, T('OK'))));
+          root.prepend(note);
+        }
+      }
+    } catch (e) { console.warn(e); }
     // your strengths and weekly plan: second on Home once we know your username, otherwise near the end
     try { const c = Insights.card(); if (Insights.me()) root.insertBefore(c, root.children[1] || null); else { const t = root.querySelector('.tiles'); root.insertBefore(c, t ? t.nextSibling : null); } } catch (e) { console.warn(e); }
   },
@@ -129,7 +142,7 @@ const Dashboard = {
         tile('tactics', 'Tactics', `${T('Puzzle rating')} ${Math.round(D.tactics.rating)}`),
         tile('endgames', 'Endgames', `${egSolved} / ${ENDGAMES.length} ${T('solved')}`),
         tile('lessons', 'Lessons', `${Object.keys(D.lessons || {}).length} ${T('watched')}`),
-        tile('books', 'Books', T('10 classic books with live boards')),
+        tile('books', 'Books', `${Books.builtin.length} ${T('classic books with live boards')}`),
         tile('explorer', 'Opening explorer', T('Every named opening, evaluated')),
         tile('review', 'My games', `${m.gamesAnalysed} ${T('analysed')}`),
         tile('calc', 'Calculation', `${T('Level')} ${D.calc.level}`),
@@ -249,7 +262,7 @@ const HomeBoard = {
           course('Endgames', `${egSolved} / ${ENDGAMES.length} ${T('solved')}`, 100 * egSolved / ENDGAMES.length, () => App.go('endgames')),
           course('My repertoire', REPERTOIRE.length ? `${learned} / ${REPERTOIRE.length} ${T('lines learned')}` : T('Choose your openings'), REPERTOIRE.length ? 100 * learned / REPERTOIRE.length : 0, () => App.go('openings')),
           course('Lessons', `${watched} ${T('watched')}`, Math.min(100, watched * 4), () => App.go('lessons')),
-          course('Books', T('10 classic books'), 0, () => App.go('books'))),
+          course('Books', `${Books.builtin.length} ${T('classic books')}`, 0, () => App.go('books'))),
         h('p', { class: 'small muted', style: 'margin:4px 0 0' }, `${T('Rating')} ${P.currentRating}, ${T('goal')} ${P.goal}. ${T('Puzzle rating')} ${Math.round(D.tactics.rating)}. ${plan.filter(t => t.done >= t.target).length}/${plan.length} ${T("of today's tasks done")}.`))));
     staticBoard(bEl, c.fen(), last, side);
   }
@@ -421,8 +434,7 @@ const Library = {
       ['Public-domain books (free, legal)', [
         ['▶ Read Capablanca\'s Chess Fundamentals INSIDE this app (interactive boards + read-aloud)', '#books'],
         ['Capablanca: Chess Fundamentals (1921)', 'https://www.gutenberg.org/ebooks/33870'],
-        ['Project Gutenberg chess books (Staunton, Lasker, Morphy and more)', 'https://www.gutenberg.org/ebooks/search/?query=chess'],
-        ['Edward Lasker: Chess Strategy (1915)', 'https://www.gutenberg.org/ebooks/search/?query=lasker+chess+strategy']]],
+        ['Project Gutenberg chess books (Staunton, Lasker, Morphy and more)', 'https://www.gutenberg.org/ebooks/search/?query=chess']]],
       ['Free video courses (YouTube)', [
         ['Daniel Naroditsky: speedrun series (instructive thinking aloud)', 'https://www.youtube.com/@DanielNaroditskyGM'],
         ['John Bartholomew: Chess Fundamentals / Climbing the Rating Ladder', 'https://www.youtube.com/@JohnBartholomewChess'],

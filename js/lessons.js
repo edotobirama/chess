@@ -837,7 +837,7 @@ const Lessons = {
         body));
     }
     // extras
-    root.append(h('div', { class: 'card' }, h('h3', {}, '📘 ' + T('Interactive books')), h('p', { class: 'small' }, T('Classic books by Capablanca, Nimzowitsch, Steinitz, the two Laskers, Morphy, Mason and Staunton, and any book you add yourself. Every diagram is a live board, every move is clickable and explained.')),
+    root.append(h('div', { class: 'card' }, h('h3', {}, '📘 ' + T('Interactive books')), h('p', { class: 'small' }, T('Classic books by Capablanca, Nimzowitsch, Steinitz, Emanuel Lasker, Morphy, Mason and Staunton, and any book you add yourself. Every diagram is a live board, every move is clickable and explained.')),
       h('button', { class: 'btn primary', onclick: () => App.go('books', { shelf: true }) }, T('Open the bookshelf'))));
     if (this.openUnit === 'encyclopedia') {
       const fams = LessonLib.familyLessons();
