@@ -124,6 +124,59 @@ create or replace function public.og_left(g public.online_games) returns bigint 
     else (case when g.ply % 2 = 0 then g.white_ms else g.black_ms end) - (extract(epoch from (now() - g.last_move_at)) * 1000)::bigint end;
 $$;
 
+-- report and block: a blocked player is never matched with you again and cannot use your invites (both ways)
+create table if not exists public.online_blocks (
+  blocker uuid not null references auth.users on delete cascade,
+  blocked uuid not null references auth.users on delete cascade,
+  name text, created_at timestamptz not null default now(),
+  primary key (blocker, blocked)
+);
+-- the owner of the app reads the reports in Supabase -> Table Editor -> online_reports
+create table if not exists public.online_reports (
+  id bigint generated always as identity primary key,
+  game_id uuid references public.online_games on delete set null,
+  reporter uuid references auth.users on delete set null,
+  reported uuid references auth.users on delete cascade,
+  reported_name text, reason text not null, handled boolean not null default false, created_at timestamptz not null default now(),
+  unique (game_id, reporter)
+);
+alter table public.online_blocks enable row level security;
+alter table public.online_reports enable row level security;
+revoke all on public.online_blocks, public.online_reports from public, anon, authenticated;
+
+create or replace function public.og_blocked(a uuid, b uuid) returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from online_blocks where (blocker = a and blocked = b) or (blocker = b and blocked = a));
+$$;
+create or replace function public.og_blocks() returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', blocked, 'name', name) order by created_at desc), '[]'::jsonb) from online_blocks where blocker = auth.uid();
+$$;
+create or replace function public.og_block(p_id uuid) returns jsonb language plpgsql security definer set search_path = public as $$
+declare g online_games; me uuid := auth.uid(); opp uuid;
+begin
+  if me is null then raise exception 'sign in first'; end if;
+  select * into g from online_games where id = p_id and (white = me or black = me);
+  opp := case when g.white = me then g.black else g.white end;
+  if opp is null or opp = me then raise exception 'no player to block'; end if;
+  insert into online_blocks (blocker, blocked, name) values (me, opp, case when g.white = me then g.black_name else g.white_name end) on conflict do nothing;
+  return og_blocks();
+end $$;
+create or replace function public.og_unblock(p_user uuid) returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  delete from online_blocks where blocker = auth.uid() and blocked = p_user;
+  return og_blocks();
+end $$;
+create or replace function public.og_report(p_id uuid, p_reason text) returns void language plpgsql security definer set search_path = public as $$
+declare g online_games; me uuid := auth.uid(); opp uuid;
+begin
+  if me is null then raise exception 'sign in first'; end if;
+  if p_reason is null or p_reason not in ('name', 'cheating', 'behaviour') then raise exception 'bad reason'; end if;
+  select * into g from online_games where id = p_id and (white = me or black = me);
+  opp := case when g.white = me then g.black else g.white end;
+  if opp is null or opp = me then raise exception 'no player to report'; end if;
+  insert into online_reports (game_id, reporter, reported, reported_name, reason) values (p_id, me, opp, case when g.white = me then g.black_name else g.white_name end, p_reason)
+    on conflict (game_id, reporter) do update set reason = excluded.reason;
+end $$;
+
 -- quick match: join a waiting player with the same settings, or wait for one
 create or replace function public.og_quick(p_variant text, p_initial int, p_increment int, p_name text, p_fen text default null, p_rated boolean default true)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -137,7 +190,7 @@ begin
   delete from online_games where created_by = me and status = 'waiting';
   select * into g from online_games
     where status = 'waiting' and variant = p_variant and clock_initial = p_initial and clock_increment = p_increment and rated = p_rated
-      and created_by <> me and created_at > now() - interval '10 minutes'
+      and created_by <> me and created_at > now() - interval '10 minutes' and not og_blocked(me, created_by)
     order by created_at limit 1 for update skip locked;
   if found then
     update online_games set
@@ -178,6 +231,7 @@ begin
   if g.white = me or g.black = me then return og_json(g); end if;
   -- an invite works for one friend only; nobody else can look into the game with the same link
   if g.status <> 'invite' then raise exception 'this invite was already used, ask your friend for a new link'; end if;
+  if og_blocked(me, coalesce(g.white, g.black)) then raise exception 'you cannot join this game'; end if;
   update online_games set
     white = coalesce(white, me), white_name = coalesce(white_name, left(p_name, 40)),
     black = coalesce(black, case when white is null then black else me end),
@@ -279,3 +333,5 @@ revoke all on function public.og_forget(), public.og_finish(uuid, text, text), p
 grant execute on function public.og_quick(text, int, int, text, text, boolean), public.og_invite(text, int, int, text, text, text, boolean), public.og_join(uuid, text),
   public.og_get(uuid), public.og_move(uuid, int, text, text, text), public.og_resign(uuid), public.og_draw(uuid), public.og_decline_draw(uuid),
   public.og_cancel(uuid), public.og_mine() to authenticated;
+revoke all on function public.og_blocked(uuid, uuid), public.og_blocks(), public.og_block(uuid), public.og_unblock(uuid), public.og_report(uuid, text) from public, anon, authenticated;
+grant execute on function public.og_blocks(), public.og_block(uuid), public.og_unblock(uuid), public.og_report(uuid, text) to authenticated;

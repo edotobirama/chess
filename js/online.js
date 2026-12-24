@@ -185,8 +185,8 @@ const Online = {
         : h('div', { class: 'row gap wrap', style: 'margin-top:10px' },
           h('button', { class: 'btn primary', onclick: () => this.quick() }, T('Quick match')),
           h('button', { class: 'btn', onclick: () => this.invite() }, T('Invite a friend (link)'))),
-      h('h3', { style: 'margin-top:18px' }, T('Your games')), h('div', { id: 'olMine', class: 'small muted' }, T('Loading…')));
-    this.loadMine();
+      h('h3', { style: 'margin-top:18px' }, T('Your games')), h('div', { id: 'olMine', class: 'small muted' }, T('Loading…')), h('div', { id: 'olBlocks' }));
+    this.loadMine(); this.loadBlocks();
     return box;
   },
   async loadMine() {
@@ -271,7 +271,7 @@ const Online = {
           h('h2', {}, (v.icon ? v.icon + ' ' : '') + T(v.name) + ` · ${g.clock_initial / 60}+${g.clock_increment}`),
           h('div', { id: 'oStatus' }), h('div', { class: 'mono small movelist', id: 'oMoves' }),
           h('details', { class: 'small' }, h('summary', {}, T('Rules')), h('ul', {}, ...v.rules.map(r => h('li', {}, T(r)))))),
-        h('div', { class: 'row gap wrap', id: 'oBtns' }))));
+        h('div', { class: 'row gap wrap', id: 'oBtns' }), h('div', { id: 'oSafe' }))));
     this.board = new VBoard($('#oBoard'), { game: this.vg, orientation: me || 'w', movable: me || 'none', viewer: v.fog ? (me || 'w') : null, onUserMove: mv => this.userMove(mv) });
     this.sync(g, true);
     Live.watch(g.id, row => { if (row && row.id === this.game.id) this.sync(row); });
@@ -364,6 +364,7 @@ const Online = {
       g.status === 'finished' ? btn('⚔ New game', () => { this.leave(); this.quick(); }) : null,
       g.status === 'finished' ? btn('Copy PGN', () => { navigator.clipboard && navigator.clipboard.writeText(vg.pgn({ White: g.white_name, Black: g.black_name, Result: g.result || '*' })); toast(T('PGN copied')); }) : null
     ].filter(Boolean));
+    this.safety(g, me);
     const nav = $('#oNav');
     if (nav && (g.status === 'finished' || g.status === 'aborted') && !nav.childElementCount && !vg.R.fog) {
       const hv = vg.history({ verbose: true });
@@ -373,6 +374,31 @@ const Online = {
         this.board.setGame(k === hv.length ? vg : t);
       }));
     }
+  },
+  // report or block the other player (drawn once per game)
+  safety(g, me) {
+    const box = $('#oSafe'); if (!box || box.childElementCount || !me || !(me === 'w' ? g.black : g.white)) return;
+    const name = (me === 'w' ? g.black_name : g.white_name) || T('Opponent');
+    const done = h('p', { class: 'small', role: 'status' });
+    const send = (reason, label) => h('button', { class: 'btn tiny', onclick: async () => {
+      try { await this.rpc('og_report', { p_id: g.id, p_reason: reason }); done.textContent = '✓ ' + T('Report sent. We will look at it. Thank you.'); } catch (e) { toast(T('Could not send: ') + e.message, 5000); }
+    } }, T(label));
+    box.append(h('details', { class: 'small', style: 'margin-top:12px' }, h('summary', {}, '⚑ ' + T('Report or block')),
+      h('p', { class: 'muted' }, T('What is wrong with') + ' ' + name + '?'),
+      h('div', { class: 'row gap wrap' }, send('name', 'Bad name'), send('cheating', 'Cheating'), send('behaviour', 'Bad behaviour'),
+        h('button', { class: 'btn tiny danger', onclick: async () => {
+          if (!confirm(T('Block this player? You will not be matched with each other again.'))) return;
+          try { await this.rpc('og_block', { p_id: g.id }); done.textContent = '✓ ' + T('Blocked. You can undo this on the Play online page.'); } catch (e) { toast(T('Could not block: ') + e.message, 5000); }
+        } }, T('Block'))), done));
+  },
+  async loadBlocks() {
+    const draw = list => {
+      const el = $('#olBlocks'); if (!el) return;
+      el.replaceChildren(list && list.length ? h('details', { class: 'small', style: 'margin-top:12px' }, h('summary', {}, `${T('Blocked players')} (${list.length})`),
+        ...list.map(b => h('div', { class: 'row gap', style: 'align-items:center;margin:4px 0' }, h('span', {}, b.name || T('Player')),
+          h('button', { class: 'btn tiny', onclick: async () => { try { draw(await this.rpc('og_unblock', { p_user: b.id })); } catch (e) { toast(e.message, 5000); } } }, T('Unblock'))))) : '');
+    };
+    try { draw(await this.rpc('og_blocks')); } catch (e) { }
   },
   // signed out: forget the open game and any search
   stop() { clearInterval(this.tick); clearTimeout(this.pollT); clearTimeout(this.seekTimer); this.game = null; this.seeking = null; this.view = 'lobby'; },
