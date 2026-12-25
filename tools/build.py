@@ -15,6 +15,8 @@ for s in srcs:
     code = open(os.path.join(ROOT, s), encoding='utf-8').read()
     parts.append(f'/* {s} */\n' + code.rstrip() + '\n;\n')
 joined = ''.join(parts)
+cv = hashlib.sha1(open(os.path.join(ROOT, 'data/courses.js'), 'rb').read()).hexdigest()[:10]
+assert joined.count("courses: 'data/courses.js'") == 1; joined = joined.replace("courses: 'data/courses.js'", f"courses: 'data/courses.js?v={cv}'")
 raw = os.path.join(ROOT, 'app.js'); open(raw, 'w', encoding='utf-8').write(joined)
 out = os.path.join(ROOT, 'app.min.js')
 esb = shutil.which('esbuild') or next((p for p in ['/tmp/esb/node_modules/.bin/esbuild', os.path.join(ROOT, 'node_modules/.bin/esbuild')] if os.path.exists(p)), None)

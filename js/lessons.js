@@ -902,7 +902,7 @@ const Lessons = {
     const entry = this.entry && this.entry.key === L.key ? this.entry : null;
     let nl = null;
     if (entry) nl = entry.build(n);
-    else if (L.id && L.id.startsWith('rep-')) { const id = L.id.slice(4); const c = Openings.courses().find(x => x.lines.some(y => y.id === id)); if (c) nl = LessonLib.courseLine(c, Openings.shape(c, c.lines.find(y => y.id === id)), n); }
+    else if (L.id && L.id.startsWith('rep-')) { const id = L.id.slice(4); const c = Openings.courseOfLine(id); if (c) nl = LessonLib.courseLine(c, Openings.shape(c, c.lines.find(y => y.id === id)), n); }
     if (!nl) return;
     const key = L.key, was = this.playing;
     this.open(nl); this.lesson.key = key;

@@ -530,6 +530,14 @@ const App = {
     else window.scrollTo(0, 0);
     if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
   },
+  // the program and the course list on this device do not fit together (an update that arrived only in part): get everything new, once
+  mismatch() { try { if (sessionStorage.getItem('cl_refreshed')) return; } catch (e) { return; } toast(T('Updating the app…'), 4000); this.refresh(); },
+  async refresh() {
+    try { sessionStorage.setItem('cl_refreshed', '1'); } catch (e) { }
+    if (navigator.onLine === false) { toast(T('You are offline. Connect to the internet and try again.'), 4000); return; }
+    try { Store.save(); for (const k of await caches.keys()) await caches.delete(k); const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update().catch(() => { }); } catch (e) { }
+    location.reload();
+  },
   async init() {
     Store.load();
     await Store.init();
@@ -547,7 +555,9 @@ const App = {
       const had = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js').catch(() => { });
       // a new version finished downloading in the background: offer to switch now
+      let touched = false; for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
       navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || $('#updBar')) return;
+        if (!touched && performance.now() < 30000) { location.reload(); return; } // nothing was started yet: simply go on with the new version
         document.body.append(h('div', { id: 'updBar', class: 'updbar' }, '✨ ' + T('A new version of ChessLearner is ready.'), ' ', h('button', { class: 'btn tiny primary', onclick: () => location.reload() }, T('Update now')), h('button', { class: 'link', onclick: () => $('#updBar').remove() }, T('Later')))); });
     }
     // the opening courses load right after the first screen; then the due counts are refreshed

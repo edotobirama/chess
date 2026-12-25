@@ -73,7 +73,7 @@ const Openings = {
      course is opened. The file name carries its version, so a list and a file of different versions never mix; offline an
      older copy may answer, and then only lines with the same moves take their texts from it. */
   mark(moves) { let h = 7; for (const ch of moves.join(' ')) h = (h * 31 + ch.charCodeAt(0)) % 4294967291; return h; },
-  file(c) { return `data/courses/${c.id}.js?v=${c.v}`; },
+  file(c) { return `data/courses/${c.id}.js?v=${c.v}` + (this._try ? '&r=' + this._try : ''); }, // a second try gets an address of its own, so it does not wait behind the first one
   missing(ids) { return [...new Set(ids)].map(id => this.courseById(id)).filter(c => c && c.v && !c.full); },
   need(ids) {
     const miss = this.missing(ids); if (!miss.length) return Promise.resolve(true);
@@ -83,7 +83,7 @@ const Openings = {
       const F = (window.COURSE_FILES || {})[c.id], n = 'course:' + c.id; if (!F) { delete Lazy.done[n]; delete Lazy.pending[n]; return false; }
       let ok = 0; c.lines.forEach(l => { const d = F.L[l.id]; if (!d || F.v !== c.v && d.m !== this.mark(l.moves)) return; const { m, ...x } = d; Object.assign(l, { alts: {}, whynot: {}, why: [], ideas: [] }, x); ok++; });
       if (F.G) c.modelGames = F.G;
-      delete COURSE_FILES[c.id]; if (!ok) return false; c.lines.forEach(l => { if (!l.why) Object.assign(l, { alts: {}, whynot: {}, why: [], ideas: [] }); }); return c.full = true;
+      delete COURSE_FILES[c.id]; if (!ok) { delete Lazy.done[n]; delete Lazy.pending[n]; App.mismatch(); return false; } c.lines.forEach(l => { if (!l.why) Object.assign(l, { alts: {}, whynot: {}, why: [], ideas: [] }); }); return c.full = true;
     }));
   },
   // run something that needs whole courses; at once when they are here
@@ -106,7 +106,7 @@ const Openings = {
   },
   // the courses of your repertoire are fetched in the background, so they are there without a connection (the service worker keeps them)
   async keep(ids, onstep) { let k = 0, ok = 0; for (const c of [...new Set(ids)].map(id => this.courseById(id)).filter(c => c && c.v)) { try { const q = await fetch(this.file(c)); if (q.ok) { await q.arrayBuffer(); ok++; } } catch (e) { } if (onstep) onstep(++k, ok); } return ok; },
-  keepMine() { const ids = this.mineIds().map(id => { const c = this.courses().find(x => x.lines.some(l => l.id === id)); return c && c.id; }).filter(Boolean); return this.keep(ids); },
+  keepMine() { const ids = this.mineIds().map(id => { const c = this.courseOfLine(id); return c && c.id; }).filter(Boolean); return this.keep(ids); },
   // which courses the page to be drawn needs
   viewNeeds() {
     if (this.view === 'course') return [this.course];
@@ -115,8 +115,11 @@ const Openings = {
     return [];
   },
   courseById(id) { return this.courses().find(c => c.id === id); },
+  // every line of every course by its id: looked up thousands of times when a player has many openings
+  index() { if (!this._ix || this._ixOf !== window.COURSES) { this._ix = new Map(); this._ixOf = window.COURSES; for (const c of this.courses()) for (const l of c.lines) if (!this._ix.has(l.id)) this._ix.set(l.id, [c, l]); } return this._ix; },
+  courseOfLine(id) { const x = this.index().get(id); return x ? x[0] : null; },
   lineById(id) {
-    for (const c of this.courses()) { const l = c.lines.find(x => x.id === id); if (l) return this.shape(c, l); }
+    const x = this.index().get(id); if (x) return this.shape(x[0], x[1]);
     return (Store.data.openings.custom || []).find(x => x.id === id) || null;
   },
   shape(c, l) { return Object.assign(l, { side: c.side, chapter: c.name, course: c.id, note: (l.plans && (c.side === 'w' ? l.plans.w : l.plans.b)) || '' }); },
@@ -130,7 +133,8 @@ const Openings = {
     Store.save();
   },
   mineIds() { this.migrate(); return Store.data.openings.mine || (Store.data.openings.mine = []); },
-  inRep(id) { return this.mineIds().includes(id); },
+  mineSet() { const M = this.mineIds(); if (this._msOf !== M || this._msN !== M.length) { this._ms = new Set(M); this._msOf = M; this._msN = M.length; } return this._ms; },
+  inRep(id) { return this.mineSet().has(id); },
   all() { const L = this.mineIds().map(id => this.lineById(id)).filter(Boolean); return (Premium.locked('courses') ? L.filter(l => this.isFree(l)) : L).concat(Store.data.openings.custom || []); },
   card(id) { return Store.data.openings.srs[id]; },
   due(side) { return this.all().filter(l => (!side || l.side === side) && this.card(l.id) && SRS.isDue(this.card(l.id))); },
@@ -139,9 +143,9 @@ const Openings = {
   freeId(id) { const l = this.lineById(id); return this.isFree(l); },
   addLines(ids) {
     if (Premium.locked('courses')) { const keep = ids.filter(id => this.freeId(id)); if (keep.length < ids.length) setTimeout(() => toast(`⭐ ${T('Added the free line. Premium adds the other')} ${ids.length - keep.length} ${T('lines too.')}`, 5000), 400); ids = keep; }
-    const M = this.mineIds(); ids.forEach(id => { if (!M.includes(id)) M.push(id); }); Store.save();
+    const M = this.mineIds(), has = new Set(M); ids.forEach(id => { if (!has.has(id)) { has.add(id); M.push(id); } }); Store.save();
   },
-  removeLines(ids) { Store.data.openings.mine = this.mineIds().filter(id => !ids.includes(id)); Store.save(); },
+  removeLines(ids) { const out = new Set(ids); Store.data.openings.mine = this.mineIds().filter(id => !out.has(id)); Store.save(); },
   addCourse(cid) { const c = this.courseById(cid); if (c) this.addLines(c.lines.map(l => l.id)); },
   courseInRep(c) { const n = c.lines.filter(l => this.inRep(l.id)).length; return n === c.lines.length ? 'all' : n ? 'some' : 'none'; },
   pgn(moves, max = 99, start = 0) {
@@ -154,8 +158,11 @@ const Openings = {
     if (args.course) { this.course = args.course; this.view = 'course'; }
     const wait = this.viewNeeds();
     if (this.missing(wait).length) {
-      root.append(h('div', { class: 'card muted' }, T('Loading the course…')));
-      this.need(wait).then(ok => { if (App.page !== this.pg()) return; if (ok) return App.go(this.pg()); this.view = 'library'; App.go(this.pg()); toast(T('This course is not on your device yet. Connect to the internet once and open it, then it also works offline.'), 5000); });
+      const note = h('div', { class: 'card muted', role: 'status' }, T('Loading the course…')); root.append(note);
+      const slow = setTimeout(() => { if (note.isConnected) note.append(h('p', { class: 'small' }, T('This takes longer than usual. Your connection may be slow.')), h('div', { class: 'row gap wrap' },
+        h('button', { class: 'btn primary', onclick: () => { this._try = (this._try || 0) + 1; wait.forEach(id => { delete Lazy.pending['course:' + id]; delete Lazy.done['course:' + id]; }); App.go(this.pg()); } }, T('Try again')),
+        h('button', { class: 'btn', onclick: () => App.refresh() }, T('Restart the app')))); }, 9000);
+      this.need(wait).then(ok => { clearTimeout(slow); if (!note.isConnected) return; if (App.page !== this.pg()) return; if (ok) return App.go(this.pg()); this.view = 'library'; App.go(this.pg()); toast(T('This course is not on your device yet. Connect to the internet once and open it, then it also works offline.'), 5000); });
       return;
     }
     if (this.view === 'add') return this.renderAdd(root);
@@ -197,8 +204,13 @@ const Openings = {
         h('div', { class: 'row between wrap' }, h('h3', {}, c ? (c.side === 'w' ? '♔ ' : '♚ ') + c.name : T('My own lines')),
           c ? h('div', { class: 'row gap wrap' }, h('button', { class: 'btn tiny primary', onclick: () => this.drillCourse(cid) }, '🎯 ' + T('Drill')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }) }, '🌳 ' + T('Tree')), h('button', { class: 'btn tiny', onclick: () => RepTree.open({ course: cid }, 'recall') }, '🧠 ' + T('Recall')), h('button', { class: 'btn tiny', onclick: () => App.go('openings', { course: cid }) }, T('Open course')),
             h('button', { class: 'btn tiny', onclick: () => { if (confirm(T('Remove this whole opening from your repertoire? Your progress is kept if you add it again.'))) { this.removeLines(c.lines.map(l => l.id)); App.go(this.pg()); } } }, T('Remove'))) : ''),
-        h('div', { class: 'lines' }, ...lines.map(l => this.lineRow(l, true, false, { freq: l.course && this.courseById(l.course) && this.courseById(l.course).lines[0] !== l ? Rarity.at(l.freq, Math.max(Depth.get(), l.level || 1)) : null })))));
+        this.linesBox(lines, mine.length > 250, c)));
     }
+  },
+  linesBox(lines, fold, c) {
+    const rows = () => lines.map(l => this.lineRow(l, true, false, { freq: c && c.lines[0] !== l ? Rarity.at(l.freq, Math.max(Depth.get(), l.level || 1)) : null }));
+    const box = h('div', { class: 'lines' }); if (!fold) { box.append(...rows()); return box; }
+    box.append(h('button', { class: 'btn tiny', onclick: e => { e.stopPropagation(); box.innerHTML = ''; box.append(...rows()); } }, `${T('Show the lines')} (${lines.length})`)); return box;
   },
   // the lessons of a course as a hierarchy: each one sits under the lesson it branches from, labelled with the move where it leaves it
   lessonTree(c) {
