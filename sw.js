@@ -3,7 +3,7 @@
 //   fetched in the background; the page offers a reload when it is ready (tools/release.py bumps V and CORE).
 // - data/ and img/ files (puzzles, books, the opening tree, piece sets): served from the phone at once and
 //   refreshed in the background.
-const V = 'chess-app-v144';
+const V = 'chess-app-v145';
 const DATA = 'chess-data-v1';
 const CORE = ["./", "index.html", "manifest.json", "fonts/barlow-latin-400-normal.woff2", "style.css", "skins.css", "data/cloud-config.js", "data/premium-config.js", "data/courses.js", "engine/stockfish-19-lite-single.js", "engine/stockfish-19-lite-single.wasm", "js/vbot-worker.js", "js/vbot.js", "img/icons/apple-touch-icon.png", "img/icons/favicon-32.png", "img/icons/icon-192.png", "img/icons/icon-512.png", "img/icons/icon-maskable-192.png", "img/icons/icon-maskable-512.png", "img/pieces/bB.svg", "img/pieces/bK.svg", "img/pieces/bN.svg", "img/pieces/bP.svg", "img/pieces/bQ.svg", "img/pieces/bR.svg", "img/pieces/wB.svg", "img/pieces/wK.svg", "img/pieces/wN.svg", "img/pieces/wP.svg", "img/pieces/wQ.svg", "img/pieces/wR.svg", "fonts/archivo-latin-400-normal.woff2", "fonts/archivo-latin-500-normal.woff2", "fonts/archivo-latin-600-normal.woff2", "fonts/archivo-latin-700-normal.woff2", "fonts/barlow-condensed-latin-500-normal.woff2", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-latin-500-normal.woff2", "fonts/barlow-latin-600-normal.woff2", "fonts/bricolage-grotesque-latin-600-normal.woff2", "fonts/bricolage-grotesque-latin-700-normal.woff2", "fonts/ibm-plex-sans-condensed-latin-600-normal.woff2", "fonts/ibm-plex-sans-condensed-latin-700-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/jetbrains-mono-latin-400-normal.woff2", "fonts/jetbrains-mono-latin-600-normal.woff2", "fonts/lexend-latin-400-normal.woff2", "fonts/lexend-latin-600-normal.woff2", "fonts/lexend-latin-700-normal.woff2", "fonts/manrope-latin-400-normal.woff2", "fonts/manrope-latin-600-normal.woff2", "fonts/manrope-latin-700-normal.woff2"];
 const CORESET = new Set(CORE);
@@ -15,6 +15,14 @@ self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (u.origin !== location.origin || req.method !== 'GET' || u.pathname.endsWith('/sw.js')) return;
   const path = u.pathname.replace(/^.*?\/chess\//, '').replace(/^\//, '');
+  // one opening course: its address carries the version (?v=...), so the exact copy is always right; offline an older one is better than nothing
+  if (/^data\/courses\//.test(path)) {
+    e.respondWith(caches.open(DATA).then(ca => ca.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) { const c = r.clone(); ca.keys().then(ks => Promise.all(ks.filter(k => new URL(k.url).pathname === u.pathname && k.url !== req.url).map(k => ca.delete(k)))).then(() => ca.put(req, c)); }
+      return r;
+    }).catch(() => ca.match(req, { ignoreSearch: true })))));
+    return;
+  }
   // big data and images: from the phone at once, refreshed in the background
   if (/^(data|img)\//.test(path) && !CORESET.has(path)) {
     e.respondWith(caches.open(DATA).then(ca => ca.match(req, { ignoreSearch: true }).then(hit => {

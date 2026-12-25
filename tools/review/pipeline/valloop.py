@@ -1,4 +1,6 @@
 import os, re, glob, json, subprocess, time
+import sys; sys.path.insert(0, '/home/claude/chess/tools/course-builder')
+from parse_courses import tokens
 # after each single-course validation (tag v_<course>): follow the engine where a line loses (retail.py), check coverage again,
 # then validate the changed lines again, or merge the course when nothing is left
 CB = '/home/claude/chess/tools/course-builder'; RV = '/home/claude/chess/tools/review'
@@ -26,6 +28,8 @@ while True:
         key = d + ':' + str(int(os.path.getmtime(d)))
         if key in seen or os.path.getmtime(d) < start: continue
         cid = os.path.basename(d)[6:-5]
+        if 'PART' in os.environ and sum(map(ord, cid)) % 2 != int(os.environ['PART']): continue   # two loops share the courses
+        if key in set(open(SEEN).read().split()): continue
         PREF = prefs()
         out = open(f'/tmp/val_v_{cid}.txt').read()
         probs = [x for x in out.split('\n') if re.match(r'^[A-Z]{4,}', x)]
@@ -34,12 +38,19 @@ while True:
         BM = {l['id']: l['moves'] for c in json.load(open('/tmp/pub_candidate.json')) for l in c['lines']}
         BASE = {l['id']: len(l['moves']) for c in json.load(open('/tmp/pub_candidate.json')) for l in c['lines']}   # line lengths before the deepening
         cc = next(x for x in json.load(open(CB + '/courses.json')) if x['id'] == cid)
+        # a new course: the moves written in its spec are the author's, everything after them was filled in and may be replaced
+        SPEC = f'/home/claude/specs/{cid}.txt'; ROOT = 0
+        if os.path.exists(SPEC):
+            t = open(SPEC).read(); ROOT = len(t.split('@root ')[1].split('\n')[0].split())
+            for blk in t.split('\n@line ')[1:]:
+                h, body = blk.split('\n', 1); BASE.setdefault(h[1:h.index(']')], len([v for k, v in tokens(' '.join(x for x in body.split('\n') if not x.startswith('@'))) if k == 'm']))
+        GAMBIT = 95 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w', 'ponziani_w') else 60
         LM = {l['id']: l['moves'] for l in cc['lines']}
         BS = {l['id']: next((i for i, w in enumerate(l['why']) if w), 0) for l in cc['lines']}   # where the lesson's own moves start
         orphans = set(); tails = []
         for p in probs:
             m = re.match(r'(?:TAIL)?LOSS (\d+) (\S+) ply(\d+) ', p)
-            if m and m.group(2) in BASE and int(m.group(3)) >= BASE[m.group(2)]: tails.append(f'{m.group(2)}:{m.group(3)}')
+            if m and (m.group(2) in BASE and int(m.group(3)) >= BASE[m.group(2)] or p.startswith('TAILLOSS') and os.path.exists(SPEC) and int(m.group(3)) >= 24): tails.append(f'{m.group(2)}:{m.group(3)}')
         probs = [p for p in probs if not ((m := re.match(r'(?:TAIL)?LOSS (\d+) (\S+) ply(\d+) ', p)) and f'{m.group(2)}:{m.group(3)}' in tails)]
         probs = [p for p in probs if not p.startswith('TAILLOSS')]
         tailfixed = []
@@ -48,12 +59,16 @@ while True:
             m = re.search(r'FIXED (\S+)', o); tailfixed = m.group(1).split(',') if m else []
             log(' tails', len(tails), 'fixed', len(tailfixed)); 
             if 'FIXED' not in o: log(' tailfix failed:', o[-300:])
+        AC = set(open('/home/claude/specs/accept.txt').read().split('\n')) if os.path.exists('/home/claude/specs/accept.txt') else set()   # moves looked at more deeply by hand and found good
         for p in probs:
             m = re.match(r'LOSS (\d+) (\S+) ply(\d+) (\S+) best=(\S+)', p)
             if m:
+                if f'{m.group(2)} {m.group(3)} {m.group(4)}' in AC: continue
                 if m.group(4) == m.group(5): continue
-                if int(m.group(1)) < 60 and m.group(4).rstrip('+#') in PREF.get(cid, ()): continue   # your system's move, close enough
+                if int(m.group(1)) < GAMBIT and m.group(4).rstrip('+#') in PREF.get(cid, ()): continue   # your system's move, close enough
                 lid, ply = m.group(2), int(m.group(3))
+                if ply < ROOT: continue      # the opening itself: the reader chose it
+                if lid in BASE and os.path.exists(SPEC) and ply < BASE[lid] and int(m.group(1)) < GAMBIT: continue   # a move written in the spec, checked when it was written
                 if lid in BS and ply < BS[lid]: continue      # the move comes from the lesson this one branches from
                 if int(m.group(1)) < 60 and lid in BM and BM[lid][:ply + 1] == LM[lid][:ply + 1]: continue   # a chosen move, accepted when the course was written
                 if re.match(re.escape(cid) + r'-\d+-', lid): mainfix[lid] = min(ply, mainfix.get(lid, 999))   # auto lines, and the deepened tail of any line
@@ -67,7 +82,7 @@ while True:
             m = re.match(r'ALTLOSS (\d+) (\S+) ply(\d+) (\S+) (\S+) best=(\S+)', p)
             if m:
                 if m.group(5) == m.group(6): continue
-                if int(m.group(1)) < 60 and m.group(5).rstrip('+#') in PREF.get(cid, ()): continue
+                if int(m.group(1)) < GAMBIT and m.group(5).rstrip('+#') in PREF.get(cid, ()): continue
                 lid, ply = m.group(2), int(m.group(3))
                 if lid in mainfix and ply >= mainfix[lid]: continue
                 if lid in orphans: continue
@@ -83,6 +98,13 @@ while True:
                 o = sh(f'python3 /tmp/dq2.py {cid} {lid} 22'); log(' end check', p, '->', o.strip()[-80:])   # a deeper look at the end
                 m = re.search(r'EVAL (-?\d+)', o)
                 if m and int(m.group(1)) > (-150 if cid in ('dutch', 'benko', 'benoni_b', 'stonewall_b') else -190 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w') else -130 if cc.get('side') == 'b' else -100): continue   # a sharp Black line may end a pawn's worth behind
+                # worse than that: find the reader's move that gave it away, and play the line again from there
+                q = next((x for x in sh(f'python3 endfix.py {cid} {lid}', RV).split('\n') if x == 'none' or x.startswith(lid + ':')), 'none')
+                if q == 'none':
+                    if m and int(m.group(1)) > -230: log(' accepted, no weak move in it:', p); continue
+                else:
+                    o = sh(f"timeout 3600 env FORCE=1 python3 tailfix.py {cid} --at {q}", RV); log(' replayed', q, o.strip()[-140:].replace('\n', ' '))
+                    if re.search(r'FIXED \S+', o): tailfixed.append(lid); continue
             manual.append(p)
         for lid, ply in mainfix.items():
             if lid in orphans: continue

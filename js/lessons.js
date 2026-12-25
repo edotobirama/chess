@@ -276,6 +276,13 @@ const LessonLib = {
       .flatMap(s => s.ex ? this.examples(key, n).flatMap((it, k, a) => this.exampleSteps(it, k, a.length)) : [s]);
     return this.withPractice({ id: key, unit: L.unit, title: L.title, course: (CURRICULUM_UNITS.find(u => u.id === L.unit) || {}).title || '', steps, orientation: L.orientation }, key, n);
   },
+  // a model game of an opening course: questions at the key moves, then three positions from the same opening
+  modelGame(c, g, level) {
+    const n = level || Depth.get();
+    const steps = g.steps.filter(s => !s.lv || (n >= s.lv[0] && n <= s.lv[1])).map(s => s.ask && s.asklv && n < s.asklv ? { ...s, ask: false, say: s.then || '', words: !s.then, asklv: 0 } : s);
+    const L = this.withPractice({ id: 'g-' + g.id, title: g.title, course: `${T('Model game')} · ${c.name}`, steps, orientation: c.side }, 'o-' + c.id, n, 3);
+    L.depth = n; return L;
+  },
   // tactics that came up in real games with an opening, for the side the course is written for
   openingTactics(c, level) {
     const n = level || Depth.get(), key = 'o-' + c.id, l = c.lines[0];
@@ -290,6 +297,8 @@ const LessonLib = {
   // the last one or two of a depth's positions are the lesson's worked examples, the others are the practice
   exN(all, key) { return String(key).startsWith('o-') ? 0 : all.length >= 11 ? 2 : all.length >= 7 ? 1 : 0; },
   examples(key, n) { const lv = this.practiceLv(key, n); if (!lv) return []; const all = window.PRACTICE[key][lv]; return all.slice(all.length - this.exN(all, key)); },
+  // a line that ends in mate is played to the mate, whatever is won on the way
+  endsInMate(it) { const c = new Chess(it[0]); for (const u of it[1].split(' ')) c.move(uciToMove(u)); return c.isCheckmate(); },
   exampleSteps(it, k, total, theme) {
     const name = total > 1 ? `${T('Example')} ${k + 1}.` : T('An example.');
     if (typeof it[2] === 'string') {
@@ -302,13 +311,13 @@ const LessonLib = {
     // play the solution only until it has done its job: mate, or material won (counted after the reply)
     const me = c.turn(), V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
     const bal = () => c.board().flat().reduce((t, q) => t + (q ? (q.color === me ? 1 : -1) * V[q.type] : 0), 0);
-    const start = bal(), rest = mv.slice(1); let cut = false;
+    const start = bal(), rest = mv.slice(1), mates = this.endsInMate(it); let cut = false;
     for (let j = 0; j < rest.length; j++) {
       const m2 = c.move(uciToMove(rest[j]));
       if (j % 2 === 0) steps.push({ san: m2.san, ask: true, then: '', auto: true, solution: true, theme });
       else steps.push({ san: m2.san, words: true });
       if (c.isCheckmate()) break;
-      if ((j % 2 === 1 || j === rest.length - 1) && bal() - start >= 2 && j < rest.length - 1) { cut = true; break; }
+      if (!mates && (j % 2 === 1 || j === rest.length - 1) && bal() - start >= 2 && j < rest.length - 1) { cut = true; break; }
     }
     if (cut) steps.push({ say: `${me === 'w' ? T('White') : T('Black')} ${T('has won material and the rest is simple technique, so we stop here.')}` });
     return steps;
@@ -342,14 +351,14 @@ const LessonLib = {
     steps.push({ fen: it[0], san: first.san, say: `${lead ? lead + ' ' : ''}${T('The opponent has just played this move. Your turn.')}`, pos: k });
     const me = c.turn(), V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
     const bal = () => c.board().flat().reduce((t, q) => t + (q ? (q.color === me ? 1 : -1) * V[q.type] : 0), 0);
-    const start = bal(), rest = mv.slice(1); let cut = false, best = start;
+    const start = bal(), rest = mv.slice(1), mates = this.endsInMate(it); let cut = false, best = start;
     for (let j = 0; j < rest.length; j++) {
       const m = c.move(uciToMove(rest[j]));
       if (j % 2 === 0) steps.push({ san: m.san, ask: true, then: '', auto: true, solution: true, quiet: true, prompt: `${no}: ${j ? T('and now?') : T('find the best move')}` });
       else steps.push({ san: m.san, words: true });
       if (c.isCheckmate()) break;
       const v = bal(); best = Math.max(best, v);
-      if (j % 2 === 1 && v - start >= 3 && j < rest.length - 1 && rest.length - j > 3) { cut = true; break; }
+      if (!mates && j % 2 === 1 && v - start >= 3 && j < rest.length - 1 && rest.length - j > 3) { cut = true; break; }
     }
     if (cut) steps.push({ say: `${me === 'w' ? T('White') : T('Black')} ${T('has won material and the rest is simple technique, so we stop here.')}` });
     return steps;
@@ -825,6 +834,10 @@ const Curriculum = {
   },
   /* the lesson after this one: { title, go }. In an opening course the next line of the course that belongs to your depth
      (then the next course of the family); elsewhere the next lesson of the unit, and after the last one the next unit. */
+  nextCourse(c) {
+    const f = familyOf(c.id), ids = f ? (c.side === 'w' ? f.w : f.b) : [], c2 = ids.slice(ids.indexOf(c.id) + 1).map(x => Openings.courseById(x)).find(Boolean);
+    return c2 ? { title: c2.name, go: () => { c2.lines.forEach(l => Openings.shape(c2, l)); const t = Openings.lessonTree(c2)[0]; Openings.watch(t ? t.l : c2.lines[0]); } } : null;
+  },
   after(L) {
     const id = String(L.id || ''), key = L.key || id;
     if (id.startsWith('rep-')) {
@@ -832,8 +845,12 @@ const Curriculum = {
       const order = c2 => { c2.lines.forEach(l => Openings.shape(c2, l)); const out = [], add = x => { out.push(x.l); x.kids.forEach(add); }; Openings.lessonTree(c2).forEach(add); return out; };
       const n = L.depth || Depth.get(), list = order(c), i = list.findIndex(l => l.id === line.id), nx = list.slice(i + 1).find(l => (l.level || 1) <= n);
       if (nx) return { title: nx.name, go: () => Openings.watch(nx) };
-      const f = familyOf(c.id), ids = f ? (c.side === 'w' ? f.w : f.b) : [], c2 = ids.slice(ids.indexOf(c.id) + 1).map(x => Openings.courseById(x)).find(Boolean);
-      return c2 ? { title: c2.name, go: () => Openings.watch(order(c2)[0]) } : null;
+      if ((c.modelGames || []).length) return { title: `${T('Model game')}: ${c.modelGames[0].title}`, go: () => Openings.playGame(c, 0) };
+      return this.nextCourse(c);
+    }
+    if (id.startsWith('g-')) {
+      const m = id.match(/^g-(.+)-(\d+)$/), c = m && Openings.courseById(m[1]); if (!c) return null;
+      const g = (c.modelGames || [])[+m[2]]; return g ? { title: `${T('Model game')}: ${g.title}`, go: () => Openings.playGame(c, +m[2]) } : this.nextCourse(c);
     }
     if (id.startsWith('o-')) { const c = Openings.courseById(id.slice(2)); return c ? { title: c.name, go: () => Openings.watch(c.lines[0]) } : null; }
     const us = CURRICULUM_UNITS.filter(u => u.id !== 'openings'); let nx = null;
@@ -872,7 +889,10 @@ const Lessons = {
   open(lesson) { Voice.cancel(); this.lesson = lesson; this.ended = false; this.i = 0; this.playing = false; this.exploring = null; this.misses = 0; this.lastExpl = null; },
   // the practice positions are a file of their own, loaded with the first lesson that needs them
   ready(go) { if (window.PRACTICE || !Lazy.files.practice) return go(); Lazy.need(['practice']).then(go, go); },
-  play(entry) { if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return; if (!window.PRACTICE && !String(entry.key).startsWith('rep-') && !entry._p) return this.ready(() => this.play({ ...entry, _p: 1 })); if (App.page === 'lessons' && !$('#lBoard')) this.listY = window.scrollY; this.lastKey = entry.key; if (String(entry.key).startsWith('rep-')) this.from = null; this.entry = entry; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; Promise.resolve(App.go('lessons', { view: 'player' })).then(() => this.toBoard()); },
+  play(entry) {
+    if (Curriculum.lockedEntry(entry.key) && !Premium.gate('lessons')) return;
+    if (String(entry.key).startsWith('rep-')) { const l = Openings.lineById(entry.key.slice(4)); if (l && Openings.missing([l.course]).length) return Openings.with([l.course], () => this.play(entry)); }
+    if (!window.PRACTICE && !String(entry.key).startsWith('rep-') && !entry._p) return this.ready(() => this.play({ ...entry, _p: 1 })); if (App.page === 'lessons' && !$('#lBoard')) this.listY = window.scrollY; this.lastKey = entry.key; if (String(entry.key).startsWith('rep-')) this.from = null; this.entry = entry; this.open(entry.build()); this.lesson.key = entry.key; this.playing = true; Promise.resolve(App.go('lessons', { view: 'player' })).then(() => this.toBoard()); },
   // another depth for this lesson: rebuild it and go on from the same move of the main line
   setDepth(n) {
     const L = this.lesson; if (!L) return;
@@ -895,7 +915,7 @@ const Lessons = {
   toBoard() { const b = $('#lBoard') || $('#main .board-wrap'); if (b) { const top = b.getBoundingClientRect().top + window.scrollY - (innerWidth <= 980 ? 70 : 12); window.scrollTo(0, Math.max(0, top)); } },
   backToList() {
     Voice.cancel(); this.playing = false; const k = this.lastKey;
-    if (this.from && this.lesson && /^(rep|o)-/.test(this.lesson.id)) { Openings.view = 'course'; Openings.course = this.from; return App.go('openings'); } App.go('lessons', k ? { view: 'list', scrollTo: `[data-key="${k}"]` } : { view: 'list', keepScroll: this.listY || 0 });
+    if (this.from && this.lesson && /^(rep|o|g)-/.test(this.lesson.id)) { Openings.view = 'course'; Openings.course = this.from; return App.go('openings'); } App.go('lessons', k ? { view: 'list', scrollTo: `[data-key="${k}"]` } : { view: 'list', keepScroll: this.listY || 0 });
   },
   nextLesson() { const L = this.lesson, nx = L && Curriculum.after(L); if (nx) { Voice.cancel(); nx.go(); } else this.backToList(); },
   renderCatalog(root) {
@@ -969,7 +989,7 @@ const Lessons = {
             h('label', { class: 'chk', style: 'margin:0' }, h('input', { type: 'checkbox', checked: Voice.on, onchange: e => { Store.data.settings.voice = e.target.checked; Store.save(); if (!e.target.checked) Voice.cancel(); } }), h('span', { class: 'vlab' }, ' ' + T('Voice')), h('span', { class: 'vico', title: T('Voice') }, '🔊')))),
       h('div', { class: 'side' },
         h('div', { class: 'card' },
-          h('div', { class: 'lnav' }, h('button', { class: 'btn tiny', onclick: () => this.backToList() }, '← ' + (this.from && /^(rep|o)-/.test(L.id || '') ? T('Course') : T('All lessons'))), nx ? h('button', { class: 'btn tiny', title: nx.title, onclick: () => this.nextLesson() }, T('Next lesson') + ' →') : ''),
+          h('div', { class: 'lnav' }, h('button', { class: 'btn tiny', onclick: () => this.backToList() }, '← ' + (this.from && /^(rep|o|g)-/.test(L.id || '') ? T('Course') : T('All lessons'))), nx ? h('button', { class: 'btn tiny', title: nx.title, onclick: () => this.nextLesson() }, T('Next lesson') + ' →') : ''),
           h('div', { class: 'small muted' }, T(L.course)), h('h2', {}, T(L.title)), L.freq != null && !L.main ? Rarity.chip(L.freq) : '',
           h('div', { class: 'caption', id: 'lCap', 'aria-live': 'polite' }),
           L.depth ? h('div', { class: 'row gap wrap depthrow', style: 'align-items:center;margin-top:8px' },

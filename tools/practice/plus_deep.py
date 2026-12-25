@@ -133,3 +133,14 @@ BASICS = {
 'b_mates': [(2,7,'Learn the pictures, not the moves. When you know where the king is mated, you will find the way there.')],
 'b_think': [(2,7,'At first the routine costs time. After a few hundred games it takes two seconds, and it saves a piece every other game.')],
 }
+EG.update({
+'gap_pawns': [(3,5,'The pawns only hold him off for a while. Use this time to bring your king: he decides the game.'),(6,7,'The further the pawns have come, the stronger they are, and one rank can decide. When you analyse your own games, check such positions with the endgame tables.')],
+'corner_race': [(3,5,'In every race look at four things: who is first, who queens with check, whose queen guards the other promotion square, and whether a king stands in the way.'),(6,7,'A king step that gains a check or blocks a line is worth more than a pawn step. Compare both before you push.')],
+'a7_trick': [(3,5,'This is why the defending king runs to g7 and h7 in time. On a8, b7 or f7 he is lost.'),(6,7,'With the pawn on a6 everything is different: the rook on a8 can move, and the white king has a shelter on a7. So the attacker should not hurry to push.')],
+'a7_draw': [(3,5,'With an extra f-pawn White wins: it gives a check on f6, and your king has to leave his squares. With an extra g-pawn or h-pawn it is still a draw.'),(6,7,'With the pawn still on a6, use the Vancura defence instead: the rook goes to f6 and attacks the pawn from the side.')],
+'backrank_g': [(3,5,'With a bishop\'s pawn the attacker has a file on the other side: the rook goes to the h-file and mates. That is why the f-pawn wins and the g-pawn does not.'),(6,7,'If you have the choice, keep the third-rank defence. The back rank is only the emergency exit.')],
+'opp_two': [(3,5,'As the defender, try to have your king in front of the pawn that the bishop cannot stop, and give the bishop for the other one.'),(6,7,'Connected pawns are the exception to the rule: two of them often win, when they reach the sixth rank on the right colour.')],
+'qr_philidor': [(5,5,'Before this position comes the hard part: pushing the king to the edge. Use your king and queen together, and avoid the stalemate tricks with the rook.'),(6,7,'Learn the four squares of the queen in the triangle by heart. In a real game you have only seconds for this ending.')],
+'rb_philidor': [(6,6,'Do not learn this line move by move. Learn the three ideas: the bishop blocks checks, the rook changes sides, and the enemy rook is driven to the third rank.'),(7,7,'If the defending rook reaches the seventh rank or the pin of Cochrane, the win is gone. So the attacker should keep the bishop between the kings.')],
+'rb_cochrane': [(6,6,'The other good defence is the second rank: king and rook side by side on the seventh rank, seen from the attacker. Both work as long as you do not go to the edge.'),(7,7,'You need fifty moves without a mistake. Decide on one of the two defences before the game, and stay with it.')],
+})

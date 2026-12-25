@@ -1585,6 +1585,118 @@
      ]
     ],
     "endfen": "8/8/8/1K1k4/P7/8/8/8 b - - 2 6"
+   },
+   {
+    "id": "gap_pawns",
+    "title": "Two pawns with a gap protect each other",
+    "fen": "8/8/8/1p1p4/8/2K5/8/6k1 b - - 0 1",
+    "goal": "win",
+    "level": 3,
+    "concept": "Two passed pawns with one file between them look weak, because neither protects the other. But a king alone cannot win them. When he goes for one, the other one runs.",
+    "rules": [
+     "Do not touch the pawns too early. Wait with your king until the enemy king has chosen a side.",
+     "When he attacks one pawn, push the other."
+    ],
+    "hint": "Make a king move first.",
+    "line": [
+     [
+      "Kf2",
+      "Your king comes closer, and the pawns wait. If you push one now, the king stops in front of it and takes both."
+     ],
+     [
+      "Kd4",
+      "He attacks the d5-pawn."
+     ],
+     [
+      "b4",
+      "So the other pawn goes. Now he is too far away from it."
+     ],
+     [
+      "Kxd5",
+      ""
+     ],
+     [
+      "b3",
+      ""
+     ],
+     [
+      "Kc4",
+      ""
+     ],
+     [
+      "b2",
+      ""
+     ],
+     [
+      "Kc3",
+      "One step too late."
+     ],
+     [
+      "b1=Q",
+      "The new queen decides the game."
+     ]
+    ],
+    "endfen": "8/8/8/8/8/2K5/5k2/1q6 w - - 0 6"
+   },
+   {
+    "id": "corner_race",
+    "title": "The pawn race and the long diagonal",
+    "fen": "8/8/P7/8/1K6/6kp/8/8 w - - 0 1",
+    "goal": "win",
+    "level": 3,
+    "concept": "Both sides have a pawn, and both pawns run. Count the moves first. Then look at the corner: a queen on a8 looks down the long diagonal to h1, where the black pawn wants to queen.",
+    "rules": [
+     "Count: who queens first, and does he queen with check?",
+     "Look at the squares that your new queen will guard."
+    ],
+    "hint": "Run.",
+    "line": [
+     [
+      "a7",
+      "The race is on. Every other move loses."
+     ],
+     [
+      "h2",
+      "One step more, and he queens too."
+     ],
+     [
+      "a8=Q",
+      "You are first, and the new queen looks down the long diagonal to h1. The black pawn cannot move."
+     ],
+     [
+      "Kf2",
+      "He wants to protect the h1-square."
+     ],
+     [
+      "Qh1",
+      "Take the corner yourself. The queen stands in front of the pawn and stops it for good."
+     ],
+     [
+      "Kg3",
+      ""
+     ],
+     [
+      "Kc3",
+      "Now bring the king. There is no hurry any more."
+     ],
+     [
+      "Kf2",
+      ""
+     ],
+     [
+      "Kd2",
+      "The kings fight for the last squares."
+     ],
+     [
+      "Kg3",
+      ""
+     ],
+     [
+      "Ke3",
+      "The black king has to go away, and the pawn falls."
+     ]
+    ],
+    "endfen": "8/8/8/8/8/4K1k1/7p/7Q b - - 8 6"
    }
   ]
  },
@@ -2207,6 +2319,170 @@
      ]
     ],
     "endfen": "1r3Q2/6P1/8/8/2k5/4K3/8/8 b - - 0 5"
+   },
+   {
+    "id": "a7_trick",
+    "title": "The a7-pawn: a trick on the seventh rank",
+    "fen": "R7/P4k2/8/8/8/8/6K1/r7 w - - 0 1",
+    "goal": "win",
+    "level": 2,
+    "concept": "Your rook is stuck in front of your own a7-pawn. It cannot move without losing the pawn. But the black king stands on the wrong square, and that is enough.",
+    "rules": [
+     "With a pawn on a7 the defending king must stay on g7 or h7.",
+     "If he stands anywhere else on the seventh rank, move the rook with the threat to queen, and then check from the side."
+    ],
+    "hint": "Leave the pawn, and look at the seventh rank.",
+    "line": [
+     [
+      "Rh8",
+      "The rook leaves with a threat: the pawn queens next."
+     ],
+     [
+      "Rxa7",
+      "Black has to take. Now the king and the rook stand on the same rank."
+     ],
+     [
+      "Rh7+",
+      "A skewer. The king must move, and the rook behind him falls."
+     ],
+     [
+      "Kg6",
+      ""
+     ],
+     [
+      "Rxa7",
+      "A whole rook ahead."
+     ]
+    ],
+    "endfen": "8/R7/6k1/8/8/8/6K1/8 b - - 0 3"
+   },
+   {
+    "id": "a7_draw",
+    "title": "The a7-pawn: how to defend",
+    "fen": "R7/P5k1/8/8/8/5K2/8/r7 b - - 0 1",
+    "goal": "draw",
+    "level": 3,
+    "concept": "White is a pawn up on the seventh rank, and still he cannot win. His rook is locked in on a8. When his king comes to b7 or b6 to free it, you give checks from behind.",
+    "rules": [
+     "King on g7 or h7, nowhere else.",
+     "Rook behind the pawn. Give checks only when the enemy king protects the pawn."
+    ],
+    "hint": "Keep the rook on the a-file, and the king on g7 or h7.",
+    "line": [
+     [
+      "Ra3+",
+      ""
+     ],
+     [
+      "Ke4",
+      ""
+     ],
+     [
+      "Ra1",
+      "Back behind the pawn. You wait."
+     ],
+     [
+      "Kd5",
+      ""
+     ],
+     [
+      "Ra5+",
+      ""
+     ],
+     [
+      "Kc6",
+      ""
+     ],
+     [
+      "Ra1",
+      "Your rook stays far away from the enemy king."
+     ],
+     [
+      "Kb7",
+      "Now the king protects the pawn, and White wants to move the rook."
+     ],
+     [
+      "Rb1+",
+      "Only this check. The king has no shelter from it."
+     ],
+     [
+      "Kc6",
+      ""
+     ],
+     [
+      "Ra1",
+      "And back again. White has made no progress."
+     ]
+    ],
+    "endfen": "R7/P5k1/2K5/8/8/8/8/r7 w - - 11 7"
+   },
+   {
+    "id": "backrank_g",
+    "title": "The passive rook holds against the g-pawn",
+    "fen": "r5k1/1R6/6PK/8/8/8/8/8 b - - 0 1",
+    "goal": "draw",
+    "level": 3,
+    "concept": "Waiting on the back rank with the rook is usually bad. Against a knight's pawn or a rook's pawn it is enough, because the attacker has no room on the other side of the pawn.",
+    "rules": [
+     "Back rank defence: only against a-, b-, g- and h-pawns. Against a c-, d-, e- or f-pawn it loses.",
+     "If the attacker pushes too early, you even win."
+    ],
+    "hint": "Keep the rook on the eighth rank.",
+    "line": [
+     [
+      "Rc8",
+      "Just wait on the back rank."
+     ],
+     [
+      "Rg7+",
+      ""
+     ],
+     [
+      "Kh8",
+      "Not f8: there the king would be driven away from the corner."
+     ],
+     [
+      "Rh7+",
+      ""
+     ],
+     [
+      "Kg8",
+      "White cannot make progress. The h-file is the edge, and his king has no way round."
+     ],
+     [
+      "g7",
+      "A mistake: White tries too hard."
+     ],
+     [
+      "Rc6+",
+      "Now the king has lost his shelter, and the h7-rook hangs."
+     ],
+     [
+      "Kg5",
+      ""
+     ],
+     [
+      "Rc5+",
+      ""
+     ],
+     [
+      "Kf6",
+      ""
+     ],
+     [
+      "Rc6+",
+      ""
+     ],
+     [
+      "Ke5",
+      ""
+     ],
+     [
+      "Kxh7",
+      "And Black is the one who wins."
+     ]
+    ],
+    "endfen": "8/6Pk/2r5/4K3/8/8/8/8 w - - 0 8"
    }
   ]
  },
@@ -2455,6 +2731,82 @@
      ]
     ],
     "endfen": "1QK5/8/2k5/8/8/4b3/8/8 b - - 0 5"
+   },
+   {
+    "id": "opp_two",
+    "title": "Opposite bishops: two pawns far apart",
+    "fen": "8/8/3bk3/1p4p1/8/3K4/8/5B2 b - - 0 1",
+    "goal": "win",
+    "level": 4,
+    "concept": "With bishops of opposite colours one extra pawn is often not enough. Two pawns win when they stand far apart: the king stops one, and the bishop alone cannot stop the other when your king helps it.",
+    "rules": [
+     "The enemy king goes to one pawn. Take your king to the other one.",
+     "Your bishop protects the first pawn from far away."
+    ],
+    "hint": "Push the b-pawn one step, protect it with the bishop, and walk to the other side.",
+    "line": [
+     [
+      "b4",
+      "On a dark square your bishop protects it."
+     ],
+     [
+      "Kc4",
+      "The white king attacks the pawn."
+     ],
+     [
+      "Ke5",
+      "So your king goes to the other wing."
+     ],
+     [
+      "Kb3",
+      ""
+     ],
+     [
+      "Kf4",
+      "The king leads the g-pawn."
+     ],
+     [
+      "Bd3",
+      ""
+     ],
+     [
+      "g4",
+      ""
+     ],
+     [
+      "Kc4",
+      ""
+     ],
+     [
+      "g3",
+      ""
+     ],
+     [
+      "Bf1",
+      "The bishop guards g2 alone."
+     ],
+     [
+      "Ke3",
+      ""
+     ],
+     [
+      "Kb3",
+      ""
+     ],
+     [
+      "Kf2",
+      "Your king attacks the bishop and helps the pawn."
+     ],
+     [
+      "Bh3",
+      ""
+     ],
+     [
+      "g2",
+      "The bishop has to give itself for this pawn, and then the b-pawn decides."
+     ]
+    ],
+    "endfen": "8/8/3b4/8/1p6/1K5B/5kp1/8 w - - 0 9"
    }
   ]
  },
@@ -2705,6 +3057,82 @@
      ]
     ],
     "endfen": "Q7/2kp4/4r3/8/8/8/5K2/8 w - - 7 5"
+   },
+   {
+    "id": "qr_philidor",
+    "title": "Queen against rook: Philidor's position",
+    "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+    "goal": "win",
+    "level": 5,
+    "concept": "The black king and rook stand together, and nothing hangs. If it were Black's turn, he would have to separate them, and a double attack would win the rook. So you must lose a move. The queen can do it with a triangle.",
+    "rules": [
+     "Know the target: this position with Black to move.",
+     "The queen loses a move with checks: from a5 to e5, to a1 and back to a5."
+    ],
+    "hint": "Three queen moves, and it is Black's turn.",
+    "line": [
+     [
+      "Qe5+",
+      "First check."
+     ],
+     [
+      "Ka7",
+      ""
+     ],
+     [
+      "Qa1+",
+      "Second check."
+     ],
+     [
+      "Kb8",
+      ""
+     ],
+     [
+      "Qa5",
+      "The same position as at the start, but now it is Black's turn. He is in zugzwang."
+     ],
+     [
+      "Rb1",
+      "The rook has to leave its king."
+     ],
+     [
+      "Qd8+",
+      "Now look for the double attack: check after check."
+     ],
+     [
+      "Ka7",
+      ""
+     ],
+     [
+      "Qd4+",
+      ""
+     ],
+     [
+      "Kb8",
+      ""
+     ],
+     [
+      "Qh8+",
+      ""
+     ],
+     [
+      "Ka7",
+      ""
+     ],
+     [
+      "Qh7+",
+      "King and rook on two lines that meet: the check on h7 also looks at b1."
+     ],
+     [
+      "Kb8",
+      ""
+     ],
+     [
+      "Qxb1+",
+      "The rook is won."
+     ]
+    ],
+    "endfen": "1k6/8/2K5/8/8/8/8/1Q6 b - - 0 8"
    }
   ]
  },
@@ -2795,6 +3223,174 @@
      ]
     ],
     "endfen": "3k4/3n4/8/3K1R2/8/8/8/8 w - - 9 6"
+   },
+   {
+    "id": "rb_philidor",
+    "title": "Rook and bishop against rook: the win",
+    "fen": "3k4/4r3/3K4/3B4/8/8/8/5R2 w - - 0 1",
+    "goal": "win",
+    "level": 6,
+    "concept": "In general rook and bishop against rook is a draw. But in this position, shown by Philidor in 1749, the attacker wins by force. The kings stand opposite each other, and the bishop shelters its king from checks.",
+    "rules": [
+     "The bishop on the file between king and enemy rook stops the checks from behind.",
+     "Drive the black rook to a bad rank with threats of mate, then change sides with your rook."
+    ],
+    "hint": "Start with the check on f8.",
+    "line": [
+     [
+      "Rf8+",
+      "The rook has to go in between."
+     ],
+     [
+      "Re8",
+      ""
+     ],
+     [
+      "Rf7",
+      "Threat: mate on the seventh and eighth rank from the other side."
+     ],
+     [
+      "Re2",
+      "The best square."
+     ],
+     [
+      "Rg7",
+      "A waiting move. Black has to leave the e2-square."
+     ],
+     [
+      "Re1",
+      ""
+     ],
+     [
+      "Rb7",
+      "Now change sides."
+     ],
+     [
+      "Rc1",
+      ""
+     ],
+     [
+      "Bb3",
+      "The key move: from here the bishop stops the checks on the d-file and on c6."
+     ],
+     [
+      "Rc3",
+      ""
+     ],
+     [
+      "Be6",
+      "Threat: mate on b8."
+     ],
+     [
+      "Rd3+",
+      ""
+     ],
+     [
+      "Bd5",
+      "The bishop blocks again."
+     ],
+     [
+      "Rc3",
+      ""
+     ],
+     [
+      "Rd7+",
+      "Drive the king to the side."
+     ],
+     [
+      "Kc8",
+      ""
+     ],
+     [
+      "Rg7",
+      ""
+     ],
+     [
+      "Kb8",
+      ""
+     ],
+     [
+      "Rb7+",
+      ""
+     ],
+     [
+      "Kc8",
+      ""
+     ],
+     [
+      "Rb4",
+      "The last point: a check on e6 comes next."
+     ],
+     [
+      "Kd8",
+      ""
+     ],
+     [
+      "Bc4",
+      "It closes the c-file for Black's rook."
+     ],
+     [
+      "Kc8",
+      ""
+     ],
+     [
+      "Be6+",
+      ""
+     ],
+     [
+      "Kd8",
+      ""
+     ],
+     [
+      "Rb8+",
+      ""
+     ],
+     [
+      "Rc8",
+      ""
+     ],
+     [
+      "Rxc8#",
+      "Checkmate."
+     ]
+    ],
+    "endfen": "2Rk4/8/3KB3/8/8/8/8/8 b - - 0 15"
+   },
+   {
+    "id": "rb_cochrane",
+    "title": "Rook and bishop against rook: Cochrane's defence",
+    "fen": "4k3/8/8/4K3/4B3/8/4r3/7R b - - 0 1",
+    "goal": "draw",
+    "level": 6,
+    "concept": "This is how you hold the draw. Your rook pins the bishop to its king from behind, and your king stands two files or ranks away from the enemy king. Then the attacker cannot bring his pieces together.",
+    "rules": [
+     "Pin the bishop to its king from the far side.",
+     "When the enemy king steps out of the pin on one side, your king goes to the other side."
+    ],
+    "hint": "Your king leaves the file. The rook keeps the pin.",
+    "line": [
+     [
+      "Kd7",
+      "Step off the edge while the bishop is pinned."
+     ],
+     [
+      "Kd5",
+      "White wants to unpin with his king."
+     ],
+     [
+      "Rd2+",
+      "A check from behind at once."
+     ],
+     [
+      "Bd3",
+      "The bishop has to come between, and nothing protects it."
+     ],
+     [
+      "Rxd3+",
+      "You win the bishop, and the rooks alone are a draw."
+     ]
+    ],
+    "endfen": "8/3k4/8/3K4/8/3r4/8/7R w - - 0 4"
    }
   ]
  }

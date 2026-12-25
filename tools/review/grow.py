@@ -59,6 +59,13 @@ def pick(path, n):
     for m in sc:
         if m not in ok and sg * (best - sc[m]) <= 35: ok.append(m)
     mv = ok[0] if ok else bd.san(chess.Move.from_uci(sf[0][1][0]))
+    if len(path) < 14:   # early on the course's own system counts for more: its moves are looked at even when they are not among the engine's first four
+        for m_ in bd.legal_moves:
+            s_ = bd.san(m_)
+            if s_.rstrip('+#') in PREF and s_ not in sc:
+                b2 = bd.copy(); b2.push(m_); r_ = None if b2.is_game_over() else res.ev(b2, 13, 1)
+                if r_ and r_[0][0] is not None: sc[s_] = r_[0][0]
+        cnt_ = ms[1] if ms else {}; ok += [m for m in sorted(sc, key=lambda m: (-cnt_.get(m, 0), -sg * sc[m])) if m not in ok and m.rstrip('+#') in PREF and sg * (best - sc[m]) <= 50]
     pref = [m for m in ok if m.rstrip('+#') in PREF]
     if pref: mv = pref[0]
     # a move that brings the game back into the course, now or after the opponent's usual replies, saves a lesson

@@ -2,7 +2,7 @@
 
 Every opening course is brought up to this standard, one at a time. The **Italian Game** (`courses/w1_italian.txt`) is the finished template: when in doubt, copy what it does.
 
-Status: Italian Game done, all 7 depths. All other courses still use the generic depth rule and need the same treatment.
+Status (25 December 2026): all 86 courses are at this standard, all 7 depths, about 40 plies at level 7.
 
 ---
 
@@ -141,3 +141,14 @@ Higher levels include everything of the lower ones. A whole line can start at a 
 | 1...Nf6 against the London, Torre, Trompowsky and other systems (`d4sys_b`, 49 lessons) as Black | done: new course, the King's Indian set-up (`@prefer` g6, Bg7, O-O, d6, c5/e5); 0 coverage gaps at all 7 depths |
 | Against 1.f4, 1.b3, 1.b4 and the other first moves (`flank_b`, 60 lessons) | done: now also 1.Nc3, 1.e3, 1.d3, 1.g4, 1.a3, 1.h3, 1.c3, 1.Na3, 1.Nh3, 1.f3, 1.h4 and 1.a4 |
 | Deeper prep: every course | done: about 40 plies at level 7 in all 53 courses; about 290 side lessons added during this work end earlier, most at 20-36 plies, and lines that reach a position taught elsewhere stop there (deepen → coverage → validate → gate → play-through → claims). A sharp Black line may end up to 1.3 pawns behind by the engine (Dutch and Benko 1.5); a White line up to 1 |
+
+## New courses and what happens at the end (December 2026)
+
+- **A new course** starts from a spec in the same markup (`@course`, `@root`, `@prefer`, a few `@line`s with notes): `tools/review/newcourse.py <spec> <course file>`. After that the loops do the work: `tools/review/pipeline/autoloop.py` (side lines until no reply is missing at any depth), `deepen.py` (20 moves), `validate.py` (Stockfish) and `pipeline/valloop.py` (repairs, checks again, merges).
+- **`emit_courses.py` finishes the published copy** and never changes the sources:
+  1. `tools/review/norepeat.py`: moves that go round in circles are cut out, or the line stops and says it is a draw.
+  2. `tools/review/names.py`: every lesson has its own name, with the known name of the variation (`eco.json`, public domain list of lichess-org/chess-openings).
+  3. `tools/review/enrich.py`: plain notes get their reason ("Develop the bishop and prepare to castle"), checked on the board. Notes written by hand are left alone.
+  4. `tools/practice/models.py`: three model games per course, chosen by `models_pick.py` (find, classics, screen, deep) and stored in `tools/practice/models.json`.
+- **Files:** `data/courses.js` is the list; `data/courses/<id>.js` holds the explanations and model games of one course and is loaded when the course is opened.
+- **Checks before a release:** `tools/review/play_fast.py <ids>` (every lesson at every depth: legal moves, questions, texts), `tools/practice/play_all.py` (all other lessons), then the claims check (`dumplv.py` + `claims.js`).

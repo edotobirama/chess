@@ -29,10 +29,10 @@ Internet is needed only for importing games and the endgame tablebase; everythin
 | Change | Where |
 |---|---|
 | **Your repertoire is yours:** it starts empty. Pick what you play (1.e4, Queen's Gambit, London; 1...e5 or Caro-Kann; QGD or King's Indian) or add single lines. Lines you had already practised are kept. | Learn → Openings |
-| **14 opening courses, 64 lines:** every move explained for both sides, "what if the opponent plays something else?" with the right answer, "why not this move?", and the plans at the end. Checked with Stockfish 16. | Openings → Course library |
+| **86 opening courses, about 7,700 lessons:** every move explained for both sides, "what if the opponent plays something else?" with the right answer, "why not this move?", and the plans at the end. Checked with Stockfish 16. | Openings → Course library |
 | **Study and Drill:** Study shows why each move is played and the opponent's other options; play any other move and Stockfish explains what happens. In Drill the opponent sometimes leaves the main line and you must know the answer. | Openings |
-| **Lessons as a curriculum:** four levels (Beginner to Master) and 14 units, 338 lessons, in order, with progress and "Next lesson": first steps, basics, opening principles, mating patterns, tactical motifs (real puzzles), traps, calculation, attack, defence, strategy, pawn structures, the endgame course, master class (classic games and studies) and the opening courses. Pause any lesson and play your own move: it is explained. | Learn → Lessons |
-| **Endgame course:** 5 chapters, 31 narrated lessons with the rules to remember, every move checked against the tablebase, then practice vs perfect defence. | Train → Endgames |
+| **Lessons as a curriculum:** four levels (Beginner to Master) and 14 units, 358 lessons, in order, with progress and "Next lesson": first steps, basics, opening principles, mating patterns, tactical motifs (real puzzles), traps, calculation, attack, defence, strategy, pawn structures, the endgame course, master class (classic games and studies) and the opening courses. Pause any lesson and play your own move: it is explained. | Learn → Lessons |
+| **Endgame course:** 53 narrated lessons plus 10 practical endings with the rules to remember, every move checked against the tablebase, then practice vs perfect defence. | Train → Endgames |
 | **Add your own book:** PDF (text or scanned), EPUB, TXT, HTML, PGN or photos of pages. OCR runs on your device. Every move becomes clickable, is played on the board and explained; moves the scan does not show clearly are filled in with the most likely legal move and marked as a guess (orange, with a "?"). | Learn → Books |
 | **Every move explained** in books: what it does, Stockfish's verdict, what was stronger, and the best answer. Optional: explanations read aloud. | Books → 💡 |
 | **Books on phones:** the board stays at the top while the text scrolls; one-row controls. Read-aloud speaks in short pieces so it works on Android and iPhone. | Books |
@@ -50,7 +50,7 @@ Folders added: `lib/pdfjs` (PDF reading), `lib/tesseract` (OCR), `lib/jszip.min.
 | **Mistake patterns ("leaks"):** every mistake in your games classified (missed fork, hung piece, missed mate…) with a matching drill | Dashboard, My games |
 | **Scout:** opening tree from anyone's chess.com or Lichess games: your real repertoire and weak spots, or opponent prep | Games → Scout |
 | **Endgame academy:** 16 → 50 positions, including 21 practical conversions from real games, all tablebase-verified | Train → Endgames |
-| **Pawn structures course:** 9 narrated lessons (IQP, Carlsbad, hanging pawns, chains, KID, Maróczy, Hedgehog, Stonewall, d5 hole) | Learn → Lessons |
+| **Pawn structures course:** 16 narrated lessons (IQP, Carlsbad, hanging pawns, chains, KID, Maróczy, Hedgehog, Stonewall, d5 hole) | Learn → Lessons |
 | **Books:** threats and ideas mentioned in the text show as orange arrows; read-aloud plays every move it mentions | Learn → Books |
 | **Video maker:** export any lesson and turn it into an MP4 (YouTube, or vertical for Shorts/Reels) | Lesson → Video script, then `tools/make_video.py` |
 | **Achievements** (24 badges) | Home → Achievements |

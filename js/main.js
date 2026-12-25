@@ -551,7 +551,7 @@ const App = {
         document.body.append(h('div', { id: 'updBar', class: 'updbar' }, '✨ ' + T('A new version of ChessLearner is ready.'), ' ', h('button', { class: 'btn tiny primary', onclick: () => location.reload() }, T('Update now')), h('button', { class: 'link', onclick: () => $('#updBar').remove() }, T('Later')))); });
     }
     // the opening courses load right after the first screen; then the due counts are refreshed
-    Lazy.need(['courses']).then(() => { Shell.update(); if (this.page === 'dashboard' && !document.querySelector('#main input:focus')) this.go('dashboard', { keepScroll: window.scrollY }); });
+    Lazy.need(['courses']).then(() => { setTimeout(() => { const c = navigator.connection; if (!(c && c.saveData) && navigator.onLine !== false) Openings.keepMine(); }, 9000); Shell.update(); if (this.page === 'dashboard' && !document.querySelector('#main input:focus')) this.go('dashboard', { keepScroll: window.scrollY }); });
     // get the puzzles for your level ready in the background, so Tactics opens at once
     const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
     setTimeout(() => idle(() => { const c = navigator.connection; if (!(c && c.saveData)) Lazy.need(['puzzles']); }), 3500);

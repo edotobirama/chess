@@ -15,8 +15,11 @@ base = {l['id']: len(l['moves']) for c in json.load(open('/tmp/pub_candidate.jso
 if os.environ.get('FORCE') and os.path.exists('/tmp/pubC.json'):   # courses written after the baseline
     for c in json.load(open('/tmp/pubC.json')):
         for l in c['lines']: base.setdefault(l['id'], len(l['moves']))
+OLD = set(base)   # the lines of the baseline; lessons that branch off a replaced move are dropped only when they are not among them
 subprocess.run(['python3', 'parse_courses.py'], cwd=CB, capture_output=True, check=True)
 cur = next(c for c in json.load(open(os.path.join(CB, 'courses.json'))) if c['id'] == cid)
+if os.environ.get('FORCE') or not any(l['id'] in base for l in cur['lines']):   # a new course: every line may be repaired from its tenth half-move on
+    for l in cur['lines']: base.setdefault(l['id'], 10)
 CM = {l['id']: l['moves'] for l in cur['lines']}; side = cur['side']; sg = 1 if side == 'w' else -1
 eng = chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Hash': 128, 'Threads': 1})
 def loss_at(moves, i):
@@ -51,7 +54,7 @@ print(cid, 'suspicious', sum(map(len, cand.values())), 'confirmed', len(fixes), 
 BS = {l['id']: next((i for i, w in enumerate(l['why']) if w), 0) for l in cur['lines']}
 orph = set()
 for lid, ply, lo in fixes:
-    orph |= {o for o in CM if o != lid and o not in base and CM[o][:ply + 1] == CM[lid][:ply + 1] and BS.get(o, 0) > ply}
+    orph |= {o for o in CM if o != lid and o not in OLD and CM[o][:ply + 1] == CM[lid][:ply + 1] and BS.get(o, 0) > ply}
 import glob
 f = next(p for p in glob.glob(os.path.join(CB, 'courses', '*.txt')) if re.search(r'^@course ' + re.escape(cid) + r'\b', open(p).read(), re.M))
 done = []

@@ -3,7 +3,7 @@ import os
 PREFIX = sys.argv[1] if len(sys.argv) > 1 else "rep-italian"  # the lessons to dump, e.g. rep-ruy
 from playwright.async_api import async_playwright
 JS = r"""async () => {
-  await Lazy.need(['courses','structures']);
+  await Lazy.need(['courses','structures']); await Openings.need(Openings.courses().map(c=>c.id));
   const all = Curriculum.all().filter(l => (l.key === "__PREFIX__" || l.key.startsWith("__PREFIX__-"))); const out = [];
   const TOK = /(?:\d{1,3}\.(?:\s*\.\.)?|\.\.\.|…)?(?<![\w\-/])(O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:-[a-h][1-8])*(?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?)(?![\w])/g;
   const PN = { k: 'K', q: 'Q', r: 'R', b: 'B', n: 'N', p: '' };

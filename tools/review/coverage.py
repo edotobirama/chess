@@ -47,14 +47,19 @@ def line_at(l, n):
 def course_positions(c, n, also=True):
     """FEN -> moves the course teaches there at depth n (both sides), plus the line ends. Positions taught in the
     courses named by @also (the same repertoire) count as taught too, so a transposition into them is no gap."""
-    pos, ends = {}, set()
     if also and c.get('also'):
+        # where this course has its own answer, only that answer counts: another course may play a different system there
+        own, ends = course_positions(c, n, False); pos = {}
         cs = json.load(open(CJ)); cs = cs if isinstance(cs, list) else list(cs.values())
         for oid in c['also']:
             o = next((x for x in cs if x['id'] == oid), None)
             if not o: continue
             p2, _ = course_positions(o, n, False)
-            for f, ms in p2.items(): pos.setdefault(f, set()).update(ms)
+            for f, ms in p2.items():
+                if not (f in own and f.split()[1] == c['side']): pos.setdefault(f, set()).update(ms)
+        for f, ms in own.items(): pos.setdefault(f, set()).update(ms)
+        return pos, ends
+    pos, ends = {}, set()
     for l in c['lines']:
         if (l.get('level') or 1) > n: continue
         mv, alts = line_at(l, n)

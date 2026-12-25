@@ -1,9 +1,16 @@
 import json, chess, chess.engine, sys, os, pickle
 DEPTH=int(os.environ.get('DEPTH','16'))
 CACHE='evalcache.pkl'
-cache=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'review')); import res as _res
+# results are kept row by row in the shared SQLite file (a stopped run goes on where it was); OLDCACHE=1 also reads the old pickle of the first courses
+cache=_res.Cache('validate')
+if os.environ.get('OLDCACHE') and os.path.exists(CACHE):
+    for k,v in pickle.load(open(CACHE,'rb')).items():
+        if k not in cache: cache[k]=v
+AUTOPLY=int(os.environ.get('AUTOPLY','16'))     # up to this half-move the engine adds its own opponent moves (for the drill)
+TAILFROM=int(os.environ.get('TAILFROM','24'))   # from here on a quick look, and a deep one only where the score jumps
 eng=chess.engine.SimpleEngine.popen_uci(os.environ.get('STOCKFISH', '/usr/games/stockfish').split('|')); 
-try: eng.configure({'Threads':2,'Hash':128})
+try: eng.configure({'Threads':int(os.environ.get('THREADS','1')),'Hash':128})
 except Exception: eng.configure({'Hash':128})
 TAILD=int(os.environ.get('TAILDEPTH','12'))
 def an(board, multipv=1, depth=None):
@@ -31,14 +38,8 @@ mcache=pickle.load(open(MCACHE,'rb')) if os.path.exists(MCACHE) else {}
 def masters(ucis):
     """Lichess masters database at this position: games, results, the main continuations, and model games."""
     k=','.join(ucis)
-    if k not in mcache:
-        url='https://explorer.lichess.ovh/masters?'+urllib.parse.urlencode({'play':k,'moves':5,'topGames':4})
-        d=None
-        for _ in range(4):
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'ChessLearner course research'}), timeout=20) as r: d=json.load(r); break
-            except Exception: time.sleep(3)
-        time.sleep(0.3); mcache[k]=d; pickle.dump(mcache, open(MCACHE,'wb'))
+    if k not in mcache:   # the shared cache of the growing tools (tools/review/res.py) holds the same answers
+        mcache[k]=_res.masters(list(ucis))
     d=mcache[k]
     if not d: return None
     n=d['white']+d['draws']+d['black']
@@ -96,7 +97,7 @@ for c in courses:
                     if all(w[0] in pw for w in l['whynot'].get(str(i),[])): l['whynot'][str(i)]=[w[:2]+list(pw[w[0]][2:]) for w in l['whynot'].get(str(i),[])]
                     if str(i) in (P.get('auto') or {}): l['auto'][str(i)]=P['auto'][str(i)]
                     b.push_san(san); l['evals'].append(P['evals'][i]); continue
-            if P and i>=K:
+            if (P and i>=K) or (i>=TAILFROM and not l['alts'].get(str(i)) and not l['whynot'].get(str(i))):
                 path=' '.join(l['moves'][:i+1])
                 if not l['why'][i] and str(i) not in l.get('whyx',{}): l['why'][i]=pathwhy.get((c['side'],path)) or pathwhy.get(('any',path),'')
                 try: b.push_san(san)
@@ -150,7 +151,7 @@ for c in courses:
                 if loss>45: problems.append(f"ALTLOSS {loss} {l['id']} ply{i} {al[0]} {al[1]} best={bb.san(chess.Move.from_uci(best[1][0]))} pv {' '.join(san_line(bb,best[1],5))}")
                 cont=san_line(bbb, an(bbb)[0][1], 3) if not bbb.is_game_over() else []
                 al+= [int(evw), cont]
-            if mover!=side:
+            if mover!=side and i<AUTOPLY:
                 l.setdefault('auto',{})
                 if not isinstance(l['auto'],dict): l['auto']={}
                 have={a[0] for a in l['alts'].get(str(i),[])}|{san}
@@ -199,7 +200,6 @@ for c in courses:
             if not l.get('ideas'): problems.append(f"NOIDEAS {l['id']}")
         missing=[i for i,w in enumerate(l['why']) if not w and str(i) not in l.get('whyx',{})]
         if missing: problems.append(f"NOWHY {l['id']} plies {missing}")
-pickle.dump(cache, open(CACHE,'wb'))
-json.dump(courses, open('courses.checked.json' if not ONLY else '/tmp/courses.partial.json','w'))
+json.dump(courses, open('courses.checked.json' if not ONLY else os.environ.get('PARTIAL','/tmp/courses.partial.json'),'w'))
 eng.quit()
 print('\n'.join(problems)); print(len(problems),'problems')

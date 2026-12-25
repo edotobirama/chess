@@ -157,10 +157,15 @@ SECOND = {'c-op_twice': lambda p: has(p, O) and has(p, 'trappedPiece', 'fork', '
  'c-mc_petrosian': lambda p: has(p, 'sacrifice') and piece(p) == 5 and gives_up(p) and not has(p, 'mate'), 'c-mc_fp': lambda p: only(p, 'KRR', 'KRN') or only(p, 'KRB', 'KRB') or only(p, 'KRB', 'KRN') or only(p, 'KRRB', 'KRRB') or only(p, 'KRRN', 'KRRB'), 'c-mc_unzicker': lambda p: has(p, 'middlegame') and has(p, 'zugzwang', 'trappedPiece'),
  'c-mc_octopus': lambda p: has(p, 'middlegame') and piece(p) == 2 and not cap(p) and to(p) in ('d3', 'e3', 'c3', 'f3', 'd6', 'e6', 'c6', 'f6'), 'c-mc_yusupov': lambda p: has(p, 'kingsideAttack') and has(p, 'mateIn3', 'mateIn4', 'mateIn5'), 'c-mc_euwe': lambda p: has(p, 'deflection', 'attraction') and has(p, 'middlegame') and has(p, 'long', 'veryLong'),
  'c-mc_capa': lambda p: has(p, 'rookEndgame') and piece(p) == 6, 'c-mc_aronian': lambda p: has(p, 'middlegame') and piece(p) == 3 and has(p, 'sacrifice'), 'c-mc_weiyi': lambda p: has(p, 'exposedKing') and has(p, 'sacrifice') and has(p, 'mate'), 'c-mc_carlsen': lambda p: has(p, 'mate') and piece(p) == 5 and gives_up(p) and has(p, 'mateIn2', 'mateIn3')}
+THIRD = {'eg-gap_pawns': lambda p: only(p, 'K', 'K') and pc(p)[0] >= 2 and has(p, 'promotion', 'advancedPawn', 'quietMove'), 'eg-corner_race': lambda p: only(p, 'K', 'K') and has(p, 'promotion') and has(p, 'long', 'veryLong'), 'eg-a7_trick': lambda p: only(p, 'KR', 'KR') and has(p, 'skewer', 'advancedPawn'),
+ 'eg-a7_draw': lambda p: only(p, 'KR', 'KR') and has(p, 'defensiveMove', 'equality'), 'eg-backrank_g': lambda p: only(p, 'KR', 'KR') and sum(pc(p)) <= 4, 'eg-opp_two': lambda p: only(p, 'KB', 'KB') and max(pc(p)) >= 2, 'eg-qr_philidor': lambda p: only(p, 'KQ', 'KR'), 'eg-rb_philidor': lambda p: only(p, 'KRB', 'KR'), 'eg-rb_cochrane': lambda p: only(p, 'KRB', 'KR') or only(p, 'KR', 'KRB'),
+ 'c-st_flank': lambda p: has(p, 'middlegame')}
+THIRD.pop('c-st_flank')
 if os.environ.get('ONLY') == 'second': F = SECOND
+if os.environ.get('ONLY') == 'third': F = THIRD
 if __name__ == '__main__':
     RARE = {'equality', 'underPromotion', 'castling', 'superGM', 'doubleBishopMate', 'balestraMate', 'bodenMate', 'vukovicMate', 'dovetailMate'}; OPENK = {n: list(F) for n in range(1, 8)}
-    R = {k: {n: [] for n in range(1, 8)} for k in F}; seen = {}; OLD = {x[3] for a in json.load(open('/home/claude/data/pick.json')).values() for b in a.values() for x in b} if F is SECOND else set(); t0 = time.time(); N = kept = 0
+    R = {k: {n: [] for n in range(1, 8)} for k in F}; seen = {}; OLD = {x[3] for a in json.load(open('/home/claude/data/pick.json')).values() for b in a.values() for x in b} if F in (SECOND, THIRD) else set(); t0 = time.time(); N = kept = 0
     f = io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(open(sys.argv[1], 'rb')), encoding='utf-8')
     rd = csv.reader(f); next(rd); themes = {}; err = {}
     for row in rd:

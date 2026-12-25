@@ -31,7 +31,8 @@ def dsl(t, unit):
     return {'id': t['id'], 'unit': unit, 'title': t['title'], 'orientation': t['hero'], 'steps': st, 'px': 1}
 # ---------- practice ----------
 PZ = json.load(open('/home/claude/data/pick.json')) if os.path.exists('/home/claude/data/pick.json') else {}
-if os.path.exists('/home/claude/data/pick2.json'): PZ.update(json.load(open('/home/claude/data/pick2.json')))
+for q in ('pick2', 'pick3'):
+    if os.path.exists(f'/home/claude/data/{q}.json'): PZ.update(json.load(open(f'/home/claude/data/{q}.json')))
 RENAME = {'c-t_wurzburger': 'c-t_wurz', 'c-t_marshallfr': 'c-t_milner', 'c-t_qgatrap': 'c-t_qga'}
 P = {}
 for k, v in PZ.items():
@@ -72,7 +73,12 @@ def explain(r):
     for k, f in themes.DET.items():
         x = f(b, m, a, c)
         if x: return x
-    return themes.facts(b, m, a, c)
+    x = themes.facts(b, m, a, c)
+    if x: return x
+    p = b.piece_at(m.from_square); nm = themes.NAME[p.piece_type]; sq = chess.square_name(m.to_square)
+    if b.is_castling(m): return 'Castle now: the king is safer, and the rook joins the game.'
+    if p.piece_type == 1: return f'The right pawn move here is the one to {sq}.'
+    return f'The best square for the {nm} now is {sq}.'
 examples = {}
 def master(key, mine, demo=False):
     rows = [r for t in mine for r in sorted(GOOD.get(t, []), key=lambda r: r['need'])[:: max(1, len(mine) // 2)]][:77]
@@ -162,7 +168,8 @@ def main():
         for r in GOOD.get('pawn_' + s['id'], []):
             x = explain(r)
             if x: rows.append(dict(r, say=x))
-        if len(rows) >= 14: P['st-' + s['id']] = {str(n): [item(r) for r in L] for n, L in grade(rows).items() if L}
+        rows = rows[:49]
+        if len(rows) >= 8: P['st-' + s['id']] = {str(n): [item(r) for r in L] for n, L in grade(rows).items() if L}
         else: probs.append(f"structure {s['id']}: {len(rows)} positions with a sentence (of {len(GOOD.get('pawn_' + s['id'], []))})")
     keys = {'c-' + l['id'] for l in C['concept'] + TR + BG} | {'m-' + m['theme'] for m in C['motifs']} | {'st-' + s['id'] for s in ST} | {'eg-' + l['id'] for c in EG for l in c['lessons']}
     for k in sorted(keys - set(P)): probs.append('no practice: ' + k)
