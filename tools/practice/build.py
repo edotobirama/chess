@@ -4,7 +4,7 @@
 Run after curriculum.py / eg_check.py / pickpuz.py / check.py. It can be run again: what it added before is taken out first (px, dx marks)."""
 import json, os, re, sys, random, collections, chess, chess.engine
 H = os.path.dirname(os.path.abspath(__file__)); D = H + '/../../data/'; sys.path.insert(0, H)
-import plus_strategy as PS, plus_tactics as PT, plus_games as PG, plus_traps as PR, plus_struct as PU, plus_principles as PP, plus_deep as PD, plus_champions as PC, plus_endings as PN, plus_gmstrat as PQ, plus_gmcalc as PK, plus_work as PW, models, themes
+import plus_strategy as PS, plus_tactics as PT, plus_games as PG, plus_traps as PR, plus_struct as PU, plus_principles as PP, plus_deep as PD, plus_champions as PC, plus_endings as PN, plus_gmstrat as PQ, plus_gmcalc as PK, plus_work as PW, fixes, gsfilter, models, themes
 def load(f):
     s = open(D + f + '.js').read(); i = s.index('=', s.index('window.')); a = min(x for x in (s.find('[', i), s.find('{', i)) if x > 0); b = max(s.rindex(']'), s.rindex('}'))
     return s[:a], json.loads(s[a:b + 1])
@@ -44,7 +44,9 @@ def src(s):
     def nm(x): return re.sub(r'\s+', ' ', x.split(',')[0]).strip()
     return f"{nm(s[0])} – {nm(s[1])}, {s[3]}" if s[3][:2] in ('19', '20') else f"{nm(s[0])} – {nm(s[1])}"
 GOOD = collections.defaultdict(list)
-for x in open('/home/claude/data/good.jsonl'): r = json.loads(x); GOOD[r['t']].append(r)
+for x in open('/home/claude/data/good.jsonl'):
+    r = json.loads(x)
+    if gsfilter.shows(r): GOOD[r['t']].append(r)
 def grade(rows):
     """seven groups of equal size, from what is found at a glance to what needs a deep look"""
     rows = sorted(rows, key=lambda r: (r['need'], -r['gap'])); n = len(rows); g = {i: [] for i in range(1, 8)}
@@ -82,7 +84,7 @@ def explain(r):
     return f'The best square for the {nm} now is {sq}.'
 examples = {}
 def master(key, mine, demo=False):
-    rows = [r for t in mine for r in sorted(GOOD.get(t, []), key=lambda r: r['need'])[:: max(1, len(mine) // 2)]][:77]
+    rows = [r for t in mine for r in sorted([r for r in GOOD.get(t, []) if gsfilter.fits(key, r)], key=lambda r: r['need'])[:: max(1, len(mine) // 2)]][:77]
     if len(rows) < 14: probs.append(f'{key}: only {len(rows)} master positions'); 
     if not rows: return None
     first = None
@@ -165,6 +167,7 @@ def champion(g):
 def main():
     hc, C = load('curriculum'); C['concept'] = clean(C['concept']); C['motifs'] = [{k: v for k, v in m.items() if k != 'deep'} for m in C['motifs'] if not m.get('px')]
     ht, TR = load('traps'); TR = clean(TR); hs, ST = load('structures'); ST = clean(ST); hb, BG = load('beginner'); BG = clean(BG); he, EG = load('egcourse'); EG = json.load(open(H + '/../course-builder/egcourse.json'))
+    for L in (C['concept'], TR, BG): fixes.apply(L)
     deep = {**PT.DEEP, **PD.MASTER, **PD.TRAP, **{k: v['deep'] for k, v in PS.DEEP.items()}}
     adddeep(C['concept'], deep); adddeep(TR, PD.TRAP); adddeep(BG, PD.BASICS)
     for m in C['motifs']: m['deep'] = PD.MOTIF[m['theme']]

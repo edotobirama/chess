@@ -1235,7 +1235,7 @@ const Lessons = {
   answer(mv) {
     const s = this.waiting; if (!s) return false;
     const c = new Chess(this.board.fen()); let m; try { m = c.move(mv); } catch (e) { return false; }
-    const ok = (s.accept || [s.san]).includes(m.san) || (m.from === this.askMove.from && m.to === this.askMove.to) || (s.solution && c.isCheckmate());
+    const ok = (s.accept || [s.san]).includes(m.san) || (m.from === this.askMove.from && m.to === this.askMove.to) || c.isCheckmate(); // every checkmate is right
     if (ok) {
       const before = this.board.fen();
       if (!this.playing) { this.playing = true; const pb = $('#lPlay'); if (pb) pb.textContent = '⏸ ' + T('Pause'); } // your answer is the signal to go on, also when the lesson was paused (a locked screen pauses it)

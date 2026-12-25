@@ -75,10 +75,11 @@ dict(id='st_convert', title='Convert an advantage: win won games', mine=['st_tra
  'You do not have to find the fastest win. A slow and safe win counts exactly the same.'],
  deep=[(1,3,'Before each move ask: what does my opponent want? If he has one good threat, stop it, even if it costs you a move.'),
  (4,7,'When the enemy only defends, do not hurry. Improve every piece first, then open a second front. A defender can hold one weakness, rarely two.')]),
-dict(id='st_twoweak', title='Two weaknesses: stretch the defender', mine=['st_weakpawn','st_king','st_majority','st_passed'], say=[
+dict(id='st_twoweak', title='Two weaknesses: stretch the defender', mine=['st_weakpawn','st_majority','st_passed'], say=[
  'One weakness can usually be held. The defender puts all his pieces around it and waits. So create a second one, far away from the first.',
  'Your pieces have more space, so they change sides faster than the enemy pieces. Attack the first weakness, then switch. Sooner or later the defender comes one move late.',
- 'The second weakness does not have to be a pawn. It can be an open file, a passed pawn on the other wing, or an unsafe king.'],
+ 'The second weakness does not have to be a pawn. It can be an open file, a passed pawn on the other wing, or an unsafe king.',
+ 'The practice shows the single steps of this plan: attack a weak pawn, or make a passed pawn that pulls the enemy pieces away.'],
  deep=[(3,5,'Before you switch, tie the enemy down: every enemy piece must have a job at the first weakness.'),
  (6,7,'Pawn moves on the second wing need timing. Fix the enemy pawns first with your own pawns, so they stay targets, and only then open the position.')]),
 ]

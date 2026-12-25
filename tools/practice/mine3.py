@@ -3,12 +3,12 @@ Some themes need the engine itself: what the opponent threatens (prophylaxis), w
 a pawn is taken (pawn sacrifice). Adds rows to /home/claude/data/good.jsonl in the format of check.py."""
 import gzip, json, os, random, sys, time, chess, chess.engine
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import themes
+import themes, gsfilter
 from themes import *
 SEED = int(os.environ.get('SEED', '21')); random.seed(SEED); KEEP = int(os.environ.get('KEEP', '49')); D14 = 14; OUT = '/home/claude/data/good.jsonl'
 have = {}; seen = set()
 for x in open(OUT):
-    r = json.loads(x); have[r['t']] = have.get(r['t'], 0) + 1; seen.add(r['fen'])
+    r = json.loads(x); have[r['t']] = have.get(r['t'], 0) + gsfilter.shows(r); seen.add(r['fen'])
 eng = chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); eng.configure({'Threads': 1, 'Hash': 64})
 def cp(s): return s.score(mate_score=3000)
 def win(x): return 50 + 50 * (2 / (1 + 2.718281828 ** (-0.00368208 * max(-1500, min(1500, x)))) - 1)
@@ -100,6 +100,7 @@ NOHANG = {'gs_tension', 'gs_pawnsac', 'gs_wings', 'gs_prophy', 'gs_queenless', '
 # these themes are about calm decisions: the other moves are only worse, they do not lose at once
 CALM = {'gs_tension': (320, -170), 'gs_pawnsac': (320, -170), 'gs_prophy': (320, -170), 'gs_fix': (320, -170), 'gs_manoeuvre': (350, -200), 'gs_transform': (500, -250), 'gs_isolani': (500, -250)}
 K2 = {'gs_ocb': ocb, 'gs_isolani': isolani, 'gs_manoeuvre': manoeuvre, 'gs_fix': fix, 'gs_queenless': queenless, 'gs_wings': wings, 'gs_transform': transform, 'gs_tension': tension, 'gs_pawnsac': pawnsac, 'gs_prophy': prophy}
+if os.environ.get('ONLY'): K2 = {k: (lambda b, m, a, c, nx, f=themes.DET[k]: f(b, m, a, c)) for k in os.environ['ONLY'].split(',')}   # the older strategy themes, looked for in the same way
 RATE = {'gs_queenless': 0.05, 'gs_tension': 0.05, 'gs_prophy': 0.02, 'gs_fix': 0.3, 'gs_pawnsac': 0.12}   # common ones: look only at a share, so that the positions come from many games
 def more_checks(t, x, b, m, a, c, s0, pv):
     """the engine part of the special themes: returns the sentence or None"""
@@ -166,7 +167,9 @@ for gi, g in enumerate(G):
                     if eng.analyse(b, chess.engine.Limit(depth=d))['pv'][0] != m: nd = d + 1
                 pv = []; y = b.copy(stack=False)
                 for u in q[0]['pv'][:7]: pv.append(y.san(u)); y.push(u)
-                out.write(json.dumps({'t': t, 'fen': b.fen(), 'san': b.san(m), 'say': say, 'src': src, 'ev': s0, 'ev2': s1, 'second': b.san(q[1]['pv'][0]), 'gap': round(gap, 1), 'need': nd, 'pv': pv}) + '\n'); out.flush()
+                row = {'t': t, 'fen': b.fen(), 'san': b.san(m), 'say': say, 'src': src, 'ev': s0, 'ev2': s1, 'second': b.san(q[1]['pv'][0]), 'gap': round(gap, 1), 'need': nd, 'pv': pv}; seen.add(b.fen())
+                if not gsfilter.shows(row): continue
+                out.write(json.dumps(row) + '\n'); out.flush()
                 have[t] = have.get(t, 0) + 1; used.add(t); seen.add(b.fen()); break
         b.push(m)
     if gi % 60 == 0: print(gi, int(time.time() - t0), {k: (tried[k], have.get(k, 0)) for k in K2}, flush=True)
