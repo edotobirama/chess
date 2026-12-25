@@ -17,6 +17,9 @@ for s in srcs:
 joined = ''.join(parts)
 cv = hashlib.sha1(open(os.path.join(ROOT, 'data/courses.js'), 'rb').read()).hexdigest()[:10]
 assert joined.count("courses: 'data/courses.js'") == 1; joined = joined.replace("courses: 'data/courses.js'", f"courses: 'data/courses.js?v={cv}'")
+# how many lessons the list must have: a list from another version is noticed by the app, which then fetches everything new
+nl = open(os.path.join(ROOT, 'data/courses.js'), encoding='utf-8').read().count('"moves":"')
+assert joined.count('coursesN: 0,') == 1; joined = joined.replace('coursesN: 0,', f'coursesN: {nl},')
 raw = os.path.join(ROOT, 'app.js'); open(raw, 'w', encoding='utf-8').write(joined)
 out = os.path.join(ROOT, 'app.min.js')
 esb = shutil.which('esbuild') or next((p for p in ['/tmp/esb/node_modules/.bin/esbuild', os.path.join(ROOT, 'node_modules/.bin/esbuild')] if os.path.exists(p)), None)

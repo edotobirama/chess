@@ -2,7 +2,7 @@
 
 Every opening course is brought up to this standard, one at a time. The **Italian Game** (`courses/w1_italian.txt`) is the finished template: when in doubt, copy what it does.
 
-Status (25 December 2026): all 86 courses are at this standard, all 7 depths, about 40 plies at level 7.
+Status (25 December 2026): all 113 courses are at this standard, all 7 depths, about 40 plies at level 7.
 
 ---
 

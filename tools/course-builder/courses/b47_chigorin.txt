@@ -1,0 +1,1620 @@
+@course chigorin_b | Chigorin Defence (as Black) | b | Black · 1.d4 d5
+@levels
+@root d4 d5 c4 Nc6
+@prefer dxc4 Nf6 Bg4 Bxf3 Qxd5 e5 Bb4 e6 exd4 O-O-O Bxc3
+@also qgd
+@summary 2...Nc6: pieces before pawns against the Queen's Gambit. Few lines to learn and quick, active play.
+@intro You do not protect d5 with a pawn. Your pieces attack d4 instead: the knight from c6, the bishop from g4 and the pawn with ...e5.
+@intro You often give a bishop for a knight. So keep the position closed or play for quick threats, because White will have the two bishops.
+@plans b: Quick pressure on d4 with ...Bg4, ...e5 and castling long. || w: A strong centre with e4 and the two bishops for the long run.
+
+@line [chigorin_b-1] 3.Nc3 dxc4
+d4 {White takes the centre.}
+d5 {Take an equal share.}
+c4 {The Queen's Gambit.}
+Nc6 {The Chigorin: attack d4 with a piece.}
+Nc3 {White attacks d5.}
+dxc4 {Take: the knight on c6 will attack d4 at once.}
+Nf3 {White protects d4.}
+Nf6 {Develop and control e4.}
+e4 {White takes the centre.}
+Bg4 {Pin the knight that protects d4.}
+^2
+Be3 {White protects d4 again.}
+e6 {Open the f8-bishop.}
+^3
+Bxc4 {White wins the pawn back.}
+Bb4 {Pin the other knight and attack e4.}
+^4
+Qc2 {White protects the e4-pawn and c3-knight.}
+O-O {Castle.}
+^5
+Rd1 {White protects the d4-pawn.}
+Qe7 {Protect the e6-pawn.}
+^6
+Be2 {White protects the f3-knight.}
+e5 {Hit the d4-pawn.}
+d5 {White hits your c6-knight.}
+Nd4 {The knight steps away and hits the queen and e2-bishop.}
+^7
+Nxd4 {White takes your knight.}
+exd4 {Take back.}
+Rxd4 {White takes back with the rook.}
+Bxe2 {Take the bishop.}
+Kxe2 {White takes back with the king.}
+Ng4 {Hit the e3-bishop.}
+Nd1 {White protects the e3-bishop and f2-pawn.}
+Rae8 {The rook comes to the e-file.}
+f4 {White takes space in the centre.}
+Bc5 {Hit the d4-rook.}
+Rc4 {White's rook steps away.}
+Bxe3 {Take the bishop.}
+Nxe3 {White takes back with the knight.}
+b5 {Hit the c4-rook.}
+Rc3 {White's rook steps back and protects the e3-knight.}
+f5 {Protect the g4-knight.}
+Nxg4 {White takes your knight.}
+fxg4 {Take back.}
+@lineplans 1-1 w: Be3, Qd3 and gxf3. || b: ...e6, ...Bb4 and ...e5.
+@lineplans 2-2 w: Qd3, gxf3 and d5. || b: ...Bb4, ...e5 and ...Na5.
+@lineplans 3-3 w: Qd3, gxf3 and d5. || b: ...e5, ...Na5 and ...c6.
+@lineplans 4-4 w: O-O-O, bxc3 and h3. || b: ...Qe7, ...Rab8 and ...Rfd8.
+@lineplans 5-5 w: Be2, d5 and bxc3. || b: ...e5, ...Na5 and ...Qb4+.
+@lineplans 6-6 w: Bf4 and f3. || b: ...exd4, ...Ng4 and ...f5.
+@lineplans 7-7 w: g3, Kd3 and Rc5. || b: ...Re7, ...Rd8 and ...c6.
+@idea The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+
+@line [chigorin_b-2] 3.Nf3 Bg4
+d4 {White opens the c1-bishop.}
+d5 {Open your c8-bishop.}
+c4 {White hits your d5-pawn.}
+Nc6 {Develop the knight.}
+Nf3 {White protects d4.}
+Bg4 {Attack the protector.}
+cxd5 {White takes.}
+Bxf3 {Take first.}
+gxf3 {White takes back with the pawn.}
+Qxd5 {Win the pawn back.}
+^2
+e3 {White protects d4.}
+e5 {Attack d4 again.}
+^3
+Nc3 {White gains time on the queen.}
+Bb4 {Pin the knight, and the queen can stay.}
+^4
+Bd2 {White develops the bishop and protects the c3-knight.}
+Bxc3 {Take the knight.}
+^5
+bxc3 {White takes back.}
+Qd6 {The queen comes to d6.}
+^6
+Rb1 {White hits your b7-pawn.}
+b6 {The b-pawn steps out of the attack.}
+f4 {White hits your e5-pawn.}
+exf4 {Take the f4-pawn.}
+^7
+e4 {White takes space in the centre.}
+Nge7 {Develop the knight.}
+Qf3 {White's queen comes to f3.}
+O-O {Castle.}
+Bxf4 {White takes your f4-pawn.}
+Qa3 {The queen steps away and hits the a2-pawn.}
+Be2 {White develops the bishop.}
+f5 {Hit the e4-pawn.}
+O-O {White castles.}
+Ng6 {Hit the f4-bishop.}
+Bg5 {White's bishop comes to g5.}
+fxe4 {Take the e4-pawn.}
+Qxe4 {White takes back with the queen.}
+Qd6 {Protect the g6-knight and c6-knight.}
+Rfe1 {White's rook comes to the e-file.}
+h6 {Hit the g5-bishop.}
+Bc4+ {White gives check.}
+Kh8 {The king steps out of check.}
+@lineplans 1-1 w: e3, Nc3 and Bd2. || b: ...O-O-O, ...Qh5 and ...Nf6.
+@lineplans 2-2 w: Nc3, Bd2 and bxc3. || b: ...Bb4, ...exd4 and ...Nf6.
+@lineplans 3-3 w: Bd2, bxc3 and cxd4. || b: ...exd4, ...Nf6 and ...O-O-O.
+@lineplans 4-4 w: bxc3, cxd4 and Be2. || b: ...exd4, ...Nf6 and ...O-O-O.
+@lineplans 5-5 w: Rb1, Bg2 and Qc2. || b: ...Nf6, ...O-O and ...Nd7.
+@lineplans 6-6 w: e4, Qf3 and Be2. || b: ...Nge7, ...Qa3 and ...f5.
+@lineplans 7-7 w: Bd3 and Re3. || b: ...hxg5, ...Rf6 and ...a6.
+@idea The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-3] 3.cxd5 Qxd5
+d4 {White opens the c1-bishop.}
+d5 {Open your c8-bishop.}
+c4 {White hits your d5-pawn.}
+Nc6 {Develop the knight.}
+cxd5 {White takes at once.}
+Qxd5 {Take back and attack d4.}
+e3 {White protects it.}
+e5 {Open the centre.}
+Nc3 {White attacks the queen.}
+Bb4 {Pin the knight.}
+^2
+Bd2 {White breaks the pin.}
+Bxc3 {Take: the queen keeps her square.}
+^3
+Bxc3 {White takes back with the bishop.}
+exd4 {Trade in the centre.}
+^4
+Ne2 {White develops the knight and protects the c3-bishop.}
+Nf6 {Develop the knight.}
+^5
+Nxd4 {White takes your d4-pawn.}
+O-O {Castle.}
+^6
+Nxc6 {White takes your knight.}
+Qxc6 {Take back with the queen.}
+Rc1 {White protects the c3-bishop.}
+Re8 {The rook comes to the e-file.}
+^7
+Bd4 {White hits your f6-knight.}
+Qd6 {The queen steps away.}
+Be2 {White develops the bishop.}
+b6 {Open your c8-bishop.}
+O-O {White castles.}
+c5 {Hit the d4-bishop.}
+Bf3 {White hits your a8-rook.}
+cxd4 {Take the bishop.}
+Bxa8 {White takes your rook.}
+Ng4 {The knight comes to g4.}
+g3 {White gains space.}
+Qh6 {The queen comes to h6.}
+h4 {White gains space.}
+dxe3 {Take the e3-pawn.}
+f4 {White takes space in the centre.}
+Qg6 {Protect the g4-knight.}
+Re1 {White's rook comes to the e-file.}
+h5 {Protect the g4-knight.}
+@lineplans 1-1 w: Bd2, bxc3 and c4. || b: ...Nf6, ...Qd6 and ...Nb8.
+@lineplans 2-2 w: bxc3, c4 and d5. || b: ...Nf6, ...Qd6 and ...Nb8.
+@lineplans 3-3 w: Ne2, Rc1 and Ra1. || b: ...Nf6, ...O-O and ...bxc6.
+@lineplans 4-4 w: Rc1, Ra1 and Ra5. || b: ...O-O, ...bxc6 and ...Qd5.
+@lineplans 5-5 w: Rc1, Ra1 and Ra5. || b: ...bxc6, ...Qd5 and ...Ne4.
+@lineplans 6-6 w: Bd4, f3 and Kf2. || b: ...Qe4, ...Qe7 and ...b6.
+@lineplans 7-7 w: Qd4, Bg2 and Rc6. || b: ...Ba6, ...e2 and ...Nf6.
+@idea The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+
+@line [chigorin_b-3-e3] Chigorin Defence (as Black): 3.e3
+@level 1
+d4 d5 c4 Nc6
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+e5 {Hit the d4-pawn and open your f8-bishop.}
+cxd5 {White takes your d5-pawn.} [2+ dxe5: dxc4 {Take the c4-pawn.}] [Nf3: exd4 {Take the d4-pawn.}] [Nc3: exd4 {Take the d4-pawn.}]
+Qxd5 {Take back with the queen: this is the same position as in the lesson "3.cxd5 Qxd5".}
+@idea Same position, other order | This move order reaches a position taught in the lesson "3.cxd5 Qxd5". The plans are the same.
+
+@line [chigorin_b-4-d5] Chigorin Defence (as Black): 4.d5
+@level 1
+d4 d5 c4 Nc6 Nc3 dxc4
+d5 {White hits your c6-knight.}
+Ne5 {The knight steps away.}
+^2
+f4 {White hits your e5-knight.} [e4: e6 {Hit the d5-pawn and open your f8-bishop.}] [5+ Qd4: Ng6 {The knight steps back.}] [Bf4: Ng6 {The knight steps back and hits the f4-bishop.}] [5+ Nf3: Nxf3+ {Take the knight with check.}]
+Nd7 {The knight steps back.}
+e4 {White protects the d5-pawn and opens the f1-bishop.} [6+ Qa4: c6 {Hit the d5-pawn.}]
+c6 {Hit the d5-pawn.}
+^7
+dxc6 {White takes your c6-pawn.}
+bxc6 {Take back.}
+Bxc4 {White takes your c4-pawn.}
+e6 {Open your f8-bishop.}
+Nf3 {White develops the knight.}
+Bc5 {Develop the bishop.}
+Bd2 {White develops the bishop.}
+Ngf6 {Develop the knight.}
+Qe2 {White protects the e4-pawn.}
+Rb8 {Hit the b2-pawn.}
+Na4 {White hits your c5-bishop.}
+O-O {Castle.}
+b3 {White gains space.}
+Be7 {The bishop comes to e7.}
+O-O {White castles.}
+Nb6 {Hit the c4-bishop.}
+Ba5 {White pins your b6-knight to the queen.}
+Qe8 {The queen comes to e8.}
+Nxb6 {White takes your knight.}
+axb6 {Take back.}
+Bc3 {White's bishop steps back and hits your f6-knight.}
+Bb7 {Develop the bishop.}
+Kh1 {White's king comes to h1.}
+Qc8 {Protect the e6-pawn.}
+Rac1 {White's rook comes to the c-file.}
+c5 {Take space in the centre.}
+Nd2 {White protects the e4-pawn.}
+Bc6 {The bishop comes to c6.}
+@lineplans 1-1 w: f4, e4 and dxc6. || b: ...Nd7, ...c6 and ...bxc6.
+@lineplans 2-6 w: dxc6, Be3 and Nh3. || b: ...bxc6, ...e6 and ...Bb4.
+@lineplans 7-7 w: Be5, a4 and Rce1. || b: ...Ra8, ...Qb7 and ...Ne8.
+@idea 1-6 The plan | Next come ...bxc6, ...e6 and ...Bb4.
+@idea 7-7 The plan | Next come ...Ra8, ...Qb7 and ...Ne8.
+
+@line [chigorin_b-4-e3] Chigorin Defence (as Black): 4.e3
+@level 1
+d4 d5 c4 Nc6 Nc3 dxc4
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+e5 {Hit the d4-pawn and open your f8-bishop.}
+d5 {White hits your c6-knight.} [2+ Bxc4: exd4 {Take the d4-pawn.}] [3+ Nf3: exd4 {Take the d4-pawn.}]
+Nce7 {The knight steps back.}
+^4
+Bxc4 {White takes your c4-pawn.} [e4: Nf6 {Develop the knight.}] [7+ Nf3: Nf6 {Develop the knight.}]
+Nf6 {Develop the knight.}
+^7
+Qb3 {White's queen comes to b3.}
+Nf5 {The knight comes to f5.}
+Bb5+ {White gives check.}
+Nd7 {Block the check.}
+Qc2 {White hits your f5-knight.}
+Qg5 {Hit the g2-pawn.}
+g3 {White's g-pawn steps out of the attack.}
+Qg6 {The queen comes to g6.}
+h4 {White gains space.}
+h5 {Gain space.}
+Bd2 {White develops the bishop.}
+Be7 {Develop the bishop.}
+Be2 {White's bishop comes to e2.}
+O-O {Castle.}
+Rc1 {White's rook comes to the c-file.}
+a5 {Gain space.}
+Nf3 {White develops the knight and protects the h4-pawn.}
+b6 {Open your c8-bishop.}
+O-O {White castles.}
+f6 {Protect the e5-pawn.}
+e4 {White hits your f5-knight.}
+Nd6 {The knight steps back.}
+Be3 {White's bishop comes to e3.}
+Ba6 {Develop the bishop and offer a bishop trade.}
+Bxa6 {White takes your bishop.}
+Rxa6 {Take back with the rook.}
+Qa4 {White hits your d7-knight.}
+Rd8 {Protect the d7-knight.}
+@lineplans 1-3 w: Nf3, h4 and Ng5. || b: ...Nf6, ...Ng6 and ...e4.
+@lineplans 4-6 w: Nf3, h4 and Ng5. || b: ...Ng6, ...e4 and ...Ne5.
+@lineplans 7-7 w: Nd2, Nb5 and Qc4. || b: ...Raa8, ...Nc5 and ...Bd6.
+@idea 1-6 The plan | Next come ...Ng6, ...e4 and ...Ne5.
+@idea 7-7 Trade pieces | ...Ba6 offers a bishop trade, and White has to decide whether to take.
+
+@line [chigorin_b-4-e4] Chigorin Defence (as Black): 4.e4
+@level 1
+d4 d5 c4 Nc6 Nc3 dxc4
+e4 {White opens the f1-bishop.}
+Qxd4 {Take the d4-pawn.}
+Qxd4 {White takes back with the queen.}
+Nxd4 {Take back with the knight.}
+^2
+Bxc4 {White takes your c4-pawn.}
+e5 {Open your f8-bishop.}
+^7
+Nb5 {White hits your c7-pawn.}
+Nxb5 {Take the knight.}
+Bxb5+ {White takes back with the bishop with check.}
+c6 {Block the check.}
+Bc4 {White's bishop steps back.}
+Nf6 {Develop the knight and hit the e4-pawn.}
+Nf3 {White develops the knight and hits your e5-pawn.}
+Bb4+ {Check.}
+Ke2 {White's king steps out of check.}
+Nxe4 {Take the e4-pawn.}
+Nxe5 {White takes your e5-pawn.}
+O-O {Castle.}
+Rd1 {White's rook comes to the d-file.}
+Nd6 {Hit the c4-bishop.}
+Bb3 {White's bishop comes to b3.}
+Re8 {Pin the e5-knight to the king.}
+Bf4 {White develops the bishop and protects the e5-knight.}
+Bg4+ {Check.}
+f3 {White blocks the check.}
+Be6 {The bishop steps back and offers a bishop trade.}
+Bxe6 {White takes your bishop.}
+Rxe6 {Take back with the rook.}
+a3 {White hits your b4-bishop.}
+Ba5 {The bishop steps back.}
+Kf1 {White's king comes to f1.}
+Rd8 {Protect the d6-knight.}
+b4 {White hits your a5-bishop.}
+Bb6 {The bishop steps back.}
+@lineplans 1-1 w: Rb1, a3 and h3. || b: ...e5, ...Bg4 and ...Nf6.
+@lineplans 2-6 w: Nb5, Kd1 and f3. || b: ...Bb4+, ...Bg4+ and ...O-O-O.
+@lineplans 7-7 w: Nd3, Nc5 and bxc5. || b: ...Ree8, ...Nc4 and ...b5.
+@idea 1-6 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+@idea 7-7 The pin | ...Re8 pins the e5-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-4-nc3] Chigorin Defence (as Black): 4.Nc3
+@level 1
+d4 d5 c4 Nc6 Nf3 Bg4
+Nc3 {White develops the knight.} [2+ g3: Bxf3 {Take the knight.}] [2+ h3: Bxf3 {Take the knight.}] [4+ Ne5: Nxe5 {Take the knight.}] [5+ Bf4: e6 {Protect the d5-pawn and open your f8-bishop.}]
+e6 {Protect the d5-pawn and open your f8-bishop.}
+^2
+cxd5 {White takes your d5-pawn.} [3+ Bf4: Nf6 {Develop the knight and protect the d5-pawn.}] [4+ Bg5: Nf6 {Develop the knight and protect the d5-pawn.}] [5+ e3: Nf6 {Develop the knight and protect the d5-pawn.}] [7+ Qa4: Bxf3 {Take the knight.}]
+Bxf3 {Take the knight.}
+^7
+gxf3 {White takes back.}
+exd5 {Take the d5-pawn.}
+e4 {White hits your d5-pawn and opens the f1-bishop.}
+Bb4 {Pin the c3-knight to the king.}
+a3 {White hits your b4-bishop.}
+Bxc3+ {Take the knight with check.}
+bxc3 {White takes back.}
+Nge7 {Develop the knight and protect the d5-pawn.}
+h4 {White gains space.}
+O-O {Castle.}
+h5 {White gains space.}
+h6 {Stop Bg5 and Ng5.}
+e5 {White takes space in the centre.}
+f6 {Hit the e5-pawn.}
+f4 {White protects the e5-pawn.}
+Qd7 {The queen comes to d7.}
+Rg1 {White's rook comes to the g-file.}
+f5 {Take space in the centre.}
+a4 {White gains space.}
+Nd8 {The knight comes to d8.}
+a5 {White gains space.}
+Ne6 {Develop the knight and protect the g7-pawn.}
+Qa4 {White offers a queen trade.}
+c6 {Protect the d5-pawn.}
+Be2 {White develops the bishop.}
+b5 {Hit the queen.}
+axb6 {White takes your b6-pawn.}
+axb6 {Take back.}
+Qxa8 {White takes your rook.}
+Rxa8 {Take back with the rook.}
+@lineplans 1-1 w: e3, Qb3 and Ne5. || b: ...Nf6, ...Bb4 and ...Nd7.
+@lineplans 2-6 w: gxf3, e4 and a3. || b: ...exd5, ...Bb4 and ...Nge7.
+@lineplans 7-7 w: Be3, Bd3 and cxd4. || b: ...Kh7, ...c5 and ...cxd4.
+@idea 1-6 The plan | Next come ...exd5, ...Bb4 and ...Nge7.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-4-e3-2] Chigorin Defence (as Black): 4.e3
+@level 1
+d4 d5 c4 Nc6 Nf3 Bg4
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+e6 {Protect the d5-pawn and open your f8-bishop.}
+Nc3 {White develops the knight.} [3+ Be2: Nf6 {Develop the knight and protect the d5-pawn.}] [4+ cxd5: Qxd5 {Take back with the queen.}] [4+ a3: Nf6 {Develop the knight and protect the d5-pawn.}] [4+ h3: Bxf3 {Take the knight.}] [4+ Nbd2: Nf6 {Develop the knight and protect the d5-pawn.}] [4+ Qb3: Bb4+ {Check.}]
+Nf6 {Develop the knight and protect the d5-pawn.}
+^2
+h3 {White hits your g4-bishop.} [3+ Be2: dxc4 {Take the c4-pawn.}] [5+ Qb3: Bxf3 {Take the knight.}]
+Bxf3 {Take the knight.}
+^7
+Qxf3 {White takes back with the queen.}
+Bb4 {Pin the c3-knight to the king.}
+cxd5 {White takes your d5-pawn.}
+exd5 {Take back.}
+Bd3 {White develops the bishop.}
+O-O {Castle.}
+O-O {White castles.}
+Re8 {The rook comes to the e-file.}
+Bd2 {White develops the bishop and protects the c3-knight.}
+Qd7 {The queen comes to d7.}
+Rfc1 {White protects the c3-knight.}
+a6 {Stop Bb5 and Nb5.}
+a3 {White hits your b4-bishop.}
+Bxc3 {Take the knight.}
+Bxc3 {White takes back with the bishop.}
+Nd8 {The knight comes to d8.}
+Qf4 {White's queen comes to f4.}
+Ne6 {Develop the knight and hit the queen.}
+Qh4 {White's queen steps away.}
+Nf8 {Protect the h7-pawn.}
+Ba5 {White's bishop comes to a5.}
+c6 {Protect the d5-pawn.}
+Re1 {White protects the e3-pawn.}
+Ne4 {The knight comes to e4.}
+f3 {White hits your e4-knight.}
+Nd6 {The knight steps back.}
+Qf2 {White protects the e3-pawn.}
+f5 {Take space in the centre.}
+@lineplans 1-1 w: a3, h3 and gxf3. || b: ...Be7, ...a6 and ...dxc4.
+@lineplans 2-6 w: Bd2, Be2 and O-O. || b: ...Bb4, ...Ne4 and ...O-O.
+@lineplans 7-7 w: Re2, Rae1 and Bb4. || b: ...Re6, ...Rae8 and ...Rg6.
+@idea 1-6 The plan | Next come ...Bb4, ...Ne4 and ...O-O.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-4-qa4] Chigorin Defence (as Black): 4.Qa4
+@level 6
+d4 d5 c4 Nc6 Nf3 Bg4
+Qa4 {White pins your c6-knight to the king.}
+Bxf3 {Take the knight.}
+gxf3 {White takes back.} [exf3: e6 {Protect the d5-pawn and open your f8-bishop.}]
+e6 {Protect the d5-pawn and open your f8-bishop.}
+^7
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+Bb4+ {Check.}
+Bd2 {White blocks the check.}
+Bxd2+ {Take the bishop with check.}
+Nxd2 {White takes back with the knight.}
+dxc4 {Take the c4-pawn.}
+Rg1 {White hits your g7-pawn.}
+g6 {The g-pawn steps out of the attack.}
+f4 {White takes space in the centre.}
+Nf6 {Develop the knight.}
+Bg2 {White develops the bishop and hits your c6-knight.}
+Nd5 {The knight comes to d5.}
+Qxc4 {White takes your c4-pawn.}
+O-O {Castle.}
+O-O-O {White castles.}
+a5 {Gain space.}
+a3 {White stops ...Bb4 and ...Nb4.}
+a4 {Gain space.}
+Kb1 {White's king comes to b1.}
+Na5 {Hit the queen.}
+Qxa4 {White takes your a4-pawn.}
+b5 {Hit the queen.}
+Qxb5 {White takes your b5-pawn.}
+Nc3+ {Check.}
+bxc3 {White takes the checking piece.}
+Rb8 {The rook steps away and hits the queen.}
+Qb4 {White's queen steps back and hits your a5-knight.}
+c5 {Hit the queen.}
+dxc5 {White takes your c5-pawn.}
+Qd3+ {Check.}
+@lineplans 6-6 w: Nc3, e3 and a3. || b: ...dxc4, ...Bb4 and ...Nf6.
+@lineplans 7-7 w: Kb2, Kc1 and axb4. || b: ...Qe2, ...Rxb4 and ...Qxf2.
+@idea 6-6 The plan | Next come ...dxc4, ...Bb4 and ...Nf6.
+@idea 7-7 Gain time | ...Na5 hits the queen and gains time.
+
+@line [chigorin_b-4-nf3] Chigorin Defence (as Black): 4.Nf3
+@level 1
+d4 d5 c4 Nc6 cxd5 Qxd5
+Nf3 {White develops the knight and protects the d4-pawn.}
+e5 {Hit the d4-pawn and open your f8-bishop.}
+Nc3 {White develops the knight and hits your queen.}
+Bb4 {Pin the c3-knight to the king.}
+^2
+Bd2 {White develops the bishop and protects the c3-knight.} [dxe5: Bxc3+ {Take the knight with check.}] [e3: Bg4 {Pin the f3-knight to the queen.}] [4+ a3: Bxc3+ {Take the knight with check.}]
+Bxc3 {Take the knight.}
+^3
+Bxc3 {White takes back with the bishop.} [bxc3: exd4 {Take the d4-pawn.}]
+e4 {Hit the f3-knight.}
+^4
+Ne5 {White's knight steps away and offers a knight trade.} [Nd2: Nf6 {Develop the knight and protect the e4-pawn.}]
+e3 {Hit the f2-pawn.}
+^5
+f3 {White takes space in the centre.} [fxe3: Nf6 {Develop the knight.}] [Nxc6: bxc6 {Take back.}] [Qb3: Nf6 {Develop the knight and protect the d5-queen.}]
+Nge7 {Develop the knight and protect the c6-knight.}
+^7
+Qd3 {White hits your e3-pawn.}
+Nxe5 {Take the knight.}
+dxe5 {White takes back.}
+Qc5 {Protect the e3-pawn.}
+Bd4 {White hits your queen and e3-pawn.}
+Qa5+ {Check.}
+Bc3 {White blocks the check.}
+Qc5 {The queen steps away and protects the e3-pawn.}
+Bd4 {White hits your queen and e3-pawn.}
+Qa5+ {Check.}
+Bc3 {White blocks the check.}
+Qb6 {The queen steps back and protects the e3-pawn.}
+Bd4 {White hits your queen and e3-pawn.}
+Qa5+ {Check.}
+Bc3 {White blocks the check.}
+Qc5 {The queen steps away and protects the e3-pawn.}
+Bd4 {White hits your queen and e3-pawn.}
+Qb4+ {Check.}
+Bc3 {White blocks the check.}
+Qb6 {The queen steps back and protects the e3-pawn.}
+Bd4 {White hits your queen and e3-pawn.}
+Qb4+ {Check.}
+@lineplans 1-1 w: dxe5, bxc3 and Ke1. || b: ...Bg4 and ...O-O-O.
+@lineplans 2-2 w: Ne5 and Qb3. || b: ...e4, ...e3 and ...Nf6.
+@lineplans 3-3 w: Ne5, Qb3 and fxe3. || b: ...e3, ...Nf6 and ...bxc6.
+@lineplans 4-4 w: Qb3, fxe3 and Rc1. || b: ...Nf6, ...bxc6 and ...Be6.
+@lineplans 5-6 w: Qd3, dxe5 and exd3. || b: ...Nd5, ...h5 and ...Rh6.
+@lineplans 7-7 w: Bc3. || b: ...Qc5.
+@idea 1-6 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-4-nc3-2] Chigorin Defence (as Black): 4.Nc3
+@level 1
+d4 d5 c4 Nc6 cxd5 Qxd5
+Nc3 {White develops the knight and hits your queen.}
+Qxd4 {Take the d4-pawn.}
+Qxd4 {White takes back with the queen.}
+Nxd4 {Take back with the knight.}
+^7
+Nd5 {White hits your c7-pawn.}
+Kd8 {Protect the c7-pawn.}
+Bf4 {White develops the bishop.}
+Nc2+ {Check.}
+Kd2 {White's king steps out of check.}
+Nxa1 {Take the rook.}
+Bxc7+ {White takes your c7-pawn with check.}
+Ke8 {The king steps out of check.}
+Bg3 {White's bishop comes to g3.}
+Nf6 {Develop the knight and hit the d5-knight.}
+Nc7+ {White gives check.}
+Kd8 {The king steps out of check.}
+Nxa8 {White takes your rook.}
+Be6 {Develop the bishop and hit the a2-pawn.}
+b3 {White gains space.}
+Ne4+ {Check.}
+Kc1 {White's king steps out of check.}
+Nxg3 {Take the bishop.}
+hxg3 {White takes back.}
+g6 {Open your f8-bishop.}
+e4 {White opens the f1-bishop.}
+Bg7 {Develop the bishop.}
+f4 {White takes space in the centre.}
+Nxb3+ {Take the b3-pawn with check.}
+axb3 {White takes back.}
+Bxb3 {Take back with the bishop.}
+e5 {White takes space in the centre.}
+Kc8 {The king comes to c8.}
+Ne2 {White develops the knight.}
+Kb8 {Hit the a8-knight.}
+@lineplans 1-6 w: Nd5, Ne3 and Bd2. || b: ...Kd8, ...e5 and ...Bd6.
+@lineplans 7-7 w: Nd4, Nb6 and Kd2. || b: ...Ba4, ...axb6 and ...h5.
+@idea 1-6 An extra pawn | At the end of this line you are a pawn up. Finish your development and keep it.
+@idea 7-7 The plan | Next come ...Ba4, ...axb6 and ...h5.
+
+@line [chigorin_b-5-bg5] Chigorin Defence (as Black): 5.Bg5
+@level 2
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6
+Bg5 {White develops the bishop and hits your f6-knight.} [3+ Bf4: e6 {Open your f8-bishop.}]
+h6 {Hit the g5-bishop.}
+^3
+Bh4 {White's bishop steps back and hits your f6-knight.} [Bxf6: exf6 {Take back.}]
+e6 {Open your f8-bishop.}
+^7
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+Be7 {Develop the bishop.}
+Bxc4 {White takes your c4-pawn.}
+O-O {Castle.}
+O-O {White castles.}
+Nd5 {Offer a knight trade.}
+Bg3 {White's bishop comes to g3.}
+Nxc3 {Take the knight.}
+bxc3 {White takes back.}
+b6 {Open your c8-bishop.}
+Qe2 {White's queen comes to e2.}
+Bb7 {Develop the bishop.}
+Bd3 {White's bishop comes to d3.}
+Bd6 {Offer a bishop trade.}
+e4 {White takes space in the centre.}
+Bxg3 {Take the bishop.}
+hxg3 {White takes back.}
+Ne7 {The knight comes to e7.}
+c4 {White takes space in the centre.}
+Qd6 {The queen comes to d6.}
+Qb2 {White protects the d4-pawn.}
+Rad8 {The rook comes to the d-file.}
+Rad1 {White's rook comes to the d-file.}
+f5 {Hit the e4-pawn.}
+c5 {White hits your queen.}
+Qd7 {The queen steps back.}
+Bb5 {White hits your queen.}
+Qc8 {The queen steps back.}
+@lineplans 2-2 w: Bh4, e4 and d5. || b: ...a6, ...Bg4 and ...Ne5.
+@lineplans 3-6 w: e3, Qa4+ and Bd3. || b: ...Na5, ...Nc6 and ...Bd6.
+@lineplans 7-7 w: exf5, Ne5 and Rfe1. || b: ...Ba6, ...Rff8 and ...Rd5.
+@idea 2-6 The plan | Next come ...Na5, ...Nc6 and ...Bd6.
+@idea 7-7 Trade pieces | ...Nd5 offers a knight trade, and White has to decide whether to take.
+
+@line [chigorin_b-5-e3] Chigorin Defence (as Black): 5.e3
+@level 4
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+e5 {Hit the d4-pawn and open your f8-bishop.}
+Bxc4 {White takes your c4-pawn.} [5+ d5: e4 {Hit the f3-knight.}]
+exd4 {Take the d4-pawn.}
+exd4 {White takes back.}
+Bg4 {Pin the f3-knight to the queen.}
+^7
+O-O {White castles.}
+Be7 {Develop the bishop.}
+Be3 {White develops the bishop and protects the d4-pawn.}
+O-O {Castle.}
+h3 {White hits your g4-bishop.}
+Na5 {Hit the c4-bishop.}
+Bd3 {White's bishop steps back.}
+Bh5 {The bishop steps back and keeps the pin.}
+Re1 {White's rook comes to the e-file.}
+Re8 {The rook comes to the e-file.}
+g4 {White hits your h5-bishop.}
+Bg6 {The bishop steps back and offers a bishop trade.}
+Bf1 {White's bishop comes to f1.}
+Nd5 {Hit the e3-bishop.}
+Bd2 {White protects the c3-knight.}
+Nb6 {The knight comes to b6.}
+Bf4 {White's bishop comes to f4.}
+Nc6 {Protect the e7-bishop.}
+Rc1 {White's rook comes to the c-file.}
+Nb4 {The knight comes to b4.}
+Bg3 {White's bishop comes to g3.}
+c6 {Take space in the centre.}
+a3 {White hits your b4-knight.}
+N4d5 {The knight steps back and offers a knight trade.}
+Qb3 {White protects the c3-knight and a3-pawn.}
+h6 {Stop Bg5 and Ng5.}
+@lineplans 4-6 w: O-O, Be3 and h3. || b: ...Be7, ...O-O and ...a5.
+@lineplans 7-7 w: Bg2, Ne5 and Rcd1. || b: ...Rc8, ...Bg5 and ...Qb6.
+@idea 4-6 The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+
+@line [chigorin_b-5-d5] Chigorin Defence (as Black): 5.d5
+@level 4
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6
+d5 {White hits your c6-knight.}
+Na5 {The knight steps away.}
+^5
+Qa4+ {White gives check.} [e4: e6 {Hit the d5-pawn and open your f8-bishop.}] [7+ Bg5: e6 {Hit the d5-pawn and open your f8-bishop.}]
+c6 {Block the check.}
+b4 {White hits your a5-knight and opens the c1-bishop.} [7+ dxc6: Nxc6 {Take back with the knight.}]
+b5 {Hit the queen and open your c8-bishop.}
+Qxa5 {White takes your knight.}
+Qxa5 {Take back with the queen.}
+^6
+bxa5 {White takes back.}
+b4 {Hit the c3-knight.}
+dxc6 {White takes your c6-pawn.} [Nd1: cxd5 {Take the d5-pawn.}] [Na4: cxd5 {Take the d5-pawn.}]
+bxc3 {Take the knight.}
+^7
+e3 {White opens the f1-bishop.}
+Ba6 {Develop the bishop and protect the c4-pawn.}
+Ne5 {White's knight comes to e5.}
+e6 {Open your f8-bishop.}
+Nxc4 {White takes your c4-pawn.}
+Bb5 {Hit the c4-knight and c6-pawn.}
+Nd6+ {White gives check.}
+Bxd6 {Take the checking piece.}
+Bxb5 {White takes your bishop.}
+a6 {Hit the b5-bishop.}
+Ba4 {White's bishop steps back.}
+Ke7 {The king comes to e7.}
+Ke2 {White's king comes to e2.}
+Rab8 {The rook comes to the b-file.}
+Rd1 {White's rook comes to the d-file.}
+Nd5 {The knight comes to d5.}
+Rd4 {White's rook comes to the d-file.}
+Rhc8 {The rook comes to the c-file.}
+Rc4 {White protects the c6-pawn.}
+Rb4 {Hit the c4-rook and a4-bishop.}
+@lineplans 4-4 w: Qa4+, b4 and Qa3. || b: ...c6, ...b5 and ...e6.
+@lineplans 5-5 w: bxa5, Nd1 and g3. || b: ...b4, ...cxd5 and ...e6.
+@lineplans 6-6 w: e4, Ne5 and f3. || b: ...Ba6, ...e6 and ...Bc5.
+@lineplans 7-7 w: Rb1, Rb7+ and Kd1. || b: ...Nxb4, ...Nxa2 and ...Kf6.
+@idea 4-6 Gain time | ...b5 hits the queen and gains time.
+@idea 7-7 Gain time | ...b5 hits the queen and gains time.
+
+@line [chigorin_b-5-dxc6] Chigorin Defence (as Black): 5.dxc6
+@level 3
+d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3
+dxc6 {White takes your knight.} [4+ exf3: Qxd5 {Take the d5-pawn.}]
+Bxc6 {Take back with the bishop.}
+Nc3 {White develops the knight.}
+e6 {Open your f8-bishop.}
+e4 {White opens the f1-bishop.} [5+ a3: Nf6 {Develop the knight.}] [7+ Bf4: Nf6 {Develop the knight.}]
+Bb4 {Pin the c3-knight to the king.}
+^4
+f3 {White protects the e4-pawn.}
+Qh4+ {Check.}
+^5
+g3 {White blocks the check.}
+Qf6 {The queen steps back.}
+^6
+Be3 {White develops the bishop and protects the d4-pawn.} [7+ Bg2: O-O-O {Castle.}] [7+ Bf4: O-O-O {Castle.}]
+O-O-O {Castle.}
+Qe2 {White's queen comes to e2.} [Be2: Ne7 {Develop the knight.}] [Bg2: Bc5 {The bishop comes to c5.}] [Bd3: Ba5 {Keep the pin.}]
+Ba5 {Keep the pin.}
+^7
+O-O-O {White castles.}
+Ne7 {Develop the knight.}
+h4 {White gains space.}
+h6 {Stop Bg5 and Ng5.}
+Qf2 {White's queen comes to f2.}
+Kb8 {The king comes to b8.}
+Bc4 {White develops the bishop.}
+Bb6 {The bishop comes to b6.}
+Bb3 {White's bishop comes to b3.}
+a6 {Stop Bb5 and Nb5.}
+g4 {White gains space.}
+Nc8 {The knight comes to c8.}
+h5 {White gains space.}
+Rd7 {The rook comes to the d-file.}
+Rd3 {White's rook comes to the d-file.}
+e5 {Hit the d4-pawn.}
+d5 {White hits your c6-bishop.}
+Bb5 {The bishop steps away and hits the d3-rook.}
+@lineplans 3-3 w: f3, g3 and Be3. || b: ...Qh4+, ...Qf6 and ...O-O-O.
+@lineplans 4-4 w: g3, Be3 and Qe2. || b: ...Qf6, ...O-O-O and ...Qb6.
+@lineplans 5-5 w: Be3, Qe2 and Qd2. || b: ...O-O-O, ...Qb6 and ...Nf6.
+@lineplans 6-6 w: O-O-O, bxc3 and Bh3. || b: ...Qe7, ...Nf6 and ...Nd7.
+@lineplans 7-7 w: Rd2, Nd1 and a4. || b: ...Qb6, ...a5 and ...Ba6.
+@idea 3-6 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-6-d5] Chigorin Defence (as Black): 6.d5
+@level 3
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4
+d5 {White hits your c6-knight.} [6+ Bxc4: Bxf3 {Take the knight.}]
+Ne5 {The knight steps away and offers a knight trade.}
+Bf4 {White develops the bishop and hits your e5-knight.} [6+ Be3: Bxf3 {Take the knight.}]
+Bxf3 {Take the knight.}
+^7
+gxf3 {White takes back.}
+Ng6 {The knight steps back and hits the f4-bishop.}
+Be3 {White's bishop steps back.}
+e5 {Open your f8-bishop.}
+dxe6 {White takes your e6-pawn.}
+fxe6 {Take back.}
+Bxc4 {White takes your c4-pawn.}
+Qxd1+ {Take the queen with check.}
+Rxd1 {White takes back with the rook.}
+e5 {The e-pawn steps out of the attack.}
+Nb5 {White hits your c7-pawn.}
+Bb4+ {Check.}
+Kf1 {White's king steps out of check.}
+Ke7 {The king comes to e7.}
+Nxc7 {White takes your c7-pawn.}
+Rac8 {The rook steps away and hits the c7-knight.}
+Nd5+ {White gives check.}
+Nxd5 {Take the checking piece.}
+Bxd5 {White takes back with the bishop.}
+Nf4 {Hit the d5-bishop.}
+Rg1 {White hits your g7-pawn.}
+g6 {The g-pawn steps out of the attack.}
+h4 {White gains space.}
+b6 {The b-pawn steps out of the attack.}
+Rg5 {White hits your e5-pawn.}
+Kf6 {Protect the g6-pawn and e5-pawn.}
+@lineplans 3-6 w: gxf3, Bg3 and f4. || b: ...Qd6, ...e6 and ...Ned7.
+@lineplans 7-7 w: e5+, Rg4 and Be4. || b: ...exf4, ...Kg7 and ...Rhf8.
+@idea 3-6 The plan | Next come ...Qd6, ...e6 and ...Ned7.
+@idea 7-7 The plan | Next come ...exf4, ...Kg7 and ...Rhf8.
+
+@line [chigorin_b-6-a3] Chigorin Defence (as Black): 6.a3
+@level 3
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4
+a3 {White hits your b4-bishop.} [Nf3: Bg4 {Pin the f3-knight to the queen.}]
+Bxc3+ {Take the knight with check.}
+bxc3 {White takes back.}
+Nf6 {Develop the knight.}
+^4
+c4 {White hits your queen.} [5+ Nf3: Bg4 {Pin the f3-knight to the queen.}] [7+ f3: exd4 {Take the d4-pawn.}]
+Qd6 {The queen steps back.}
+^5
+d5 {White hits your c6-knight.}
+Ne7 {The knight steps back.}
+^6
+a4 {White gains space.} [Bb2: O-O {Castle.}]
+Qb4+ {Check.}
+^7
+Bd2 {White blocks the check.}
+Qd6 {The queen steps back.}
+Nf3 {White develops the knight.}
+O-O {Castle.}
+Qb1 {White's queen comes to b1.}
+a5 {Gain space.}
+Bc3 {White's bishop comes to c3.}
+Ng6 {Protect the e5-pawn.}
+h4 {White gains space.}
+Bg4 {Develop the bishop and hit the f3-knight.}
+Ng5 {White's knight comes to g5.}
+Bh5 {Protect the g6-knight.}
+Bd3 {White develops the bishop and hits your g6-knight.}
+h6 {Hit the g5-knight.}
+Ne4 {White's knight steps back and hits your queen.}
+Nxe4 {Take the knight.}
+Bxe4 {White takes back with the bishop.}
+Ne7 {The knight comes to e7.}
+Qb2 {White hits your b7-pawn.}
+f6 {Protect the e5-pawn.}
+@lineplans 3-3 w: c4, d5 and Bb2. || b: ...Qd8, ...Ne7 and ...c6.
+@lineplans 4-4 w: d5, a4 and Bd2. || b: ...Ne7, ...Qb4+ and ...Qd6.
+@lineplans 5-5 w: a4, Bd2 and Bc1. || b: ...Qb4+, ...Qd6 and ...O-O.
+@lineplans 6-6 w: Bd2, Bc1 and Ba3. || b: ...Qd6, ...O-O and ...Qd8.
+@lineplans 7-7 w: Bd3, O-O and e4. || b: ...b6, ...Bg6 and ...Nc6.
+@idea 3-6 The plan | Next come ...Qd6, ...O-O and ...Qd8.
+@idea 7-7 The plan | Next come ...b6, ...Bg6 and ...Nc6.
+
+@line [chigorin_b-7-qa4] Chigorin Defence (as Black): 7.Qa4
+@level 6
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6
+Qa4 {White pins your c6-knight to the king.} [a3: Bxf3 {Take the knight.}]
+Bxf3 {Take the knight.}
+^7
+gxf3 {White takes back.}
+Nd7 {The knight comes to d7.}
+Qxc4 {White takes your c4-pawn.}
+Nb6 {Hit the queen.}
+Qd3 {White's queen steps back.}
+Qh4 {The queen comes to h4.}
+O-O-O {White castles.}
+O-O-O {Castle.}
+Qc2 {White protects the f2-pawn.}
+Kb8 {The king comes to b8.}
+Bb5 {White develops the bishop and hits your c6-knight.}
+Rd6 {Protect the c6-knight.}
+d5 {White hits your c6-knight.}
+exd5 {Take the d5-pawn.}
+exd5 {White takes back.}
+Ne7 {The knight steps back.}
+Bc5 {White hits your d6-rook and b6-knight.}
+Ng6 {The knight comes to g6.}
+Bxd6 {White takes your rook.}
+Bxd6 {Take back with the bishop.}
+Ne4 {White hits your d6-bishop.}
+a6 {Hit the b5-bishop.}
+Be2 {White's bishop steps back.}
+Nf4 {Hit the e2-bishop.}
+Kb1 {White's king comes to b1.}
+Rd8 {Protect the d6-bishop.}
+@lineplans 6-6 w: gxf3, bxc3 and Qb5. || b: ...Bb4, ...O-O and ...e5.
+@lineplans 7-7 w: Bc4, Bb3 and Qb3. || b: ...Be5, ...Nb6 and ...Na4.
+@idea 6-6 The plan | Next come ...Bb4, ...O-O and ...e5.
+@idea 7-7 Gain time | ...Nb6 hits the queen and gains time.
+
+@line [chigorin_b-7-bxc3] Chigorin Defence (as Black): 7.bxc3
+@level 3
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3
+bxc3 {White takes back.}
+Nf6 {Develop the knight.}
+^4
+f3 {White takes space in the centre.} [c4: Qd6 {The queen steps back.}] [Qb3: Qd6 {The queen comes to d6.}] [6+ Ne2: O-O {Castle.}]
+O-O {Castle.}
+^5
+e4 {White hits your queen.} [c4: Qd6 {The queen steps back.}] [Bd3: exd4 {Take the d4-pawn.}] [Ne2: Qd6 {The queen comes to d6.}] [6+ Qb3: Qd6 {The queen comes to d6.}]
+Qd6 {The queen steps back.}
+^6
+d5 {White hits your c6-knight.} [Be3: exd4 {Take the d4-pawn.}] [Ne2: exd4 {Take the d4-pawn.}]
+Ne7 {The knight steps back.}
+^7
+c4 {White protects the d5-pawn.}
+Nd7 {The knight comes to d7.}
+Nh3 {White develops the knight.}
+f5 {Hit the e4-pawn.}
+Nf2 {White protects the e4-pawn.}
+Nc5 {The knight comes to c5.}
+Bb4 {White pins your c5-knight to the queen.}
+Qb6 {Hit the b4-bishop.}
+Qd2 {White protects the b4-bishop.}
+a5 {Hit the b4-bishop.}
+Ba3 {White's bishop steps back and hits your c5-knight.}
+fxe4 {Take the e4-pawn.}
+Bxc5 {White takes your knight.}
+Qxc5 {Take back with the queen.}
+Nxe4 {White takes your e4-pawn.}
+Qa7 {The queen steps back.}
+Qf2 {White offers a queen trade.}
+b6 {Open your c8-bishop.}
+Bd3 {White develops the bishop.}
+Bf5 {Develop the bishop and hit the e4-knight.}
+@lineplans 3-3 w: c4, d5 and Qb1. || b: ...Qd6, ...Nb8 and ...Na6.
+@lineplans 4-4 w: e4, Be3 and cxd4. || b: ...Qd8, ...exd4 and ...Re8.
+@lineplans 5-5 w: d5, Qc2 and c4. || b: ...Na5, ...Nd7 and ...b6.
+@lineplans 6-6 w: c4, Qb3 and Bb4. || b: ...c6, ...Nd7 and ...c5.
+@lineplans 7-7 w: O-O, Rfe1 and Rac1. || b: ...Nc8, ...Nd6 and ...a4.
+@idea 3-6 The plan | Next come ...c6, ...Nd7 and ...c5.
+@idea 7-7 The plan | Next come ...Nc8, ...Nd6 and ...a4.
+
+@line [chigorin_b-8-qd3] Chigorin Defence (as Black): 8.Qd3
+@level 4
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4
+Qd3 {White protects the e4-pawn and c3-knight.} [7+ e5: Nd5 {The knight steps away and hits the e3-bishop.}] [7+ d5: Bxc3+ {Take the knight with check.}]
+Bxc3+ {Take the knight with check.}
+^7
+bxc3 {White takes back.}
+Bxf3 {Take the knight.}
+gxf3 {White takes back.}
+O-O {Castle.}
+Rg1 {White's rook comes to the g-file.}
+Na5 {Hit the c4-bishop.}
+Bb5 {White's bishop comes to b5.}
+c6 {Hit the b5-bishop.}
+Ba4 {White's bishop steps back.}
+Qc7 {Hit the h2-pawn.}
+c4 {White takes space in the centre.}
+Nh5 {Protect the g7-pawn.}
+Rg5 {White hits your h5-knight.}
+g6 {Protect the h5-knight.}
+Rxh5 {White takes your knight.}
+gxh5 {Take back.}
+Bh6 {White hits your f8-rook.}
+Qxh2 {Take the h2-pawn.}
+Ke2 {White's king comes to e2.}
+f6 {Take space in the centre.}
+Bxf8 {White takes your rook.}
+Rxf8 {Take back with the rook.}
+c5 {White takes space in the centre.}
+b5 {Hit the a4-bishop.}
+@lineplans 4-6 w: bxc3, gxf3 and Rg1. || b: ...Na5, ...O-O and ...c6.
+@lineplans 7-7 w: Bc2, Rh1 and Qc3. || b: ...Qf4, ...Rd8 and ...Nc4.
+@idea The plan | Next come ...Qf4, ...Rd8 and ...Nc4.
+
+@line [chigorin_b-8-a3] Chigorin Defence (as Black): 8.a3
+@level 5
+d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3 e5 Nc3 Bb4
+a3 {White hits your b4-bishop.}
+Bxc3+ {Take the knight with check.}
+^7
+bxc3 {White takes back.}
+exd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Nge7 {Develop the knight.}
+Rb1 {White hits your b7-pawn.}
+O-O-O {Castle.}
+Be2 {White develops the bishop.}
+Rhe8 {The rook comes to the e-file.}
+Qb3 {White offers a queen trade.}
+Qxb3 {Take the queen.}
+Rxb3 {White takes back with the rook.}
+g6 {Gain space.}
+Kf1 {White's king comes to f1.}
+f5 {Take space in the centre.}
+Bd3 {White's bishop comes to d3.}
+f4 {Hit the e3-pawn.}
+Rb5 {White's rook comes to the b-file.}
+Nd5 {Protect the f4-pawn.}
+e4 {White hits your d5-knight.}
+Nc3 {The knight steps away and hits the b5-rook.}
+Rc5 {White's rook steps away and hits your c3-knight.}
+Na4 {The knight steps back and hits the c5-rook.}
+Rc4 {White's rook steps back and hits your a4-knight.}
+Nb6 {The knight steps back and hits the c4-rook.}
+@lineplans 5-6 w: bxc3, cxd4 and Rb1. || b: ...exd4, ...O-O-O and ...Nf6.
+@lineplans 7-7 w: Ba6+, Bb2 and Bb5. || b: ...bxc6, ...Kb8 and ...c5.
+@idea 5-6 The plan | Next come ...exd4, ...O-O-O and ...Nf6.
+@idea 7-7 An extra pawn | At the end of this line you are 2 pawns up. Finish your development and keep it.
+
+@line [chigorin_b-9-o-o-o] Chigorin Defence (as Black): 9.O-O-O
+@level 5
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4 Qc2 O-O
+O-O-O {White castles.}
+Bxc3 {Take the knight.}
+^7
+bxc3 {White takes back.}
+Qe7 {Protect the e6-pawn.}
+h3 {White hits your g4-bishop.}
+Bxf3 {Take the knight.}
+gxf3 {White takes back.}
+Rfb8 {The rook comes to the b-file.}
+Be2 {White's bishop comes to e2.}
+b5 {Gain space.}
+Kd2 {White's king comes to d2.}
+Na5 {The knight comes to a5.}
+Ke1 {White's king comes to e1.}
+c5 {Hit the d4-pawn.}
+dxc5 {White takes your c5-pawn.}
+Nd7 {The knight comes to d7.}
+Rg1 {White's rook comes to the g-file.}
+Nxc5 {Take the c5-pawn.}
+Bg5 {White hits your queen.}
+f6 {Hit the g5-bishop.}
+Bh6 {White's bishop steps away.}
+g6 {Gain space.}
+e5 {White hits your f6-pawn.}
+f5 {Take space in the centre.}
+@lineplans 5-6 w: bxc3, h3 and gxf3. || b: ...Qe7, ...Rab8 and ...Rfd8.
+@lineplans 7-7 w: Bg5, Kf1 and h4. || b: ...Qc7, ...Rb7 and ...Nc4.
+@idea 5-6 The plan | Next come ...Qe7, ...Rab8 and ...Rfd8.
+@idea 7-7 The plan | Next come ...Qc7, ...Rb7 and ...Nc4.
+
+@line [chigorin_b-10-bb5] Chigorin Defence (as Black): 10.Bb5
+@level 6
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4 Qc2 O-O Rd1 Qe7
+Bb5 {White hits your c6-knight.} [O-O: Bxf3 {Take the knight.}]
+e5 {Hit the d4-pawn.}
+^7
+Bxc6 {White takes your knight.}
+bxc6 {Take back.}
+dxe5 {White takes your e5-pawn.}
+Bxf3 {Take the knight.}
+exf6 {White takes your knight.}
+Bxd1 {Take the rook.}
+fxe7 {White takes your queen.}
+Bxc2 {Take the queen.}
+exf8=Q+ {White takes your rook with check.}
+Rxf8 {Take back with the rook.}
+f3 {White protects the e4-pawn.}
+Bxc3+ {Take the knight with check.}
+bxc3 {White takes back.}
+Rb8 {The rook comes to the b-file.}
+O-O {White castles.}
+a5 {The a-pawn steps out of the attack.}
+a4 {White gains space.}
+f5 {Hit the e4-pawn.}
+exf5 {White takes your f5-pawn.}
+Bxf5 {Take back with the bishop.}
+@lineplans 6-6 w: gxf3, O-O and Kg2. || b: ...bxc6, ...exd4 and ...Bd6.
+@lineplans 7-7 w: Bf4, Kf2 and Ke3. || b: ...Rb1 and ...Bc2.
+@idea 6-6 The plan | Next come ...bxc6, ...exd4 and ...Bd6.
+@idea 7-7 The plan | Next come ...Rb1 and ...Bc2.
+
+@line [chigorin_b-10-qb3] Chigorin Defence (as Black): 10.Qb3
+@level 6
+d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 bxc3 Qd6
+Qb3 {White hits your b7-pawn.} [Bg2: Nge7 {Develop the knight.}] [f4: exf4 {Take the f4-pawn.}] [Rg1: g6 {The g-pawn steps out of the attack.}] [Be2: Nf6 {Develop the knight.}]
+Nf6 {Develop the knight.}
+^7
+Bc1 {White's bishop comes to c1.}
+O-O-O {Castle.}
+Rb1 {White's rook comes to the b-file.}
+b6 {Gain space.}
+Ba3 {White develops the bishop and hits your queen.}
+Qd7 {The queen steps back and protects the f7-pawn.}
+Rg1 {White hits your g7-pawn.}
+exd4 {Take the d4-pawn.}
+cxd4 {White takes back.}
+Nd5 {Protect the b6-pawn.}
+Rc1 {White's rook comes to the c-file.}
+Na5 {Hit the queen.}
+Qb5 {White's queen steps away and offers a queen trade.}
+Qe6 {Protect the b6-pawn and d5-knight.}
+Rxg7 {White takes your g7-pawn.}
+Nxe3 {Take the e3-pawn.}
+Qe5 {White hits your e3-knight.}
+Nd5 {The knight steps back and protects the c7-pawn.}
+Qxe6+ {White takes your queen with check.}
+fxe6 {Take back.}
+@lineplans 6-6 w: Bc1, Rb1 and Ba3. || b: ...O-O-O, ...b6 and ...Qd7.
+@lineplans 7-7 w: Ba6+, Kf1 and h4. || b: ...Kb8, ...h5 and ...Nb7.
+@idea 6-6 The plan | Next come ...O-O-O, ...b6 and ...Qd7.
+@idea 7-7 Gain time | ...Na5 hits the queen and gains time.
+
+@line [chigorin_b-10-nb5] Chigorin Defence (as Black): 10.Nb5
+@level 6
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 exd4 Ne2 Nf6 Nxd4 O-O
+Nb5 {White hits your c7-pawn.} [Be2: Ne4 {Hit the c3-bishop.}] [Rc1: Nxd4 {Take the knight.}] [7+ Qf3: Nxd4 {Take the knight.}] [7+ Nf3: Qxd1+ {Take the queen with check.}]
+Bg4 {Develop the bishop and hit the queen.}
+^7
+Nxc7 {White takes your c7-pawn.}
+Qg5 {The queen steps away and protects the f6-knight and g4-bishop.}
+Bxf6 {White takes your knight.}
+gxf6 {Take back.}
+Qd5 {White's queen steps away and offers a queen trade.}
+Rac8 {The rook steps away and hits the c7-knight.}
+Qxg5+ {White takes your queen with check.}
+fxg5 {Take back.}
+Nd5 {White's knight steps back.}
+Be6 {Hit the d5-knight.}
+Rd1 {White protects the d5-knight.}
+Rfd8 {The rook comes to the d-file.}
+Nc3 {White protects the a2-pawn and d1-rook.}
+Nb4 {The knight comes to b4.}
+Rxd8+ {White takes your rook with check.}
+Rxd8 {Take back with the rook.}
+b3 {White gains space.}
+Kg7 {The king comes to g7.}
+Rg1 {White's rook comes to the g-file.}
+Rc8 {Hit the c3-knight.}
+@lineplans 6-6 w: Be2, O-O and Rfc1. || b: ...Be6, ...Rfd8 and ...Rd2.
+@lineplans 7-7 w: Kd2 and Kc1. || b: ...Rd8+ and ...Rc8.
+@idea 6-6 Gain time | ...Bg4 hits the queen and gains time.
+@idea 7-7 Gain time | ...Bg4 hits the queen and gains time.
+
+@line [chigorin_b-10-qb3-2] Chigorin Defence (as Black): 10.Qb3
+@level 6
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 exd4 Ne2 Nf6 Nxd4 O-O
+Qb3 {White offers a queen trade.}
+Nxd4 {Take the knight.}
+Bxd4 {White takes back with the bishop.} [Qxd5: Nc2+ {Check.}]
+Qxb3 {Take the queen.}
+^7
+axb3 {White takes back.}
+Be6 {Develop the bishop and hit the b3-pawn.}
+Bc4 {White develops the bishop and offers a bishop trade.}
+Nd5 {The knight comes to d5.}
+Ke2 {White protects the e3-pawn.}
+a6 {Stop Bb5 and Nb5.}
+Rhd1 {White's rook comes to the d-file.}
+Rfe8 {The rook comes to the e-file.}
+f3 {White takes space in the centre.}
+Rad8 {Protect the d5-knight.}
+e4 {White hits your d5-knight.}
+Nf4+ {Check.}
+Kf2 {White's king steps out of check.}
+f6 {Take space in the centre.}
+Bc3 {White's bishop comes to c3.}
+Kf7 {Protect the f6-pawn and e6-bishop.}
+h4 {White gains space.}
+Bxc4 {Take the bishop.}
+@lineplans 6-6 w: axb3, f3 and Kf2. || b: ...Rd8, ...Nd5 and ...Be6.
+@lineplans 7-7 w: bxc4, Ke3 and Rd5. || b: ...Ne6, ...Rd8 and ...c6.
+@idea 6-6 The plan | Next come ...Rd8, ...Nd5 and ...Be6.
+@idea 7-7 The plan | Next come ...Ne6, ...Rd8 and ...c6.
+
+@line [chigorin_b-11-dxe5] Chigorin Defence (as Black): 11.dxe5
+@level 7
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4 Qc2 O-O Rd1 Qe7 Be2 e5
+dxe5 {White takes your e5-pawn.}
+Bxc3+ {Take the knight with check.}
+Qxc3 {White takes back with the queen.}
+Nxe4 {Take the e4-pawn.}
+Qc4 {White's queen steps away and hits your e4-knight.}
+Bf5 {Protect the e4-knight.}
+g4 {White hits your f5-bishop.}
+Bg6 {The bishop steps back and protects the f7-pawn.}
+O-O {White castles.}
+Rfe8 {The rook comes to the e-file.}
+Rd5 {White protects the e5-pawn.}
+h6 {Stop Bg5 and Ng5.}
+Rc1 {White's rook comes to the c-file.}
+Rad8 {Offer a rook trade.}
+Rxd8 {White takes your rook.}
+Qxd8 {Take back with the queen.}
+h3 {White stops ...Bg4 and ...Ng4.}
+Ng5 {Hit the h3-pawn.}
+Nxg5 {White takes your knight.}
+hxg5 {Take back.}
+@lineplans w: Rd1, Qc3 and Bf4. || b: ...Qc8, ...f6 and ...Bf7.
+@idea Trade pieces | ...Rad8 offers a rook trade, and White has to decide whether to take.
+
+@line [chigorin_b-11-bg2] Chigorin Defence (as Black): 11.Bg2
+@level 6
+d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 bxc3 Qd6 Rb1 b6
+Bg2 {White develops the bishop.} [Rg1: O-O-O {Castle.}] [Qa4: Ne7 {Develop the knight and protect the c6-knight.}] [7+ Bb5: O-O-O {Castle.}] [7+ Bc4: Nf6 {Develop the knight.}] [7+ Bd3: Nf6 {Develop the knight and protect the h7-pawn.}]
+Nge7 {Develop the knight.}
+^7
+f4 {White hits your e5-pawn.}
+exf4 {Take the f4-pawn.}
+e4 {White takes space in the centre.}
+Rd8 {The rook comes to the d-file.}
+h4 {White gains space.}
+O-O {Castle.}
+h5 {White gains space.}
+g5 {Protect the f4-pawn.}
+hxg6 {White takes your g6-pawn.}
+fxg6 {Take back.}
+Qg4 {White's queen comes to g4.}
+Ne5 {Hit the queen.}
+Qh3 {White's queen steps back.}
+Rf7 {Protect the h7-pawn.}
+Rd1 {White's rook comes to the d-file.}
+N7c6 {Protect the e5-knight.}
+O-O {White castles.}
+f3 {Hit the g2-bishop.}
+@lineplans 6-6 w: h4, f4 and e4. || b: ...h6, ...exf4 and ...Rd8.
+@lineplans 7-7 w: dxe5, Bg5 and Kh2. || b: ...fxg2, ...Nd3 and ...Nf4+.
+@idea 6-6 The plan | Next come ...h6, ...exf4 and ...Rd8.
+@idea 7-7 Gain time | ...Ne5 hits the queen and gains time.
+
+@line [chigorin_b-11-qf3] Chigorin Defence (as Black): 11.Qf3
+@level 6
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 exd4 Ne2 Nf6 Nxd4 O-O Nxc6 Qxc6
+Qf3 {White offers a queen trade.} [7+ Be2: Ne4 {Hit the c3-bishop.}]
+Ne4 {Hit the c3-bishop.}
+^7
+Bd3 {White develops the bishop and hits your e4-knight.}
+Nxc3 {Take the bishop.}
+Qxc6 {White takes your queen.}
+bxc6 {Take back.}
+bxc3 {White takes your knight.}
+Rb8 {The rook comes to the b-file.}
+O-O-O {White castles.}
+Be6 {Develop the bishop and hit the a2-pawn.}
+Rd2 {White protects the a2-pawn.}
+a5 {Gain space.}
+f4 {White takes space in the centre.}
+f6 {Take space in the centre.}
+Bc2 {White's bishop comes to c2.}
+Bxa2 {Take the a2-pawn.}
+Bxh7+ {White takes your h7-pawn with check.}
+Kxh7 {Take back with the king.}
+Rxa2 {White takes your bishop.}
+Rb5 {Protect the a5-pawn.}
+@lineplans 6-6 w: Bd4, Qe2 and Be5. || b: ...Qc2, ...c5 and ...Re8.
+@lineplans 7-7 w: Kd2, Rf1 and Ke2. || b: ...g5, ...Rd8+ and ...Re8.
+@idea The plan | Next come ...g5, ...Rd8+ and ...Re8.
+
+@line [chigorin_b-13-qg4] Chigorin Defence (as Black): 13.Qg4
+@level 7
+d4 d5 c4 Nc6 Nf3 Bg4 cxd5 Bxf3 gxf3 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 bxc3 Qd6 Rb1 b6 f4 exf4 e4 Nge7
+Qg4 {White hits your g7-pawn.} [Bg2: O-O-O {Castle.}]
+O-O {Castle.}
+Qxf4 {White takes your f4-pawn.}
+Qe6 {Hit the a2-pawn.}
+Qf3 {White's queen comes to f3.}
+Ng6 {The knight comes to g6.}
+Bb5 {White develops the bishop and hits your c6-knight.}
+Rad8 {The rook comes to the d-file.}
+Qe2 {White's queen comes to e2.}
+Rxd4 {Take the d4-pawn.}
+Bxc6 {White takes your knight.}
+Rxd2 {Take the bishop.}
+Kxd2 {White takes back with the king.}
+Qxc6 {Take the bishop.}
+Kc2 {White's king comes to c2.}
+Re8 {The rook comes to the e-file.}
+@lineplans w: Rb4, Rd4 and Qe3. || b: ...Qf6, ...h6 and ...Ne5.
+@idea The plan | Next come ...Qf6, ...h6 and ...Ne5.
+
+
+@line [chigorin_b-5-dxe5] Chigorin Defence (as Black): 5.dxe5
+@level 6
+d4 d5 c4 Nc6 Nf3 Bg4
+Ne5 {White hits your g4-bishop.}
+Nxe5 {Take the knight.}
+dxe5 {White takes back.}
+dxc4 {Take the c4-pawn.}
+^7
+Nd2 {White develops the knight and hits your c4-pawn.}
+c6 {Take space in the centre.}
+Qc2 {White hits your c4-pawn.}
+Qa5 {Pin the d2-knight to the king.}
+e4 {White opens the f1-bishop.}
+Qxe5 {Take the e5-pawn.}
+f3 {White hits your g4-bishop.}
+Be6 {The bishop steps back and protects the c4-pawn.}
+Bxc4 {White takes your c4-pawn.}
+g6 {Open your f8-bishop.}
+Qb3 {White hits your b7-pawn.}
+O-O-O {Castle.}
+Ke2 {White's king comes to e2.}
+Bg7 {Develop the bishop.}
+Bxe6+ {White takes your bishop with check.}
+Qxe6 {Take back with the queen.}
+Qxe6+ {White takes back with the queen with check.}
+fxe6 {Take back.}
+Nb3 {White's knight comes to b3.}
+b6 {Gain space.}
+Be3 {White develops the bishop.}
+c5 {Take space in the centre.}
+a4 {White gains space.}
+Nf6 {Develop the knight.}
+Rac1 {White's rook comes to the c-file.}
+Kb8 {The king comes to b8.}
+Rc2 {White's rook comes to the c-file.}
+Nd7 {Protect the c5-pawn.}
+a5 {White hits your b6-pawn.}
+Kb7 {Protect the b6-pawn.}
+@lineplans 6-6 w: Nd2, Qc2 and bxc3. || b: ...Qd4, ...c3 and ...Nf6.
+@lineplans 7-7 w: Rb1, Nd2 and axb6. || b: ...Rc8, ...Bd4 and ...axb6.
+@idea 6-6 The plan | Next come ...Qd4, ...c3 and ...Nf6.
+@idea 7-7 The pin | ...Qa5 pins the d2-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-6-bg3] Chigorin Defence (as Black): 6.Bg3
+@level 3
+d4 d5 c4 Nc6 Nc3 dxc4 d5 Ne5
+Bf4 {White develops the bishop and hits your e5-knight.}
+Ng6 {The knight steps back and hits the f4-bishop.}
+Bg3 {White's bishop steps back.}
+e5 {Open your f8-bishop.}
+^5
+e4 {White protects the d5-pawn and opens the f1-bishop.} [6+ Nf3: Nf6 {Develop the knight.}] [7+ dxe6: Bxe6 {Take back with the bishop.}]
+Nf6 {Develop the knight.}
+^7
+Nf3 {White develops the knight.}
+Bc5 {Develop the bishop.}
+Bxc4 {White takes your c4-pawn.}
+O-O {Castle.}
+O-O {White castles.}
+Qe7 {Protect the e5-pawn.}
+Be2 {White's bishop comes to e2.}
+Bd7 {Develop the bishop.}
+a3 {White stops ...Bb4 and ...Nb4.}
+Rfd8 {The rook comes to the d-file.}
+Re1 {White's rook comes to the e-file.}
+a6 {Stop Bb5 and Nb5.}
+Nh4 {White offers a knight trade.}
+Nf4 {Hit the e2-bishop.}
+Bf3 {White protects the e4-pawn and g2-pawn.}
+g6 {Gain space.}
+Rc1 {White's rook comes to the c-file.}
+Bd6 {The bishop comes to d6.}
+Be2 {White's bishop comes to e2.}
+Nxe2+ {Take the bishop with check.}
+Qxe2 {White takes back with the queen.}
+Nh5 {Hit the g3-bishop.}
+Nf3 {White's knight comes to f3.}
+b5 {Gain space.}
+Rc2 {White's rook comes to the c-file.}
+Rdb8 {Protect the b5-pawn.}
+@lineplans 3-4 w: h4, h5 and e3. || b: ...Nf6, ...Nf4 and ...Bb4.
+@lineplans 5-6 w: Nf3, h3 and O-O. || b: ...Bg4, ...Bb4 and ...Bd6.
+@lineplans 7-7 w: Rec1, Nd2 and Nd1. || b: ...a5, ...f6 and ...a4.
+@idea 3-6 The plan | Next come ...Bg4, ...Bb4 and ...Bd6.
+@idea 7-7 The plan | Next come ...a5, ...f6 and ...a4.
+
+@line [chigorin_b-6-qxc4] Chigorin Defence (as Black): 6.Qxc4
+@level 5
+d4 d5 c4 Nc6 Nc3 dxc4 d5 Ne5
+Qd4 {White hits your e5-knight.}
+Ng6 {The knight steps back.}
+Qxc4 {White takes your c4-pawn.} [e4: e5 {Hit the queen and open your f8-bishop.}] [Nf3: Nf6 {Develop the knight.}] [7+ h4: e6 {Hit the d5-pawn and open your f8-bishop.}]
+e5 {Open your f8-bishop.}
+^7
+h4 {White gains space.}
+Bd6 {Develop the bishop and protect the c7-pawn.}
+h5 {White hits your g6-knight.}
+N6e7 {The knight steps back.}
+h6 {White hits your g7-pawn.}
+Nxh6 {Take the h6-pawn.}
+Bxh6 {White takes back with the bishop.}
+gxh6 {Take back.}
+e3 {White opens the f1-bishop.}
+a6 {Stop Bb5 and Nb5.}
+Nf3 {White develops the knight.}
+f5 {Take space in the centre.}
+Rxh6 {White takes your h6-pawn.}
+Ng8 {Hit the h6-rook.}
+Qa4+ {White gives check.}
+Bd7 {Block the check.}
+Re6+ {White gives check.}
+Ne7 {Block the check.}
+Qb3 {White's queen steps back and hits your b7-pawn.}
+Bxe6 {Take the rook.}
+dxe6 {White takes back.}
+O-O {Castle.}
+Ng5 {White's knight comes to g5.}
+Qe8 {The queen comes to e8.}
+O-O-O {White castles.}
+b5 {The b-pawn steps out of the attack.}
+Kb1 {White's king comes to b1.}
+Kg7 {The king comes to g7.}
+@lineplans 5-6 w: dxe6, Qb5+ and Nf3. || b: ...Bd7, ...Nf6 and ...Bc5.
+@lineplans 7-7 w: Nf7, exf7 and Qc2. || b: ...Rb8, ...h5 and ...Rd8.
+@idea 5-6 The plan | Next come ...Bd7, ...Nf6 and ...Bc5.
+@idea 7-7 The plan | Next come ...Rb8, ...h5 and ...Rd8.
+
+@line [chigorin_b-6-f4] Chigorin Defence (as Black): 6.f4
+@level 4
+d4 d5 c4 Nc6 Nc3 dxc4 d5 Ne5
+e4 {White protects the d5-pawn and opens the f1-bishop.}
+e6 {Hit the d5-pawn and open your f8-bishop.}
+f4 {White hits your e5-knight.} [Nf3: Nxf3+ {Take the knight with check.}] [Bf4: Bd6 {Develop the bishop and protect the e5-knight.}]
+Nd3+ {Check.}
+^7
+Bxd3 {White takes the checking piece.}
+cxd3 {Take back.}
+dxe6 {White takes your e6-pawn.}
+Bxe6 {Take back with the bishop.}
+f5 {White hits your e6-bishop.}
+Bd7 {The bishop steps back.}
+Qxd3 {White takes your d3-pawn.}
+Bc6 {The bishop comes to c6.}
+Qxd8+ {White takes your queen with check.}
+Rxd8 {Take back with the rook.}
+Nf3 {White develops the knight.}
+f6 {Take space in the centre.}
+a3 {White stops ...Bb4 and ...Nb4.}
+Bc5 {Develop the bishop.}
+Ke2 {White's king comes to e2.}
+g6 {Hit the f5-pawn.}
+fxg6 {White takes your g6-pawn.}
+hxg6 {Take back.}
+Bf4 {White develops the bishop and hits your c7-pawn.}
+Rh7 {Protect the c7-pawn.}
+Rad1 {White offers a rook trade.}
+Rxd1 {Take the rook.}
+Rxd1 {White takes back with the rook.}
+Re7 {The rook comes to the e-file.}
+Kd3 {White protects the e4-pawn.}
+g5 {Hit the f4-bishop.}
+Be3 {White's bishop steps back and hits your c5-bishop.}
+Bxe3 {Take the bishop.}
+@lineplans 4-6 w: dxe6, f5 and Nf3. || b: ...cxd3, ...Bd7 and ...Bb4.
+@lineplans 7-7 w: Kd3, Rd2 and h3. || b: ...Nh6, ...b6 and ...Bb7.
+@idea 4-6 The plan | Next come ...cxd3, ...Bd7 and ...Bb4.
+@idea 7-7 The plan | Next come ...Nh6, ...b6 and ...Bb7.
+
+@line [chigorin_b-6-e3] Chigorin Defence (as Black): 6.e3
+@level 4
+d4 d5 c4 Nc6 Nf3 Bg4 Nc3 e6
+Bf4 {White develops the bishop.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+e3 {White protects the d4-pawn and opens the f1-bishop.} [6+ Ne5: Nxe5 {Take the knight.}]
+Bb4 {Pin the c3-knight to the king.}
+^5
+Rc1 {White protects the c3-knight.} [6+ h3: Bxf3 {Take the knight.}] [6+ Qb3: Bxf3 {Take the knight.}] [6+ a3: Bxc3+ {Take the knight with check.}] [7+ Bg5: e5 {Hit the d4-pawn.}]
+Bxc3+ {Take the knight with check.}
+^7
+Rxc3 {White takes back with the rook.}
+O-O {Castle.}
+Be2 {White develops the bishop.}
+Ne4 {Hit the c3-rook.}
+Rc1 {White's rook steps back.}
+Ne7 {Protect the d5-pawn.}
+h3 {White hits your g4-bishop.}
+Bxf3 {Take the knight.}
+Bxf3 {White takes back with the bishop.}
+Ng6 {Hit the f4-bishop.}
+cxd5 {White takes your d5-pawn.}
+Nxf4 {Take the bishop.}
+dxe6 {White takes your e6-pawn.}
+Ng5 {The knight steps back and hits the f3-bishop and e6-pawn.}
+exf4 {White takes your knight.}
+Nxe6 {Take the e6-pawn.}
+d5 {White hits your e6-knight.}
+Nxf4 {Take the f4-pawn.}
+O-O {White castles.}
+Qd6 {The queen comes to d6.}
+Re1 {White's rook comes to the e-file.}
+Rfd8 {The rook comes to the d-file.}
+Qb3 {White hits your b7-pawn.}
+Rab8 {Protect the b7-pawn.}
+h4 {White gains space.}
+Ng6 {Hit the h4-pawn.}
+@lineplans 4-4 w: Rc1, bxc3 and h3. || b: ...O-O, ...Qe7 and ...e5.
+@lineplans 5-6 w: bxc3, h3 and Be2. || b: ...O-O, ...Qe7 and ...e5.
+@lineplans 7-7 w: g3, Bg2 and dxc6. || b: ...Ne5, ...c5 and ...Qd2.
+@idea 4-6 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-6-cxd5] Chigorin Defence (as Black): 6.cxd5
+@level 7
+d4 d5 c4 Nc6 Nf3 Bg4 Nc3 e6
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+Nf6 {Develop the knight and protect the d5-pawn.}
+cxd5 {White takes your d5-pawn.} [Qa4: Bxf3 {Take the knight.}]
+Bxf3 {Take the knight.}
+Qxf3 {White takes back with the queen.}
+exd5 {Take the d5-pawn.}
+a3 {White stops ...Bb4 and ...Nb4.}
+Qd7 {The queen comes to d7.}
+Bd3 {White develops the bishop.}
+Nd8 {The knight comes to d8.}
+g4 {White gains space.}
+Ne6 {Develop the knight.}
+h4 {White gains space.}
+O-O-O {Castle.}
+Bd2 {White develops the bishop.}
+c5 {Hit the d4-pawn.}
+Ne2 {White protects the d4-pawn.}
+cxd4 {Take the d4-pawn.}
+exd4 {White takes back.}
+Ne4 {Hit the d2-bishop.}
+Be3 {White protects the d4-pawn and f2-pawn.}
+Kb8 {The king comes to b8.}
+Bxe4 {White takes your knight.}
+dxe4 {Take back.}
+Qxe4 {White takes back with the queen.}
+Nc7 {The knight comes to c7.}
+Nc3 {White's knight comes to c3.}
+h5 {Hit the g4-pawn.}
+g5 {White gains space.}
+Rc8 {The rook comes to the c-file.}
+Qf3 {White's queen comes to f3.}
+Bd6 {Develop the bishop.}
+@lineplans w: Kf1, gxf6 and Ne4. || b: ...f6, ...Ne8 and ...gxf6.
+@idea The plan | Next come ...f6, ...Ne8 and ...gxf6.
+
+@line [chigorin_b-7-e3] Chigorin Defence (as Black): 7.e3
+@level 4
+d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 Bg5 h6
+Bxf6 {White takes your knight.}
+exf6 {Take back.}
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+Bb4 {Pin the c3-knight to the king.}
+^7
+Bxc4 {White takes your c4-pawn.}
+Bxc3+ {Take the knight with check.}
+bxc3 {White takes back.}
+O-O {Castle.}
+O-O {White castles.}
+Na5 {Hit the c4-bishop.}
+Bd3 {White's bishop steps back.}
+c5 {Hit the d4-pawn.}
+h3 {White stops ...Bg4 and ...Ng4.}
+Bd7 {Develop the bishop.}
+d5 {White takes space in the centre.}
+b5 {Gain space.}
+Re1 {White's rook comes to the e-file.}
+Nb7 {The knight comes to b7.}
+e4 {White protects the d5-pawn.}
+Qc7 {The queen comes to c7.}
+a4 {White hits your b5-pawn.}
+a6 {Protect the b5-pawn.}
+Bc2 {White's bishop comes to c2.}
+Rfe8 {The rook comes to the e-file.}
+axb5 {White takes your b5-pawn.}
+axb5 {Take back.}
+Rxa8 {White takes your rook.}
+Rxa8 {Take back with the rook.}
+e5 {White hits your f6-pawn.}
+fxe5 {Take the e5-pawn.}
+@lineplans 4-6 w: bxc3, Bd3 and c4. || b: ...O-O, ...Ne7 and ...c5.
+@lineplans 7-7 w: Qd3, Qe3 and Qg3. || b: ...g6, ...Kg7 and ...Re8.
+@idea 4-6 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bb4 pins the c3-knight to the king: that piece cannot move without losing more.
+
+@line [chigorin_b-7-be2] Chigorin Defence (as Black): 7.Be2
+@level 4
+d4 d5 c4 Nc6 cxd5 Qxd5 Nf3 e5 Nc3 Bb4
+e3 {White protects the d4-pawn and opens the f1-bishop.}
+Bg4 {Pin the f3-knight to the queen.}
+Be2 {White develops the bishop.}
+exd4 {Take the d4-pawn.}
+^7
+O-O {White castles.}
+Bxc3 {Take the knight.}
+bxc3 {White takes back.}
+d3 {Hit the e2-bishop.}
+Qxd3 {White takes your d3-pawn.}
+Qxd3 {Take back with the queen.}
+Bxd3 {White takes back with the bishop.}
+Bxf3 {Take the knight.}
+gxf3 {White takes back.}
+Nf6 {Develop the knight and protect the h7-pawn.}
+Bf5 {White's bishop comes to f5.}
+O-O {Castle.}
+Kg2 {White's king comes to g2.}
+Rad8 {The rook comes to the d-file.}
+c4 {White takes space in the centre.}
+Rfe8 {The rook comes to the e-file.}
+Bb2 {White develops the bishop and hits your f6-knight.}
+Ne5 {Hit the c4-pawn.}
+Rfc1 {White protects the c4-pawn.}
+Nd3 {Hit the c1-rook and b2-bishop.}
+Bxf6 {White takes your knight.}
+gxf6 {Take back.}
+Bxd3 {White takes your knight.}
+Rxd3 {Take back with the rook.}
+f4 {White takes space in the centre.}
+Re6 {The rook comes to the e-file.}
+@lineplans 4-6 w: exd4 and Qe2+. || b: ...Qc4, ...bxc6 and ...O-O-O.
+@lineplans 7-7 w: Kf3, c5 and Rd1. || b: ...Rc6, ...Ra3 and ...Kf8.
+@idea 4-6 The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+@idea 7-7 The pin | ...Bg4 pins the f3-knight to the queen: that piece cannot move without losing more.
+
+@line [chigorin_b-9-bc1] Chigorin Defence (as Black): 9.Bc1
+@level 6
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 bxc3 Nf6
+Qb3 {White offers a queen trade.}
+Qd6 {The queen comes to d6.}
+Bc1 {White's bishop comes to c1.} [7+ Bb5: O-O {Castle.}]
+exd4 {Take the d4-pawn.}
+^7
+Ba3 {White develops the bishop and hits your queen.}
+Qd5 {The queen steps away and offers a queen trade.}
+Qxd5 {White takes your queen.}
+Nxd5 {Take back with the knight.}
+cxd4 {White takes your d4-pawn.}
+a5 {Gain space.}
+Kd2 {White protects the e3-pawn.}
+Be6 {Develop the bishop.}
+Bb5 {White pins your c6-knight to the king.}
+Nb6 {The knight comes to b6.}
+Bc5 {White hits your b6-knight.}
+Nd7 {Hit the c5-bishop.}
+Ba3 {White's bishop comes to a3.}
+Nb4 {The knight comes to b4.}
+Nh3 {White develops the knight.}
+c6 {Hit the b5-bishop.}
+Be2 {White's bishop steps back.}
+O-O {Castle.}
+Nf4 {White hits your e6-bishop.}
+Bxa2 {Take the a2-pawn.}
+Nd3 {White offers a knight trade.}
+c5 {Protect the b4-knight.}
+@lineplans 6-6 w: Ba3, cxd4 and Rc1. || b: ...Qd5, ...Be6 and ...O-O-O.
+@lineplans 7-7 w: Rhc1, exd4 and Bf3. || b: ...cxd4, ...Nf6 and ...axb4.
+@idea 6-6 The plan | Next come ...Qd5, ...Be6 and ...O-O-O.
+@idea 7-7 The plan | Next come ...cxd4, ...Nf6 and ...axb4.
+
+@line [chigorin_b-9-d5] Chigorin Defence (as Black): 9.d5
+@level 5
+d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 bxc3 Nf6
+c4 {White hits your queen.}
+Qd6 {The queen steps back.}
+d5 {White hits your c6-knight.}
+Ne7 {The knight steps back.}
+^6
+Qb1 {White's queen comes to b1.} [Qa4+: Bd7 {Block the check.}] [Qb3: O-O {Castle.}] [Rb1: Ne4 {Hit the d2-bishop.}] [f3: e4 {Hit the f3-pawn.}] [Bd3: c6 {Hit the d5-pawn.}] [7+ Nf3: O-O {Castle.}]
+O-O {Castle.}
+^7
+Nf3 {White develops the knight.}
+Re8 {The rook comes to the e-file.}
+Be2 {White develops the bishop.}
+c6 {Hit the d5-pawn.}
+e4 {White protects the d5-pawn.}
+b5 {Hit the c4-pawn and open your c8-bishop.}
+O-O {White castles.}
+bxc4 {Take the c4-pawn.}
+Bb4 {White hits your queen.}
+Qd8 {The queen steps back.}
+d6 {White hits your e7-knight.}
+Ng6 {The knight steps away and protects the e5-pawn.}
+Bxc4 {White takes your c4-pawn.}
+Rb8 {Pin the b4-bishop to the queen.}
+Qb3 {White's queen comes to b3.}
+Qd7 {Protect the f7-pawn.}
+Qa3 {White's queen comes to a3.}
+Nf4 {The knight comes to f4.}
+Bd2 {White hits your f4-knight.}
+Qg4 {Protect the f4-knight.}
+@lineplans 5-5 w: Nf3, Qb3 and Be2. || b: ...Ne4, ...O-O and ...c6.
+@lineplans 6-6 w: Nf3, Bb4 and Nd2. || b: ...e4, ...Qd8 and ...Re8.
+@lineplans 7-7 w: Rae1, Re3 and Nd2. || b: ...Bg4 and ...Nd7.
+@idea 5-6 The plan | Next come ...e4, ...Qd8 and ...Re8.
+@idea 7-7 The pin | ...Rb8 pins the b4-bishop to the queen: that piece cannot move without losing more.

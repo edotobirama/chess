@@ -747,6 +747,24 @@ ol.ideas .btn.tiny { font-family: inherit; white-space: normal; text-align: left
 .lessonp .boards.two .ideaslot .btitle { color: var(--brass); font-weight: 600; }
 .lessonp .boards.two #lBoard, .lessonp .boards.two #lIdeaBoard { width: 100%; max-width: none; margin: 0; }
 @media (max-width: 980px) { .lessonp .boards.two { gap: 6px; } }
+/* all openings: a board and the few choices of the position */
+.omap { scroll-margin-top: 12px; } .omap .boardcol { min-width: 0; } .omap .boardcol > .board-wrap { max-width: min(100%, 460px); margin-inline: 0; }
+.omap .crumbs { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0 0 8px; min-height: 28px; } .omap .crumbs .link { padding: 3px 6px; border-radius: 6px; } .omap .crumbs .link.on { background: var(--raised); color: var(--text); }
+.omap .ombar { margin-top: 8px; max-width: 460px; } .omap .ombar #omBack { flex: 1; min-height: 44px; } .omap .ombar .btn { min-height: 44px; min-width: 48px; }
+.omh { margin: 0 0 4px; font-size: 1.25rem; }
+.omsec { margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.omact { margin: 8px 0 2px; }
+.omrow { display: flex; align-items: center; gap: 12px; padding: 11px 12px; margin-bottom: 6px; border: 1px solid var(--line-soft); border-radius: var(--radius-s); background: var(--raised); cursor: pointer; min-height: 52px; }
+.omrow:hover, .omrow:focus-visible { border-color: var(--brass); }
+.omrow .ommv { min-width: 4.4em; font-size: 1.05rem; } .omrow .omt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; } .omrow .omt b { font-weight: 600; } .omrow .chev { color: var(--muted); font-size: 20px; }
+.omrow.oc { border-left: 3px solid var(--brass); }
+.omcourse { margin: 0 0 10px; } .omcourse h2 { margin: 0; font-size: 1.3rem; }
+.omfind { width: 100%; max-width: 520px; height: 46px; padding: 0 14px; margin: 4px 0 12px; border-radius: var(--radius-s); border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+@media (min-width: 981px) { .train.omap { grid-template-columns: minmax(320px, 460px) minmax(0, 560px); } }
+.omtop { align-items: center; margin: 2px 0 8px; } .omtop .seg { margin: 0; } .omtop .seg button { padding: 10px 14px; } .omtop > .btn { min-height: 44px; }
+@media (max-width: 420px) { .omtop .seg { flex: 1; } .omtop .seg button { flex: 1; padding: 10px 6px; } .omtop > .btn span { display: none; } }
+@media (max-width: 980px) { .omap { scroll-margin-top: 62px; } .omap .boardcol > .board-wrap { max-width: min(72vw, 40dvh, 420px); margin-inline: auto; } .omap .ombar { max-width: none; } }
+@media (max-width: 760px) { body:has(.omap) .pagehead { display: none; } .omrow { min-height: 46px; padding: 8px 12px; } }
 /* openings library: browse by moves */
 .crumbs { align-items: center; font-size: .95rem; }
 .crumbs .link.on { font-weight: 700; }

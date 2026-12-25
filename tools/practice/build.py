@@ -4,7 +4,7 @@
 Run after curriculum.py / eg_check.py / pickpuz.py / check.py. It can be run again: what it added before is taken out first (px, dx marks)."""
 import json, os, re, sys, random, collections, chess, chess.engine
 H = os.path.dirname(os.path.abspath(__file__)); D = H + '/../../data/'; sys.path.insert(0, H)
-import plus_strategy as PS, plus_tactics as PT, plus_games as PG, plus_traps as PR, plus_struct as PU, plus_principles as PP, plus_deep as PD, themes
+import plus_strategy as PS, plus_tactics as PT, plus_games as PG, plus_traps as PR, plus_struct as PU, plus_principles as PP, plus_deep as PD, plus_champions as PC, plus_endings as PN, plus_gmstrat as PQ, plus_gmcalc as PK, plus_work as PW, models, themes
 def load(f):
     s = open(D + f + '.js').read(); i = s.index('=', s.index('window.')); a = min(x for x in (s.find('[', i), s.find('{', i)) if x > 0); b = max(s.rindex(']'), s.rindex('}'))
     return s[:a], json.loads(s[a:b + 1])
@@ -24,21 +24,22 @@ def dsl(t, unit):
         note = toks[i + 1][1:-1] if i + 1 < len(toks) and toks[i + 1][0] == '{' else ''
         ask = x[0] == '?'; acc = x.lstrip('?').split('/'); m = b.parse_san(acc[0]); san = b.san(m)
         if san != acc[0]: probs.append(f"{t['id']}: {acc[0]} is written {san}")
-        if ask: st.append({'san': san, 'ask': True, 'accept': [b.san(b.parse_san(a)) for a in acc], 'then': note})
+        if ask: st.append({'san': san, 'ask': True, 'accept': t.get('ok', {}).get(str(len(b.move_stack))) or [b.san(b.parse_san(a)) for a in acc], 'then': note})
         else: st.append({'san': san, 'say': note} if note else {'san': san, 'words': True})
         b.push(m)
     st.append({'say': t['end']}); st += deepsteps(t.get('deep', []))
     return {'id': t['id'], 'unit': unit, 'title': t['title'], 'orientation': t['hero'], 'steps': st, 'px': 1}
 # ---------- practice ----------
 PZ = json.load(open('/home/claude/data/pick.json')) if os.path.exists('/home/claude/data/pick.json') else {}
-for q in ('pick2', 'pick3'):
+for q in ('pick2', 'pick3', 'pick4', 'pick5'):
     if os.path.exists(f'/home/claude/data/{q}.json'): PZ.update(json.load(open(f'/home/claude/data/{q}.json')))
 RENAME = {'c-t_wurzburger': 'c-t_wurz', 'c-t_marshallfr': 'c-t_milner', 'c-t_qgatrap': 'c-t_qga'}
 P = {}
 for k, v in PZ.items():
     k = RENAME.get(k, k); P[k] = {n: L for n, L in v.items() if len(L) >= 3}
-if os.path.exists('/home/claude/data/tb.json'):
-    for k, v in json.load(open('/home/claude/data/tb.json')).items(): P['eg-' + k] = {n: L for n, L in v.items() if len(L) >= 3}
+for q in ('tb', 'tb2'):
+    if not os.path.exists(f'/home/claude/data/{q}.json'): continue
+    for k, v in json.load(open(f'/home/claude/data/{q}.json')).items(): P[k if k.startswith('c-') else 'eg-' + k] = {n: L for n, L in v.items() if len(L) >= 3}
 def src(s):
     def nm(x): return re.sub(r'\s+', ' ', x.split(',')[0]).strip()
     return f"{nm(s[0])} – {nm(s[1])}, {s[3]}" if s[3][:2] in ('19', '20') else f"{nm(s[0])} – {nm(s[1])}"
@@ -105,7 +106,7 @@ def withpuzzles(t, unit, key):
     if b.is_checkmate(): st.append({'say': 'Checkmate. Take a moment and look at the picture: which piece takes which square away?'})
     st.append({'ex': 1}); st += deepsteps(t.get('deep', []))
     return {'id': t['id'], 'unit': unit, 'title': t['title'], 'orientation': 'w' if me else 'b', 'steps': st, 'px': 1}
-def withmaster(t):
+def withmaster(t, unit='strategy'):
     r = master('c-' + t['id'], t['mine'], True)
     if not r: return None
     b = chess.Board(r['fen']); me = b.turn; s = r['san']
@@ -115,7 +116,7 @@ def withmaster(t):
         if m not in [b.san(x) for x in b.legal_moves]: break
         st.append({'san': m, 'words': True}); b.push_san(m)
     st.append({'ex': 1}); st += deepsteps(t.get('deep', []))
-    return {'id': t['id'], 'unit': 'strategy', 'title': t['title'], 'orientation': 'w' if me else 'b', 'steps': st, 'px': 1}
+    return {'id': t['id'], 'unit': unit, 'title': t['title'], 'orientation': 'w' if me else 'b', 'steps': st, 'px': 1}
 GE = json.load(open(H + '/games_eval.json')) if os.path.exists(H + '/games_eval.json') else {}
 def game(g):
     ev = GE.get(g['id'], []); mv = g['moves'].split(); b = chess.Board(); hero = g['hero'] == 'w'; st = [{'say': g['say'] + (' You play White.' if hero else ' You play Black.'), 'fen': START}]
@@ -140,6 +141,27 @@ def game(g):
         b.push_san(s)
     st.append({'say': g['end']}); st += deepsteps(g.get('deep', []))
     return {'id': g['id'], 'unit': 'master', 'title': g['title'], 'orientation': g['hero'], 'steps': st, 'px': 1}
+NOK = json.load(open(H + '/endings.json')) if os.path.exists(H + '/endings.json') else {}
+CE = json.load(open(H + '/champions.json')) if os.path.exists(H + '/champions.json') else {}
+def ending(t):
+    if t['id'] not in NOK: probs.append('not checked: ' + t['id'])
+    return dsl(dict(t, ok=NOK.get(t['id'], {})), 'gmend')
+def work(t):
+    b = chess.Board(); hero = True; st = []
+    if 'game' in t:
+        g, k = t['game']; hero = k[-1] == 'w'
+        for m in CE[g]['moves'][:(int(k[:-1]) - 1) * 2 + (not hero)]: b.push_san(m)
+    else:
+        for m in t['moves'].split(): b.push_san(m)
+    st = [{'say': t['say'][0], 'fen': b.fen()}] + [{'say': x} for x in t['say'][1:]]
+    if 'q' in t:
+        for m in t['ok']: b.parse_san(m)
+        st += [{'say': t['q']}, {'san': t['ok'][0], 'ask': True, 'accept': t['ok'], 'then': t['a']}]
+    return {'id': t['id'], 'unit': 'work', 'title': t['title'], 'orientation': 'w' if hero else 'b', 'steps': st + [{'say': t['end']}, {'say': t['deep'], 'lv': [4, 7], 'dx': 1}], 'px': 1}
+def champion(g):
+    if g['id'] not in CE: probs.append('no analysis: ' + g['id']); return None
+    l = models.lesson({'id': 'ch', 'side': g['hero'], 'lines': []}, CE[g['id']], 0, g)
+    return {'id': 'ch_' + g['id'], 'unit': 'champions', 'title': g['title'], 'orientation': g['hero'], 'steps': l['steps'] + deepsteps(g['deep']), 'px': 1}
 def main():
     hc, C = load('curriculum'); C['concept'] = clean(C['concept']); C['motifs'] = [{k: v for k, v in m.items() if k != 'deep'} for m in C['motifs'] if not m.get('px')]
     ht, TR = load('traps'); TR = clean(TR); hs, ST = load('structures'); ST = clean(ST); hb, BG = load('beginner'); BG = clean(BG); he, EG = load('egcourse'); EG = json.load(open(H + '/../course-builder/egcourse.json'))
@@ -156,6 +178,7 @@ def main():
         P['c-' + t['id']] = P.pop('m-' + t['theme'], {}); new.append(withpuzzles(t, 'mates', 'c-' + t['id']))
     for unit, L in (('calc', PT.CALC), ('attack', PT.ATTACK), ('defence', PT.DEFENCE), ('endgames', PP.ENDINGS)): new += [withpuzzles(t, unit, 'c-' + t['id']) for t in L]
     new += [dsl(t, 'principles') for t in PP.PRINCIPLES] + [game(g) for g in PG.GAMES]
+    new += [champion(g) for g in PC.GAMES] + [withmaster(t, 'gmstrat') for t in PQ.GMSTRAT] + [ending(t) for t in PN.ENDINGS] + [withpuzzles(t, 'gmcalc', 'c-' + t['id']) for t in PK.GMCALC] + [work(t) for t in PW.WORK]
     C['concept'] += [x for x in new if x]
     for t in PT.MOTIFS:
         k = 'm-' + t['theme']; ex = [puzzledemo(k) for _ in range(2)]
@@ -171,7 +194,7 @@ def main():
         rows = rows[:49]
         if len(rows) >= 8: P['st-' + s['id']] = {str(n): [item(r) for r in L] for n, L in grade(rows).items() if L}
         else: probs.append(f"structure {s['id']}: {len(rows)} positions with a sentence (of {len(GOOD.get('pawn_' + s['id'], []))})")
-    keys = {'c-' + l['id'] for l in C['concept'] + TR + BG} | {'m-' + m['theme'] for m in C['motifs']} | {'st-' + s['id'] for s in ST} | {'eg-' + l['id'] for c in EG for l in c['lessons']}
+    keys = {'c-' + l['id'] for l in C['concept'] + TR + BG if l.get('unit') != 'work'} | {'m-' + m['theme'] for m in C['motifs']} | {'st-' + s['id'] for s in ST} | {'eg-' + l['id'] for c in EG for l in c['lessons']}
     for k in sorted(keys - set(P)): probs.append('no practice: ' + k)
     out = {k: {str(n): v[str(n)] for n in range(1, 8) if v.get(str(n))} for k, v in P.items() if k in keys or k.startswith('o-')}
     for k in sorted(set(P) - set(out)): probs.append('not used: ' + k)

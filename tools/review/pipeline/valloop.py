@@ -44,7 +44,7 @@ while True:
             t = open(SPEC).read(); ROOT = len(t.split('@root ')[1].split('\n')[0].split())
             for blk in t.split('\n@line ')[1:]:
                 h, body = blk.split('\n', 1); BASE.setdefault(h[1:h.index(']')], len([v for k, v in tokens(' '.join(x for x in body.split('\n') if not x.startswith('@'))) if k == 'm']))
-        GAMBIT = 95 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w', 'ponziani_w') else 60
+        GAMBIT = 95 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w', 'ponziani_w', 'schliemann_b', 'chigorin_b', 'scotchgam_w') else 60
         LM = {l['id']: l['moves'] for l in cc['lines']}
         BS = {l['id']: next((i for i, w in enumerate(l['why']) if w), 0) for l in cc['lines']}   # where the lesson's own moves start
         orphans = set(); tails = []
@@ -97,7 +97,7 @@ while True:
                 if lid in mainfix or lid in tailfixed or abs(int(p.split()[1])) < 100: continue
                 o = sh(f'python3 /tmp/dq2.py {cid} {lid} 22'); log(' end check', p, '->', o.strip()[-80:])   # a deeper look at the end
                 m = re.search(r'EVAL (-?\d+)', o)
-                if m and int(m.group(1)) > (-150 if cid in ('dutch', 'benko', 'benoni_b', 'stonewall_b') else -190 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w') else -130 if cc.get('side') == 'b' else -100): continue   # a sharp Black line may end a pawn's worth behind
+                if m and int(m.group(1)) > (-150 if cid in ('dutch', 'benko', 'benoni_b', 'stonewall_b', 'dutchcl_b', 'oldindian_b', 'kalash_b', 'winawer_b', 'scheven_b') else -190 if cid in ('kg_w', 'morra_w', 'danish_w', 'bdg_w', 'budapest_b', 'albin_b', 'larsen_w', 'bird_w', 'schliemann_b', 'chigorin_b', 'scotchgam_w', 'sokolsky_w') else -130 if cc.get('side') == 'b' else -100): continue   # a sharp Black line may end a pawn's worth behind
                 # worse than that: find the reader's move that gave it away, and play the line again from there
                 q = next((x for x in sh(f'python3 endfix.py {cid} {lid}', RV).split('\n') if x == 'none' or x.startswith(lid + ':')), 'none')
                 if q == 'none':

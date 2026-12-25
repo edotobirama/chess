@@ -17,11 +17,11 @@ const STAGES = [
     ['tactics', 2150, 'Puzzle rating 2150+'], ['endLevel', 2, 'All Level 2 endgames mastered'], ['linesLearned', 47, 'Whole built-in repertoire learned'], ['gamesAnalysed', 60, '60 games analysed'], ['blunderRate', 0.6, 'Under 0.6 blunders per game']],
     focus: 'Calculation mode puzzles (visualisation), rook endgames, converting advantages, and studying annotated classic games (Capablanca, Rubinstein, Karpov).' },
   { from: 2200, to: 2400, name: 'Stage 3 · 2200 → 2400: strategy and depth', goals: [
-    ['tactics', 2400, 'Puzzle rating 2400+'], ['endLevel', 3, 'All Level 3 endgames mastered'], ['gamesAnalysed', 150, '150 games analysed'], ['blunderRate', 0.4, 'Under 0.4 blunders per game']],
+    ['tactics', 2400, 'Puzzle rating 2400+'], ['endLevel', 3, 'All Level 3 endgames mastered'], ['gmcalc', 10, 'All 10 lessons of Calculation for masters'], ['gmstrat', 10, 'All 10 lessons of Grandmaster strategy'], ['champions', 15, '15 games of the champions'], ['gamesAnalysed', 150, '150 games analysed'], ['blunderRate', 0.4, 'Under 0.4 blunders per game']],
     focus: 'Play OTB tournaments (FIDE rated). Deep self-analysis of every tournament game BEFORE you use the engine. Expand the repertoire (Open Sicilian as White). Pawn structures and prophylaxis.' },
-  { from: 2400, to: 9999, name: 'Stage 4 · 2400+: master / title path', goals: [
-    ['endLevel', 4, 'All Level 4 endgames mastered'], ['gamesAnalysed', 300, '300 games analysed']],
-    focus: 'Norm tournaments, a coach or a strong sparring partner (trade lessons), opening preparation for specific opponents, and physical fitness for long events.' }
+  { from: 2400, to: 9999, name: 'Stage 4 · 2400+: the way to grandmaster', goals: [
+    ['endLevel', 4, 'All Level 4 endgames mastered'], ['gmend', 30, 'All 30 master endgames'], ['champions', 31, 'All 31 games of the champions'], ['gamesAnalysed', 300, '300 games analysed']],
+    focus: 'The grandmaster title needs a FIDE rating of 2500 and norms from strong tournaments, so play as many of them as you can. At home: every opening course at depth 7, the master endgames until you find each move without thinking, a coach or a strong sparring partner (trade lessons), opening preparation for specific opponents, and physical fitness for long events.' }
 ];
 function progressMetrics() {
   const D = Store.data;
@@ -34,7 +34,8 @@ function progressMetrics() {
   const blunderRate = last.length ? last.reduce((s, g) => s + g.counts.blunder, 0) / last.length : null;
   const basics = (window.BEGINNER_LESSONS || []).filter(l => (D.lessons || {})['c-' + l.id]).length;
   const vision = Math.max(0, ...Object.entries((D.vision || {}).best || {}).filter(([k]) => k.startsWith('find')).map(([, v]) => v));
-  return { tactics: D.tactics.rating, linesLearned, endLevel, gamesAnalysed: A.length, blunderRate, basics, vision };
+  const watched = p => Object.keys(D.lessons || {}).filter(k => k.startsWith(p)).length; // lessons of the master units, by the start of their id
+  return { tactics: D.tactics.rating, linesLearned, endLevel, gamesAnalysed: A.length, blunderRate, basics, vision, champions: watched('c-ch_'), gmend: watched('c-me_'), gmstrat: watched('c-gs_'), gmcalc: watched('c-gc_') };
 }
 function goalMet(m, [k, v]) { return k === 'blunderRate' ? (m[k] != null && m[k] < v && m.gamesAnalysed >= 10) : m[k] >= v; }
 function dailyPlan() {

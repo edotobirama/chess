@@ -137,7 +137,7 @@ const SRS = {
 /* ---------------- Lazy loading of big data files ---------------- */
 const Lazy = {
   files: { courses: 'data/courses.js', practice: 'data/practice.js', puzzles_easy: 'data/puzzles_easy.js', puzzles: 'data/puzzles.js', tree: 'data/tree.js', openings: 'data/openings.js', book_cf: 'data/book_cf.js', masters: 'data/masters.js', endgames2: 'data/endgames2.js', book_mcc: 'data/book_mcc.js', book_ms: 'data/book_ms.js', book_cs: 'data/book_cs.js', book_morphy: 'data/book_morphy.js', book_bb: 'data/book_bb.js', book_mason: 'data/book_mason.js', book_steinitz: 'data/book_steinitz.js', hi: 'data/i18n_hi.js', structures: 'data/structures.js' },
-  done: {}, pending: {},
+  done: {}, pending: {}, coursesN: 0,
   need(names) {
     if (names.includes('puzzles')) return Promise.all([this.puzzles(), this.load(names.filter(n => n !== 'puzzles'))]);
     return this.load(names);

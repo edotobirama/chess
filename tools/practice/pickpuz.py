@@ -163,6 +163,21 @@ THIRD = {'eg-gap_pawns': lambda p: only(p, 'K', 'K') and pc(p)[0] >= 2 and has(p
 THIRD.pop('c-st_flank')
 if os.environ.get('ONLY') == 'second': F = SECOND
 if os.environ.get('ONLY') == 'third': F = THIRD
+# fourth run (ONLY=fourth): the champions' games, and tactics for the courses added in version 146
+OPT4 = {'najdorf_w': ('w', ['Sicilian_Defense_Najdorf']), 'nimzo_w': ('w', ['Nimzo-Indian_Defense']), 'kid_w': ('w', ['Kings_Indian_Defense']), 'winawer_b': ('b', ['French_Defense_Winawer', 'French_Defense_Paulsen']),
+ 'svesh_w': ('w', ['Sicilian_Defense_Lasker-Pelikan', 'Sicilian_Defense_Accelerated', 'Sicilian_Defense_Four_Knights', 'Sicilian_Defense_Old_Sicilian', 'Sicilian_Defense_Kalashnikov']), 'classicsic_b': ('b', ['Sicilian_Defense_Classical', 'Sicilian_Defense_Richter-Rauzer', 'Sicilian_Defense_Sozin', 'Sicilian_Defense_Boleslavsky', 'Sicilian_Defense_Open', 'Sicilian_Defense_Modern']),
+ 'grunfeld_w': ('w', ['Grunfeld_Defense', 'Neo-Grunfeld']), 'opensic_w': ('w', ['Sicilian_Defense_Kan', 'Sicilian_Defense_Taimanov', 'Sicilian_Defense_Paulsen', 'Sicilian_Defense_Scheveningen', 'Sicilian_Defense_French']), 'qid_w': ('w', ['Queens_Indian_Defense']), 'dragon_w': ('w', ['Sicilian_Defense_Dragon']),
+ 'ragozin_b': ('b', ['Queens_Gambit_Declined_Ragozin', 'Queens_Gambit_Declined_Vienna', 'Queens_Gambit_Declined_Modern', 'Queens_Gambit_Declined_Three_Knights', 'Queens_Gambit_Declined_Harrwitz']), 'frenchtar_w': ('w', ['French_Defense_Tarrasch']), 'bogo_b': ('b', ['Bogo-Indian_Defense']), 'arkh_b': ('b', ['Ruy_Lopez_Morphy_Defense_Arkhangelsk', 'Ruy_Lopez_Morphy_Defense_Neo-Arkhangelsk', 'Ruy_Lopez_Morphy_Defense_Moller', 'Ruy_Lopez_Morphy_Defense']),
+ 'scheven_b': ('b', ['Sicilian_Defense_Scheveningen', 'Sicilian_Defense_French']), 'panov_w': ('w', ['Caro-Kann_Defense_Panov', 'Caro-Kann_Defense_Exchange']), 'reti_w': ('w', ['Reti_Opening']), 'kalash_b': ('b', ['Sicilian_Defense_Kalashnikov', 'Sicilian_Defense_Lowenthal', 'Sicilian_Defense_Lasker-Pelikan']),
+ 'cambridge_b': ('b', ['Queens_Gambit_Declined_Cambridge_Springs', 'Queens_Gambit_Declined_Traditional', 'Queens_Gambit_Declined_Modern', 'Queens_Gambit_Declined']), 'ruyexch_w': ('w', ['Ruy_Lopez_Exchange']), 'dutchcl_b': ('b', ['Dutch_Defense']), 'chigorin_b': ('b', ['Queens_Gambit_Declined_Chigorin', 'Queens_Pawn_Game_Chigorin']),
+ 'schliemann_b': ('b', ['Ruy_Lopez_Schliemann']), 'oldindian_b': ('b', ['Old_Indian_Defense']), 'torre_w': ('w', ['Torre_Attack', 'Indian_Defense_Torre', 'Queens_Pawn_Game_Torre', 'East_Indian_Defense', 'Queens_Pawn_Game']), 'scotchgam_w': ('w', ['Scotch_Game_Scotch_Gambit', 'Scotch_Game_Haxo', 'Scotch_Game_Goring', 'Scotch_Game']), 'sokolsky_w': ('w', ['Polish_Opening', 'Sokolsky'])}
+def fourth():
+    import plus_champions as PC
+    F4 = {'o-' + k: opf(sd, pre) for k, (sd, pre) in OPT4.items()}
+    for g in PC.GAMES:
+        a, b = g['theme']; F4['c-ch_' + g['id']] = (lambda a, b, sd: lambda p: a in p['th'] and b in p['th'] and (p['fen'].split(' ')[1] == 'b') == (sd == 'w'))(a, b, g['hero'])
+    return F4
+if os.environ.get('ONLY') == 'fourth': SECOND = F = fourth()
 if __name__ == '__main__':
     RARE = {'equality', 'underPromotion', 'castling', 'superGM', 'doubleBishopMate', 'balestraMate', 'bodenMate', 'vukovicMate', 'dovetailMate'}; OPENK = {n: list(F) for n in range(1, 8)}
     R = {k: {n: [] for n in range(1, 8)} for k in F}; seen = {}; OLD = {x[3] for a in json.load(open('/home/claude/data/pick.json')).values() for b in a.values() for x in b} if F in (SECOND, THIRD) else set(); t0 = time.time(); N = kept = 0
@@ -195,7 +210,7 @@ if __name__ == '__main__':
     for k in F:
         out[k] = {}
         for n in range(1, 8):
-            L = R[k][n]; random.shuffle(L); L.sort(key=lambda x: x[3] in used); pick = L[:8 if k.startswith('o-') else PER]
+            L = R[k][n]; random.shuffle(L); L.sort(key=lambda x: x[3] in used); pick = L[:8 if k.startswith('o-') else 16 if k.startswith('c-ch_') and n >= 6 else PER]
             for x in pick: used.add(x[3])
             if pick: out[k][n] = sorted(pick, key=lambda x: x[2])
     json.dump(out, open(sys.argv[2], 'w'), separators=(',', ':'))

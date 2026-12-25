@@ -771,6 +771,11 @@ const CURRICULUM_UNITS = [
   { id: 'structures', level: 3, n: 2, title: 'Pawn structures', desc: 'Sixteen structures that decide most middlegames, the plans that go with each, and positions from master games to try them.' },
   { id: 'endgames', level: 3, n: 3, title: 'Endgame course', desc: 'Basic mates, king and pawn, rook endings, minor pieces, queens and practical endings, chapter by chapter. Every line was checked against the endgame tables.' },
   { id: 'master', level: 4, n: 1, title: 'Master class', desc: 'Studies and classic games that grandmasters still learn from, from Steinitz, Capablanca, Alekhine and Botvinnik to Tal, Petrosian, Fischer, Karpov, Kasparov, Anand and Carlsen. At each key moment you find the move yourself.' },
+  { id: 'champions', level: 4, n: 2, title: 'Games of the champions', desc: 'Thirty-one great games from Botvinnik, Tal, Fischer, Karpov and Kasparov to Carlsen, Ding and Gukesh, played through move by move. At the key moments you choose the move, and the turning point is looked at again.' },
+  { id: 'gmstrat', level: 4, n: 3, title: 'Grandmaster strategy', desc: 'Prophylaxis, pawn sacrifices for activity, opposite bishops in the attack, keeping the tension, changing one advantage into another, long manoeuvres and the middlegame without queens, with practice from games of strong players.' },
+  { id: 'gmcalc', level: 4, n: 4, title: 'Calculation for masters', desc: 'Candidate moves, quiet killers, the defender\'s best answer, long king hunts, sacrifices without a clear end, zugzwang and deep pawn endings, with the hardest puzzles of the Lichess database.' },
+  { id: 'gmend', level: 4, n: 5, title: 'Master endgames', desc: 'Thirty endings where almost every move is the only one: the distant opposition, corresponding squares, Lasker\'s ladder, the Prokeš manoeuvre, fortresses against the queen, two knights against a pawn and more. Checked with the endgame tables.' },
+  { id: 'work', level: 4, n: 6, title: 'How grandmasters work', desc: 'Analysing your own games, building an opening file, preparing for an opponent, using the clock, training calculation, playing for the result you need, coming back after a loss, and the way to the title.' },
   { id: 'openings', level: 5, n: 1, title: 'Opening courses', desc: 'Every move explained to the end of master theory, the opponent\'s alternatives with the right answer, then the ideas to play after the theory ends.' }
 ];
 /* the four levels of the course; every unit belongs to one. Opening courses are for every level. */
@@ -778,7 +783,7 @@ const LESSON_LEVELS = [
   { n: 1, icon: '🌱', title: 'Beginner', range: 'new to chess – 1000', desc: 'How the pieces move, check and checkmate, the opening principles and the basic mates.', lo: 0, hi: 1000 },
   { n: 2, icon: '⚔️', title: 'Improver', range: '1000 – 1600', desc: 'Tactics, traps, calculation, attacking and defending: where most games are decided.', lo: 1000, hi: 1600 },
   { n: 3, icon: '♜', title: 'Advanced', range: '1600 – 2100', desc: 'Strategy, pawn structures and the endgame course: how strong players make plans.', lo: 1600, hi: 2100 },
-  { n: 4, icon: '👑', title: 'Master', range: '2100+', desc: 'Studies and classic games for strong players, plus everything above as a refresher.', lo: 2100, hi: 9999 },
+  { n: 4, icon: '👑', title: 'Master', range: '2100+', desc: 'Classic games and the games of the champions, grandmaster strategy and endings where only one move is right.', lo: 2100, hi: 9999 },
   { n: 5, icon: '📖', title: 'Opening courses', range: 'every level', desc: 'Your repertoire, every move explained, grouped by opening.', lo: -1, hi: -1 }
 ];
 /* how deep a lesson goes: the app's rating stages; chosen from the rating unless the player picks one on a lesson */
@@ -813,14 +818,15 @@ const Curriculum = {
     const CU = window.CURRICULUM || { concept: [], motifs: [] };
     if (unit === 'traps') return (window.TRAP_LESSONS || []).concat(CU.concept.filter(l => l.unit === 'traps')).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: lv => LessonLib.concept(l, lv) }));
     if (unit === 'basics') return (window.BEGINNER_LESSONS || []).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: lv => LessonLib.concept(l, lv) }));
-    if (['principles', 'strategy', 'calc', 'mates', 'attack', 'defence', 'firststeps', 'master'].includes(unit)) return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: lv => LessonLib.concept(l, lv) }));
+    if (['principles', 'strategy', 'calc', 'mates', 'attack', 'defence', 'firststeps', 'master', 'champions', 'gmstrat', 'gmcalc', 'gmend', 'work'].includes(unit)) return CU.concept.filter(l => l.unit === unit).map(l => ({ key: 'c-' + l.id, title: l.title, fen: l.steps.find(s => s.fen).fen, build: lv => LessonLib.concept(l, lv) }));
     if (unit === 'tactics') return CU.motifs.filter(m => m.puzzles.length).map(m => ({ key: 'm-' + m.theme, title: m.title, sub: m.desc, fen: m.puzzles[0][1], build: lv => LessonLib.motif(m, lv) }));
     if (unit === 'structures') return (window.STRUCTURES || []).map(s => ({ key: 'st-' + s.id, title: s.title, fen: (() => { const c = new Chess(); s.moves.forEach(m => c.move(m)); return c.fen(); })(), build: lv => LessonLib.structure(s, lv) }));
     if (unit === 'endgames') return (window.EGCOURSE || []).flatMap(ch => ch.lessons.map(l => ({ key: 'eg-' + l.id, title: l.title, chapter: ch.title, fen: l.fen, build: lv => LessonLib.endgame(ENDGAMES.find(e => e.id === l.id) || l, lv) }))).concat(CU.concept.filter(l => l.unit === 'endgames').map(l => ({ key: 'c-' + l.id, title: l.title, chapter: '7. Practical endings', fen: l.steps.find(s => s.fen).fen, build: lv => LessonLib.concept(l, lv) })));
     if (unit === 'openings') {
       const mine = new Set(Openings.all().map(l => l.course));
       const cs = Openings.courses().slice(); // already in family order: all the Sicilians together, and so on
-      return cs.flatMap(c => c.lines.map(l => ({ key: 'rep-' + l.id, title: l.name, chapter: ((familyOf(c.id) || {}).title ? T(familyOf(c.id).title.split(':')[0]) + ' · ' : '') + (c.side === 'w' ? '♔ ' : '♚ ') + c.name + (mine.has(c.id) ? ' · ' + T('in your repertoire') : ''), get fen() { return Openings.fenAfter(l.moves.slice(0, 8)); }, level: l.level || 1, build: lv => LessonLib.courseLine(c, Openings.shape(c, l), lv) })));
+      const chap = c => ((familyOf(c.id) || {}).title ? T(familyOf(c.id).title.split(':')[0]) + ' · ' : '') + (c.side === 'w' ? '♔ ' : '♚ ') + c.name + (mine.has(c.id) ? ' · ' + T('in your repertoire') : '');
+      return cs.flatMap(c => { const chapter = chap(c); return c.lines.map(l => ({ key: 'rep-' + l.id, title: l.name, chapter, get fen() { return Openings.fenAfter(l.moves.slice(0, 8)); }, level: l.level || 1, build: lv => LessonLib.courseLine(c, Openings.shape(c, l), lv) })); });
     }
     return [];
   },
@@ -915,13 +921,16 @@ const Lessons = {
   toBoard() { const b = $('#lBoard') || $('#main .board-wrap'); if (b) { const top = b.getBoundingClientRect().top + window.scrollY - (innerWidth <= 980 ? 70 : 12); window.scrollTo(0, Math.max(0, top)); } },
   backToList() {
     Voice.cancel(); this.playing = false; const k = this.lastKey;
+    if (this.from === '@list') { Openings.view = 'list'; return App.go('openings'); }
     if (this.from && this.lesson && /^(rep|o|g)-/.test(this.lesson.id)) { Openings.view = 'course'; Openings.course = this.from; return App.go('openings'); } App.go('lessons', k ? { view: 'list', scrollTo: `[data-key="${k}"]` } : { view: 'list', keepScroll: this.listY || 0 });
   },
   nextLesson() { const L = this.lesson, nx = L && Curriculum.after(L); if (nx) { Voice.cancel(); nx.go(); } else this.backToList(); },
   renderCatalog(root) {
     const done = Store.data.lessons || (Store.data.lessons = {});
     const next = Curriculum.firstUndone();
-    const total = Curriculum.all().length, nDone = Curriculum.all().filter(l => done[l.key]).length;
+    // the opening courses have their own page (a map of moves): they are not counted or listed here
+    const units = CURRICULUM_UNITS.filter(u => u.id !== 'openings').map(u => [u, Curriculum.lessonsOf(u.id)]).filter(x => x[1].length), every = units.flatMap(x => x[1]);
+    const total = every.length, nDone = every.filter(l => done[l.key]).length;
     root.append(h('div', { class: 'card hero' },
       h('h2', {}, '🎬 ' + T('Lessons')),
       h('p', { class: 'muted' }, T('Narrated lessons from the first moves to grandmaster games. Pause any lesson and try your own move.')),
@@ -932,8 +941,14 @@ const Lessons = {
       h('div', { class: 'famnav', style: 'margin-top:10px' }, ...LESSON_LEVELS.map(L => h('a', { href: '#level-' + L.n, onclick: e => { e.preventDefault(); const t = document.getElementById('level-' + L.n); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, L.icon + ' ' + T(L.title))))));
     const rating = +Store.data.profile.currentRating || 1200, myLevel = (LESSON_LEVELS.find(L => L.lo >= 0 && rating >= L.lo && rating < L.hi) || LESSON_LEVELS[0]).n;
     let curLevel = 0;
-    for (const u of CURRICULUM_UNITS) {
-      const list = Curriculum.lessonsOf(u.id); if (!list.length) continue;
+    for (const [u, list] of [...units, [CURRICULUM_UNITS.find(u => u.id === 'openings'), []]]) {
+      if (u.id === 'openings') {
+        const seen = Object.keys(done).filter(k => k.startsWith('rep-')).length;
+        root.append(h('div', { class: 'card unit', id: 'level-5' }, h('button', { class: 'unithead', onclick: () => Openings.map() },
+          h('span', { class: 'un' }, '📖'), h('span', { class: 'ut' }, h('b', {}, T(u.title)), h('small', { class: 'muted' }, T('Choose on a board: 1.e4, then 1...e5, then 2.Nf3 and so on, down to the lesson you want.'))),
+          h('span', { class: 'uprog' }, OpenMap.nCourses(Openings.courses().length), seen ? h('small', { class: 'muted' }, ` · ${seen} ✓`) : ''), h('span', { class: 'chev' }, '▸'))));
+        continue;
+      }
       if (u.level && u.level !== curLevel) {
         curLevel = u.level; const L = LESSON_LEVELS.find(x => x.n === curLevel);
         root.append(h('div', { class: 'levelhead' + (L.n === myLevel ? ' mine' : ''), id: 'level-' + L.n },
@@ -953,7 +968,6 @@ const Lessons = {
         });
         if (u.id === 'tactics') body.append(h('button', { class: 'btn', onclick: () => App.go('tactics') }, T('Go to the tactics trainer')));
         if (u.id === 'endgames') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => App.go('endgames') }, T('Practise all endgames against the tablebase'))));
-        if (u.id === 'openings') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => { Openings.view = 'library'; App.go('openings'); } }, T('Choose your openings')), h('button', { class: 'btn', onclick: () => { this.openUnit = 'encyclopedia'; App.go('lessons', { view: 'list' }); } }, T('Opening Encyclopedia (every named opening)'))));
         if (u.id === 'calc') body.append(h('div', { class: 'row gap wrap', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => App.go('calc') }, T('Calculation trainer')), h('button', { class: 'btn', onclick: () => App.go('guess') }, T('Guess the move'))));
       }
       root.append(h('div', { class: 'card unit' + (open ? ' open' : '') },

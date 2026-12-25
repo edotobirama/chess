@@ -12,8 +12,8 @@ async () => {
     out.lessons++; out.byUnit[l.unit] = (out.byUnit[l.unit] || 0) + 1; const sig = new Set();
     for (let n = 1; n <= 7; n++) {
       let L; try { L = l.build(n); } catch (e) { out.bad.push(l.key + ' d' + n + ' build: ' + e.message); continue; }
-      out.builds++; let c = null, k = 0; if (!L.practiceAt) out.bad.push(l.key + ' d' + n + ' has no practice');
-      if (!L.depth) out.bad.push(l.key + ' d' + n + ' has no depth'); sig.add(JSON.stringify(L.steps.map(s => [s.san, s.say, s.fen])));
+      out.builds++; let c = null, k = 0; if (!L.practiceAt && l.unit !== 'work') out.bad.push(l.key + ' d' + n + ' has no practice');
+      if (!L.depth && l.unit !== 'work') out.bad.push(l.key + ' d' + n + ' has no depth'); sig.add(JSON.stringify(L.steps.map(s => [s.san, s.say, s.fen])));
       for (const s of L.steps) {
         out.steps++; k++;
         try {
@@ -27,7 +27,7 @@ async () => {
       }
       const u = out.len[l.unit] = out.len[l.unit] || []; u.push(L.steps.length);
     }
-    if (sig.size < 5) out.bad.push(l.key + ': only ' + sig.size + ' different depths');
+    if (sig.size < 5 && l.unit !== 'work') out.bad.push(l.key + ': only ' + sig.size + ' different depths');
   }
   for (const u in out.len) { const a = out.len[u].sort((x, y) => x - y); out.len[u] = [a[0], a[a.length >> 1], a[a.length - 1]]; }
   return out;
