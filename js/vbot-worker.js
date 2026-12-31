@@ -1,0 +1,1 @@
+importScripts("vchess.js","vbot.js","war.js"),onmessage=e=>{const{id,variant,fen,level,war,allow,seen}=e.data;let res=null;try{res=war?{war:WarGame.plan(war,level)}:VBot.best(variant,fen,level,0,allow,seen)}catch(err){res={error:String(err)}}postMessage({id,res})};
