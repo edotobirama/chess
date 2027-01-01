@@ -1637,5 +1637,21 @@ window.I18N_DE={"dict":{
 "No big mistake in this game. Well played!":"Kein großer Fehler in dieser Partie. Gut gespielt!",
 "Accounts are for people aged 18 and over.":"Konten sind für Personen ab 18 Jahren.",
 "I already have an account":"Ich habe schon ein Konto",
-"There is no account with this email address.":"Mit dieser E-Mail-Adresse gibt es kein Konto."
+"There is no account with this email address.":"Mit dieser E-Mail-Adresse gibt es kein Konto.",
+"Endgame strategy":"Endspielstrategie",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"Endspiele von Großmeistern, Zug für Zug: aktive Könige, vier Bauern gegen drei, gute und schlechte Läufer, Turm gegen Leichtfiguren, Damenendspiele. Die wichtigsten Züge findest du.",
+"All 29 lessons of Endgame strategy":"Alle 29 Lektionen Endspielstrategie",
+"One plan, start to finish":"Ein Plan, von Anfang bis Ende",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"Langsame Siege von Großmeistern, Zug für Zug: ein starkes Feld, ein schwacher Bauer, mehr Raum, ein König in der Mitte, ein Springer besser als ein Turm. Ein Plan in jeder Partie. Du findest die Züge.",
+"Hold a bad position":"Eine schlechte Stellung halten",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"Großmeister, die lange schlechter standen und nicht verloren haben: tausche die richtige Figur, bleib aktiv, gib etwas zurück, baue eine Mauer. Du findest die Züge, die halten.",
+"All 18 lessons of One plan, start to finish":"Alle 18 Lektionen Ein Plan, von Anfang bis Ende",
+"All 12 lessons of Hold a bad position":"Alle 12 Lektionen Eine schlechte Stellung halten",
+"Now you: play it":"Jetzt du: spiel sie",
+"Win this position.":"Gewinne diese Stellung.",
+"Play the plan yourself.":"Spiel den Plan selbst.",
+"Do not lose this position.":"Verliere diese Stellung nicht.",
+"The attack, start to finish":"Der Angriff, von Anfang bis Ende",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"Angriffssiege von Großmeistern, Zug für Zug: öffne eine Linie, bring jede Figur, gib einen Bauern oder einen Turm und mach ein Ende. Du findest die Züge.",
+"All 14 lessons of The attack, start to finish":"Alle 14 Lektionen Der Angriff, von Anfang bis Ende"
 }};

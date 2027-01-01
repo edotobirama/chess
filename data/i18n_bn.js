@@ -1637,5 +1637,21 @@ window.I18N_BN={"dict":{
 "No big mistake in this game. Well played!":"এই খেলায় বড় ভুল নেই। দারুণ!",
 "Accounts are for people aged 18 and over.":"অ্যাকাউন্ট ১৮ বছর ও তার বেশি বয়সীদের জন্য।",
 "I already have an account":"আমার আগে থেকেই অ্যাকাউন্ট আছে",
-"There is no account with this email address.":"এই ইমেইলে কোনো অ্যাকাউন্ট নেই।"
+"There is no account with this email address.":"এই ইমেইলে কোনো অ্যাকাউন্ট নেই।",
+"Endgame strategy":"এন্ডগেমের কৌশল",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"গ্র্যান্ডমাস্টারদের এন্ডগেম, এক এক চাল করে: সক্রিয় রাজা, তিনের বিরুদ্ধে চার বোড়ে, ভালো ও খারাপ গজ, ছোট ঘুঁটির বিরুদ্ধে নৌকা, মন্ত্রীর এন্ডগেম। মূল চালগুলো তুমি খুঁজে বের করো।",
+"All 29 lessons of Endgame strategy":"এন্ডগেমের কৌশলের ২৯টি পাঠ",
+"One plan, start to finish":"এক পরিকল্পনা, শুরু থেকে শেষ",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"গ্র্যান্ডমাস্টারদের ধীর জয়, এক এক চাল করে: শক্তিশালী ঘর, দুর্বল বোড়ে, বেশি জায়গা, মাঝখানে রাজা, নৌকার চেয়ে ভালো ঘোড়া। প্রতি খেলায় এক পরিকল্পনা। চালগুলো তুমি খুঁজে বের করো।",
+"Hold a bad position":"খারাপ অবস্থান ধরে রাখা",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"যে গ্র্যান্ডমাস্টাররা অনেকক্ষণ খারাপ অবস্থানে থেকেও হারেননি: ঠিক ঘুঁটি বদলাও, সক্রিয় থাকো, কিছু ফিরিয়ে দাও, দেয়াল গড়ো। বাঁচানোর চালগুলো তুমি খুঁজে বের করো।",
+"All 18 lessons of One plan, start to finish":"এক পরিকল্পনা, শুরু থেকে শেষ: ১৮টি পাঠ",
+"All 12 lessons of Hold a bad position":"খারাপ অবস্থান ধরে রাখা: ১২টি পাঠ",
+"Now you: play it":"এবার তুমি: খেলো",
+"Win this position.":"এই অবস্থান জেতো।",
+"Play the plan yourself.":"পরিকল্পনাটা নিজে খেলো।",
+"Do not lose this position.":"এই অবস্থান হেরো না।",
+"The attack, start to finish":"আক্রমণ, শুরু থেকে শেষ",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"গ্র্যান্ডমাস্টারদের আক্রমণাত্মক জয়, এক এক চাল করে: একটা লাইন খোলো, সব ঘুঁটি আনো, বোড়ে বা নৌকা দাও, শেষ করো। চালগুলো তুমি খুঁজে বের করো।",
+"All 14 lessons of The attack, start to finish":"আক্রমণ, শুরু থেকে শেষ: ১৪টি পাঠ"
 }};

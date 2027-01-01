@@ -1637,5 +1637,21 @@ window.I18N_ES={"dict":{
 "No big mistake in this game. Well played!":"Ningún error grave en esta partida. ¡Bien jugado!",
 "Accounts are for people aged 18 and over.":"Las cuentas son para mayores de 18 años.",
 "I already have an account":"Ya tengo una cuenta",
-"There is no account with this email address.":"No hay ninguna cuenta con este correo."
+"There is no account with this email address.":"No hay ninguna cuenta con este correo.",
+"Endgame strategy":"Estrategia en finales",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"Finales de grandes maestros, jugada a jugada: reyes activos, cuatro peones contra tres, alfiles buenos y malos, torre contra piezas menores, finales de damas. Tú encuentras las jugadas clave.",
+"All 29 lessons of Endgame strategy":"Las 29 lecciones de Estrategia en finales",
+"One plan, start to finish":"Un plan, de principio a fin",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"Victorias lentas de grandes maestros, jugada a jugada: una casilla fuerte, un peón débil, más espacio, un rey en el centro, un caballo mejor que una torre. Un plan en cada partida. Tú encuentras las jugadas.",
+"Hold a bad position":"Aguanta una mala posición",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"Grandes maestros que estuvieron peor mucho tiempo y no perdieron: cambia la pieza correcta, sigue activo, devuelve algo, construye un muro. Tú encuentras las jugadas que aguantan.",
+"All 18 lessons of One plan, start to finish":"Las 18 lecciones de Un plan, de principio a fin",
+"All 12 lessons of Hold a bad position":"Las 12 lecciones de Aguanta una mala posición",
+"Now you: play it":"Ahora tú: juégala",
+"Win this position.":"Gana esta posición.",
+"Play the plan yourself.":"Juega el plan tú mismo.",
+"Do not lose this position.":"No pierdas esta posición.",
+"The attack, start to finish":"El ataque, de principio a fin",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"Victorias al ataque de grandes maestros, jugada a jugada: abre una línea, trae todas las piezas, entrega un peón o una torre y remata. Tú encuentras las jugadas.",
+"All 14 lessons of The attack, start to finish":"Las 14 lecciones de El ataque, de principio a fin"
 }};

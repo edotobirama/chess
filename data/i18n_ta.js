@@ -1637,5 +1637,21 @@ window.I18N_TA={"dict":{
 "No big mistake in this game. Well played!":"இந்த ஆட்டத்தில் பெரிய தவறு இல்லை. நன்று!",
 "Accounts are for people aged 18 and over.":"கணக்குகள் 18 வயதுக்கு மேற்பட்டவர்களுக்கு.",
 "I already have an account":"என்னிடம் ஏற்கனவே கணக்கு உள்ளது",
-"There is no account with this email address.":"இந்த மின்னஞ்சலில் கணக்கு இல்லை."
+"There is no account with this email address.":"இந்த மின்னஞ்சலில் கணக்கு இல்லை.",
+"Endgame strategy":"இறுதி ஆட்ட உத்தி",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"கிராண்ட்மாஸ்டர்களின் இறுதி ஆட்டங்கள், ஒவ்வொரு நகர்வாக: செயலூக்கமான ராஜா, மூன்றுக்கு எதிராக நான்கு சிப்பாய்கள், நல்ல மற்றும் மோசமான மந்திரிகள், சிறு காய்களுக்கு எதிராக யானை, ராணி ஆட்டங்கள். முக்கிய நகர்வுகளை நீயே கண்டுபிடிக்கிறாய்.",
+"All 29 lessons of Endgame strategy":"இறுதி ஆட்ட உத்தியின் 29 பாடங்களும்",
+"One plan, start to finish":"ஒரு திட்டம், தொடக்கம் முதல் முடிவு வரை",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"கிராண்ட்மாஸ்டர்களின் மெதுவான வெற்றிகள், ஒவ்வொரு நகர்வாக: வலுவான கட்டம், பலவீனமான சிப்பாய், அதிக இடம், நடுவில் ராஜா, யானையை விடச் சிறந்த குதிரை. ஒவ்வொரு ஆட்டத்திலும் ஒரு திட்டம். நகர்வுகளை நீயே கண்டுபிடிக்கிறாய்.",
+"Hold a bad position":"மோசமான நிலையைக் காப்பாற்று",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"நீண்ட நேரம் மோசமாக இருந்தும் தோற்காத கிராண்ட்மாஸ்டர்கள்: சரியான காயை மாற்று, செயலூக்கமாக இரு, ஏதாவது திருப்பிக் கொடு, சுவர் கட்டு. காப்பாற்றும் நகர்வுகளை நீயே கண்டுபிடிக்கிறாய்.",
+"All 18 lessons of One plan, start to finish":"ஒரு திட்டம், தொடக்கம் முதல் முடிவு வரை: 18 பாடங்களும்",
+"All 12 lessons of Hold a bad position":"மோசமான நிலையைக் காப்பாற்று: 12 பாடங்களும்",
+"Now you: play it":"இப்போது நீ: இதை ஆடு",
+"Win this position.":"இந்த நிலையை வெல்.",
+"Play the plan yourself.":"திட்டத்தை நீயே ஆடு.",
+"Do not lose this position.":"இந்த நிலையில் தோற்காதே.",
+"The attack, start to finish":"தாக்குதல், தொடக்கம் முதல் முடிவு வரை",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"கிராண்ட்மாஸ்டர்களின் தாக்குதல் வெற்றிகள், ஒவ்வொரு நகர்வாக: ஒரு கோட்டைத் திற, ஒவ்வொரு காயையும் கொண்டு வா, சிப்பாயையோ யானையையோ கொடு, முடி. நகர்வுகளை நீயே கண்டுபிடிக்கிறாய்.",
+"All 14 lessons of The attack, start to finish":"தாக்குதல், தொடக்கம் முதல் முடிவு வரை: 14 பாடங்களும்"
 }};

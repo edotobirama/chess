@@ -1637,5 +1637,21 @@ window.I18N_PT={"dict":{
 "No big mistake in this game. Well played!":"Nenhum erro grave nesta partida. Muito bem!",
 "Accounts are for people aged 18 and over.":"As contas são para maiores de 18 anos.",
 "I already have an account":"Já tenho uma conta",
-"There is no account with this email address.":"Não há conta com este e-mail."
+"There is no account with this email address.":"Não há conta com este e-mail.",
+"Endgame strategy":"Estratégia de finais",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"Finais de grandes mestres, lance a lance: reis ativos, quatro peões contra três, bispos bons e maus, torre contra peças leves, finais de damas. Você encontra os lances-chave.",
+"All 29 lessons of Endgame strategy":"Todas as 29 lições de Estratégia de finais",
+"One plan, start to finish":"Um plano, do início ao fim",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"Vitórias lentas de grandes mestres, lance a lance: uma casa forte, um peão fraco, mais espaço, um rei no centro, um cavalo melhor que uma torre. Um plano em cada partida. Você encontra os lances.",
+"Hold a bad position":"Segure uma posição ruim",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"Grandes mestres que ficaram pior por muito tempo e não perderam: troque a peça certa, fique ativo, devolva algo, construa um muro. Você encontra os lances que seguram.",
+"All 18 lessons of One plan, start to finish":"Todas as 18 lições de Um plano, do início ao fim",
+"All 12 lessons of Hold a bad position":"Todas as 12 lições de Segure uma posição ruim",
+"Now you: play it":"Agora você: jogue",
+"Win this position.":"Vença esta posição.",
+"Play the plan yourself.":"Jogue o plano você mesmo.",
+"Do not lose this position.":"Não perca esta posição.",
+"The attack, start to finish":"O ataque, do início ao fim",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"Vitórias de ataque de grandes mestres, lance a lance: abra uma linha, traga todas as peças, entregue um peão ou uma torre e finalize. Você encontra os lances.",
+"All 14 lessons of The attack, start to finish":"Todas as 14 lições de O ataque, do início ao fim"
 }};

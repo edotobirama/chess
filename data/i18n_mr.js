@@ -1637,5 +1637,21 @@ window.I18N_MR={"dict":{
 "No big mistake in this game. Well played!":"या डावात मोठी चूक नाही. छान!",
 "Accounts are for people aged 18 and over.":"खाती 18 वर्षे आणि त्यावरील लोकांसाठी आहेत.",
 "I already have an account":"माझे खाते आधीच आहे",
-"There is no account with this email address.":"या ईमेलने खाते नाही."
+"There is no account with this email address.":"या ईमेलने खाते नाही.",
+"Endgame strategy":"एंडगेमची रणनीती",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"ग्रँडमास्टरांचे एंडगेम, एकेक चाल करून: सक्रिय राजा, तीनविरुद्ध चार प्यादी, चांगले आणि वाईट उंट, लहान मोहऱ्यांविरुद्ध हत्ती, वजिराचे एंडगेम. महत्त्वाच्या चाली तू शोधतोस.",
+"All 29 lessons of Endgame strategy":"एंडगेमच्या रणनीतीचे सर्व 29 धडे",
+"One plan, start to finish":"एक योजना, सुरुवातीपासून शेवटपर्यंत",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"ग्रँडमास्टरांचे सावकाश विजय, एकेक चाल करून: मजबूत घर, कमकुवत प्यादे, जास्त जागा, मध्ये अडकलेला राजा, हत्तीपेक्षा चांगला घोडा. प्रत्येक डावात एक योजना. चाली तू शोधतोस.",
+"Hold a bad position":"वाईट स्थिती वाचवणे",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"बराच वेळ वाईट स्थितीत असूनही न हरलेले ग्रँडमास्टर: योग्य मोहरा बदल, सक्रिय राहा, काही परत दे, भिंत उभी कर. वाचवणाऱ्या चाली तू शोधतोस.",
+"All 18 lessons of One plan, start to finish":"एक योजना, सुरुवातीपासून शेवटपर्यंत: सर्व 18 धडे",
+"All 12 lessons of Hold a bad position":"वाईट स्थिती वाचवणे: सर्व 12 धडे",
+"Now you: play it":"आता तू: खेळ",
+"Win this position.":"ही स्थिती जिंक.",
+"Play the plan yourself.":"योजना स्वतः खेळ.",
+"Do not lose this position.":"ही स्थिती हरू नकोस.",
+"The attack, start to finish":"हल्ला, सुरुवातीपासून शेवटपर्यंत",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"ग्रँडमास्टरांचे हल्ल्याचे विजय, एकेक चाल करून: एक रेषा उघड, प्रत्येक मोहरा आण, प्यादे किंवा हत्ती दे आणि संपव. चाली तू शोधतोस.",
+"All 14 lessons of The attack, start to finish":"हल्ला, सुरुवातीपासून शेवटपर्यंत: सर्व 14 धडे"
 }};

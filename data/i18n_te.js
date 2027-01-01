@@ -1637,5 +1637,21 @@ window.I18N_TE={"dict":{
 "No big mistake in this game. Well played!":"ఈ ఆటలో పెద్ద తప్పు లేదు. బాగా ఆడావు!",
 "Accounts are for people aged 18 and over.":"ఖాతాలు 18 ఏళ్లు పైబడిన వారికి.",
 "I already have an account":"నాకు ఇప్పటికే ఖాతా ఉంది",
-"There is no account with this email address.":"ఈ ఇమెయిల్‌తో ఖాతా లేదు."
+"There is no account with this email address.":"ఈ ఇమెయిల్‌తో ఖాతా లేదు.",
+"Endgame strategy":"ఎండ్‌గేమ్ వ్యూహం",
+"Endings of grandmasters, played through move by move: active kings, four pawns against three, good and bad bishops, rook against small pieces, queen endings. You find the key moves.":"గ్రాండ్‌మాస్టర్ల ఎండ్‌గేమ్‌లు, ఒక్కో ఎత్తుగా: చురుకైన రాజులు, మూడుకు వ్యతిరేకంగా నాలుగు బంట్లు, మంచి, చెడ్డ బిషప్‌లు, చిన్న పావులపై ఏనుగు, రాణి ఎండ్‌గేమ్‌లు. ముఖ్యమైన ఎత్తులు నువ్వే కనుగొంటావు.",
+"All 29 lessons of Endgame strategy":"ఎండ్‌గేమ్ వ్యూహం లోని 29 పాఠాలూ",
+"One plan, start to finish":"ఒకే ప్రణాళిక, మొదటి నుంచి చివరి వరకు",
+"Slow wins of grandmasters, played through: a strong square, a weak pawn, more space, a king in the middle, a knight that is better than a rook. One plan in every game. You find the moves.":"గ్రాండ్‌మాస్టర్ల నెమ్మదైన విజయాలు, ఒక్కో ఎత్తుగా: బలమైన గడి, బలహీనమైన బంటు, ఎక్కువ స్థలం, మధ్యలో రాజు, ఏనుగు కంటే మెరుగైన గుర్రం. ప్రతి ఆటలో ఒక ప్రణాళిక. ఎత్తులు నువ్వే కనుగొంటావు.",
+"Hold a bad position":"చెడ్డ స్థితిని కాపాడు",
+"Grandmasters who stood worse for a long time and did not lose: trade the right piece, stay active, give something back, build a wall. You find the moves that hold.":"చాలాసేపు చెడ్డ స్థితిలో ఉండి కూడా ఓడిపోని గ్రాండ్‌మాస్టర్లు: సరైన పావును మార్చు, చురుగ్గా ఉండు, కొంత తిరిగి ఇవ్వు, గోడ కట్టు. కాపాడే ఎత్తులు నువ్వే కనుగొంటావు.",
+"All 18 lessons of One plan, start to finish":"ఒకే ప్రణాళిక, మొదటి నుంచి చివరి వరకు: 18 పాఠాలూ",
+"All 12 lessons of Hold a bad position":"చెడ్డ స్థితిని కాపాడు: 12 పాఠాలూ",
+"Now you: play it":"ఇప్పుడు నువ్వు: ఆడు",
+"Win this position.":"ఈ స్థితిని గెలువు.",
+"Play the plan yourself.":"ప్రణాళికను నువ్వే ఆడు.",
+"Do not lose this position.":"ఈ స్థితిని ఓడిపోకు.",
+"The attack, start to finish":"దాడి, మొదటి నుంచి చివరి వరకు",
+"Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"గ్రాండ్‌మాస్టర్ల దాడి విజయాలు, ఒక్కో ఎత్తుగా: ఒక లైన్ తెరువు, ప్రతి పావును తీసుకురా, బంటునో ఏనుగునో ఇవ్వు, ముగించు. ఎత్తులు నువ్వే కనుగొంటావు.",
+"All 14 lessons of The attack, start to finish":"దాడి, మొదటి నుంచి చివరి వరకు: 14 పాఠాలూ"
 }};
