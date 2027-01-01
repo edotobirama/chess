@@ -229,11 +229,13 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 .booktext m { color: var(--good); cursor: pointer; border-bottom: 1px dotted var(--good); font-family: var(--font); font-size: 16px; white-space: nowrap; }
 .booktext m:hover { background: var(--good-soft); } .booktext m.on { background: var(--brass); color: var(--brass-ink); border-radius: 3px; }
 .booktext m[k="i"], .booktext p m[k="r"] { color: var(--warn); border-bottom-color: var(--warn); }
+.booktext m.on[k], .booktext m.on[g] { color: var(--brass-ink); }   /* readable while it is the one on the board */
 .booktext m[a] { border-bottom-style: dashed; }
 .booktext m.q { color: inherit; border-bottom: 1px dotted var(--muted); }
 .booktext m.q:hover { background: var(--surface-2, rgba(0,0,0,.05)); }
 .btn.tiny { padding: 2px 8px; font-size: 12px; min-height: 0; }
 .bmoves { background: var(--bg); padding: 8px 14px; border-radius: var(--radius-s); margin: 6px 0 14px; font-size: 15px; }
+.bmoves.bvar { background: none; border-left: 3px solid var(--line); border-radius: 0; margin-left: 12px; padding: 2px 0 2px 12px; font-size: 14px; }   /* a line of play in the notes, not the game */
 .bfig { display: flex; gap: 12px; align-items: center; cursor: pointer; padding: 8px; border-radius: var(--radius-s); background: var(--bg); margin: 8px 0; } .bfig.on { outline: 2px solid var(--brass); }
 .bfig .mini, .bfig .mb { width: 120px; height: 120px; }
 .reading { background: var(--brass-soft); border-radius: 6px; }
@@ -424,7 +426,11 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 @media (max-width: 980px) {
   .reader .bookboard { position: sticky; top: 63px; order: -1; z-index: 30; background: var(--bg); padding: 6px 0 4px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; box-shadow: 0 6px 14px -10px rgba(0,0,0,.5); }
   .reader .bookboard #bBoard { width: min(100%, 38vh, 480px); margin: 0 auto; }
-  .reader .bctl { justify-content: center; margin-top: 6px; }
+  .reader .bctl { justify-content: center; margin-top: 6px; flex-wrap: nowrap; gap: 5px; }
+  .reader .bctl > .btn { padding-inline: 0; flex: 0 1 44px; min-width: 36px; } .reader .bctl > .btn.primary { flex: 0 1 auto; padding-inline: 14px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 430px) { .reader .bctl > .btn { flex-basis: 40px; } .reader .bctl > .btn.primary { padding-inline: 10px; } }
+  @media (max-width: 380px) { .reader .bctl { gap: 3px; } .reader .bctl > .btn { flex-basis: 38px; min-width: 32px; } .reader .bctl > .btn.primary { padding-inline: 8px; font-size: 12.5px; } }
+  @media (max-width: 340px) { .reader .bctl > .btn.primary { padding-inline: 4px; font-size: 11.5px; } }
   .reader .bctl .btn { padding: 6px 12px; }
   .reader .binfo, .reader .bwhy { max-height: 12vh; overflow: auto; margin-top: 6px; padding: 6px 10px; font-size: 14px; line-height: 1.4; }
   .reader .binfo { max-height: 9vh; }
