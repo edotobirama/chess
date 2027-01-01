@@ -1653,5 +1653,8 @@ window.I18N_BN={"dict":{
 "Do not lose this position.":"এই অবস্থান হেরো না।",
 "The attack, start to finish":"আক্রমণ, শুরু থেকে শেষ",
 "Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"গ্র্যান্ডমাস্টারদের আক্রমণাত্মক জয়, এক এক চাল করে: একটা লাইন খোলো, সব ঘুঁটি আনো, বোড়ে বা নৌকা দাও, শেষ করো। চালগুলো তুমি খুঁজে বের করো।",
-"All 14 lessons of The attack, start to finish":"আক্রমণ, শুরু থেকে শেষ: ১৪টি পাঠ"
+"All 14 lessons of The attack, start to finish":"আক্রমণ, শুরু থেকে শেষ: ১৪টি পাঠ",
+"Hard decisions":"কঠিন সিদ্ধান্ত",
+"Take back with what? Trade the queens? Short or long? One question in every lesson, positions of grandmaster games, and you decide.":"কোনটা দিয়ে ফেরত মারবে? মন্ত্রী বদলাবে? ছোট না বড় ক্যাসলিং? প্রতি পাঠে এক প্রশ্ন, গ্র্যান্ডমাস্টার খেলার অবস্থান, আর সিদ্ধান্ত তোমার।",
+"All 9 lessons of Hard decisions":"কঠিন সিদ্ধান্ত: ৯টি পাঠ"
 }};

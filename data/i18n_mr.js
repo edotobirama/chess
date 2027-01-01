@@ -1653,5 +1653,8 @@ window.I18N_MR={"dict":{
 "Do not lose this position.":"ही स्थिती हरू नकोस.",
 "The attack, start to finish":"हल्ला, सुरुवातीपासून शेवटपर्यंत",
 "Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"ग्रँडमास्टरांचे हल्ल्याचे विजय, एकेक चाल करून: एक रेषा उघड, प्रत्येक मोहरा आण, प्यादे किंवा हत्ती दे आणि संपव. चाली तू शोधतोस.",
-"All 14 lessons of The attack, start to finish":"हल्ला, सुरुवातीपासून शेवटपर्यंत: सर्व 14 धडे"
+"All 14 lessons of The attack, start to finish":"हल्ला, सुरुवातीपासून शेवटपर्यंत: सर्व 14 धडे",
+"Hard decisions":"कठीण निर्णय",
+"Take back with what? Trade the queens? Short or long? One question in every lesson, positions of grandmaster games, and you decide.":"कशाने परत मारायचे? वजीर बदलायचे? छोटे की लांब कॅसलिंग? प्रत्येक धड्यात एक प्रश्न, ग्रँडमास्टर डावांतील स्थिती, आणि निर्णय तुझा.",
+"All 9 lessons of Hard decisions":"कठीण निर्णय: सर्व 9 धडे"
 }};

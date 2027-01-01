@@ -1653,5 +1653,8 @@ window.I18N_TA={"dict":{
 "Do not lose this position.":"இந்த நிலையில் தோற்காதே.",
 "The attack, start to finish":"தாக்குதல், தொடக்கம் முதல் முடிவு வரை",
 "Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"கிராண்ட்மாஸ்டர்களின் தாக்குதல் வெற்றிகள், ஒவ்வொரு நகர்வாக: ஒரு கோட்டைத் திற, ஒவ்வொரு காயையும் கொண்டு வா, சிப்பாயையோ யானையையோ கொடு, முடி. நகர்வுகளை நீயே கண்டுபிடிக்கிறாய்.",
-"All 14 lessons of The attack, start to finish":"தாக்குதல், தொடக்கம் முதல் முடிவு வரை: 14 பாடங்களும்"
+"All 14 lessons of The attack, start to finish":"தாக்குதல், தொடக்கம் முதல் முடிவு வரை: 14 பாடங்களும்",
+"Hard decisions":"கடினமான முடிவுகள்",
+"Take back with what? Trade the queens? Short or long? One question in every lesson, positions of grandmaster games, and you decide.":"எதைக் கொண்டு திரும்ப வெட்டுவது? ராணிகளை மாற்றுவதா? குறுகியதா, நீண்டதா? ஒவ்வொரு பாடத்திலும் ஒரு கேள்வி, கிராண்ட்மாஸ்டர் ஆட்டங்களின் நிலைகள், முடிவு உன்னுடையது.",
+"All 9 lessons of Hard decisions":"கடினமான முடிவுகள்: 9 பாடங்களும்"
 }};

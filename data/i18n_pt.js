@@ -1653,5 +1653,8 @@ window.I18N_PT={"dict":{
 "Do not lose this position.":"Não perca esta posição.",
 "The attack, start to finish":"O ataque, do início ao fim",
 "Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"Vitórias de ataque de grandes mestres, lance a lance: abra uma linha, traga todas as peças, entregue um peão ou uma torre e finalize. Você encontra os lances.",
-"All 14 lessons of The attack, start to finish":"Todas as 14 lições de O ataque, do início ao fim"
+"All 14 lessons of The attack, start to finish":"Todas as 14 lições de O ataque, do início ao fim",
+"Hard decisions":"Decisões difíceis",
+"Take back with what? Trade the queens? Short or long? One question in every lesson, positions of grandmaster games, and you decide.":"Recapturar com o quê? Trocar as damas? Roque curto ou longo? Uma pergunta em cada lição, posições de partidas de grandes mestres, e você decide.",
+"All 9 lessons of Hard decisions":"Todas as 9 lições de Decisões difíceis"
 }};

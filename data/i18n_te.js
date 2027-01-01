@@ -1653,5 +1653,8 @@ window.I18N_TE={"dict":{
 "Do not lose this position.":"ఈ స్థితిని ఓడిపోకు.",
 "The attack, start to finish":"దాడి, మొదటి నుంచి చివరి వరకు",
 "Attacking wins of grandmasters, played through: open a line, bring every piece, give a pawn or a rook, and finish. You find the moves.":"గ్రాండ్‌మాస్టర్ల దాడి విజయాలు, ఒక్కో ఎత్తుగా: ఒక లైన్ తెరువు, ప్రతి పావును తీసుకురా, బంటునో ఏనుగునో ఇవ్వు, ముగించు. ఎత్తులు నువ్వే కనుగొంటావు.",
-"All 14 lessons of The attack, start to finish":"దాడి, మొదటి నుంచి చివరి వరకు: 14 పాఠాలూ"
+"All 14 lessons of The attack, start to finish":"దాడి, మొదటి నుంచి చివరి వరకు: 14 పాఠాలూ",
+"Hard decisions":"కష్టమైన నిర్ణయాలు",
+"Take back with what? Trade the queens? Short or long? One question in every lesson, positions of grandmaster games, and you decide.":"దేనితో తిరిగి కొట్టాలి? రాణులను మార్చాలా? చిన్న కాస్లింగా, పెద్దదా? ప్రతి పాఠంలో ఒక ప్రశ్న, గ్రాండ్‌మాస్టర్ ఆటల స్థితులు, నిర్ణయం నీదే.",
+"All 9 lessons of Hard decisions":"కష్టమైన నిర్ణయాలు: 9 పాఠాలూ"
 }};
