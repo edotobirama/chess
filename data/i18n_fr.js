@@ -1422,7 +1422,7 @@ window.I18N_FR={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"App indépendante, sans lien avec Lichess ou Chess.com.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"Nos conditions et notre politique de confidentialité ont changé : règles plus claires sur l’âge, les paiements, les réclamations et les données.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"Fair-play : pas d’aide d’un moteur, pas de noms grossiers, pas de livres copiés. Qui enfreint les règles peut perdre son compte.",
-"Changes the menus and messages. Lessons and books are in English.":"Change les menus et les messages. Les leçons et les livres sont en anglais.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"Change les menus, les messages et la voix. La plupart des leçons et des livres sont encore en anglais.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"Tes révisions et les nouveautés du jour, en une seule séance.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"Résous le plus d’exercices possible en {n} minutes. Trois fautes et c’est fini. Ils deviennent plus durs.",
 "Drill the openings in your repertoire until you know them cold.":"Répète les ouvertures de ton répertoire jusqu’à les savoir par cœur.",
@@ -1724,5 +1724,7 @@ window.I18N_FR={"dict":{
 "Passed: you found as many as the grandmasters.":"Réussi : tu en as trouvé autant que les grands maîtres.",
 "The grandmasters found {n} more.":"Les grands maîtres en ont trouvé {n} de plus.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"Un examen peut être de la chance, six réussites non. Seul le premier essai compte.",
-"6 grandmaster exams passed":"6 examens de grand maître réussis"
+"6 grandmaster exams passed":"6 examens de grand maître réussis",
+"Voice for English lessons and books":"Voix pour les leçons et livres en anglais",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"Cet appareil n'a pas encore de voix pour cette langue. Sur Android : Settings → Text-to-speech → Google → Install voice data."
 }};

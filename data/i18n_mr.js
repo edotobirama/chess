@@ -1422,7 +1422,7 @@ window.I18N_MR={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"स्वतंत्र ॲप; Lichess किंवा Chess.com शी संबंध नाही.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"अटी आणि गोपनीयता धोरण बदलले: वय, पैसे, तक्रारी आणि ठेवलेली माहिती याबद्दल स्पष्ट नियम.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"प्रामाणिक खेळ: इंजिनची मदत, वाईट नावे, नकल पुस्तके नकोत. नियम मोडल्यास खाते जाऊ शकते.",
-"Changes the menus and messages. Lessons and books are in English.":"मेनू आणि संदेश बदलतात. धडे आणि पुस्तके इंग्रजीत आहेत.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"मेनू, संदेश आणि आवाज बदलतो. बहुतेक धडे आणि पुस्तके अजून इंग्रजीत आहेत.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"उजळणी आणि आजची नवी कोडी, ओळी, धडा आणि शेवट एकाच सरावात.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"{n} मिनिटांत जमतील तितकी कोडी सोडवा. तीन चुका झाल्या की संपले. कोडी अवघड होत जातात.",
 "Drill the openings in your repertoire until you know them cold.":"संग्रहातील सुरुवाती पक्क्या होईपर्यंत उजळणी करा.",
@@ -1724,5 +1724,7 @@ window.I18N_MR={"dict":{
 "Passed: you found as many as the grandmasters.":"पास: तुम्ही ग्रँडमास्टरांइतक्या चाली शोधल्या.",
 "The grandmasters found {n} more.":"ग्रँडमास्टरांनी आणखी {n} शोधल्या.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"एक परीक्षा नशीब असू शकते, सहा पास परीक्षा नाही. फक्त पहिला प्रयत्न मोजला जातो.",
-"6 grandmaster exams passed":"6 ग्रँडमास्टर परीक्षा पास"
+"6 grandmaster exams passed":"6 ग्रँडमास्टर परीक्षा पास",
+"Voice for English lessons and books":"इंग्रजी धडे आणि पुस्तकांचा आवाज",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"या उपकरणात अजून या भाषेचा आवाज नाही. Android वर: Settings → Text-to-speech → Google → Install voice data."
 }};

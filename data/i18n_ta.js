@@ -1422,7 +1422,7 @@ window.I18N_TA={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"தனிச் செயலி; Lichess, Chess.com உடன் தொடர்பில்லை.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"விதிமுறைகளும் தனியுரிமைக் கொள்கையும் மாறியுள்ளன: வயது, கட்டணம், புகார், சேமிப்பு பற்றி இன்னும் தெளிவு.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"நேர்மையாக ஆடு: எஞ்சின் உதவி, மோசமான பெயர், நகல் புத்தகம் வேண்டாம். விதியை மீறினால் கணக்கு போகலாம்.",
-"Changes the menus and messages. Lessons and books are in English.":"மெனுக்களும் செய்திகளும் மாறும். பாடங்களும் புத்தகங்களும் ஆங்கிலத்தில்.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"மெனு, செய்திகள், குரல் ஆகியவை மாறும். பெரும்பாலான பாடங்களும் புத்தகங்களும் இன்னும் ஆங்கிலத்தில் உள்ளன.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"மீள்பார்வைகளும் இன்றைய புதிய புதிர், வரிசை, பாடம், இறுதி ஆட்டமும் ஒரே பயிற்சியில்.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"{n} நிமிடத்தில் முடிந்தவரை புதிர்களைத் தீருங்கள். மூன்று தவறுகளில் முடிவு. புதிர்கள் கடினமாகும்.",
 "Drill the openings in your repertoire until you know them cold.":"உங்கள் தொகுப்புத் தொடக்கங்களை நன்றாக வரும்வரை பழகுங்கள்.",
@@ -1724,5 +1724,7 @@ window.I18N_TA={"dict":{
 "Passed: you found as many as the grandmasters.":"தேர்ச்சி: கிராண்ட்மாஸ்டர்கள் கண்டுபிடித்த அளவு நீங்களும் கண்டுபிடித்தீர்கள்.",
 "The grandmasters found {n} more.":"கிராண்ட்மாஸ்டர்கள் {n} அதிகம் கண்டுபிடித்தனர்.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"ஒரு தேர்வு அதிர்ஷ்டமாக இருக்கலாம், ஆறு தேர்ச்சிகள் அப்படியல்ல. முதல் முயற்சி மட்டுமே கணக்கில் வரும்.",
-"6 grandmaster exams passed":"6 கிராண்ட்மாஸ்டர் தேர்வுகளில் தேர்ச்சி"
+"6 grandmaster exams passed":"6 கிராண்ட்மாஸ்டர் தேர்வுகளில் தேர்ச்சி",
+"Voice for English lessons and books":"ஆங்கிலப் பாடங்களுக்கும் புத்தகங்களுக்கும் குரல்",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"இந்தச் சாதனத்தில் இந்த மொழிக்கு இன்னும் குரல் இல்லை. Android-இல்: Settings → Text-to-speech → Google → Install voice data."
 }};

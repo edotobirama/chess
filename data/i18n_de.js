@@ -1422,7 +1422,7 @@ window.I18N_DE={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"Unabhängige App, nicht mit Lichess oder Chess.com verbunden.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"Unsere Bedingungen und der Datenschutz haben sich geändert: klarere Regeln zu Alter, Zahlung, Beschwerden und Daten.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"Fair spielen: keine Engine-Hilfe, keine groben Namen, keine kopierten Bücher. Wer die Regeln bricht, kann das Konto verlieren.",
-"Changes the menus and messages. Lessons and books are in English.":"Ändert Menüs und Meldungen. Lektionen und Bücher sind auf Englisch.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"Ändert die Menüs, die Meldungen und die Stimme. Die meisten Lektionen und Bücher sind noch auf Englisch.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"Deine Wiederholungen und das Neue von heute in einer Übung.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"Löse in {n} Minuten so viele Aufgaben wie möglich. Nach drei Fehlern ist Schluss. Sie werden immer schwerer.",
 "Drill the openings in your repertoire until you know them cold.":"Übe die Eröffnungen deines Repertoires, bis sie sitzen.",
@@ -1724,5 +1724,7 @@ window.I18N_DE={"dict":{
 "Passed: you found as many as the grandmasters.":"Bestanden: Du hast so viele gefunden wie die Großmeister.",
 "The grandmasters found {n} more.":"Die Großmeister fanden {n} mehr.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"Eine Prüfung kann Glück sein, sechs bestandene nicht. Nur der erste Versuch zählt.",
-"6 grandmaster exams passed":"6 Großmeister-Prüfungen bestanden"
+"6 grandmaster exams passed":"6 Großmeister-Prüfungen bestanden",
+"Voice for English lessons and books":"Stimme für englische Lektionen und Bücher",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"Dieses Gerät hat noch keine Stimme für diese Sprache. Auf Android: Settings → Text-to-speech → Google → Install voice data."
 }};

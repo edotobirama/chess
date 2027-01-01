@@ -1422,7 +1422,7 @@ window.I18N_TE={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"స్వతంత్ర యాప్; Lichess, Chess.com తో సంబంధం లేదు.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"నిబంధనలు, గోప్యతా విధానం మారాయి: వయసు, చెల్లింపులు, ఫిర్యాదులు, నిల్వపై మరింత స్పష్టత.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"నిజాయితీగా ఆడండి: ఇంజిన్ సాయం, చెడ్డ పేర్లు, కాపీ పుస్తకాలు వద్దు. నియమం మీరితే ఖాతా పోవచ్చు.",
-"Changes the menus and messages. Lessons and books are in English.":"మెనూలు, సందేశాలు మారతాయి. పాఠాలు, పుస్తకాలు ఇంగ్లిష్‌లో.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"మెనూలు, సందేశాలు, స్వరం మారుతాయి. చాలా పాఠాలు, పుస్తకాలు ఇంకా ఆంగ్లంలో ఉన్నాయి.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"పునశ్చరణలు, ఈరోజు కొత్త పజిళ్లు, వరుసలు, పాఠం, ముగింపు ఒకే సాధనలో.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"{n} నిమిషాల్లో వీలైనన్ని పజిళ్లు పరిష్కరించండి. మూడు తప్పులైతే ముగింపు. పజిళ్లు కష్టమవుతాయి.",
 "Drill the openings in your repertoire until you know them cold.":"మీ సేకరణలోని ప్రారంభాలు బాగా వచ్చే వరకు అభ్యసించండి.",
@@ -1724,5 +1724,7 @@ window.I18N_TE={"dict":{
 "Passed: you found as many as the grandmasters.":"పాస్: గ్రాండ్‌మాస్టర్లు కనుగొన్నన్ని మీరూ కనుగొన్నారు.",
 "The grandmasters found {n} more.":"గ్రాండ్‌మాస్టర్లు ఇంకా {n} కనుగొన్నారు.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"ఒక పరీక్ష అదృష్టం కావచ్చు, ఆరు పాస్‌లు కావు. మొదటి ప్రయత్నమే లెక్క.",
-"6 grandmaster exams passed":"6 గ్రాండ్‌మాస్టర్ పరీక్షలు పాస్"
+"6 grandmaster exams passed":"6 గ్రాండ్‌మాస్టర్ పరీక్షలు పాస్",
+"Voice for English lessons and books":"ఇంగ్లీష్ పాఠాలు, పుస్తకాల గొంతు",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"ఈ పరికరంలో ఈ భాషకు ఇంకా గొంతు లేదు. Android లో: Settings → Text-to-speech → Google → Install voice data."
 }};

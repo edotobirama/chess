@@ -1422,7 +1422,7 @@ window.I18N_BN={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"স্বাধীন অ্যাপ; Lichess বা Chess.com-এর সঙ্গে যুক্ত নয়।",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"শর্তাবলি ও গোপনীয়তা নীতি বদলেছে: বয়স, পেমেন্ট, অভিযোগ ও রাখা তথ্য নিয়ে স্পষ্ট নিয়ম।",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"সৎ খেলা: ইঞ্জিনের সাহায্য, খারাপ নাম, নকল বই নয়। নিয়ম ভাঙলে অ্যাকাউন্ট যেতে পারে।",
-"Changes the menus and messages. Lessons and books are in English.":"মেনু ও বার্তা বদলায়। পাঠ ও বই ইংরেজিতে।",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"মেনু, বার্তা আর কণ্ঠ বদলায়। বেশিরভাগ পাঠ আর বই এখনও ইংরেজিতে।",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"ঝালাই আর আজকের নতুন ধাঁধা, লাইন, পাঠ ও এন্ডগেম একসঙ্গে।",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"{n} মিনিটে যত পারো ধাঁধা সমাধান করো। তিন ভুলে শেষ। ধাঁধা কঠিন হতে থাকে।",
 "Drill the openings in your repertoire until you know them cold.":"ভান্ডারের ওপেনিংগুলো পাকা না হওয়া পর্যন্ত ঝালাই করো।",
@@ -1724,5 +1724,7 @@ window.I18N_BN={"dict":{
 "Passed: you found as many as the grandmasters.":"পাস: তুমি গ্র্যান্ডমাস্টারদের সমান সংখ্যক চাল পেয়েছ।",
 "The grandmasters found {n} more.":"গ্র্যান্ডমাস্টাররা আরও {n}টি পেয়েছিলেন।",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"একটি পরীক্ষা ভাগ্য হতে পারে, ছয়টি পাস তা নয়। শুধু প্রথম চেষ্টাই গোনা হয়।",
-"6 grandmaster exams passed":"6টি গ্র্যান্ডমাস্টার পরীক্ষা পাস"
+"6 grandmaster exams passed":"6টি গ্র্যান্ডমাস্টার পরীক্ষা পাস",
+"Voice for English lessons and books":"ইংরেজি পাঠ ও বইয়ের কণ্ঠ",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"এই ডিভাইসে এখনো এই ভাষার কণ্ঠ নেই। Android-এ: Settings → Text-to-speech → Google → Install voice data।"
 }};

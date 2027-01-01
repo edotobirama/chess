@@ -1422,7 +1422,7 @@ window.I18N_PT={"dict":{
 "Independent app, not connected with Lichess or Chess.com.":"App independente, sem ligação com o Lichess ou o Chess.com.",
 "Our terms and privacy policy have changed: clearer rules for age, payments, complaints and what is stored.":"Os termos e a política de privacidade mudaram: regras mais claras sobre idade, pagamentos, reclamações e dados.",
 "Fair play: no help from an engine, no rude names, no copied books. Who breaks the rules can lose the account.":"Jogo limpo: sem ajuda de motor, sem nomes grosseiros, sem livros copiados. Quem quebra as regras pode perder a conta.",
-"Changes the menus and messages. Lessons and books are in English.":"Muda os menus e as mensagens. Lições e livros estão em inglês.",
+"Changes the menus, the messages and the voice. Most lessons and books are still in English.":"Muda os menus, as mensagens e a voz. A maioria das lições e dos livros ainda está em inglês.",
 "Your reviews plus today's new puzzles, lines, lesson and endgame, in one session.":"Suas revisões e as novidades de hoje, em uma sessão.",
 "Solve as many puzzles as you can in {n} minutes. Three mistakes and you are out. Puzzles get harder as you go.":"Resolva o máximo de exercícios em {n} minutos. Três erros e acabou. Eles ficam mais difíceis.",
 "Drill the openings in your repertoire until you know them cold.":"Pratique as aberturas do seu repertório até saber de cor.",
@@ -1724,5 +1724,7 @@ window.I18N_PT={"dict":{
 "Passed: you found as many as the grandmasters.":"Aprovado: você encontrou tantos quantos os grandes mestres.",
 "The grandmasters found {n} more.":"Os grandes mestres encontraram {n} a mais.",
 "One exam can be luck, six passed exams are not. Only the first try counts.":"Um exame pode ser sorte, seis aprovados não. Só a primeira tentativa conta.",
-"6 grandmaster exams passed":"6 exames de grande mestre aprovados"
+"6 grandmaster exams passed":"6 exames de grande mestre aprovados",
+"Voice for English lessons and books":"Voz para lições e livros em inglês",
+"This device has no voice for this language yet. On Android: Settings → Text-to-speech → Google → Install voice data.":"Este aparelho ainda não tem voz para este idioma. No Android: Settings → Text-to-speech → Google → Install voice data."
 }};

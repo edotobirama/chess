@@ -156,6 +156,10 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 .fam { scroll-margin-top: 70px; } .famside + .famside { margin-top: 14px; }
 .ideaitem { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin-left: -4px; } .ideaitem:hover, .ideaitem.on { background: var(--brass-soft); } .ideaitem .eye { opacity: .55; font-size: 13px; }
 .sq.idea::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(80,140,230,.75); pointer-events: none; }
+.sq.reach::after { content: ''; position: absolute; inset: 34%; border-radius: 50%; background: rgba(36,140,52,.9); box-shadow: 0 0 0 2px rgba(255,255,255,.55); pointer-events: none; }
+.sq.spot { box-shadow: inset 0 0 0 5px #ff9a1f; }
+.sq.goal::before { content: '★'; position: absolute; inset: 0; display: grid; place-items: center; color: #e2a020; font-size: clamp(30px, 8vw, 50px); line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 1px #000; pointer-events: none; }
+.bigco .sq .coord { font-size: 15px; font-weight: 800; line-height: 1.25; padding: 0 5px; border-radius: 5px; color: #1d1440; background: #ffd25e; z-index: 3; }
 .pfx { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; border-radius: 6px; }
 .fxc { position: absolute; width: 12.5%; height: 12.5%; display: flex; align-items: center; justify-content: center; }
 .fxc.mover { z-index: 3; will-change: transform; } .fxc.victim { z-index: 2; } .fxc.bitbox { z-index: 4; }
@@ -217,7 +221,8 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 
 /* ---------- books ---------- */
 .reader { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 520px); gap: 22px; align-items: start; }
-.reader .text { min-width: 0; } .sticky { position: sticky; top: 16px; }
+.reader .text { min-width: 0; } .sticky { position: sticky; top: var(--toppad, 16px); }
+@media (min-width: 981px) { .reader .bookboard #bBoard { width: min(100%, max(300px, calc(100vh - var(--toppad, 16px) - 150px))); margin: 0 auto; } .reader .bookboard .bctl { justify-content: center; } }
 .toc { width: 100%; margin-top: 8px; }
 .booktext { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-size: 18px; line-height: 1.7; } .booktext p { margin: 0 0 14px; } .booktext .bc { text-align: center; font-weight: 600; }
 .booktext h2, .booktext h3 { font-family: var(--display); }
@@ -407,6 +412,7 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--raised); }
 .bwhy p { margin: 4px 0; }
 .guessnote { color: var(--warn); }
 .booktext m[g] { color: var(--warn); border-bottom: 2px dashed var(--warn); }
+.booktext .bfill { opacity: .8; } .booktext .bfill::before { content: '['; color: var(--muted); } .booktext .bfill::after { content: ']'; color: var(--muted); } .booktext .bfill m { border-bottom-style: none; }   /* moves that the scanned text lost, from the full score */
 .booktext m[g]::after { content: '?'; font-size: 11px; vertical-align: super; margin-left: 1px; }
 .bpage { margin: 10px 0; } .bpage img { width: 100%; max-width: 640px; border-radius: 6px; border: 1px solid var(--line); }
 .addbook { border: 1px dashed var(--brass); }
@@ -533,7 +539,10 @@ body.gated { overflow: hidden; }
   .train > .boardcol > .board-wrap { width: 100%; max-width: none; }
   .train > .boardcol .row { flex-wrap: wrap; }
   .lessonp #lBoard { width: min(100%, 60vh); }
-  .reader .bookboard #bBoard { width: min(100%, 55vh); }
+  .reader { grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; }
+  .reader .bookboard { order: 0; top: 8px; margin: 0; padding: 0; box-shadow: none; }
+  .reader .bookboard #bBoard { width: min(100%, max(170px, calc(100dvh - 156px - env(safe-area-inset-bottom)))); }
+  .reader .bctl { gap: 4px; } .reader .bctl .btn { padding: 6px 9px; }
   .gate-card { padding: 16px 18px; gap: 8px; } .gate-logo { display: none; }
 }
 /* forms in narrow cards wrap instead of running off the edge */
@@ -1274,3 +1283,5 @@ html:not([lang="en"]) .ptile, html:not([lang="en"]) .mc-task { hyphens: auto; ov
 @media (max-width: 980px) { .ex .do2 { order: -3; margin: 10px 0; } }
 @media (max-width: 560px) { .ex-part { grid-template-columns: minmax(0, 1fr) auto; } .ex-part > .ex-bars { grid-column: 1 / -1; grid-row: 2; } .ex .do2 { flex-wrap: nowrap; } .ex #exOk { flex: 2; justify-content: center; } .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } }
 .ex-res .big { display: block; font-size: clamp(17px, 5vw, 25px); line-height: 1.3; overflow-wrap: anywhere; }
+/* long words in other languages: the button in the page title may break into two lines */
+@media (max-width: 560px) { #pagehead .actions { min-width: 0; flex: 0 1 auto; } #pagehead .actions .btn { white-space: normal; max-width: 46vw; text-align: start; line-height: 1.25; overflow-wrap: anywhere; } }
