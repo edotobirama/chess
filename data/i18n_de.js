@@ -1280,7 +1280,7 @@ window.I18N_DE={"dict":{
 "Galaxy":"Galaxie",
 "Neon":"Neon",
 "Royal":"Königlich",
-"Sunset":"Sonnenuntergang",
+"Sunset":"Abendrot",
 "Frost":"Frost",
 "Ember":"Glut",
 "Lagoon":"Lagune",

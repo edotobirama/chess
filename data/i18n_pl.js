@@ -585,7 +585,7 @@ window.I18N_PL={"dict":{
 "{d} days · {m} min":"{d} dni · {m} min",
 "Mon Tue Wed Thu Fri Sat Sun":"Pon Wt Śr Czw Pt Sob Nd",
 "{n} days trained this week":"Dni ćwiczeń w tym tygodniu: {n}",
-"In danger?":"Zagrożenie?",
+"In danger?":"Groźba?",
 "Why you lose points":"Dlaczego tracisz punkty",
 "I did not see his answer":"Przeoczona odpowiedź rywala",
 "I moved too fast":"Zbyt szybki ruch",

@@ -585,7 +585,7 @@ window.I18N_KN={"dict":{
 "{d} days · {m} min":"{d} ದಿನ · {m} ನಿಮಿಷ",
 "Mon Tue Wed Thu Fri Sat Sun":"ಸೋ ಮಂ ಬು ಗು ಶು ಶ ಭಾ",
 "{n} days trained this week":"ಈ ವಾರ {n} ದಿನ ಅಭ್ಯಾಸ",
-"In danger?":"ಅಪಾಯದಲ್ಲಿದೆಯೇ?",
+"In danger?":"ಅಪಾಯವೇ?",
 "Why you lose points":"ಅಂಕ ಏಕೆ ಕಳೆಯುತ್ತದೆ",
 "I did not see his answer":"ಅವನ ಉತ್ತರ ನೋಡಲಿಲ್ಲ",
 "I moved too fast":"ತುಂಬಾ ಬೇಗ ನಡೆದೆ",

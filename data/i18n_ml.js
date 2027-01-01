@@ -585,7 +585,7 @@ window.I18N_ML={"dict":{
 "{d} days · {m} min":"{d} ദിവസം · {m} മിനിറ്റ്",
 "Mon Tue Wed Thu Fri Sat Sun":"തി ചൊ ബു വ്യാ വെ ശ ഞാ",
 "{n} days trained this week":"ഈ ആഴ്ച {n} ദിവസം പരിശീലിച്ചു",
-"In danger?":"അപകടത്തിലാണോ?",
+"In danger?":"അപകടമോ?",
 "Why you lose points":"എന്തുകൊണ്ട് പോയിന്റ് നഷ്ടമാകുന്നു",
 "I did not see his answer":"അവന്റെ മറുപടി ഞാൻ കണ്ടില്ല",
 "I moved too fast":"ഞാൻ വളരെ വേഗം നീക്കി",
