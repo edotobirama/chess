@@ -3796,5 +3796,7 @@ window.I18N_OR={"dict":{
 "Winning, or only better?":"ଜିତ୍, ନା କେବଳ ଭଲ?",
 "All 12 lessons of Who stands better?":"\"କିଏ ଭଲ ସ୍ଥିତିରେ?\" ର ସବୁ 12 ପାଠ",
 "10 rounds of Who stands better? with 15 points":"\"କିଏ ଭଲ ସ୍ଥିତିରେ?\" ର 15 ପଏଣ୍ଟ ସହ 10 ରାଉଣ୍ଡ",
-"Judge a position first, then hear why. Positions of grandmaster games.":"ପ୍ରଥମେ ସ୍ଥିତି ବିଚାର କରନ୍ତୁ, ତାପରେ କାରଣ ଶୁଣନ୍ତୁ। ଗ୍ରାଣ୍ଡମାଷ୍ଟର ଖେଳର ସ୍ଥିତି।"
+"Judge a position first, then hear why. Positions of grandmaster games.":"ପ୍ରଥମେ ସ୍ଥିତି ବିଚାର କରନ୍ତୁ, ତାପରେ କାରଣ ଶୁଣନ୍ତୁ। ଗ୍ରାଣ୍ଡମାଷ୍ଟର ଖେଳର ସ୍ଥିତି।",
+"Continue your game":"ଆପଣଙ୍କ ଖେଳ ଜାରି ରଖନ୍ତୁ",
+"Your game is not finished":"ଆପଣଙ୍କ ଖେଳ ସରିନାହିଁ"
 }};

@@ -3796,5 +3796,7 @@ window.I18N_VI={"dict":{
 "Winning, or only better?":"Thắng, hay chỉ tốt hơn?",
 "All 12 lessons of Who stands better?":"Cả 12 bài học của Ai đang tốt hơn?",
 "10 rounds of Who stands better? with 15 points":"10 vòng Ai đang tốt hơn? đạt 15 điểm",
-"Judge a position first, then hear why. Positions of grandmaster games.":"Đánh giá thế cờ trước, rồi nghe lý do. Các thế cờ từ ván của đại kiện tướng."
+"Judge a position first, then hear why. Positions of grandmaster games.":"Đánh giá thế cờ trước, rồi nghe lý do. Các thế cờ từ ván của đại kiện tướng.",
+"Continue your game":"Tiếp tục ván cờ của bạn",
+"Your game is not finished":"Ván cờ của bạn chưa kết thúc"
 }};

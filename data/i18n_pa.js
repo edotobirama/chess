@@ -3783,5 +3783,7 @@ window.I18N_PA={"dict":{
 "Winning, or only better?":"ਜਿੱਤ, ਜਾਂ ਸਿਰਫ਼ ਬਿਹਤਰ?",
 "All 12 lessons of Who stands better?":"\"ਕੌਣ ਬਿਹਤਰ ਹੈ?\" ਦੇ ਸਾਰੇ 12 ਪਾਠ",
 "10 rounds of Who stands better? with 15 points":"\"ਕੌਣ ਬਿਹਤਰ ਹੈ?\" ਦੇ 15 ਅੰਕਾਂ ਵਾਲੇ 10 ਰਾਊਂਡ",
-"Judge a position first, then hear why. Positions of grandmaster games.":"ਪਹਿਲਾਂ ਸਥਿਤੀ ਪਰਖੋ, ਫਿਰ ਕਾਰਨ ਸੁਣੋ। ਗ੍ਰੈਂਡਮਾਸਟਰ ਖੇਡਾਂ ਦੀਆਂ ਸਥਿਤੀਆਂ।"
+"Judge a position first, then hear why. Positions of grandmaster games.":"ਪਹਿਲਾਂ ਸਥਿਤੀ ਪਰਖੋ, ਫਿਰ ਕਾਰਨ ਸੁਣੋ। ਗ੍ਰੈਂਡਮਾਸਟਰ ਖੇਡਾਂ ਦੀਆਂ ਸਥਿਤੀਆਂ।",
+"Continue your game":"ਆਪਣੀ ਬਾਜ਼ੀ ਜਾਰੀ ਰੱਖੋ",
+"Your game is not finished":"ਤੁਹਾਡੀ ਬਾਜ਼ੀ ਅਧੂਰੀ ਹੈ"
 }};

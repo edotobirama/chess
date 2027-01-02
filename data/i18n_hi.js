@@ -4003,5 +4003,7 @@ window.I18N_HI={"dict":{
 "Winning, or only better?":"जीत, या सिर्फ़ बेहतर?",
 "All 12 lessons of Who stands better?":"\"कौन बेहतर है?\" के सभी 12 पाठ",
 "10 rounds of Who stands better? with 15 points":"\"कौन बेहतर है?\" के 15 अंकों वाले 10 राउंड",
-"Judge a position first, then hear why. Positions of grandmaster games.":"पहले स्थिति को परखें, फिर वजह सुनें। ग्रैंडमास्टर खेलों की स्थितियाँ।"
+"Judge a position first, then hear why. Positions of grandmaster games.":"पहले स्थिति को परखें, फिर वजह सुनें। ग्रैंडमास्टर खेलों की स्थितियाँ।",
+"Continue your game":"अपनी बाज़ी जारी रखें",
+"Your game is not finished":"आपकी बाज़ी अधूरी है"
 }};

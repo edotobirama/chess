@@ -3787,5 +3787,7 @@ window.I18N_KN={"dict":{
 "Winning, or only better?":"ಗೆಲುವೇ, ಅಥವಾ ಕೇವಲ ಉತ್ತಮವೇ?",
 "All 12 lessons of Who stands better?":"\"ಯಾರ ಸ್ಥಿತಿ ಉತ್ತಮ?\" ನ ಎಲ್ಲಾ 12 ಪಾಠಗಳು",
 "10 rounds of Who stands better? with 15 points":"\"ಯಾರ ಸ್ಥಿತಿ ಉತ್ತಮ?\" ನಲ್ಲಿ 15 ಅಂಕಗಳ 10 ಸುತ್ತುಗಳು",
-"Judge a position first, then hear why. Positions of grandmaster games.":"ಮೊದಲು ಸ್ಥಿತಿಯನ್ನು ಅಳೆಯಿರಿ, ನಂತರ ಏಕೆ ಎಂದು ಕೇಳಿ. ಗ್ರ್ಯಾಂಡ್‌ಮಾಸ್ಟರ್ ಆಟಗಳ ಸ್ಥಿತಿಗಳು."
+"Judge a position first, then hear why. Positions of grandmaster games.":"ಮೊದಲು ಸ್ಥಿತಿಯನ್ನು ಅಳೆಯಿರಿ, ನಂತರ ಏಕೆ ಎಂದು ಕೇಳಿ. ಗ್ರ್ಯಾಂಡ್‌ಮಾಸ್ಟರ್ ಆಟಗಳ ಸ್ಥಿತಿಗಳು.",
+"Continue your game":"ನಿಮ್ಮ ಆಟವನ್ನು ಮುಂದುವರಿಸಿ",
+"Your game is not finished":"ನಿಮ್ಮ ಆಟ ಮುಗಿದಿಲ್ಲ"
 }};

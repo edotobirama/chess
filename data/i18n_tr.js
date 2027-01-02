@@ -3794,5 +3794,7 @@ window.I18N_TR={"dict":{
 "Winning, or only better?":"Kazanç mı, yoksa sadece daha iyi mi?",
 "All 12 lessons of Who stands better?":"“Kim daha iyi?” derslerinin 12'si de",
 "10 rounds of Who stands better? with 15 points":"“Kim daha iyi?” 15 puanla 10 tur",
-"Judge a position first, then hear why. Positions of grandmaster games.":"Önce konumu değerlendir, sonra nedenini dinle. Büyükusta oyunlarından konumlar."
+"Judge a position first, then hear why. Positions of grandmaster games.":"Önce konumu değerlendir, sonra nedenini dinle. Büyükusta oyunlarından konumlar.",
+"Continue your game":"Oyununa devam et",
+"Your game is not finished":"Oyunun bitmedi"
 }};

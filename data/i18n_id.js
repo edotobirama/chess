@@ -3788,5 +3788,7 @@ window.I18N_ID={"dict":{
 "Winning, or only better?":"Menang, atau hanya lebih baik?",
 "All 12 lessons of Who stands better?":"Semua 12 pelajaran Siapa lebih baik?",
 "10 rounds of Who stands better? with 15 points":"10 ronde Siapa lebih baik? dengan 15 poin",
-"Judge a position first, then hear why. Positions of grandmaster games.":"Nilai posisinya dulu, lalu dengar alasannya. Posisi dari partai grandmaster."
+"Judge a position first, then hear why. Positions of grandmaster games.":"Nilai posisinya dulu, lalu dengar alasannya. Posisi dari partai grandmaster.",
+"Continue your game":"Lanjutkan permainanmu",
+"Your game is not finished":"Permainanmu belum selesai"
 }};

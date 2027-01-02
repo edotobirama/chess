@@ -3774,5 +3774,7 @@ window.I18N_DE={"dict":{
 "Winning, or only better?":"Gewonnen oder nur besser?",
 "All 12 lessons of Who stands better?":"Alle 12 Lektionen von „Wer steht besser?“",
 "10 rounds of Who stands better? with 15 points":"10 Runden „Wer steht besser?“ mit 15 Punkten",
-"Judge a position first, then hear why. Positions of grandmaster games.":"Erst die Stellung beurteilen, dann hören, warum. Stellungen aus Großmeisterpartien."
+"Judge a position first, then hear why. Positions of grandmaster games.":"Erst die Stellung beurteilen, dann hören, warum. Stellungen aus Großmeisterpartien.",
+"Continue your game":"Deine Partie fortsetzen",
+"Your game is not finished":"Deine Partie ist noch nicht zu Ende"
 }};

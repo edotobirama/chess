@@ -3768,5 +3768,7 @@ window.I18N_TE={"dict":{
 "Winning, or only better?":"గెలుపా, కేవలం మెరుగా?",
 "All 12 lessons of Who stands better?":"\"ఎవరి స్థితి మెరుగు?\" లోని 12 పాఠాలు",
 "10 rounds of Who stands better? with 15 points":"\"ఎవరి స్థితి మెరుగు?\" లో 15 పాయింట్లతో 10 రౌండ్లు",
-"Judge a position first, then hear why. Positions of grandmaster games.":"ముందు స్థితిని అంచనా వేయండి, తర్వాత ఎందుకో వినండి. గ్రాండ్‌మాస్టర్ ఆటల స్థితులు."
+"Judge a position first, then hear why. Positions of grandmaster games.":"ముందు స్థితిని అంచనా వేయండి, తర్వాత ఎందుకో వినండి. గ్రాండ్‌మాస్టర్ ఆటల స్థితులు.",
+"Continue your game":"మీ ఆటను కొనసాగించండి",
+"Your game is not finished":"మీ ఆట పూర్తి కాలేదు"
 }};

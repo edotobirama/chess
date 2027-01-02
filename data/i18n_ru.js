@@ -3785,5 +3785,7 @@ window.I18N_RU={"dict":{
 "Winning, or only better?":"Выиграно или только лучше?",
 "All 12 lessons of Who stands better?":"Все 12 уроков «Кто стоит лучше?»",
 "10 rounds of Who stands better? with 15 points":"10 раундов «Кто стоит лучше?» по 15 очков",
-"Judge a position first, then hear why. Positions of grandmaster games.":"Сначала оцените позицию, потом узнайте почему. Позиции из партий гроссмейстеров."
+"Judge a position first, then hear why. Positions of grandmaster games.":"Сначала оцените позицию, потом узнайте почему. Позиции из партий гроссмейстеров.",
+"Continue your game":"Продолжить партию",
+"Your game is not finished":"Ваша партия не закончена"
 }};

@@ -3796,5 +3796,7 @@ window.I18N_ZH={"dict":{
 "Winning, or only better?":"能赢，还是只是较好？",
 "All 12 lessons of Who stands better?":"“谁的局面更好？”全部 12 课",
 "10 rounds of Who stands better? with 15 points":"“谁的局面更好？”10 轮达到 15 分",
-"Judge a position first, then hear why. Positions of grandmaster games.":"先判断局面，再听原因。特级大师对局中的局面。"
+"Judge a position first, then hear why. Positions of grandmaster games.":"先判断局面，再听原因。特级大师对局中的局面。",
+"Continue your game":"继续你的对局",
+"Your game is not finished":"你的对局还没结束"
 }};

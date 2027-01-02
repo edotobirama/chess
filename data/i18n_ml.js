@@ -3782,5 +3782,7 @@ window.I18N_ML={"dict":{
 "Winning, or only better?":"ജയമോ, അതോ മെച്ചം മാത്രമോ?",
 "All 12 lessons of Who stands better?":"\"ആരുടെ നിലയാണ് മെച്ചം?\" എന്നതിലെ 12 പാഠങ്ങളും",
 "10 rounds of Who stands better? with 15 points":"\"ആരുടെ നിലയാണ് മെച്ചം?\" 15 പോയിന്റോടെ 10 റൗണ്ട്",
-"Judge a position first, then hear why. Positions of grandmaster games.":"ആദ്യം നില വിലയിരുത്തൂ, പിന്നെ കാരണം കേൾക്കൂ. ഗ്രാൻഡ്മാസ്റ്റർ കളികളിലെ നിലകൾ."
+"Judge a position first, then hear why. Positions of grandmaster games.":"ആദ്യം നില വിലയിരുത്തൂ, പിന്നെ കാരണം കേൾക്കൂ. ഗ്രാൻഡ്മാസ്റ്റർ കളികളിലെ നിലകൾ.",
+"Continue your game":"നിങ്ങളുടെ കളി തുടരൂ",
+"Your game is not finished":"നിങ്ങളുടെ കളി തീർന്നിട്ടില്ല"
 }};

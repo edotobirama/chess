@@ -3776,6 +3776,8 @@ window.I18N_TA={"dict":{
 "All 12 lessons of Who stands better?":"\"யார் சிறந்த நிலையில்?\" இன் 12 பாடங்களும்",
 "10 rounds of Who stands better? with 15 points":"\"யார் சிறந்த நிலையில்?\" இல் 15 புள்ளிகளுடன் 10 சுற்றுகள்",
 "Judge a position first, then hear why. Positions of grandmaster games.":"முதலில் நிலையை மதிப்பிடுங்கள், பிறகு ஏன் என்று கேளுங்கள். கிராண்ட்மாஸ்டர் ஆட்டங்களின் நிலைகள்.",
+"Continue your game":"உங்கள் ஆட்டத்தைத் தொடருங்கள்",
+"Your game is not finished":"உங்கள் ஆட்டம் முடியவில்லை",
 "Italian Game":"இத்தாலியன் ஆட்டம்",
 "Ruy Lopez (Spanish Game)":"ரூய் லோபஸ் (ஸ்பானிஷ் ஆட்டம்)",
 "Ruy Lopez: the quiet d3 systems":"ரூய் லோபஸ்: அமைதியான d3 அமைப்புகள்",
