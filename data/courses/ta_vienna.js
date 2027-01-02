@@ -789,7 +789,7 @@
 "White is now clearly better.":"இப்போது வெள்ளைக்குத் தெளிவாக நல்ல நிலை.",
 "The queen helps the pin.":"ராணி கட்டுக்கு உதவுகிறது.",
 "If {1}, the queen takes the rook on {2}.":"{1} என்றால், ராணி {2} இல் உள்ள யானையை வெட்டுகிறது.",
-"You threaten Bxf6, winning a rook and a piece.":"நீங்கள் Bxf6 ஐ அச்சுறுத்துகிறீர்கள், அதனால் ஒரு யானையையும் ஒரு காயையும் வெல்வீர்கள்.",
+"You threaten {1}, winning a rook and a piece.":"{1} என்று அச்சுறுத்துகிறீர்கள், அது ஒரு யானையையும் ஒரு காயையும் வெல்லும்.",
 "Take.":"வெட்டுங்கள்.",
 "Black sees a trick on {1}.":"கருப்பு {1} இல் ஒரு தந்திரத்தைப் பார்க்கிறது.",
 "White has won the queen and is winning.":"வெள்ளை ராணியை வென்றுள்ளது, வெல்லும் நிலையில் உள்ளது.",
