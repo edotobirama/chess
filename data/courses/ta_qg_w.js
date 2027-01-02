@@ -462,7 +462,7 @@
 "The queen stops {1} for now and looks at {2}.":"ராணி இப்போதைக்கு {1} ஐத் தடுத்து, {2} ஐப் பார்க்கிறது.",
 "The queen supports {1} and looks at {2} together with the bishop.":"ராணி {1} ஐத் தாங்கி, மந்திரியோடு சேர்ந்து {2} ஐப் பார்க்கிறது.",
 "White: Push {1} when you are ready, or take space with {2}.":"வெள்ளை: தயாரானதும் {1} தள்ளுங்கள், அல்லது {2} மூலம் இடம் பிடியுங்கள்.",
-"Black wants to push ...e5.":"கருப்பு ...e5 தள்ள விரும்புகிறது.",
+"Black wants to push {1}.":"கருப்பு {1} தள்ள விரும்புகிறது.",
 "{1}: gain space. {2} pushes the {3}-bishop back and gives you the queen's side.":"{1}: இடம் பிடியுங்கள். {2} {3} மந்திரியைப் பின்னால் தள்ளி, உங்களுக்கு ராணி பக்கத்தைத் தருகிறது.",
 "Meet {1} with {2}.":"{1} க்கு {2} மூலம் பதில் சொல்லுங்கள்.",
 "If Black breaks with {1}, take first with {2}: after {3} opens the position in your favour.":"கருப்பு {1} மூலம் உடைத்தால், முதலில் {2} மூலம் வெட்டுங்கள்: {3} க்குப் பிறகு நிலை உங்களுக்குச் சாதகமாகத் திறக்கிறது.",

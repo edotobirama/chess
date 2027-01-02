@@ -466,7 +466,7 @@
 "White is now clearly better: Black's pawn on {1} is weak and the rook on the seventh rank is very strong.":"வெள்ளை இப்போது தெளிவாக மேலே உள்ளது: {1} இல் உள்ள கருப்புச் சிப்பாய் பலவீனமானது, ஏழாவது வரிசையில் உள்ள யானை மிக வலுவானது.",
 "The king has walked to the first rank.":"ராஜா முதல் வரிசை வரை நடந்துவிட்டார்.",
 "The bishop hits the queen and closes the way back.":"மந்திரி ராணியைத் தாக்கி, திரும்பும் வழியை மூடுகிறது.",
-"Black threatens ...Rxb2+ and mate in four.":"கருப்பு ...Rxb2+ ஐயும் நான்கு நகர்வில் மேட்டையும் அச்சுறுத்துகிறது.",
+"Black threatens {1} and mate in four.":"கருப்பு {1} ஐயும் நான்கு நகர்வில் செக்மேட்டையும் அச்சுறுத்துகிறது.",
 "This stops {1}, which would win the queen for a piece.":"இது {1} ஐத் தடுக்கிறது; அது ஒரு காய்க்கு ராணியை வென்றிருக்கும்.",
 "The queen is won, and the rook on {1} falls too.":"ராணி கிடைத்தது, {1} இல் உள்ள யானையும் விழுகிறது.",
 "Black pushes the passed pawn.":"கருப்பு கடந்த சிப்பாயைத் தள்ளுகிறது.",
