@@ -3798,5 +3798,7 @@ window.I18N_ZH={"dict":{
 "10 rounds of Who stands better? with 15 points":"“谁的局面更好？”10 轮达到 15 分",
 "Judge a position first, then hear why. Positions of grandmaster games.":"先判断局面，再听原因。特级大师对局中的局面。",
 "Continue your game":"继续你的对局",
-"Your game is not finished":"你的对局还没结束"
+"Your game is not finished":"你的对局还没结束",
+"I am new here":"我是新用户",
+"Say out loud why a move is wrong":"读出这步棋为什么错"
 }};

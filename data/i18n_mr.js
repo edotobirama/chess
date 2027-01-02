@@ -3771,5 +3771,7 @@ window.I18N_MR={"dict":{
 "10 rounds of Who stands better? with 15 points":"\"कोण चांगल्या स्थितीत?\" च्या 15 गुणांच्या 10 फेऱ्या",
 "Judge a position first, then hear why. Positions of grandmaster games.":"आधी स्थिती ओळखा, मग कारण ऐका. ग्रँडमास्टर खेळांमधील स्थिती.",
 "Continue your game":"तुमचा डाव पुढे चालू ठेवा",
-"Your game is not finished":"तुमचा डाव अपूर्ण आहे"
+"Your game is not finished":"तुमचा डाव अपूर्ण आहे",
+"I am new here":"मी इथे नवीन आहे",
+"Say out loud why a move is wrong":"चाल का चुकली ते बोलून सांगा"
 }};

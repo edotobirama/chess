@@ -3798,5 +3798,7 @@ window.I18N_VI={"dict":{
 "10 rounds of Who stands better? with 15 points":"10 vòng Ai đang tốt hơn? đạt 15 điểm",
 "Judge a position first, then hear why. Positions of grandmaster games.":"Đánh giá thế cờ trước, rồi nghe lý do. Các thế cờ từ ván của đại kiện tướng.",
 "Continue your game":"Tiếp tục ván cờ của bạn",
-"Your game is not finished":"Ván cờ của bạn chưa kết thúc"
+"Your game is not finished":"Ván cờ của bạn chưa kết thúc",
+"I am new here":"Tôi là người mới",
+"Say out loud why a move is wrong":"Đọc to vì sao nước đi sai"
 }};

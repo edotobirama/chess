@@ -3796,5 +3796,7 @@ window.I18N_TR={"dict":{
 "10 rounds of Who stands better? with 15 points":"“Kim daha iyi?” 15 puanla 10 tur",
 "Judge a position first, then hear why. Positions of grandmaster games.":"Önce konumu değerlendir, sonra nedenini dinle. Büyükusta oyunlarından konumlar.",
 "Continue your game":"Oyununa devam et",
-"Your game is not finished":"Oyunun bitmedi"
+"Your game is not finished":"Oyunun bitmedi",
+"I am new here":"Burada yeniyim",
+"Say out loud why a move is wrong":"Hamlenin neden yanlış olduğunu sesli söyle"
 }};

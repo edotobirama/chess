@@ -522,7 +522,7 @@ body.gated { overflow: hidden; }
 .gate-rules { display: flex; flex-direction: column; gap: 8px; margin: 2px 0 6px; } .gate-card { position: relative; } .gate-x { position: absolute; top: 8px; right: 8px; }
 .gate-card svg.fig, .gate-card > img:not(.gate-logo) { max-height: 170px; }
 .pwok { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; cursor: pointer; text-align: left; } .pwok input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--accent, #c9a227); }
-.gate-or { margin: 2px 0; }
+.gate-or { margin: 2px 0; } .gate-side { margin: 4px 0 2px; flex-wrap: nowrap; } .gate-side button { line-height: 1.25; }
 .gate-msg:empty { display: none; }
 .gate-pass { text-align: left; } .gate-pass summary { cursor: pointer; } .gate-pass .gate-step { margin-top: 8px; }
 .gate-guest { align-self: center; }
@@ -1318,3 +1318,6 @@ html:not([lang="en"]) .ptile, html:not([lang="en"]) .mc-task { hyphens: auto; ov
 .goon-bg { position: fixed; inset: 0; z-index: 390; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, #000 62%, transparent); } .goon { width: min(360px, 100%); display: grid; justify-items: center; gap: 12px; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); text-align: center; animation: goonin .22s ease-out; } .goon h2 { margin: 0; } .goon .mini, .goon .mini .mb { width: min(200px, 56vw); height: auto; aspect-ratio: 1; } .goon .btn { width: 100%; justify-content: center; }
 @keyframes goonin { from { opacity: 0; transform: translateY(14px) scale(.97); } } @media (prefers-reduced-motion: reduce) { .goon { animation: none; } }
 @media (max-width: 640px) { .goon-c { flex-wrap: wrap; gap: 10px 12px; padding: 12px; } .goon-c .mini, .goon-c .mini .mb { width: 60px; height: 60px; } .goon-c .grow { flex: 1 1 0; } .goon-r { flex: 1 1 100%; } .goon-r .btn { flex: 1 1 auto; justify-content: center; padding-inline: 12px; } }
+/* the small button next to the reason of a wrong move: read it out loud */
+.sayb { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 2px 0 2px 6px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); color: var(--muted); cursor: pointer; vertical-align: middle; flex: none; }
+.sayb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sayb[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }

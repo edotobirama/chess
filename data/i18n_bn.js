@@ -3775,5 +3775,7 @@ window.I18N_BN={"dict":{
 "10 rounds of Who stands better? with 15 points":"\"কে ভালো অবস্থায়?\"-এ 15 পয়েন্টসহ 10 রাউন্ড",
 "Judge a position first, then hear why. Positions of grandmaster games.":"আগে অবস্থান বিচার করুন, তারপর কারণ শুনুন। গ্র্যান্ডমাস্টারদের খেলার অবস্থান।",
 "Continue your game":"আপনার খেলা চালিয়ে যান",
-"Your game is not finished":"আপনার খেলা শেষ হয়নি"
+"Your game is not finished":"আপনার খেলা শেষ হয়নি",
+"I am new here":"আমি এখানে নতুন",
+"Say out loud why a move is wrong":"চাল কেন ভুল, তা মুখে বলো"
 }};

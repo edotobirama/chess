@@ -3770,5 +3770,7 @@ window.I18N_TE={"dict":{
 "10 rounds of Who stands better? with 15 points":"\"ఎవరి స్థితి మెరుగు?\" లో 15 పాయింట్లతో 10 రౌండ్లు",
 "Judge a position first, then hear why. Positions of grandmaster games.":"ముందు స్థితిని అంచనా వేయండి, తర్వాత ఎందుకో వినండి. గ్రాండ్‌మాస్టర్ ఆటల స్థితులు.",
 "Continue your game":"మీ ఆటను కొనసాగించండి",
-"Your game is not finished":"మీ ఆట పూర్తి కాలేదు"
+"Your game is not finished":"మీ ఆట పూర్తి కాలేదు",
+"I am new here":"నేను ఇక్కడ కొత్త",
+"Say out loud why a move is wrong":"ఎత్తు ఎందుకు తప్పో బయటకు చెప్పు"
 }};

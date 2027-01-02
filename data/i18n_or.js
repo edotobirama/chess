@@ -3798,5 +3798,7 @@ window.I18N_OR={"dict":{
 "10 rounds of Who stands better? with 15 points":"\"କିଏ ଭଲ ସ୍ଥିତିରେ?\" ର 15 ପଏଣ୍ଟ ସହ 10 ରାଉଣ୍ଡ",
 "Judge a position first, then hear why. Positions of grandmaster games.":"ପ୍ରଥମେ ସ୍ଥିତି ବିଚାର କରନ୍ତୁ, ତାପରେ କାରଣ ଶୁଣନ୍ତୁ। ଗ୍ରାଣ୍ଡମାଷ୍ଟର ଖେଳର ସ୍ଥିତି।",
 "Continue your game":"ଆପଣଙ୍କ ଖେଳ ଜାରି ରଖନ୍ତୁ",
-"Your game is not finished":"ଆପଣଙ୍କ ଖେଳ ସରିନାହିଁ"
+"Your game is not finished":"ଆପଣଙ୍କ ଖେଳ ସରିନାହିଁ",
+"I am new here":"ମୁଁ ଏଠାରେ ନୂଆ",
+"Say out loud why a move is wrong":"ଚାଲ କାହିଁକି ଭୁଲ, ତାହା କହି ଶୁଣାନ୍ତୁ"
 }};

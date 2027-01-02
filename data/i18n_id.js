@@ -3790,5 +3790,7 @@ window.I18N_ID={"dict":{
 "10 rounds of Who stands better? with 15 points":"10 ronde Siapa lebih baik? dengan 15 poin",
 "Judge a position first, then hear why. Positions of grandmaster games.":"Nilai posisinya dulu, lalu dengar alasannya. Posisi dari partai grandmaster.",
 "Continue your game":"Lanjutkan permainanmu",
-"Your game is not finished":"Permainanmu belum selesai"
+"Your game is not finished":"Permainanmu belum selesai",
+"I am new here":"Saya baru di sini",
+"Say out loud why a move is wrong":"Ucapkan mengapa langkah itu salah"
 }};

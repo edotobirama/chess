@@ -3787,5 +3787,7 @@ window.I18N_RU={"dict":{
 "10 rounds of Who stands better? with 15 points":"10 раундов «Кто стоит лучше?» по 15 очков",
 "Judge a position first, then hear why. Positions of grandmaster games.":"Сначала оцените позицию, потом узнайте почему. Позиции из партий гроссмейстеров.",
 "Continue your game":"Продолжить партию",
-"Your game is not finished":"Ваша партия не закончена"
+"Your game is not finished":"Ваша партия не закончена",
+"I am new here":"Я здесь впервые",
+"Say out loud why a move is wrong":"Говорить вслух, почему ход плохой"
 }};

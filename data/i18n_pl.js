@@ -3796,5 +3796,7 @@ window.I18N_PL={"dict":{
 "10 rounds of Who stands better? with 15 points":"10 rund „Kto stoi lepiej?” z 15 punktami",
 "Judge a position first, then hear why. Positions of grandmaster games.":"Najpierw oceń pozycję, potem usłysz dlaczego. Pozycje z partii arcymistrzów.",
 "Continue your game":"Kontynuuj swoją partię",
-"Your game is not finished":"Twoja partia nie jest skończona"
+"Your game is not finished":"Twoja partia nie jest skończona",
+"I am new here":"Jestem tu nowy",
+"Say out loud why a move is wrong":"Mów na głos, dlaczego ruch jest zły"
 }};

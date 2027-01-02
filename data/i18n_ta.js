@@ -3778,6 +3778,8 @@ window.I18N_TA={"dict":{
 "Judge a position first, then hear why. Positions of grandmaster games.":"முதலில் நிலையை மதிப்பிடுங்கள், பிறகு ஏன் என்று கேளுங்கள். கிராண்ட்மாஸ்டர் ஆட்டங்களின் நிலைகள்.",
 "Continue your game":"உங்கள் ஆட்டத்தைத் தொடருங்கள்",
 "Your game is not finished":"உங்கள் ஆட்டம் முடியவில்லை",
+"I am new here":"நான் இங்கே புதியவர்",
+"Say out loud why a move is wrong":"நகர்வு ஏன் தவறு என்று சத்தமாகச் சொல்",
 "Italian Game":"இத்தாலியன் ஆட்டம்",
 "Ruy Lopez (Spanish Game)":"ரூய் லோபஸ் (ஸ்பானிஷ் ஆட்டம்)",
 "Ruy Lopez: the quiet d3 systems":"ரூய் லோபஸ்: அமைதியான d3 அமைப்புகள்",
