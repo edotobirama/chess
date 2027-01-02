@@ -172,7 +172,7 @@
 "Black: Play {1} and {2} and castle long.":"கருப்பு: {1}, {2} ஆடி, ராணி பக்கம் கோட்டை கட்டுங்கள்.",
 "Your queen stands in the middle, and nobody can chase her easily.":"உங்கள் ராணி நடுவில் நிற்கிறது, யாரும் அதை எளிதாகத் துரத்த முடியாது.",
 "It looks at your pawn on {1}.":"அது {1} இல் உள்ள உங்கள் சிப்பாயைப் பார்க்கிறது.",
-"White castles and prepares d4.":"வெள்ளை கோட்டை கட்டி d4 க்குத் தயாராகிறது.",
+"White castles and prepares {1}.":"வெள்ளை கோட்டை கட்டி {1} ஐத் தயார் செய்கிறது.",
 "Black: Bring out {1} or {2} and castle long.":"கருப்பு: {1} அல்லது {2} ஐ வெளியே கொண்டுவந்து, ராணி பக்கம் கோட்டை கட்டுங்கள்.",
 "Your rook attacks {1} on the open file.":"உங்கள் யானை திறந்த நேர்வரிசையில் {1} ஐத் தாக்குகிறது.",
 "White develops the knight and controls {1} and {2}.":"வெள்ளை குதிரையை வெளியே கொண்டுவந்து {1}, {2} ஐக் கட்டுப்படுத்துகிறது.",

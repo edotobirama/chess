@@ -76,7 +76,7 @@
 "The bishop on the long diagonal: it already hits {1}, with the {2}-pawn behind it.":"நீண்ட மூலைவிட்டத்தில் மந்திரி: அது ஏற்கெனவே {1} ஐத் தாக்குகிறது, அதன் பின்னால் {2} சிப்பாய்.",
 "White develops and protects {1}.":"வெள்ளை காயை வெளியே கொண்டுவந்து {1} ஐக் காக்கிறது.",
 "The key break against {1}.":"{1} க்கு எதிரான முக்கிய உடைப்பு.",
-"White's modern move: the rook stops {1} ideas against {2} and defends {3}.":"வெள்ளையின் மாடர்ன் நகர்வு: யானை {2} க்கு எதிரான {1} திட்டங்களைத் தடுத்து, {3} ஐக் காக்கிறது.",
+"White's modern move: the rook stops {1} ideas against {2} and defends {3}.":"வெள்ளையின் நவீன நகர்வு: யானை {2} க்கு எதிரான {1} திட்டங்களைத் தடுத்து, {3} ஐக் காக்கிறது.",
 "White develops the bishop.":"வெள்ளை மந்திரியை வெளியே கொண்டுவருகிறது.",
 "Take on {1}.":"{1} இல் வெட்டுங்கள்.",
 "White recaptures.":"வெள்ளை திரும்ப வெட்டுகிறது.",

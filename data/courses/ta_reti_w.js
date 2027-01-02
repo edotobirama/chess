@@ -1,7 +1,7 @@
 /* This course in another language. Made by tools/lang/courses.py. */
 (window.COURSE_LINES=window.COURSE_LINES||{})["reti_w"]={
 "Attack {1} from the side and put both bishops on the long diagonals.":"பக்கத்திலிருந்து {1} ஐத் தாக்கி, இரண்டு மந்திரிகளையும் நீண்ட மூலைவிட்டங்களில் வையுங்கள்.",
-"A modern, flexible opening that avoids a lot of theory.":"நிறையக் கோட்பாட்டைத் தவிர்க்கும், வளைந்து கொடுக்கும் மாடர்ன் ஓப்பனிங்.",
+"A modern, flexible opening that avoids a lot of theory.":"நிறையக் கோட்பாட்டைத் தவிர்க்கும், வளைந்து கொடுக்கும் நவீன ஓப்பனிங்.",
 "The classical set-up: {1} (Agincourt Defence)":"கிளாசிக்கல் அமைப்பு: {1} (அஜின்கோர்ட் தற்காப்பு)",
 "Réti Opening: {1} (as White): The classical set-up: {2} (Agincourt Defence).":"ரெட்டி தொடக்கம்: {1} (வெள்ளையாக): கிளாசிக்கல் அமைப்பு: {2} (அஜின்கோர்ட் தற்காப்பு).",
 "You play White.":"நீங்கள் வெள்ளையாக ஆடுகிறீர்கள்.",

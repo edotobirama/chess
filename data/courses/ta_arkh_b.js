@@ -1,7 +1,7 @@
 /* This course in another language. Made by tools/lang/courses.py. */
 (window.COURSE_LINES=window.COURSE_LINES||{})["arkh_b"]={
 "{1} and {2}: the bishop goes to its most active square.":"{1}, {2}: மந்திரி தன் மிகச் சுறுசுறுப்பான கட்டத்துக்குப் போகிறது.",
-"A modern favourite of world-class players.":"உலகத் தரமான வீரர்களுக்குப் பிடித்த மாடர்ன் தேர்வு.",
+"A modern favourite of world-class players.":"உலகத் தரமான வீரர்களுக்குப் பிடித்த நவீன தேர்வு.",
 "The main line: {1}":"முக்கிய வரிசை: {1}",
 "Ruy Lopez: the Arkhangelsk with {1} (as Black): The main line: {2}.":"ரூய் லோபஸ்: {1} உடன் ஆர்க்கேஞ்சல்ஸ்க் (கருப்பாக): முக்கிய வரிசை: {2}.",
 "You play the Ruy Lopez, but your bishop does not go to {1}.":"ரூய் லோபஸ் ஆடுகிறீர்கள், ஆனால் உங்கள் மந்திரி {1} க்குப் போகவில்லை.",

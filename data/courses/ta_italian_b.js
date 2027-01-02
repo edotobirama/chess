@@ -551,7 +551,7 @@
 "It has to move, and you win time.":"அது நகர வேண்டும், நீங்கள் நேரம் வெல்கிறீர்கள்.",
 "Take care of your own bishop first.":"முதலில் உங்கள் சொந்த மந்திரியைக் கவனித்துக்கொள்ளுங்கள்.",
 "You can break the pin with {1} at any time, because you have not castled.":"நீங்கள் கோட்டை கட்டவில்லை, அதனால் எப்போது வேண்டுமானாலும் {1} மூலம் கட்டை உடைக்கலாம்.",
-"White castles and prepares d4.":"வெள்ளை கோட்டை கட்டி d4 க்குத் தயாராகிறது.",
+"White castles and prepares {1}.":"வெள்ளை கோட்டை கட்டி {1} ஐத் தயார் செய்கிறது.",
 "Black: Play {1}, then {2} to chase the bishop.":"கருப்பு: {1} ஆடுங்கள், பிறகு மந்திரியைத் துரத்த {2}.",
 "After that your king can castle long, or stay in the middle for a while.":"அதன் பிறகு உங்கள் ராஜா ராணி பக்கம் கோட்டை கட்டலாம், அல்லது கொஞ்ச நேரம் நடுவில் இருக்கலாம்.",
 "White: {1} or {2}.":"வெள்ளை: {1} அல்லது {2}.",
