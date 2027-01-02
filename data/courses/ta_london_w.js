@@ -632,7 +632,7 @@
 "Develop the bishop and hit the queen and {1}-knight.":"மந்திரியை வெளியே கொண்டுவந்து, ராணியையும் {1} குதிரையையும் அடியுங்கள்.",
 "Black's rook takes the open e-file and makes room for {1}.":"கருப்பு யானை திறந்த e நேர்வரிசையைப் பிடித்து, {1} க்கு இடம் செய்கிறது.",
 "Push the e-pawn on: {1} is next.":"e சிப்பாயைத் தொடர்ந்து தள்ளுங்கள்: அடுத்து {1}.",
-"Black starts the a-pawn: ...a4 is next.":"கருப்பு a சிப்பாயைத் தொடங்குகிறது: அடுத்து ...a4.",
+"Black starts the a-pawn: {1} is next.":"கருப்பு a சிப்பாயைத் தொடங்குகிறது: அடுத்து {1}.",
 "Gain space on the kingside.":"ராஜா பக்கத்தில் இடம் பிடியுங்கள்.",
 "The bishop steps back and keeps the pin.":"மந்திரி பின்வாங்கி, கட்டை அப்படியே வைத்திருக்கிறது.",
 "At the end of this line you are {1} pawns up.":"இந்த வரிசையின் முடிவில் உங்களுக்கு {1} சிப்பாய்கள் அதிகம்.",

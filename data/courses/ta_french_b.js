@@ -658,7 +658,7 @@
 "White castles and plays {1}.":"வெள்ளை கோட்டை கட்டி {1} ஆடுகிறது.",
 "Black: Play {1} and look at {2}.":"கருப்பு: {1} ஆடி, {2} ஐப் பாருங்கள்.",
 "Then {1} and castle long.":"பிறகு {1}, ராணி பக்கம் கோட்டை.",
-"White's bishop comes to g2, on the long diagonal.":"வெள்ளையின் மந்திரி g2 க்கு, நீண்ட மூலைவிட்டத்துக்கு வருகிறது.",
+"White's bishop comes to {1}, on the long diagonal.":"வெள்ளை மந்திரி நீண்ட மூலைவிட்டத்தில் {1} க்கு வருகிறது.",
 "Make room for {1}.":"{1} க்கு இடம் செய்யுங்கள்.",
 "The king steps off the b-file, away from White's rook.":"ராஜா வெள்ளை யானையை விட்டு, b நேர்வரிசையிலிருந்து விலகுகிறார்.",
 "Develop the knight and make room for {1}.":"குதிரையை வெளியே கொண்டுவந்து, {1} க்கு இடம் செய்யுங்கள்.",

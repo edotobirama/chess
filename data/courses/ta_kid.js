@@ -363,7 +363,7 @@
 "Take the checking piece.":"செக் தரும் காயை வெட்டுங்கள்.",
 "A model game to study: Wojtaszek, R. – Bacrot, E., {1}.":"படிக்க ஒரு மாதிரி ஆட்டம்: வோய்டாஷெக், R. – பக்ரோ, E., {1}.",
 "A model game to study: Bacrot, Etienne – Radjabov, Teimour, {1}.":"படிக்க ஒரு மாதிரி ஆட்டம்: பக்ரோ, எட்டியென் – ரட்ஜபோவ், தெய்மூர், {1}.",
-"White's bishop comes to g2, on the long diagonal.":"வெள்ளையின் மந்திரி g2 க்கு, நீண்ட மூலைவிட்டத்துக்கு வருகிறது.",
+"White's bishop comes to {1}, on the long diagonal.":"வெள்ளை மந்திரி நீண்ட மூலைவிட்டத்தில் {1} க்கு வருகிறது.",
 "A model game to study: Giri, Anish – Bacrot, Etienne, {1}.":"படிக்க ஒரு மாதிரி ஆட்டம்: கிரி, அனிஷ் – பக்ரோ, எட்டியென், {1}.",
 "What if White plays Knight takes {1}, check instead?":"இதற்குப் பதிலாக வெள்ளை குதிரையால் {1} ஐ வெட்டி, செக் கொடுத்தால்?",
 "What if White plays Knight takes {1}, check?":"வெள்ளை குதிரையால் {1} ஐ வெட்டி, செக் கொடுத்தால்?",

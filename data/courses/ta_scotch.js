@@ -831,7 +831,7 @@
 "It will have no move for a long time.":"நீண்ட நேரத்துக்கு அதற்கு நகர்வே இருக்காது.",
 "Exchange the queens.":"ராணிகளை மாற்றுங்கள்.",
 "The bad bishop counts more in an endgame.":"இறுதி ஆட்டத்தில் மோசமான மந்திரியின் குறை இன்னும் பெரிது.",
-"The bishop comes to c4 and controls d5.":"மந்திரி c4 க்கு வந்து d5 ஐக் கட்டுப்படுத்துகிறது.",
+"The bishop comes to {1} and controls {2}.":"மந்திரி {1} க்கு வந்து {2} ஐக் கட்டுப்படுத்துகிறது.",
 "Fix the pawns on the kingside.":"ராஜா பக்கத்தில் சிப்பாய்களை அங்கேயே நிறுத்துங்கள்.",
 "White is clearly better.":"வெள்ளைக்குத் தெளிவாக நல்ல நிலை.",
 "The pawn holds {1}.":"சிப்பாய் {1} ஐப் பிடித்துவைக்கிறது.",

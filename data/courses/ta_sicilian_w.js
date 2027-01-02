@@ -594,7 +594,7 @@
 "Black holds {1} and chases your knight with {2}.":"கருப்பு {1} ஐத் தாங்கி, {2} மூலம் உங்கள் குதிரையைத் துரத்துகிறது.",
 "Trade pieces.":"காய்களை மாற்றுங்கள்.",
 "{1} offers a knight trade, and Black has to decide whether to take.":"{1} குதிரை மாற்றத்தை முன்வைக்கிறது, வெட்டுவதா என்று கருப்பு முடிவு செய்ய வேண்டும்.",
-"The bishop steps away and pins the f6-knight to the queen.":"மந்திரி விலகி, f6 குதிரையை ராணிக்கு முன் கட்டிப்போடுகிறது.",
+"The bishop steps away and pins the {1}-knight to the queen.":"மந்திரி விலகி, {1} குதிரையை ராணிக்கு முன் கட்டிப்போடுகிறது.",
 "Black's king steps into the corner, off the diagonal of your bishop.":"கருப்பு ராஜா உங்கள் மந்திரியின் மூலைவிட்டத்திலிருந்து விலகி, மூலைக்குள் போகிறார்.",
 "The queen comes to {1} and lines up with the {2}-bishop.":"ராணி {1} க்கு வந்து {2} மந்திரியோடு ஒரே கோட்டில் நிற்கிறது.",
 "The knight steps away and makes room for {1}.":"குதிரை விலகி {1} க்கு இடம் செய்கிறது.",

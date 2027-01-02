@@ -498,7 +498,7 @@
 "Give your king a free square on {1}.":"உங்கள் ராஜாவுக்கு {1} இல் ஒரு தப்பிக்கும் கட்டம் கொடுங்கள்.",
 "Four Knights Game: {1} (Schmid Defence)":"நான்கு குதிரை ஆட்டம்: {1} (ஷ்மிட் தற்காப்பு)",
 "Four Knights Game (as White): Four Knights Game: {1} (Schmid Defence).":"நான்கு குதிரை ஆட்டம் (வெள்ளையாக): நான்கு குதிரை ஆட்டம்: {1} (ஷ்மிட் தற்காப்பு).",
-"Black starts the a-pawn: ...a4 is next.":"கருப்பு a சிப்பாயைத் தொடங்குகிறது: அடுத்து ...a4.",
+"Black starts the a-pawn: {1} is next.":"கருப்பு a சிப்பாயைத் தொடங்குகிறது: அடுத்து {1}.",
 "{1} pins the {2}-knight to the queen: that piece cannot move without losing more.":"{1} {2} குதிரையை ராணிக்கு முன் கட்டிப்போடுகிறது: இன்னும் அதிகம் இழக்காமல் அந்தக் காய் நகர முடியாது.",
 "Pin the {1}-knight to the queen: this is the same position as in the lesson \"The Spanish Four Knights: {2}\".":"{1} குதிரையை ராணியுடன் கட்டிப்போடுங்கள்: இது \"ஸ்பானிஷ் நான்கு குதிரை: {2}\" பாடத்தில் உள்ள அதே நிலைதான்.",
 "White: {1}, {2}, {3} and {4} with pressure on {5}, or {6} with open lines.":"வெள்ளை: {5} மீது அழுத்தத்துடன் {1}, {2}, {3}, {4}, அல்லது திறந்த கோடுகளுடன் {6}.",

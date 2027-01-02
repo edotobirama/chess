@@ -728,7 +728,7 @@
 "What if White plays Knight takes {1}?":"வெள்ளை குதிரையால் {1} இல் வெட்டினால்?",
 "Develop the bishop and hit the queen.":"மந்திரியை வெளியே கொண்டுவந்து ராணியைத் தாக்குங்கள்.",
 "The queen steps away.":"ராணி விலகுகிறது.",
-"White's bishop comes to g2, on the long diagonal.":"வெள்ளையின் மந்திரி g2 க்கு, நீண்ட மூலைவிட்டத்துக்கு வருகிறது.",
+"White's bishop comes to {1}, on the long diagonal.":"வெள்ளை மந்திரி நீண்ட மூலைவிட்டத்தில் {1} க்கு வருகிறது.",
 "The knight steps back and hits the queen.":"குதிரை பின்வாங்கி ராணியை அடிக்கிறது.",
 "Hit the queen and open your {1}-bishop.":"ராணியை அடித்து, உங்கள் {1} மந்திரிக்கு வழி திறங்கள்.",
 "Hit the queen and {1}-knight.":"ராணியையும் {1} குதிரையையும் அடியுங்கள்.",

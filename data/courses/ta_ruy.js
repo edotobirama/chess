@@ -971,7 +971,7 @@
 "After the trades on {1} the b-file is open for your rooks.":"{1} இல் மாற்றங்களுக்குப் பிறகு உங்கள் யானைகளுக்கு b நேர்வரிசை திறந்துள்ளது.",
 "Black's knight comes back to {1} to hit {2}.":"{2} ஐ அடிக்கக் கருப்புக் குதிரை {1} க்குத் திரும்பி வருகிறது.",
 "Black's knight steps back to prepare {1}.":"{1} ஐத் தயார் செய்யக் கருப்புக் குதிரை பின்வாங்குகிறது.",
-"After d5 the centre is locked.":"d5 க்குப் பின் நடு பூட்டப்படுகிறது.",
+"After {1} the centre is locked.":"{1} க்குப் பிறகு நடு பூட்டப்பட்டுள்ளது.",
 "Your plan is on the kingside: {1}, {2}-{3} and {4}.":"உங்கள் திட்டம் ராஜா பக்கத்தில்: {1}, {2}-{3}, {4}.",
 "Develop: the bishop protects {1}.":"காயை வெளியே கொண்டுவாருங்கள்: மந்திரி {1} ஐக் காக்கிறது.",
 "Take the c-file.":"c நேர்வரிசையைப் பிடியுங்கள்.",

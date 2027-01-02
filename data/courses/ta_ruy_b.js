@@ -600,7 +600,7 @@
 "Drive the queen away and close the diagonal.":"ராணியை விரட்டி மூலைவிட்டத்தை மூடுங்கள்.",
 "The king steps out of the check and hits nothing, but it is safe.":"ராஜா செக்கிலிருந்து விலகுகிறார். எதையும் தாக்கவில்லை, ஆனால் பத்திரம்.",
 "Black is now clearly better: Black is a pawn up.":"இப்போது கருப்புக்குத் தெளிவாக நல்ல நிலை: கருப்புக்கு ஒரு சிப்பாய் அதிகம்.",
-"Mate on g2 is threatened.":"g2 இல் மேட் அச்சுறுத்தல்.",
+"Mate on {1} is threatened.":"{1} இல் செக்மேட் அச்சுறுத்தல்.",
 "What you can learn from it: A knight on {1} cuts the rook on {2} off from the game.":"இதிலிருந்து கற்றுக்கொள்ளலாம்: {1} இல் உள்ள குதிரை {2} இல் உள்ள யானையை ஆட்டத்திலிருந்து வெட்டிவிடுகிறது.",
 "That is like an extra piece.":"அது ஒரு காய் அதிகம் இருப்பதைப் போன்றது.",
 "From Kasparov – Ivanchuk, {1}":"காஸ்பரோவ் – இவான்சுக், {1} ஆட்டத்திலிருந்து",
