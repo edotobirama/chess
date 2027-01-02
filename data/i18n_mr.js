@@ -3728,5 +3728,8 @@ window.I18N_MR={"dict":{
 "Like FIDE":"FIDE प्रमाणे",
 "Illegal move":"चुकीची चाल",
 "Spell already used":"मंत्र आधीच वापरला आहे",
-"Could not load":"लोड झाले नाही"
+"Could not load":"लोड झाले नाही",
+"Common":"सामान्य",
+"Occasional":"कधीकधी",
+"Rare":"दुर्मिळ"
 }};

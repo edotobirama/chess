@@ -3755,5 +3755,8 @@ window.I18N_VI={"dict":{
 "Like FIDE":"Như FIDE",
 "Illegal move":"Nước đi không hợp lệ",
 "Spell already used":"Phép đã dùng rồi",
-"Could not load":"Không tải được"
+"Could not load":"Không tải được",
+"Common":"Phổ biến",
+"Occasional":"Thỉnh thoảng",
+"Rare":"Hiếm"
 }};

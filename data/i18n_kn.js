@@ -3746,5 +3746,8 @@ window.I18N_KN={"dict":{
 "Like FIDE":"FIDE ನಂತೆ",
 "Illegal move":"ಅಮಾನ್ಯ ನಡೆ",
 "Spell already used":"ಮಂತ್ರ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ",
-"Could not load":"ಲೋಡ್ ಆಗಲಿಲ್ಲ"
+"Could not load":"ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+"Common":"ಸಾಮಾನ್ಯ",
+"Occasional":"ಆಗಾಗ್ಗೆ",
+"Rare":"ಅಪರೂಪ"
 }};

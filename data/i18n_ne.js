@@ -3755,5 +3755,8 @@ window.I18N_NE={"dict":{
 "Like FIDE":"FIDE जस्तै",
 "Illegal move":"नियमविपरीत चाल",
 "Spell already used":"मन्त्र प्रयोग भइसक्यो",
-"Could not load":"लोड भएन"
+"Could not load":"लोड भएन",
+"Common":"सामान्य",
+"Occasional":"कहिलेकाहीँ",
+"Rare":"दुर्लभ"
 }};

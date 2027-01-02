@@ -3727,5 +3727,8 @@ window.I18N_TE={"dict":{
 "Like FIDE":"FIDE లాగా",
 "Illegal move":"చెల్లని ఎత్తు",
 "Spell already used":"మంత్రం ఇప్పటికే వాడారు",
-"Could not load":"లోడ్ కాలేదు"
+"Could not load":"లోడ్ కాలేదు",
+"Common":"సాధారణం",
+"Occasional":"అప్పుడప్పుడు",
+"Rare":"అరుదు"
 }};

@@ -3747,5 +3747,8 @@ window.I18N_IT={"dict":{
 "Like FIDE":"Come alla FIDE",
 "Illegal move":"Mossa illegale",
 "Spell already used":"Incantesimo già usato",
-"Could not load":"Impossibile caricare"
+"Could not load":"Impossibile caricare",
+"Common":"Comune",
+"Occasional":"Occasionale",
+"Rare":"Raro"
 }};

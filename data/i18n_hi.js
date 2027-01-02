@@ -3962,5 +3962,8 @@ window.I18N_HI={"dict":{
 "Like FIDE":"FIDE जैसा",
 "Illegal move":"ग़लत चाल",
 "Spell already used":"मंत्र इस्तेमाल हो चुका है",
-"Could not load":"लोड नहीं हुआ"
+"Could not load":"लोड नहीं हुआ",
+"Common":"आम",
+"Occasional":"कभी-कभी",
+"Rare":"दुर्लभ"
 }};

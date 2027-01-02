@@ -3741,5 +3741,8 @@ window.I18N_ML={"dict":{
 "Like FIDE":"FIDE പോലെ",
 "Illegal move":"അസാധുവായ നീക്കം",
 "Spell already used":"മന്ത്രം നേരത്തേ ഉപയോഗിച്ചു",
-"Could not load":"ലോഡ് ചെയ്യാനായില്ല"
+"Could not load":"ലോഡ് ചെയ്യാനായില്ല",
+"Common":"സാധാരണം",
+"Occasional":"ഇടയ്ക്കിടെ",
+"Rare":"അപൂർവം"
 }};

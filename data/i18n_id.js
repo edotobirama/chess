@@ -3747,5 +3747,8 @@ window.I18N_ID={"dict":{
 "Like FIDE":"Seperti FIDE",
 "Illegal move":"Langkah tidak sah",
 "Spell already used":"Mantra sudah dipakai",
-"Could not load":"Tidak bisa dimuat"
+"Could not load":"Tidak bisa dimuat",
+"Common":"Umum",
+"Occasional":"Kadang-kadang",
+"Rare":"Jarang"
 }};

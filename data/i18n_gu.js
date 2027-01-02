@@ -3742,5 +3742,8 @@ window.I18N_GU={"dict":{
 "Like FIDE":"FIDE જેવું",
 "Illegal move":"ખોટી ચાલ",
 "Spell already used":"મંત્ર વપરાઈ ગયો છે",
-"Could not load":"લોડ ન થયું"
+"Could not load":"લોડ ન થયું",
+"Common":"સામાન્ય",
+"Occasional":"ક્યારેક",
+"Rare":"દુર્લભ"
 }};

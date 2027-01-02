@@ -3742,5 +3742,8 @@ window.I18N_PA={"dict":{
 "Like FIDE":"FIDE ਵਾਂਗ",
 "Illegal move":"ਗਲਤ ਚਾਲ",
 "Spell already used":"ਮੰਤਰ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ",
-"Could not load":"ਲੋਡ ਨਹੀਂ ਹੋਇਆ"
+"Could not load":"ਲੋਡ ਨਹੀਂ ਹੋਇਆ",
+"Common":"ਆਮ",
+"Occasional":"ਕਦੇ-ਕਦੇ",
+"Rare":"ਦੁਰਲੱਭ"
 }};

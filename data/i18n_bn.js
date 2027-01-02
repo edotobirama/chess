@@ -3732,5 +3732,8 @@ window.I18N_BN={"dict":{
 "Like FIDE":"FIDE-র মতো",
 "Illegal move":"অবৈধ চাল",
 "Spell already used":"মন্ত্র আগেই ব্যবহার হয়েছে",
-"Could not load":"লোড হয়নি"
+"Could not load":"লোড হয়নি",
+"Common":"সাধারণ",
+"Occasional":"মাঝে মাঝে",
+"Rare":"বিরল"
 }};

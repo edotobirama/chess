@@ -3753,5 +3753,8 @@ window.I18N_TR={"dict":{
 "Like FIDE":"FIDE gibi",
 "Illegal move":"Geçersiz hamle",
 "Spell already used":"Büyü zaten kullanıldı",
-"Could not load":"Yüklenemedi"
+"Could not load":"Yüklenemedi",
+"Common":"Yaygın",
+"Occasional":"Ara sıra",
+"Rare":"Nadir"
 }};

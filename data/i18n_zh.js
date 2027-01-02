@@ -3755,5 +3755,8 @@ window.I18N_ZH={"dict":{
 "Like FIDE":"像 FIDE 一样",
 "Illegal move":"不合规则的着法",
 "Spell already used":"法术已经用过",
-"Could not load":"无法加载"
+"Could not load":"无法加载",
+"Common":"常见",
+"Occasional":"偶尔",
+"Rare":"少见"
 }};

@@ -3755,5 +3755,8 @@ window.I18N_OR={"dict":{
 "Like FIDE":"FIDE ପରି",
 "Illegal move":"ଭୁଲ ଚାଲ",
 "Spell already used":"ମନ୍ତ୍ର ଆଗରୁ ବ୍ୟବହାର ହୋଇଛି",
-"Could not load":"ଲୋଡ୍ ହେଲା ନାହିଁ"
+"Could not load":"ଲୋଡ୍ ହେଲା ନାହିଁ",
+"Common":"ସାଧାରଣ",
+"Occasional":"ବେଳେବେଳେ",
+"Rare":"ବିରଳ"
 }};

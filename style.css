@@ -839,7 +839,7 @@ h2 + .rtag{margin:2px 0 0}
 .ctrlbar .ltbar .ymove { display: flex; flex: 1 1 0; min-width: 0; height: 44px; padding: 0 10px; font-size: 22px; overflow: hidden; } .ymove.ok { background: var(--good); color: #fff; } .ymove.dim { background: var(--raised); color: var(--muted); }
 .progress.lt { height: 9px; background: none; overflow: visible; } .progress.lt #lProg { display: none; } .ltdots { display: flex; gap: 6px; height: 100%; } .ltdots i { flex: 1 1 0; border-radius: 6px; background: var(--line); transition: background .25s; }
 .ltdots i.now { background: var(--brass); } .ltdots i.ok { background: var(--good); } .ltdots i.no { background: var(--bad); }
-.ltgo { position: relative; } .ltgo span { position: relative; } .ltgo.run::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .16; transform-origin: left; animation: ltgo 7s linear forwards; } @keyframes ltgo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ltbar .ltskip { flex: 0 0 auto; padding: 0 14px; font-size: 15px; background: transparent; color: var(--muted); }
 .caption p.ltask { margin: 4px 0; font-size: 20px; line-height: 1.35; } .caption .ltask .mvbig { margin: 0 8px 0 0; } .caption .ltask .bad { color: var(--bad); font-weight: 700; }
 .ltover { position: absolute; inset: 0; z-index: 9; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; text-align: center; background: rgba(10, 12, 22, .78); color: #fff; font-size: 19px; cursor: pointer; animation: goIn .3s ease-out; } .ltover b { font: 700 clamp(48px, 15vw, 76px)/1.05 var(--display); color: #ffd98a; } .ltover.pass b { color: #7fe0a3; } .ltover span { position: relative; z-index: 8; }
 /* nothing that shows the answers */
@@ -905,7 +905,7 @@ body.al-on { overflow: hidden; }
 .al-list { max-height: 48vh; overflow: auto; position: relative; } .al-sum { margin: 0 0 6px; font-weight: 600; }
 .al-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 6px; width: 100%; text-align: left; background: none; color: inherit; border: 0; border-top: 1px solid var(--line); padding: 7px 4px; font: inherit; font-size: 14px; cursor: pointer; }
 .al-row .al-n { color: var(--faint); } .al-row .al-v { grid-column: 2; font-size: 13px; } .al-row.on { background: var(--brass-soft); }
-@media (min-width: 981px) { .al .train { max-width: 1180px; margin: 0 auto; } .al-head { max-width: 1180px; margin: 0 auto; } .al .boardcol > .board-wrap { max-width: max(300px, calc(100vh - 245px)); } .al-say, .al-ctrl { max-width: max(300px, calc(100vh - 245px)); margin-inline: auto; } }
+@media (min-width: 981px) { .al .train { max-width: 1180px; margin: 0 auto; } .al-head { max-width: 1180px; margin: 0 auto; } .al .boardcol > .board-wrap { max-width: max(300px, calc(100vh - 245px)); margin-inline: auto; } .al-say, .al-ctrl { max-width: max(300px, calc(100vh - 245px)); margin-inline: auto; } }
 @media (max-width: 980px) { .al { padding: 0 12px calc(20px + env(safe-area-inset-bottom)); } .al .boardcol { position: sticky; top: calc(46px + env(safe-area-inset-top)); z-index: 20; background: var(--bg); padding-bottom: 8px; } .al .train > .boardcol > .board-wrap { max-width: max(240px, calc(100dvh - 330px)); } .al-list { max-height: none; } }
 @media (max-width: 980px) and (orientation: landscape) and (max-height: 520px) { .al .boardcol { position: static; width: auto; } .al .train { display: block; } .al .train > .boardcol > .board-wrap { max-width: calc(100dvh - 60px); } }
 
@@ -1293,3 +1293,7 @@ html:not([lang="en"]) .ptile, html:not([lang="en"]) .mc-task { hyphens: auto; ov
 @media (max-width: 560px) { #pagehead .actions { min-width: 0; flex: 0 1 auto; } #pagehead .actions .btn { white-space: normal; max-width: 46vw; text-align: start; line-height: 1.25; overflow-wrap: anywhere; } }
 /* phones: the sign alone on the play button and on the back button of the openings board */
 @media (max-width: 480px) { .ctrlbar:not(.done):not(.two) #lPlay .blab, .ctrlbar #alPlay .blab, .omap #omBack .blab { display: none; } .ctrlbar:not(.done):not(.two) #lPlay { font-size: 19px; } }
+/* analyse a puzzle (js/lab.js) */
+.train:not(.pdone) .labbtn.ta, .train.pdone .tq { display: none; }
+.lab #labMoves { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; min-height: 34px; margin-bottom: 8px; } .lab #labMoves .tk-m.on { background: var(--brass-soft); border-radius: 8px; } .lab .side > .row { margin-top: 12px; }
+.rushlog { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 6px; max-height: 46vh; overflow: auto; }

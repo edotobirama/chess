@@ -3744,5 +3744,8 @@ window.I18N_RU={"dict":{
 "Like FIDE":"Как в ФИДЕ",
 "Illegal move":"Невозможный ход",
 "Spell already used":"Заклинание уже использовано",
-"Could not load":"Не удалось загрузить"
+"Could not load":"Не удалось загрузить",
+"Common":"Часто",
+"Occasional":"Иногда",
+"Rare":"Редко"
 }};
