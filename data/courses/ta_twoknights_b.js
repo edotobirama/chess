@@ -373,7 +373,7 @@
 "Gain space on the kingside.":"ராஜா பக்கத்தில் இடம் பிடியுங்கள்.",
 "White takes back with the queen with check.":"வெள்ளை ராணியால் செக்கோடு திரும்ப வெட்டுகிறது.",
 "White's queen steps back and prepares {1}.":"வெள்ளை ராணி பின்வாங்கி {1} ஐத் தயார் செய்கிறது.",
-"Keep White's pieces out of b5.":"வெள்ளையின் காய்களை b5 க்குள் வர விடாதீர்கள்.",
+"Keep White's pieces out of {1}.":"வெள்ளைக் காய்களை {1} க்கு வரவிடாதீர்கள்.",
 "White's bishop steps back and offers a bishop trade.":"வெள்ளையின் மந்திரி பின்னால் போய், மந்திரிகளை மாற்ற முன்வருகிறது.",
 "Start the a-pawn: {1} is next.":"a சிப்பாயைத் தொடங்குங்கள்: அடுத்து {1}.",
 "Svidler – Leko, {1}":"ஸ்விட்லர் – லேகோ, {1}",

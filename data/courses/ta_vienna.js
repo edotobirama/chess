@@ -744,7 +744,7 @@
 "Black pins your knight with {1} and pushes {2}.":"கருப்பு {1} மூலம் உங்கள் குதிரையைக் கட்டிப்போட்டு, {2} தள்ளுகிறது.",
 "Kick the other knight.":"மற்றக் குதிரையை விரட்டுங்கள்.",
 "Develop: you have a big centre.":"காயை வெளியே கொண்டுவாருங்கள்: உங்களுக்குப் பெரிய நடு உள்ளது.",
-"Start the h-pawn: h5 is next.":"h சிப்பாயைத் தொடங்குங்கள்: அடுத்து h5.",
+"Start the h-pawn: {1} is next.":"h சிப்பாயைத் தொடங்குங்கள்: அடுத்து {1}.",
 "The queen comes to {1} and lines up with the {2}-rook.":"ராணி {1} க்கு வந்து {2} யானையோடு ஒரே கோட்டில் நிற்கிறது.",
 "Take back the pawn: the f-file is half-open.":"சிப்பாயைத் திரும்ப வெட்டுங்கள்: f நேர்வரிசை பாதி திறந்துள்ளது.",
 "Win the {1}-pawn back with your bishop.":"உங்கள் மந்திரியால் {1} சிப்பாயைத் திரும்ப வெல்லுங்கள்.",
